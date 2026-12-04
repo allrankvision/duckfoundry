@@ -1,0 +1,100 @@
+diff --git a/src/mjlab_microduck/sim/body_server.py b/src/mjlab_microduck/sim/body_server.py
+index e587a1ad..a576a222 100644
+--- a/src/mjlab_microduck/sim/body_server.py
++++ b/src/mjlab_microduck/sim/body_server.py
+@@ -413,6 +413,23 @@ class Handler(socketserver.StreamRequestHandler):
+                     f"the daemon speaks protocol {asked} and this simulator speaks {PROTOCOL}"
+                 )
+             return {"protocol": PROTOCOL}
++        if op == "scene":
++            model = body.world.model
++            kinds = {int(mujoco.mjtGeom.mjGEOM_BOX): "box", int(mujoco.mjtGeom.mjGEOM_SPHERE): "sphere"}
++            return {"geometry": [
++                dict(type=kinds[model.geom_type[i]], size=model.geom_size[i].tolist(),
++                     pos=model.geom_pos[i].tolist(), quat=model.geom_quat[i].tolist(),
++                     rgb=model.geom_rgba[i, :3].tolist())
++                for i in range(model.ngeom)
++                if model.geom_bodyid[i] == 0 and model.geom_type[i] in kinds
++            ]}
++        if op == "pose":
++            with body.world.lock:
++                data = body.world.data
++                base = data.qpos[body.trunk:body.trunk + 7]
++                return dict(trunk=base[:3].tolist(), quat=base[3:].tolist(),
++                            joints={JOINT_NAMES[wire]: float(data.qpos[body.qpos_adr[slot]])
++                                    for slot, wire in enumerate(body.to_wire)})
+         if op == "read":
+             return body.sensors()
+         if op == "write":
+@@ -517,6 +534,7 @@ def main() -> None:
+         "rendered frame costs 12 ms and four cameras is most of a core; four ducks without them is "
+         "nothing. Each becomes a frame port at --frame-port + its index",
+     )
++    parser.add_argument("--preview-dir", type=Path, help="Publish live eye and scene JPEGs for the first duck")
+     parser.add_argument("--frame-port", type=int, default=7901, help="the first camera's port")
+     parser.add_argument("--camera-fps", type=int, default=CAMERA_FPS)
+     parser.add_argument(
+@@ -566,6 +584,8 @@ def main() -> None:
+ 
+         if index in wanted:
+             body.camera = Camera(world.model, f"{body.prefix}head_camera")
++            if index == 0:
++                body.camera.preview_dir = args.preview_dir
+             frames = FrameServer((args.host, args.frame_port + index), FrameHandler)
+             frames.camera = body.camera
+             frames.fps = args.camera_fps
+diff --git a/src/mjlab_microduck/sim/camera.py b/src/mjlab_microduck/sim/camera.py
+index 5769a9eb..3f54a7aa 100644
+--- a/src/mjlab_microduck/sim/camera.py
++++ b/src/mjlab_microduck/sim/camera.py
+@@ -19,6 +19,7 @@ import socket
+ import socketserver
+ import struct
+ import threading
++import time
+ 
+ import mujoco
+ import numpy as np
+@@ -98,6 +99,13 @@ class Camera:
+         self.height = height
+         self.latest: bytes | None = None
+         self.lock = threading.Lock()
++        self.preview_dir = None
++        self.next_preview = 0
++        self.overview = mujoco.MjvCamera()
++        self.overview.lookat[:] = [0.25, 0, 0.17]
++        self.overview.distance = 1.65
++        self.overview.azimuth = 98
++        self.overview.elevation = -24
+ 
+     def render(self, world) -> None:
+         """Render one frame, reading `MjData` only while holding the world's lock.
+@@ -111,10 +119,27 @@ class Camera:
+         """
+         with world.lock:
+             self.renderer.update_scene(world.data, camera=self.camera)
+-        packed = to_uyvy(self.renderer.render())
++        rgb = self.renderer.render()
++        packed = to_uyvy(rgb)
+         with self.lock:
+             self.latest = packed
+ 
++        if self.preview_dir is not None and time.monotonic() >= self.next_preview:
++            from PIL import Image
++
++            self.next_preview = time.monotonic() + 0.16
++            eye = Image.fromarray(rgb).transpose(Image.Transpose.ROTATE_270)
++            self.publish_preview("eye", eye)
++            with world.lock:
++                self.renderer.update_scene(world.data, camera=self.overview)
++            self.publish_preview("scene", Image.fromarray(self.renderer.render()))
++
++    def publish_preview(self, name, image):
++        path = self.preview_dir / (name + ".jpg")
++        temporary = path.with_suffix(".tmp")
++        image.save(temporary, format="JPEG", quality=82)
++        temporary.replace(path)
++
+     def frame(self) -> bytes | None:
+         with self.lock:
+             return self.latest

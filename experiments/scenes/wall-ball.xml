@@ -1,0 +1,5 @@
+<!-- Geometries in metres, relative to the duck's initial stance. -->
+<worldbody>
+    <geom name="test_wall" type="box" size=".02 .28 .25" pos=".52 0 .25" rgba=".4 .4 .4 1"/>
+    <geom name="test_ball" type="sphere" size=".035" pos=".38 0 .18" rgba=".9 .03 .9 1"/>
+</worldbody>

@@ -1,0 +1,10 @@
+.venv/
+runs/
+__pycache__/
+.tools/
+/microduck/
+/microduck_rl/
+/microduck-simulator/
+/models/
+.ruff_cache/
+.DS_Store

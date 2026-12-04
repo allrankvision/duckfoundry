@@ -1,0 +1,113 @@
+diff --git a/app/vite.config.js b/app/vite.config.js
+index 1cd9534..0a54050 100644
+--- a/app/vite.config.js
++++ b/app/vite.config.js
+@@ -6,7 +6,7 @@ export default defineConfig({
+   // is served under the Microduck Academy (VITE_BASE=/play/ npm run build).
+   // Runtime asset URLs are base-relative ("./assets", "./policies") so
+   // only the bundle references in index.html depend on this.
+-  base: process.env.VITE_BASE || "/",
++  base: process.env.VITE_BASE || "./",
+   plugins: [react()],
+   // MuJoCo WASM and onnxruntime-web stay on the CDN (dynamic import with
+   // @vite-ignore in game/boot.js), exactly like the pre-Vite app: their
+@@ -18,6 +18,7 @@ export default defineConfig({
+   build: {
+     // Keep the JS/CSS bundle out of dist/assets/: the game's static assets
+     // (public/assets/) land there and must keep their historical URLs.
++    rollupOptions: { input: { index: "index.html", lab: "lab.html" } },
+     assetsDir: "bundle",
+     chunkSizeWarningLimit: 1500,
+   },
+diff --git a/app/lab.html b/app/lab.html
+new file mode 100644
+index 0000000..103bf25
+--- /dev/null
++++ b/app/lab.html
+@@ -0,0 +1,6 @@
++<!doctype html>
++<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Microduck 自主实验场</title>
++<style>*{box-sizing:border-box}body{margin:0;background:#eff2ea;font:14px system-ui;color:#234a40}canvas{display:block;width:100vw;height:100vh;touch-action:none}#note{position:absolute;bottom:.5rem;left:.6rem;background:#fffffff0;padding:.25rem .6rem;border-radius:.4rem;pointer-events:none}</style>
++<canvas aria-label="可旋转的 Microduck 自主实验场"></canvas><span id="note" role="status">正在载入机器鸭…</span>
++<script type="module" src="/src/scene/lab.js"></script></html>
+diff --git a/app/src/scene/lab.js b/app/src/scene/lab.js
+new file mode 100644
+index 0000000..e894e36
+--- /dev/null
++++ b/app/src/scene/lab.js
+@@ -0,0 +1,74 @@
++// The integration lab drives this official rig from its one authoritative MuJoCo body.
++import * as THREE from "three";
++import { OrbitControls } from "three/addons/controls/OrbitControls.js";
++import { applyPose, buildRig, loadKinematics, MODEL_DIR } from "../game/duck.js";
++
++const note = document.querySelector("#note");
++async function start() {
++  const renderer = new THREE.WebGLRenderer({canvas: document.querySelector("canvas"), antialias: true});
++  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
++  const scene = new THREE.Scene();
++  scene.background = new THREE.Color(0xe9eee8);
++  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 40);
++  camera.position.set(0.82, 0.65, 1.75);
++  const orbit = new OrbitControls(camera, renderer.domElement);
++  orbit.target.set(0.47, 0.14, 0);
++  orbit.minDistance = 0.18;
++  orbit.maxDistance = 8;
++  orbit.maxPolarAngle = Math.PI / 2 - 0.02;
++  orbit.update();
++  scene.add(new THREE.HemisphereLight(0xffffff, 0xa8b9a1, 2));
++  const sun = new THREE.DirectionalLight(0xfff2df, 2.2);
++  sun.position.set(2, 4, 3);
++  scene.add(sun, new THREE.GridHelper(12, 120, 0xa6b7af, 0xc8d3cc));
++  const rig = await buildRig(await loadKinematics(MODEL_DIR + "/kinematics.json"));
++  const trunk = rig.bodies.get("trunk_base");
++  scene.add(rig.placer);
++  const scenery = new THREE.Group();
++  scenery.rotation.x = -Math.PI / 2;
++  scene.add(scenery);
++  function resize() {
++    camera.aspect = innerWidth / Math.max(1, innerHeight);
++    camera.updateProjectionMatrix();
++    renderer.setSize(innerWidth, innerHeight, false);
++  }
++  resize();
++  addEventListener("resize", resize);
++  renderer.setAnimationLoop(() => renderer.render(scene, camera));
++
++  const response = await fetch("/poses", {headers: {Authorization: "Bearer " + location.hash.slice(1)}});
++  if (!response.ok) throw Error("无法读取本次实验姿态");
++  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
++  let buffer = "";
++  for (;;) {
++    const {value, done} = await reader.read();
++    if (done) throw Error("姿态连接已断开，请刷新页面");
++    buffer += value;
++    const lines = buffer.split("\n");
++    buffer = lines.pop();
++    for (const line of lines) {
++      const frame = JSON.parse(line);
++      if (frame.geometry) {
++        for (const g of frame.geometry) {
++          const shape = g.type === "box" ? new THREE.BoxGeometry(...g.size.map(v => 2*v))
++            : new THREE.SphereGeometry(g.size[0], 24, 16);
++          const mesh = new THREE.Mesh(shape, new THREE.MeshStandardMaterial({color: new THREE.Color(...g.rgb)}));
++          mesh.position.fromArray(g.pos);
++          const [w,x,y,z] = g.quat;
++          mesh.quaternion.set(x,y,z,w);
++          scenery.add(mesh);
++        }
++      } else {
++        trunk.position.fromArray(frame.trunk);
++        const [w,x,y,z] = frame.quat;
++        trunk.quaternion.set(x,y,z,w);
++        applyPose(rig, frame.joints);
++        note.textContent = "拖动旋转 · 滚轮缩放";
++      }
++    }
++  }
++}
++start().catch(error => {
++  note.textContent = error.message;
++  if (parent !== window) parent.postMessage({type: "sandbox-unavailable"}, location.origin);
++});

@@ -1,0 +1,4 @@
+<worldbody>
+    <geom name="test_wall" type="box" size=".025 .38 .18" pos=".98 0 .18" rgba=".27 .48 .48 1"/>
+    <geom name="test_ball" type="sphere" size=".035" pos=".63 -.22 .035" rgba=".8 .13 .45 1"/>
+</worldbody>

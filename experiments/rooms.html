@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Microduck 场景</title>
+<style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#f5f5ee;color:#213f37;font:15px system-ui}header{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;width:100%;max-width:64rem;padding:.55rem 1rem;margin:0 auto;border-bottom:1px solid #d5ddd3}select,button{font:inherit;padding:.35rem .7rem;border:1px solid #b5c7bb;background:#fffefa;color:inherit;border-radius:.5rem}iframe{flex:1;min-height:0;width:100%;border:0}small{color:#52665c}</style>
+<header><label for="room">实验场景</label><select id="room" disabled></select><small role="status"></small><button hidden>重试</button></header>
+<iframe title="当前场景控制台" allow="microphone"></iframe>
+<script>
+const picker=document.querySelector('select'), frame=document.querySelector('iframe'), notice=document.querySelector('small'), retry=document.querySelector('button');
+let current=null;
+async function switchRoom(room){
+  picker.disabled=true;frame.inert=true;retry.hidden=true;
+  notice.textContent=current?'正在停止旧场景、载入新房间…':'正在载入仿真…';
+  try{
+    const response=await fetch('/room',{method:'POST',headers:{Authorization:'Bearer '+location.hash.slice(1),'Content-Type':'application/json'},body:JSON.stringify({room})});
+    if(!response.ok)throw Error(response.status===403?'会话已失效，请打开本次启动网址':'加载失败，请重试');
+    const result=await response.json();
+    picker.replaceChildren(...Object.entries(result.rooms).map(([id,label])=>new Option(label,id)));
+    current=result.room;picker.value=current;
+    if(frame.src!==result.url)frame.src=result.url;
+    notice.textContent='切换后从新场景起点开始';
+  }catch(error){notice.textContent=error.message;picker.value=current || '';retry.hidden=false;retry.onclick=()=>switchRoom(room)}
+  finally{picker.disabled=!current;frame.inert=false}
+}
+picker.onchange=()=>switchRoom(picker.value);switchRoom(null);
+</script></html>

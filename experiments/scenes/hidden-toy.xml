@@ -1,0 +1,6 @@
+<!-- From the start the screen hides the target. Approach via its right edge. -->
+<worldbody>
+  <geom name="screen" type="box" pos=".66 0 .23" size=".025 .22 .23" rgba=".30 .53 .50 1"/>
+  <geom name="toy" type="sphere" pos="1.02 0 .08" size=".08" rgba=".88 .13 .45 1"/>
+  <geom name="backdrop" type="box" pos="1.60 .10 .27" size=".035 .90 .27" rgba=".68 .71 .62 1"/>
+</worldbody>

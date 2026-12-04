@@ -1,0 +1,113 @@
+diff --git a/autod/src/main.rs b/autod/src/main.rs
+index 6aa5ecc..1c0951d 100644
+--- a/autod/src/main.rs
++++ b/autod/src/main.rs
+@@ -57,6 +57,10 @@ struct Args {
+     #[arg(long, default_value = "/var/lib/autod")]
+     state_dir: PathBuf,
+ 
++    /// Use bounded, forward-looking exploration for the phone-controlled experiment.
++    #[arg(long)]
++    short_explore: bool,
++
+     /// Brain ticks per second. The control rate: a target sent faster is never read.
+     #[arg(long, default_value_t = 50, value_parser = clap::value_parser!(u32).range(1..=200))]
+     hz: u32,
+@@ -753,6 +757,9 @@ fn drive(
+     let period = Duration::from_secs_f64(1.0 / f64::from(args.hz));
+     let mut last_tick = Instant::now();
+     // The pad: when its twist was last live, and whether the brain is standing aside for it.
++    let session_start = Instant::now();
++    let mut blocked_since = None;
++    let mut last_behavior = "";
+     let mut pad_at: Option<Instant> = None;
+     let mut yielded = false;
+     // What the microphone had counted, and until when what it hears is the duck itself.
+@@ -975,6 +982,15 @@ fn drive(
+                         });
+                         commands.write_all(&line_of(&proto::Request::notify(&ask))?)?;
+                         commands.flush()?;
++                        // Keep the help request visible to the owner's foreground client.
++                        // Publish only after the existing relax and audible request have been sent.
++                        let pending = args.state_dir.join("getup-help.tmp");
++                        let published = args.state_dir.join("getup-help");
++                        if let Err(error) = std::fs::write(&pending, state.sample.t_ns.to_string())
++                            .and_then(|()| std::fs::rename(&pending, &published))
++                        {
++                            tracing::warn!(%error, "could not publish the get-up help request");
++                        }
+                         Recovery::Idle
+                     }
+                 }
+@@ -1050,6 +1066,71 @@ fn drive(
+             ball: state.ball,
+             map: fix,
+         };
++        if args.short_explore && !busy && !sitting {
++            let (mut velocity, mut yaw, mut reason) = match obstacle {
++                Some(o) if o.age_s <= obstacle::FRESH_S && o.ahead_m > obstacle::REACT_M => {
++                    (params.pad_drive.vx_max.min(0.20), 0.0, "clear")
++                }
++                Some(o) if o.age_s <= obstacle::FRESH_S => (
++                    0.0,
++                    0.0,
++                    if o.away > 0.0 {
++                        "look_left"
++                    } else {
++                        "look_right"
++                    },
++                ),
++                _ => (0.0, 0.0, "depth_unknown"),
++            };
++            if reason == "clear" {
++                blocked_since = None;
++            } else {
++                let elapsed = tick.duration_since(*blocked_since.get_or_insert(tick));
++                if elapsed.as_secs() >= 5 {
++                    reason = "blocked";
++                } else if reason != "depth_unknown" && elapsed.as_secs_f64() > 1.0 {
++                    yaw = if reason == "look_left" { 0.3 } else { -0.3 };
++                }
++            }
++            if session_start.elapsed().as_secs() >= 15 {
++                velocity = 0.0;
++                yaw = 0.0;
++                reason = "finished";
++            }
++            // Hold at the end of a task until the owner explicitly starts another one.
++            if matches!(last_behavior, "blocked" | "finished") {
++                velocity = 0.0;
++                yaw = 0.0;
++                reason = last_behavior;
++            }
++            if reason != last_behavior {
++                let tmp = args.state_dir.join("behavior.tmp");
++                std::fs::write(&tmp, reason)?;
++                std::fs::rename(tmp, args.state_dir.join("behavior"))?;
++                last_behavior = reason;
++            }
++            let head_yaw = match reason {
++                "look_left" => 0.25,
++                "look_right" => -0.25,
++                _ => 0.0,
++            };
++            for call in [
++                proto::Call::RobotMove(proto::MoveParams {
++                    vx: velocity,
++                    vy: 0.0,
++                    vyaw: yaw,
++                }),
++                proto::Call::RobotHead(proto::HeadParams {
++                    head_yaw,
++                    ..Default::default()
++                }),
++            ] {
++                commands.write_all(&line_of(&proto::Request::notify(&call))?)?;
++            }
++            commands.flush()?;
++            sleep_rest(period, tick);
++            continue;
++        }
+         let step = brain.step(dt, &world);
+ 
+         if busy {

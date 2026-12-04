@@ -1,0 +1,8 @@
+<!-- A blind end ahead; the opening, 0.70 m wide, is on the right (-Y). -->
+<worldbody>
+  <geom name="left_wall" type="box" pos=".32 .40 .24" size=".95 .03 .24" rgba=".48 .67 .61 1"/>
+  <geom name="end_wall" type="box" pos="1.24 -.38 .24" size=".03 .76 .24" rgba=".50 .60 .75 1"/>
+  <geom name="inner_wall" type="box" pos="-.06 -.40 .24" size=".57 .03 .24" rgba=".76 .66 .48 1"/>
+  <geom name="return_wall" type="box" pos=".48 -.77 .24" size=".03 .34 .24" rgba=".76 .66 .48 1"/>
+  <geom name="exit_marker" type="sphere" pos=".86 -1.32 .07" size=".07" rgba=".86 .23 .31 1"/>
+</worldbody>

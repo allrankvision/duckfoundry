@@ -1,0 +1,11 @@
+DuckFoundry (鸭造)
+
+This independent project includes software patches derived from:
+- Microduck, Pollen Robotics: https://github.com/pollen-robotics/microduck
+- Microduck RL, Pollen Robotics: https://github.com/pollen-robotics/microduck_rl
+- Microduck Simulator, Pollen Robotics:
+  https://huggingface.co/spaces/pollen-robotics/microduck-simulator
+
+DuckFoundry modified the upstream software as recorded in patches/.
+See UPSTREAM.md for pinned revisions, original license references, and
+the scope of the materials distributed by this repository.

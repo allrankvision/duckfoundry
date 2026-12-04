@@ -1,0 +1,251 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microduck 控制</title><style>
+*{box-sizing:border-box}
+body{font:16px/1.6 "DM Sans",system-ui,sans-serif;background:#f5f4ed;color:#173631;max-width:62rem;margin:auto;padding:2rem 1rem}
+h1{font-size:2rem;letter-spacing:-.04em;margin:.2rem 0}
+.views{display:flex;gap:.8rem;margin:1rem 0;align-items:stretch}
+figure{margin:0;min-width:0;flex:1}
+figure:first-child{flex:3}
+figcaption{font-weight:600;margin-bottom:.25rem}
+figure iframe{width:100%;height:clamp(17rem,38vw,28rem);display:block;border:0;border-radius:.6rem}figure iframe[hidden]{display:none}
+figure img{display:block;width:100%;height:clamp(12rem,30vw,22rem);object-fit:contain;background:#172822;border-radius:.6rem}
+@media(max-width:540px){.views{display:grid;grid-template-columns:2fr 1fr;gap:.4rem}.views img{height:9rem}body{padding:.7rem}}
+#receipt{display:block;min-height:1.6em;color:#215d51;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button{touch-action:manipulation;cursor:pointer}
+#actions{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem}
+#actions button[data-command=pause]{background:#ffcd71}
+#actions button[aria-pressed=true]{background:#215d51;color:white}
+#telemetry{font-size:.9rem;color:#48685f;margin-bottom:1rem}
+form{display:flex;margin-top:1rem}input{min-width:0;flex:1}
+
+button,input{font:inherit;padding:.7rem;margin:.2rem;border:1px solid #889b91;border-radius:.5rem}
+output{display:block;background:white;padding:1rem;border-radius:.5rem;margin:1rem 0}
+[hidden]{display:none!important}
+body{max-width:64rem;padding:1rem;color:#213f37;background:#f5f5ee}
+h1{font:700 1.7rem/1.2 "DM Sans",system-ui}
+output{margin:.65rem 0;padding:.65rem 1rem;border-left:4px solid #408572}
+#actions{display:grid;grid-template-columns:minmax(13rem,.85fr) minmax(14rem,1.15fr);gap:.85rem}
+.panel,.message{border:1px solid #d9dfd5;background:#fffefa;border-radius:1rem;padding:.85rem 1rem}
+.panel h2,.message h2{font-size:1rem;margin:0 0 .5rem}
+.panel p{font-size:.83rem;color:#536b61;margin:.2rem 0 .6rem}
+.pad{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:12rem;height:12rem;margin:auto;background:radial-gradient(circle,#eff2e9 53%,#dce5d9 54%,#eef3ea 68%,transparent 69%);align-items:center;justify-items:center}
+button{color:inherit;background:#edf2e9;border:1px solid #d0dbce;border-radius:.7rem;font-weight:600}
+button:focus-visible{outline:3px solid #4984b0;outline-offset:2px}
+.pad button{display:grid;place-content:center;line-height:1.1;gap:2px;background:#e4eee5;border-color:#bfd2c4;width:3.8rem;height:3.65rem;border-radius:1.15rem;margin:0;padding:.15rem;font-size:.74rem}
+.pad b{font:700 1.45rem/1 system-ui}
+#actions .pad .stop{border-radius:50%;color:white;background:#ad533a;border:0;width:3.45rem;height:3.45rem}
+.pad button:active,#actions button[aria-pressed=true]{background:#246457;color:white}
+#chat{display:flex;flex-direction:column;min-width:0}
+#history{height:12rem;overflow:auto;overscroll-behavior:contain;padding:.35rem .25rem .45rem;scrollbar-width:thin}
+.turn{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 .65rem;gap:.15rem}
+.turn small{font-size:.7rem;color:#61736c}
+.turn span{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:.92rem}
+.turn.user{align-items:flex-end}.turn.user span{border-radius:.9rem .9rem .2rem .9rem;background:#e8efe6;padding:.4rem .75rem}
+#chat form{margin:auto 0 0;display:flex;align-items:center;border:1px solid #baccc1;border-radius:1rem;padding:.3rem;background:white}
+#chat input{border:0;background:transparent;padding:.48rem;width:100%}
+#chat form button{flex:none;border:0;padding:.4rem .6rem;margin:0;background:transparent}
+#chat form button:last-child{background:#215d51;color:white;border-radius:.75rem}
+.switch{display:flex;gap:.25rem;margin:.25rem 0}.switch button{font-size:.84rem;padding:.22rem .8rem;margin:0}.switch button[aria-pressed=true]{background:#23594e;color:white}
+#chat:only-child{grid-column:1/-1}
+@media(max-width:510px){#actions{grid-template-columns:1fr}.pad{width:11rem;height:11rem}.panel{padding:.65rem .85rem}.views{margin:.6rem 0}.views iframe{height:11rem}}
+</style><h1>Microduck</h1><output id="status">正在读取状态…</output>
+<div class="views">
+<figure id="overview" hidden><figcaption>仿真全景</figcaption><iframe id="sandbox" hidden title="官方模拟器三维视图"></iframe><img id="scene" alt="场地中的机器鸭与障碍物"></figure>
+<figure><figcaption>鸭眼视角</figcaption><img id="frame" alt="鸭眼最新画面"></figure></div><div id="telemetry"></div><div id="actions">
+<section class="panel" id="drive" hidden><h2>手动驾驶</h2><div class="switch" hidden><button id="bodyTab" aria-pressed="true">身体</button><button id="headTab" aria-pressed="false">头部</button></div><p id="padHint">按鸭子朝向操作，点一下走一小段。</p>
+<div class="pad" aria-label="方向盘">
+<button data-command="forward" style="grid-area:1/2" aria-label="前进"><b>↑</b>前进</button>
+<button data-command="left" style="grid-area:2/1" aria-label="左转"><b>↶</b>左转</button>
+<button data-command="pause" class="stop" style="grid-area:2/2" aria-label="立即停止"><b>■</b>停止</button>
+<button data-command="right" style="grid-area:2/3" aria-label="右转"><b>↷</b>右转</button>
+<button data-command="backward" style="grid-area:3/2" aria-label="后退"><b>↓</b>后退</button></div></section>
+<section class="panel" id="chat"><h2>与 Microduck 对话</h2>
+<div id="history" role="log" aria-live="polite" aria-label="与机器鸭的对话"></div>
+<form><input id="message" aria-label="消息" autocomplete="off" placeholder="给鸭子发消息…"><button type="button" id="voice" hidden aria-label="语音指令">语音</button><button aria-label="发送">发送 ↑</button></form></section></div>
+<script>
+const labels={'看看周围':'inspect','原地观察':'observe','短程探索':'explore','暂停':'pause','继续':'resume','确认求助':'ack','你在做什么':'status','为什么停了':'status'};
+const modes={manual:'手动驾驶',pending:'等待设备确认',observe:'原地观察',explore:'短程探索',paused:'已暂停'};
+const token=location.hash.slice(1);
+let generation=null, pendingActions=0, sceneAvailable=false;
+let inputSequence=0;
+let inspectionPending=false, previousReason=null;
+const historyBox=document.querySelector('#history');
+function message(text, user=false){
+  const follow=user || historyBox.scrollHeight-historyBox.scrollTop-historyBox.clientHeight<32;
+  const row=document.createElement('div'), author=document.createElement('small'), content=document.createElement('span');
+  row.className=user?'turn user':'turn';
+  author.textContent=user?'你':'Microduck';
+  content.textContent=text;
+  row.append(author,content);historyBox.append(row);
+  if(follow)historyBox.scrollTop=historyBox.scrollHeight;
+  return row;
+}
+message('可以问“你看到了什么？”或“球在哪边？”，也可以说“短程探索”。遇到障碍时，我会在这里告诉你。');
+function describe(state){
+  if(state.help)return state.help+'。处理好后，可以回复“确认求助”。';
+  if(state.reason==='自主开关已关闭，已发零速度意图')return '我已暂停，等你的下一条指令。';
+  if(state.mode==='observe')return '我正在原地观察。';
+  return state.reason;
+}
+addEventListener('message',event=>{
+  const sandbox=document.querySelector('#sandbox');
+  if(event.origin===location.origin && event.source===sandbox.contentWindow && event.data?.type==='sandbox-unavailable'){
+    sandbox.hidden=true;
+    document.querySelector('#scene').style.display='block';
+    document.querySelector('#overview figcaption').textContent='仿真全景 · 相机预览';
+  }
+});
+async function act(command,version=generation,speak=false,label='指令'){
+  inputSequence++;
+  message(label,true);
+  pendingActions++;
+  try{
+    const state=await send(command,version,speak,true);
+    if(!state){message('状态刚刚发生变化，请再问我一次。');return}
+    if(state.error){message(state.error);return}
+    if(command==='inspect'){
+      inspectionPending=true;
+      message('我正在看眼前的画面，识别完成后告诉你。');
+    }else message(state.reply || describe(state));
+  }finally{pendingActions--}
+}
+async function send(command, version=generation, speak=false, requested=false){
+  try{
+    const response=await fetch('/command',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({command,generation:version})});
+    if(!response.ok && response.status!==409)throw Error('连接未获确认');
+    const result=await response.json();
+    if(result.error)throw Error(result.error);
+    if(generation!==null && result.generation<generation)return;
+    generation=result.generation;
+    document.querySelector(".switch").hidden=!result.head_available;
+    document.querySelector("#drive").hidden=!result.manual_available;
+    const sandbox=document.querySelector("#sandbox");
+    if(result.sandbox_available && !sandbox.src){
+      sandbox.src="/sandbox/lab.html"+location.hash;
+      sandbox.hidden=false;
+      document.querySelector("#scene").style.display="none";
+    }
+    sceneAvailable=Boolean(result.scene_available);
+    document.querySelector("#overview").hidden=!sceneAvailable;
+    const names={person:'人',pet:'宠物',new_object:'新增物体'};
+    const found=Object.entries(result.observation || {}).filter(([,v])=>v).map(([k])=>names[k]);
+    const vision=result.inspecting?' · 正在观察':result.observation?' · '+(found.join('、') || '未发现指定目标'):'';
+    document.querySelector('output').textContent=[...new Set([modes[result.mode],result.help || result.reason].filter(Boolean))].join(' · ')+vision;
+    const reason=describe(result);
+    if(!requested && reason!==previousReason && (previousReason!==null || result.help))
+      message(reason);
+    previousReason=reason;
+    if(inspectionPending && !result.inspecting){
+      message(result.observation?'我看到的结果：'+(found.join('、') || '未发现人、宠物或新出现的物体')+'。':'这次没有收到识别结果。');
+      inspectionPending=false;
+    }
+    if(speak && 'speechSynthesis' in window){
+      const reply=new SpeechSynthesisUtterance(document.querySelector('output').textContent);
+      if(result.reply)reply.text=result.reply;
+      reply.lang='zh-CN';speechSynthesis.cancel();speechSynthesis.speak(reply);
+    }
+    const feedback=result.telemetry;
+    if(feedback)document.querySelector('#telemetry').textContent=
+      '运动策略 '+feedback.policy+'　'+(feedback.fallen?'跌倒':'未判跌倒')+
+      '　前进意图 '+feedback.applied[0].toFixed(2)+' m/s';
+    for(const b of document.querySelectorAll('#actions button')){
+      const direction={向前走:'forward',向后退:'backward',向左转:'left',向右转:'right'};
+      const active=result.mode==='manual'?direction[result.reason]:(result.mode==='paused'?'pause':result.mode);
+      if(['pause','observe','explore','forward','backward','left','right'].includes(b.dataset.command))
+        b.setAttribute('aria-pressed',String(b.dataset.command===active));
+    }
+    return result;
+  }catch(error){document.querySelector('output').textContent=error.message;return {error:error.message}}
+}
+const padButtons=[...document.querySelectorAll('.pad button')];
+const bodyKeys=padButtons.map(b=>[b.dataset.command,b.getAttribute('aria-label'),b.querySelector('b').textContent]);
+const headKeys=[['head_up','抬头','↑'],['head_left','向左看','←'],['head_center','回正','◎'],['head_right','向右看','→'],['head_down','低头','↓']];
+function showPad(head){
+  document.querySelector('#bodyTab').setAttribute('aria-pressed',String(!head));
+  document.querySelector('#headTab').setAttribute('aria-pressed',String(head));
+  document.querySelector('#padHint').textContent=head?'点方向调整视线，中间回正。':'按鸭子朝向操作，点一下走一小段。';
+  padButtons.forEach((b,i)=>{
+    const [cmd,label,icon]=(head?headKeys:bodyKeys)[i];
+    b.dataset.command=cmd;b.setAttribute('aria-label',label);b.removeAttribute('aria-pressed');
+    b.querySelector('b').textContent=icon;b.lastChild.textContent=cmd==='pause'?'停止':label;
+  });
+}
+document.querySelector('#headTab').onclick=()=>showPad(true);
+document.querySelector('#bodyTab').onclick=()=>showPad(false);
+for(const b of document.querySelectorAll('.pad button')){
+  b.onclick=()=>act(b.dataset.command,generation,false,b.getAttribute('aria-label'));
+}
+const aliases={抬头:'head_up',低头:'head_down',回正:'head_center',向左看:'head_left',向右看:'head_right',左看:'head_left',右看:'head_right','开始探索':'explore','去探索一下':'explore','停下':'pause','停下来':'pause','继续探索':'resume','你在干什么':'status','为什么不走了':'status','前进':'forward','后退':'backward','左转':'left','右转':'right'};
+async function converse(words,version,speak){
+  const sequence=++inputSequence;
+  const previous=[...historyBox.querySelectorAll('.turn')].slice(-2).map(r=>r.innerText).join(' ').slice(-240);
+  message(words,true);
+  const row=message('正在理解…'), answer=row.querySelector('span');
+  try{
+    const res=await fetch('/dialogue',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({question:words,previous})});
+    if(res.status===403)throw Error('当前会话未启用自然语言理解。');
+    const reply=await res.json();
+    if(!res.ok)throw Error(reply.error || '这次未能理解，请再说一次。');
+    if(reply.image){
+      const img=new Image();img.alt='本次回答使用的鸭眼照片';img.style.cssText='max-width:100%;max-height:8rem;border-radius:.35rem';img.src=reply.image;
+      row.insertBefore(img,answer);
+    }
+    if(['vision','chat','clarify'].includes(reply.action)){
+      answer.textContent=reply.answer;
+    }else{
+      if(sequence!==inputSequence || (reply.action!=='status' && generation!==version)){
+        answer.textContent='已经收到更新的输入或状态，这条指令没有执行。';return;
+      }
+      const state=await send(reply.action,version,false,true);
+      answer.textContent=state?.error || state?.reply || (state?describe(state):'状态已变化，请重新确认。');
+    }
+    if(speak && 'speechSynthesis' in window){const utterance=new SpeechSynthesisUtterance(answer.textContent);utterance.lang='zh-CN';speechSynthesis.speak(utterance)}
+  }catch(error){answer.textContent=error.message}
+}
+function submitMessage(words,version,speak=false){
+  const key=words.trim().replace(/[。？！?!]+$/,'').replace(/^(请你|请)/,'');
+  if(!key)return;
+  const cmd=Object.hasOwn(labels,key)?labels[key]:Object.hasOwn(aliases,key)?aliases[key]:null;
+  if(cmd && cmd!=='inspect'){act(cmd,version,speak,words);return}
+  converse(words,version,speak);
+}
+let inputGeneration=null;
+const input=document.querySelector('#message');
+input.oninput=()=>{if(inputGeneration===null && input.value.trim())inputGeneration=generation;if(!input.value.trim())inputGeneration=null};
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault();submitMessage(input.value.trim(),inputGeneration ?? generation);
+  input.value='';inputGeneration=null;input.focus();
+};
+const Recognition=window.SpeechRecognition || window.webkitSpeechRecognition;
+if(Recognition && window.isSecureContext){
+ const voice=document.querySelector('#voice');voice.hidden=false;
+ voice.onclick=()=>{
+  const recognition=new Recognition();const version=generation;
+  recognition.lang='zh-CN';recognition.interimResults=false;voice.disabled=true;
+  recognition.onresult=e=>{const words=e.results[0][0].transcript.trim().replace(/[。？！?!]$/,'');
+   submitMessage(words,version,true)};
+  recognition.onerror=e=>message('语音识别失败：'+e.error);
+  recognition.onend=()=>{voice.disabled=false};
+  recognition.start();
+ };
+}
+async function refreshImage(id, interval){
+ const img=document.getElementById(id);
+ try{
+   if(!document.hidden && (id==='frame' || (sceneAvailable && document.querySelector('#sandbox').hidden))){
+     const response=await fetch('/'+id,{headers:{Authorization:'Bearer '+token}});
+     if(response.ok){
+       const prior=img.src;
+       img.src=URL.createObjectURL(await response.blob());
+       if(prior.startsWith('blob:'))URL.revokeObjectURL(prior);
+     }
+   }
+ }catch{}finally{setTimeout(()=>refreshImage(id,interval),interval)}
+}
+async function poll(){
+ try{if(!document.hidden && !pendingActions)await send('status')}
+ finally{setTimeout(poll,700)}
+}
+poll();refreshImage('scene',180);refreshImage('frame',350);
+</script></html>
