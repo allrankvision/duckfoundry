@@ -1,0 +1,314 @@
+[
+  {
+    "delta": {
+      "mcu_seq": 1898,
+      "sequence_gaps": 0,
+      "loop_missed": 30
+    },
+    "windows": [
+      {
+        "frames": 44,
+        "duration_us": 430004,
+        "response_ms": 71.32,
+        "bytes": 31403,
+        "age_ms": 0.61
+      },
+      {
+        "frames": 44,
+        "duration_us": 430098,
+        "response_ms": 127.36,
+        "bytes": 31412,
+        "age_ms": 3.266
+      },
+      {
+        "frames": 45,
+        "duration_us": 439999,
+        "response_ms": 102.22,
+        "bytes": 31873,
+        "age_ms": 1.932
+      },
+      {
+        "frames": 44,
+        "duration_us": 430079,
+        "response_ms": 57.24,
+        "bytes": 31374,
+        "age_ms": 0.621
+      },
+      {
+        "frames": 44,
+        "duration_us": 430004,
+        "response_ms": 116.91,
+        "bytes": 31406,
+        "age_ms": 5.4
+      },
+      {
+        "frames": 44,
+        "duration_us": 430089,
+        "response_ms": 129.03,
+        "bytes": 31407,
+        "age_ms": 3.688
+      },
+      {
+        "frames": 44,
+        "duration_us": 430110,
+        "response_ms": 131.57,
+        "bytes": 31386,
+        "age_ms": 8.091
+      },
+      {
+        "frames": 45,
+        "duration_us": 439999,
+        "response_ms": 67.46,
+        "bytes": 31897,
+        "age_ms": 4.797
+      },
+      {
+        "frames": 45,
+        "duration_us": 439899,
+        "response_ms": 59.5,
+        "bytes": 31886,
+        "age_ms": 6.855
+      },
+      {
+        "frames": 45,
+        "duration_us": 440002,
+        "response_ms": 132.93,
+        "bytes": 31853,
+        "age_ms": 8.851
+      },
+      {
+        "frames": 44,
+        "duration_us": 430004,
+        "response_ms": 110.21,
+        "bytes": 31393,
+        "age_ms": 3.168
+      },
+      {
+        "frames": 45,
+        "duration_us": 439891,
+        "response_ms": 83.75,
+        "bytes": 31862,
+        "age_ms": 10.262
+      },
+      {
+        "frames": 44,
+        "duration_us": 430000,
+        "response_ms": 91.78,
+        "bytes": 31402,
+        "age_ms": 6.715
+      },
+      {
+        "frames": 44,
+        "duration_us": 430007,
+        "response_ms": 79.32,
+        "bytes": 31382,
+        "age_ms": 1.744
+      },
+      {
+        "frames": 45,
+        "duration_us": 439994,
+        "response_ms": 125.51,
+        "bytes": 31909,
+        "age_ms": 3.476
+      },
+      {
+        "frames": 45,
+        "duration_us": 439998,
+        "response_ms": 70.9,
+        "bytes": 31889,
+        "age_ms": 23.149
+      },
+      {
+        "frames": 45,
+        "duration_us": 440000,
+        "response_ms": 87.52,
+        "bytes": 31872,
+        "age_ms": 0.709
+      },
+      {
+        "frames": 44,
+        "duration_us": 430105,
+        "response_ms": 53.3,
+        "bytes": 31427,
+        "age_ms": 10.914
+      },
+      {
+        "frames": 45,
+        "duration_us": 439592,
+        "response_ms": 76.31,
+        "bytes": 31953,
+        "age_ms": 3.04
+      },
+      {
+        "frames": 45,
+        "duration_us": 440147,
+        "response_ms": 94.85,
+        "bytes": 31929,
+        "age_ms": 3.711
+      }
+    ],
+    "cumulative": {
+      "version": 2,
+      "complete": 3162,
+      "incomplete": 0,
+      "alarms": 0,
+      "mismatch": 0
+    }
+  },
+  {
+    "delta": {
+      "mcu_seq": 1785,
+      "sequence_gaps": 0,
+      "loop_missed": 13
+    },
+    "windows": [
+      {
+        "frames": 44,
+        "duration_us": 430086,
+        "response_ms": 28.01,
+        "bytes": 31220,
+        "age_ms": 6.446
+      },
+      {
+        "frames": 44,
+        "duration_us": 430087,
+        "response_ms": 18.01,
+        "bytes": 31233,
+        "age_ms": 4.201
+      },
+      {
+        "frames": 44,
+        "duration_us": 430111,
+        "response_ms": 19.01,
+        "bytes": 31354,
+        "age_ms": 2.248
+      },
+      {
+        "frames": 45,
+        "duration_us": 439893,
+        "response_ms": 20.1,
+        "bytes": 31899,
+        "age_ms": 6.691
+      },
+      {
+        "frames": 45,
+        "duration_us": 439909,
+        "response_ms": 38.94,
+        "bytes": 31890,
+        "age_ms": 7.539
+      },
+      {
+        "frames": 44,
+        "duration_us": 430176,
+        "response_ms": 22.77,
+        "bytes": 31383,
+        "age_ms": 7.913
+      },
+      {
+        "frames": 45,
+        "duration_us": 439971,
+        "response_ms": 27.75,
+        "bytes": 31868,
+        "age_ms": 4.38
+      },
+      {
+        "frames": 44,
+        "duration_us": 430003,
+        "response_ms": 27.3,
+        "bytes": 31374,
+        "age_ms": 3.01
+      },
+      {
+        "frames": 44,
+        "duration_us": 430000,
+        "response_ms": 33.88,
+        "bytes": 31401,
+        "age_ms": 3.216
+      },
+      {
+        "frames": 45,
+        "duration_us": 439992,
+        "response_ms": 32.54,
+        "bytes": 31871,
+        "age_ms": 3.942
+      },
+      {
+        "frames": 44,
+        "duration_us": 430005,
+        "response_ms": 44.36,
+        "bytes": 31408,
+        "age_ms": 3.879
+      },
+      {
+        "frames": 44,
+        "duration_us": 430027,
+        "response_ms": 38.93,
+        "bytes": 31389,
+        "age_ms": 12.36
+      },
+      {
+        "frames": 45,
+        "duration_us": 440010,
+        "response_ms": 26.66,
+        "bytes": 31910,
+        "age_ms": 7.108
+      },
+      {
+        "frames": 45,
+        "duration_us": 440001,
+        "response_ms": 62.11,
+        "bytes": 31905,
+        "age_ms": 4.525
+      },
+      {
+        "frames": 45,
+        "duration_us": 440160,
+        "response_ms": 42.04,
+        "bytes": 31894,
+        "age_ms": 3.874
+      },
+      {
+        "frames": 45,
+        "duration_us": 439429,
+        "response_ms": 44.14,
+        "bytes": 31881,
+        "age_ms": 21.499
+      },
+      {
+        "frames": 45,
+        "duration_us": 439899,
+        "response_ms": 26.83,
+        "bytes": 31908,
+        "age_ms": 2.821
+      },
+      {
+        "frames": 45,
+        "duration_us": 440003,
+        "response_ms": 36.99,
+        "bytes": 31862,
+        "age_ms": 2.629
+      },
+      {
+        "frames": 45,
+        "duration_us": 440002,
+        "response_ms": 49.33,
+        "bytes": 31896,
+        "age_ms": 6.788
+      },
+      {
+        "frames": 45,
+        "duration_us": 439734,
+        "response_ms": 48.9,
+        "bytes": 31885,
+        "age_ms": 15.805
+      }
+    ],
+    "cumulative": {
+      "version": 2,
+      "complete": 2561,
+      "incomplete": 0,
+      "alarms": 0,
+      "mismatch": 0
+    }
+  }
+]
