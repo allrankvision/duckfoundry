@@ -105,3 +105,11 @@ python3 -m unittest discover -s experiments -p 'test_m2_release_change.py'
 使用 `python3 experiments/m2_window_review.py experiments/fixtures/m2-encoder/setup-timing.json` 复算。脱敏文件仅含数值统计，不含关节角、设备标识、时间戳或网络地址。
 
 延长第二组卸力观察至 MCU 序号 39363 后，主机累计出现 1 帧序号缺口，漏周期累计 17 次。MCU 完整同步读取累计 39362 帧，未报告不完整读取或报警。主机坏帧、MCU 上报丢弃和超时计数均为零。原始轨迹已轮转，无法对这 1 帧定位。短窗口连续不能推断长期链路无丢帧。
+
+### 卸力时的逐路电压
+
+连续 12 组双快照对照，共享的边界快照按同会话同序号去重后得到 [13 份电压读数](../experiments/fixtures/m2-encoder/off-voltage.json)。相邻快照间隔 100 个 MCU 序号。所有窗口首尾整机电压显示均为 7.5 V。23 号右膝有 5 份为 7.4 V，33 号有 1 份为 7.4 V，其余读数均在 7.5 至 7.6 V。期间未发生 0x02。读数分辨率是 0.1 V，无法区分各路测量偏差和真实压降，不能推断此前 24 号右踝报警的原因。下一次需在充电后复测同一批通道，再用独立仪表对照。
+
+[只读检查](../experiments/m2_live_health.py)保留两次广播和启动清单，要求新快照序号出现在结尾的连续卸力反馈中，检查会话、复位、计数器、错误锁存、温度及每路电压。任一快照越过原有 7.5 至 8.6 V 范围就报告具体编号。短窗口无法保证每个中间时刻的电压。启动清单仅表示启动时状态。即使所有检查通过，历史故障仍需单独复核。
+
+复算公开数据并验证旧包、会话切换、缺帧、早先低压及窗口获取失败时的报警保留，可运行 `python3 -m unittest discover -s experiments -p 'test_m2_live_health.py'`。有本地原始文件时，按时间顺序传入相邻记录，运行 `python3 experiments/m2_live_health.py check*.json --output voltage.json`。原始文件含本机状态，公开版本仅保留相对序号、关节编号和电压。
