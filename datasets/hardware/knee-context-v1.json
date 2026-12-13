@@ -1,0 +1,80 @@
+{
+  "phase_frames": {
+    "unknown": 11210,
+    "rise": 3204,
+    "hold": 2064,
+    "descent": 600,
+    "seated": 691
+  },
+  "events": [
+    {
+      "motor": 21,
+      "seq": 5135,
+      "phase": "unknown",
+      "knee_duty_pct": [
+        13.4,
+        9.5
+      ],
+      "control_frames": 345,
+      "at_or_below_fraction": [
+        0.9942,
+        0.913
+      ],
+      "same_or_higher_both": 4
+    },
+    {
+      "motor": 31,
+      "seq": 17796,
+      "phase": "unknown",
+      "knee_duty_pct": [
+        3.0,
+        1.8
+      ],
+      "control_frames": 3356,
+      "at_or_below_fraction": [
+        0.6296,
+        0.5143
+      ],
+      "same_or_higher_both": 2666
+    },
+    {
+      "motor": 11,
+      "seq": 13768,
+      "phase": "rise",
+      "knee_duty_pct": [
+        6.9,
+        7.9
+      ],
+      "control_frames": 535,
+      "at_or_below_fraction": [
+        0.9589,
+        0.9869
+      ],
+      "same_or_higher_both": 9
+    },
+    {
+      "motor": 24,
+      "seq": 5222,
+      "phase": "hold",
+      "knee_duty_pct": [
+        4.8,
+        1.8
+      ],
+      "control_frames": 706,
+      "at_or_below_fraction": [
+        0.5524,
+        0.9136
+      ],
+      "same_or_higher_both": 704
+    },
+    {
+      "motor": 13,
+      "seq": 31607,
+      "phase": "unknown",
+      "knee_duty_pct": null,
+      "control_frames": 1,
+      "at_or_below_fraction": null,
+      "same_or_higher_both": null
+    }
+  ]
+}

@@ -6,11 +6,13 @@ struct StatusSurvey {
   uint32_t seq, complete, incomplete, alarms, mismatch, lastSeq;
   uint16_t valid, alarmMask;
   uint8_t error[15], status[15], voltage[15], temp[15], liveTemp[15], liveVoltage[15];
+  uint16_t alarmValid, alarmDuty[15], previousDuty[15], previousValid, version;
 };
-static_assert(sizeof(StatusSurvey) == 120, "status survey ABI");
+static_assert(sizeof(StatusSurvey) == 184, "status survey ABI");
 static_assert(ADDR_PRESENT == 56 && ADDR_VOLTAGE == 62 && NUM_MOTORS == 15, "HD-1910");
 static StatusSurvey survey = {}, surveySnapshot = {};
-static uint16_t pairValid = 0;
+static uint16_t pairValid = 0, lastValid = 0;
+static uint16_t dutyWord[15], lastDuty[15];
 static uint8_t pairError[15], pairStatus[15];
 """
 
@@ -20,6 +22,8 @@ PAIR = """
             pairValid |= 1u << idx;
             pairError[idx] = servoRxBuffer[4];
             pairStatus[idx] = servoRxBuffer[14];
+            // Raw register 60 is PWM (bit 10 direction), not a force estimate.
+            dutyWord[idx] = uint16_t(hostWord(servoRxBuffer[9], servoRxBuffer[10]));
             survey.liveTemp[idx] = servoRxBuffer[12];
             survey.liveVoltage[idx] = servoRxBuffer[11];
             if (pairStatus[idx]) abnormalStateReply = true;
@@ -27,6 +31,8 @@ PAIR = """
 """
 
 LATCH = """
+    survey.version = 2;
+    const bool continuous = uint32_t(s.seq - survey.seq) == 1;
     survey.seq = s.seq;
     survey.valid = pairValid;
     if (pairValid == 0x7fff && servoRxMask == 0x7fff) ++survey.complete;
@@ -40,7 +46,11 @@ LATCH = """
       ++survey.alarms;
       survey.lastSeq = s.seq;
       survey.alarmMask = faultMask;
+      survey.alarmValid = pairValid;
+      survey.previousValid = continuous ? lastValid : 0;
       for (unsigned i = 0; i < 15; ++i) {
+        survey.alarmDuty[i] = pairValid & (1u<<i) ? dutyWord[i] : 0xffff;
+        survey.previousDuty[i] = survey.previousValid & (1u<<i) ? lastDuty[i] : 0xffff;
         survey.error[i] = servoReplyDetail.error[i];
         survey.status[i] = pairValid & (1u<<i) ? pairStatus[i] : 255;
         survey.voltage[i] = survey.liveVoltage[i];
@@ -49,6 +59,8 @@ LATCH = """
         servoReplyDetail.error[i] |= pairStatus[i];
       }
     }
+    lastValid = pairValid;
+    memcpy(lastDuty, dutyWord, sizeof(lastDuty));
 """
 
 SEND = """
@@ -64,7 +76,7 @@ HOST = '''
 _pair = None
 def receive_pair(raw):
     global _pair
-    if isinstance(raw, (list, bytes, bytearray)) and len(raw) == 120:
+    if isinstance(raw, (list, bytes, bytearray)) and len(raw) == 184:
         _pair = bytes(raw).hex()
 
 def status_pair():
@@ -110,12 +122,22 @@ def stage_host(main):
 
 def decode(packet):
     import struct
-    if len(packet) != 120:
+    if len(packet) not in (120, 184):
         raise ValueError("Bad status pair size")
     seq, complete, incomplete, alarms, mismatch, last, valid, mask = struct.unpack_from('<6I2H', packet)
     if (valid | mask) & ~32767:
         raise ValueError("Bad status pair")
-    return dict(seq=seq, complete=complete, incomplete=incomplete, alarms=alarms,
+    extra = {}
+    if len(packet) == 184:
+        valid_at_alarm, *words, prior_valid, version = struct.unpack_from('<33H', packet, 118)
+        if version != 2 or (valid_at_alarm | prior_valid) & ~32767:
+            raise ValueError("Bad duty snapshot")
+        def selected(values, bits):
+            return [word if (bits & (1 << i)) else None for i, word in enumerate(values)]
+        extra = dict(version=version, alarm_valid=valid_at_alarm, previous_valid=prior_valid,
+                     alarm_duty_raw=selected(words[:15], valid_at_alarm),
+                     previous_duty_raw=selected(words[15:], prior_valid))
+    return dict(**extra, seq=seq, complete=complete, incomplete=incomplete, alarms=alarms,
                 mismatch=mismatch, last=last, valid=valid, alarm_mask=mask,
                 **{name:list(packet[28+i*15:43+i*15]) for i,name in enumerate(
                    ['header','status','alarm_voltage','alarm_temp','temp','voltage'])})

@@ -34,3 +34,17 @@ class Paired(unittest.TestCase):
         packet = bytearray(120)
         packet[43] = 255
         self.assertEqual(decode(packet)['status'][0], 255)
+
+    def test_duty_pair_v2(self):
+        alarm = [65535]*15
+        alarm[9] = 1072
+        previous = [65535]*15
+        previous[9] = 18
+        packet = bytes(118) + struct.pack('<33H', 512, *alarm, *previous, 512, 2)
+        d = decode(packet)
+        self.assertEqual(d['alarm_duty_raw'][9],1072)
+        self.assertEqual(d['previous_duty_raw'][9],18)
+        self.assertIsNone(d['alarm_duty_raw'][0])
+        for invalid in (packet[:-1], packet[:-2]+bytes(2), packet[:118]+bytes([0,128])+packet[120:]):
+            with self.assertRaises(ValueError):
+                decode(invalid)

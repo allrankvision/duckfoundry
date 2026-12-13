@@ -33,9 +33,9 @@ void applyMotorFb(int, int, int, int) { servoRxMask |= 2; }
 ''' + bus[bus.index('static int16_t hostWord'):bus.index('static int32_t hostVelSignMag')]+
         bus[bus.index('static int32_t hostVelSignMag'):bus.index('\n}',bus.index('static int32_t hostVelSignMag'))+2]+
         bus[bus.index('static void parseServoRx() {'):bus.index('static void waitServoReply() {')] + '''
-void sample(uint8_t error, uint8_t status, bool corrupt=false, bool shortReply=false) {
+void sample(uint8_t error, uint8_t status, bool corrupt=false, bool shortReply=false, uint8_t duty=48) {
   beginStateRead(); ++s.seq;
-  std::vector<uint8_t> pkt{255,255,11,12,error,0,8,0,0,0,0,79,29,0,status};
+  std::vector<uint8_t> pkt{255,255,11,12,error,0,8,0,0,duty,4,79,29,0,status};
   if (shortReply) { pkt.resize(12); pkt[3]=9; }
   uint8_t c=0;
   for (unsigned i=2; i<pkt.size(); ++i) c += pkt[i];
@@ -48,7 +48,10 @@ int main() {
   sample(0,0);
   assert(pairValid==2 && !abnormalStateReply && servoRxMask==2);
   assert(survey.liveVoltage[1]==79 && survey.liveTemp[1]==29);
-  sample(2,0);
+  sample(2,0,false,false,51);
+  assert(survey.alarmValid==2 && survey.previousValid==2 && survey.version==2);
+  assert(survey.alarmDuty[1]==1075 && survey.previousDuty[1]==1072);
+  assert(survey.alarmDuty[0]==0xffff && survey.previousDuty[0]==0xffff);
   assert(survey.error[1]==2 && survey.status[1]==0 && abnormalStateReply);
   sample(0,2);
   assert(survey.error[1]==0 && survey.status[1]==2 && servoReplyDetail.error[1]==2 && abnormalStateReply);
@@ -58,13 +61,18 @@ int main() {
   assert(survey.alarms==3 && !abnormalStateReply && survey.lastSeq==4 && !servoReplyDetail.error[1]);
   sample(0,2,true);
   assert(!pairValid && !servoRxMask && servoReplyDetail.badChecksumMask==2);
+  sample(0,2);
+  assert(survey.previousValid==0 && survey.previousDuty[1]==0xffff);
+  ++s.seq;
+  sample(2,0);
+  assert(survey.previousValid==0 && survey.previousDuty[1]==0xffff);
   sample(0,0,false,true);
   assert(!pairValid && !servoRxMask && servoReplyDetail.unexpectedLengthMask==2);
 }
 ''')
         subprocess.run(['c++','-std=c++17','-I'+tmp,'-I'+str(sketch),str(src),'-o',str(root/'test')],check=True)
         subprocess.run([root/'test'],check=True)
-        print('PASS: normal, ERROR, register 65, both, cleared, bad checksum and truncated status')
+        print('PASS: normal, ERROR, register 65, both, cleared, bad checksum, missing prior, seq gap, PWM and short frame')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
