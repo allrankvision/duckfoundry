@@ -1,0 +1,74 @@
+{
+  "1": {
+    "samples": 297,
+    "elapsed_us": 3009568,
+    "host_breaks": 1,
+    "mcu_breaks": 0,
+    "longest": {
+      "host_ns": 177516811,
+      "sample_us": 9987,
+      "seq_step": 1,
+      "start_relative_us": 219684
+    }
+  },
+  "2": {
+    "samples": 299,
+    "elapsed_us": 3009965,
+    "host_breaks": 1,
+    "mcu_breaks": 0,
+    "longest": {
+      "host_ns": 187441629,
+      "sample_us": 8775,
+      "seq_step": 1,
+      "start_relative_us": -8775
+    }
+  },
+  "3": {
+    "samples": 296,
+    "elapsed_us": 3009891,
+    "host_breaks": 0,
+    "mcu_breaks": 0,
+    "longest": {
+      "host_ns": 23560035,
+      "sample_us": 9966,
+      "seq_step": 1,
+      "start_relative_us": 999874
+    }
+  },
+  "4": {
+    "samples": 294,
+    "elapsed_us": 3009670,
+    "host_breaks": 1,
+    "mcu_breaks": 0,
+    "longest": {
+      "host_ns": 165797344,
+      "sample_us": 9932,
+      "seq_step": 1,
+      "start_relative_us": 229787
+    }
+  },
+  "5": {
+    "samples": 294,
+    "elapsed_us": 3009895,
+    "host_breaks": 0,
+    "mcu_breaks": 0,
+    "longest": {
+      "host_ns": 72666421,
+      "sample_us": 8780,
+      "seq_step": 1,
+      "start_relative_us": -8780
+    }
+  },
+  "6": {
+    "samples": 288,
+    "elapsed_us": 3009485,
+    "host_breaks": 1,
+    "mcu_breaks": 0,
+    "longest": {
+      "host_ns": 88269077,
+      "sample_us": 9269,
+      "seq_step": 1,
+      "start_relative_us": -9269
+    }
+  }
+}
