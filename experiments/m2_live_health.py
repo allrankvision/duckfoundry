@@ -17,6 +17,12 @@ def packet(item):
     return pair
 
 
+def _boot_pending(boot):
+    # The host cache is explicitly null until a boot broadcast arrives.
+    return (isinstance(boot, dict) and boot.get("boot_only") is True
+            and "packet" in boot and boot["packet"] in (None, ""))
+
+
 def probe_blockers(first, last):
     """An optional isolated joint trace survives a later clean feedback window."""
     field = "ankle_diagnostic"
@@ -47,8 +53,12 @@ def review(evidence):
     boot = evidence["boot"]
     if boot["boot_only"] is not True:
         raise ValueError("Missing boot inventory")
-    inventory = boot_decode(bytes.fromhex(boot["packet"]))
     issues = probe_blockers(evidence["first"], evidence["last"])
+    if _boot_pending(boot):
+        inventory = None
+        issues.extend(("boot_not_ready", "survey_unavailable"))
+    else:
+        inventory = boot_decode(bytes.fromhex(boot["packet"]))
     if first["version"] != last["version"]:
         issues.append("survey_version_changed")
     elif last["version"] >= 3:
@@ -92,23 +102,32 @@ def review(evidence):
         if s["mismatch"]:
             issues.append("field_mismatch")
     for i, motor in enumerate(IDS):
+        if any(not 75 <= s["voltage"][i] <= 86 for s in (first,last)):
+            issues.append(f"voltage_{motor}")
+        if inventory is None:
+            continue
         m = inventory[motor]
         if None in m.values() or m["torque"] != 0 or m["status"] != 0:
             issues.append(f"boot_{motor}")
-        if any(not 75 <= s["voltage"][i] <= 86 for s in (first,last)):
-            issues.append(f"voltage_{motor}")
         if m["temperature_limit_c"] is None or any(
                 s["temp"][i] >= m["temperature_limit_c"] for s in (first,last)):
             issues.append(f"temperature_{motor}")
+    extra = {}
+    if "reply_capture" in evidence:
+        from m2_reply_review import review_replies
+        cache = evidence["reply_capture"]
+        report = review_replies(cache.get("boot_error"), cache.get("reply_origin"), end["mcu_seq"])
+        extra["reply_review"] = report
+        issues.extend(report["blockers"])
     return dict(blockers=sorted(set(issues)), first_seq=first["seq"], last_seq=last["seq"],
                 complete_delta=last["complete"]-first["complete"], alarms=last["alarms"],
                 gap_delta=end["sequence_gaps"]-start["sequence_gaps"],
                 missed_delta=end["loop_missed"]-start["loop_missed"],
                 min_decivolts=min(first["voltage"] + last["voltage"]),
-                max_celsius=max(first["temp"] + last["temp"]))
+                max_celsius=max(first["temp"] + last["temp"]), **extra)
 
 
-def collect(url, path):
+def collect(url, path, *, reply_evidence=False):
     client = build_opener(ProxyHandler({}))
     base = url.rstrip("/") + "/api/"
     start = time.monotonic()
@@ -123,6 +142,13 @@ def collect(url, path):
         data["first"] = get("servo/status-pair")
         data["start"] = get("posture/v1/setup-window")
         data["boot"] = get("servo/boot-survey")
+        if reply_evidence:
+            cache = data["reply_capture"] = {}
+            for field, endpoint in (("boot_error", "boot-error"), ("reply_origin", "reply-origin")):
+                try:
+                    cache[field] = get("servo/" + endpoint)
+                except (ValueError, OSError) as exc:
+                    cache[field + "_error"] = type(exc).__name__
         seq = packet(data["first"])["seq"]
         while True:
             time.sleep(.18)
@@ -136,6 +162,8 @@ def collect(url, path):
         data["result"] = review(data)
     except (KeyError, TypeError, ValueError, OSError, IndexError) as exc:
         issues = ["survey_unavailable"]
+        if _boot_pending(data.get("boot")):
+            issues.append("boot_not_ready")
         for k in ("first", "last"):
             try:
                 s = packet(data[k])

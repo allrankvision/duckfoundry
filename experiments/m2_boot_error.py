@@ -53,16 +53,20 @@ static void observeBootReply(uint8_t length, uint8_t code, uint8_t value) {
 HOOK = """          if (observingBoot && sid == servoByteReadId && servoByteReadId <= 253)
             observeBootReply(dataLen,servoRxBuffer[4],dataLen==3 ? servoRxBuffer[5] : 0);
 """
+LOCKED = """    const uint32_t bootReportSeq = snapshot.seq;
+    const bool bootReportEligible = !(snapshot.flags & (2u|8u|16u));
+"""
 REPORT = """
     // The primary state packet was accepted. No queue, retry or bus I/O here.
-    if (atomic_get(&surveyReady) && !(snapshot.flags & (2u|8u|16u)) &&
+    if (atomic_get(&surveyReady) && bootReportEligible &&
         (!trace.session || trace.off==1) && !rawEveryTick && !reportEdge &&
         reports % 500 == 73 && !k_sem_count_get(&reportReady)) {
       MsgPack::bin_t<uint8_t> log;
       log.resize(sizeof(bootEvidence));
       memcpy(log.data(),bootEvidence,sizeof(bootEvidence));
-      for(unsigned j=0;j<4;++j) log.data()[4+j]=uint8_t(snapshot.seq >> (8*j));
-      if (!Bridge.tryNotify("duck_boot_error",log)) atomic_inc(&notifyDrops);
+      for(unsigned j=0;j<4;++j) log.data()[4+j]=uint8_t(bootReportSeq >> (8*j));
+      if (!Bridge.tryNotify("duck_boot_error",log,nullptr,&reportSession))
+        atomic_inc(&notifyDrops);
     }
 """
 HOST = """
@@ -82,8 +86,11 @@ def receive_boot_error(raw):
     value=bytes(raw)
     key=_boot_key()
     fb=controller.feedback
+    receipt=getattr(controller,'rx_time',None)
+    now=monotonic()
     seq=int.from_bytes(value[4:8],'little')
-    if value[:4]!=b'DQE1' or fb is None or fb.seq!=seq:
+    if (value[:4]!=b'DQE1' or fb is None or fb.seq!=seq
+        or type(receipt) not in (int,float) or not 0<=now-receipt<.075):
         return
     for i in range(8,218,14):
         row=value[i:i+14]
@@ -95,7 +102,8 @@ def receive_boot_error(raw):
            or (a!=1 and not b&1) or first!=(c&-c).bit_length()
            or (flags&6 and (not flags&1 or not c)) or (flags&1 and not b)):
             return
-    _boot_error_cache=(key,monotonic(),value.hex())
+    if key==_boot_key() and controller.feedback is fb and controller.rx_time==receipt:
+        _boot_error_cache=(key,now,value.hex())
 
 def boot_error_status():
     from time import monotonic
@@ -186,6 +194,11 @@ def transform(bus, sketch, host):
         sketch,
         "      if (j == 0 && (!seen || value != 0)) break;",
         "      observingBoot=nullptr;\n",
+    )
+    sketch = insert(
+        sketch,
+        "    rawEveryTick = rawSnapshotEveryTick;\n    k_mutex_unlock(&stateMu);",
+        LOCKED,
     )
     sketch = insert(
         sketch, "    if (!poweredSnapshot && reports % 100 == 53) {", REPORT

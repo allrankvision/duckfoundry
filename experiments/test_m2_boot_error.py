@@ -14,8 +14,14 @@ def packet(*, seq=40, first=None):
 
 class BootHeader(unittest.TestCase):
     def setUp(self):
+        timer = patch("time.monotonic", return_value=10.0)
+        timer.start()
+        self.addCleanup(timer.stop)
         self.control = SimpleNamespace(
-            trace_session="a", trace_epoch=2, feedback=SimpleNamespace(seq=40)
+            trace_session="a",
+            trace_epoch=2,
+            feedback=SimpleNamespace(seq=40),
+            rx_time=10.0,
         )
         space = {"controller": self.control}
         exec(HOST, space)  # noqa: S102 -- fixed module constant used in the staged application
@@ -54,6 +60,15 @@ class BootHeader(unittest.TestCase):
             self.assertIsNone(self.status()["packet"])
             with self.assertRaises(ValueError):
                 decode(invalid)
+
+    def test_matching_sequence_still_needs_recent_feedback(self):
+        for receipt in (None, True, 0.0, 10.1, 9.924, float("nan")):
+            self.control.rx_time = receipt
+            self.receive(packet())
+            self.assertIsNone(self.status()["packet"])
+        self.control.rx_time = 9.926
+        self.receive(packet())
+        self.assertIsNotNone(self.status()["packet"])
 
     def test_clock_and_epoch(self):
         with patch("time.monotonic", return_value=10):
