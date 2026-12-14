@@ -17,6 +17,29 @@ def packet(item):
     return pair
 
 
+def probe_blockers(first, last):
+    """An optional isolated joint trace survives a later clean feedback window."""
+    field = "ankle_diagnostic"
+    if field not in first and field not in last:
+        return []
+    a, b = first.get(field), last.get(field)
+    if not isinstance(a, dict) or not isinstance(b, dict) or a != b:
+        return ["probe_changed_or_missing"]
+    keys = ("session", "id", "phase", "on", "off", "fault", "reason", "samples", "elapsed_us")
+    if any(type(a.get(k)) is not int or a[k] < 0 for k in keys):
+        return ["probe_invalid"]
+    if a["fault"] or a["reason"]:
+        return ["probe_fault"]
+    if not a["session"]:
+        return ["probe_invalid"] if any(a.values()) else []
+    if (a["id"] not in (14, 24) or a["on"] != 1 or a["off"] != 1
+            or a["phase"] not in (5, 6) or not 0 < a["elapsed_us"] <= 180000 or not a["samples"]):
+        return ["probe_unconfirmed"]
+    if a["phase"] == 6 and (a.get("target_ticks") != 8 or a.get("end_target_ticks") != 0):
+        return ["probe_incomplete_return"]
+    return []
+
+
 def review(evidence):
     """Require a new broadcast inside the closing, synchronized off window."""
     a, b = evidence["start"], evidence["end"]
@@ -25,7 +48,7 @@ def review(evidence):
     if boot["boot_only"] is not True:
         raise ValueError("Missing boot inventory")
     inventory = boot_decode(bytes.fromhex(boot["packet"]))
-    issues = []
+    issues = probe_blockers(evidence["first"], evidence["last"])
     if first["version"] != last["version"]:
         issues.append("survey_version_changed")
     elif last["version"] >= 3:

@@ -43,3 +43,36 @@ class LatchedAlarm(unittest.TestCase):
         for change in (dict(alarms=0),dict(alarm_mask=16),dict(last=0),dict(header=[2])):
             with self.assertRaises(ValueError):
                 compare(dict(self.s,**change))
+
+    def test_voltage_only_requires_all_replies_and_no_other_bits(self):
+        self.s.update(alarm_mask=32767, header=[1]*15, status=[1]*15)
+        report = compare(self.s)
+        self.assertTrue(report['all_voltage_only'])
+        self.assertIsNone(report['root_cause'])
+        self.assertFalse(report['hardware_clearance'])
+        self.assertTrue(all(r['paired_bit0'] for r in report['motors']))
+        self.s['status'][9] = 255
+        self.assertFalse(compare(self.s)['all_voltage_only'])
+        self.s['status'][9] = 3
+        self.assertFalse(compare(self.s)['all_voltage_only'])
+        self.s['header'][9] = 3
+        both = compare(self.s)
+        self.assertFalse(both['all_voltage_only'])
+        self.assertTrue(both['motors'][9]['paired_bit1'])
+        self.assertTrue(both['motors'][9]['paired_bit0'])
+
+    def test_unplugged_voltage_recovers_but_history_remains(self):
+        path = Path(__file__).parent/'fixtures/m2-encoder/charger-event.json'
+        event = json.loads(path.read_text())
+        active, unplugged = event['active'], event['unplugged']
+        self.assertEqual(len(event['motor_ids']), 15)
+        self.assertTrue(all(v > limit for v,limit in zip(
+            active['decivolts'], event['boot_max_dV'], strict=True)))
+        for row in (active, unplugged, event['later']):
+            self.assertEqual(row['last_header'], [1]*15)
+            self.assertEqual(row['last_status'], [1]*15)
+            self.assertEqual(row['latched_valid'], 32767)
+            self.assertEqual(row['mismatch'], 0)
+        self.assertTrue(all(75 <= v <= 86 for v in unplugged['decivolts']))
+        self.assertEqual(unplugged['alarm_frames'], event['later']['alarm_frames'])
+        self.assertFalse(event['stand_clearance'])

@@ -1,0 +1,141 @@
+{
+  "schema": "duckfoundry.ankle-review/v1",
+  "scope": "seated_floor",
+  "stand_clearance": false,
+  "foot_support": "unknown",
+  "root_cause": null,
+  "attempts": [
+    {
+      "motor": 24,
+      "result": "timing_overrun",
+      "trace": null,
+      "stop_readback": true,
+      "incomplete_delta": 0,
+      "alarm_delta": 0,
+      "overrun_delta": 4,
+      "host_gap_delta": 0
+    },
+    {
+      "motor": 14,
+      "result": "start_rejected",
+      "trace": null,
+      "stop_readback": null,
+      "incomplete_delta": 0,
+      "alarm_delta": 0,
+      "overrun_delta": 0,
+      "host_gap_delta": 0
+    },
+    {
+      "motor": 14,
+      "result": "static",
+      "trace": {
+        "elapsed_us": 108942,
+        "peak_pwm_raw": 0,
+        "samples": 11,
+        "id": 14,
+        "phase": 5,
+        "on": 1,
+        "off": 1,
+        "fault": 0,
+        "reason": 0
+      },
+      "stop_readback": true,
+      "incomplete_delta": 0,
+      "alarm_delta": 0,
+      "overrun_delta": 0,
+      "host_gap_delta": 0
+    },
+    {
+      "motor": 24,
+      "result": "static",
+      "trace": {
+        "elapsed_us": 148946,
+        "peak_pwm_raw": 0,
+        "samples": 15,
+        "id": 24,
+        "phase": 5,
+        "on": 1,
+        "off": 1,
+        "fault": 0,
+        "reason": 0
+      },
+      "stop_readback": true,
+      "incomplete_delta": 0,
+      "alarm_delta": 0,
+      "overrun_delta": 0,
+      "host_gap_delta": 0
+    },
+    {
+      "motor": 24,
+      "result": "incomplete_read",
+      "trace": {
+        "elapsed_us": 45546,
+        "peak_pwm_raw": 0,
+        "samples": 4,
+        "id": 24,
+        "phase": 6,
+        "on": 1,
+        "off": 1,
+        "fault": 1,
+        "reason": 0,
+        "peak_ticks": 0,
+        "final_ticks": 0,
+        "target_ticks": 0,
+        "end_target_ticks": 0
+      },
+      "stop_readback": true,
+      "incomplete_delta": 1,
+      "alarm_delta": 0,
+      "overrun_delta": 0,
+      "host_gap_delta": 0
+    },
+    {
+      "motor": 24,
+      "result": "bounded_response",
+      "trace": {
+        "elapsed_us": 169046,
+        "peak_pwm_raw": 22,
+        "samples": 17,
+        "id": 24,
+        "phase": 6,
+        "on": 1,
+        "off": 1,
+        "fault": 0,
+        "reason": 0,
+        "peak_ticks": 1,
+        "final_ticks": 1,
+        "target_ticks": 8,
+        "end_target_ticks": 0
+      },
+      "stop_readback": true,
+      "incomplete_delta": 0,
+      "alarm_delta": 0,
+      "overrun_delta": 0,
+      "host_gap_delta": 0
+    },
+    {
+      "motor": 14,
+      "result": "bounded_response",
+      "trace": {
+        "elapsed_us": 168944,
+        "peak_pwm_raw": 22,
+        "samples": 17,
+        "id": 14,
+        "phase": 6,
+        "on": 1,
+        "off": 1,
+        "fault": 0,
+        "reason": 0,
+        "peak_ticks": 0,
+        "final_ticks": 0,
+        "target_ticks": 8,
+        "end_target_ticks": 0
+      },
+      "stop_readback": true,
+      "incomplete_delta": 0,
+      "alarm_delta": 0,
+      "overrun_delta": 0,
+      "host_gap_delta": 0
+    }
+  ]
+}

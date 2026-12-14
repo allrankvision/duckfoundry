@@ -43,6 +43,45 @@ def evidence(n=100):
 
 
 class LiveHealth(unittest.TestCase):
+    def test_seated_ankle_series(self):
+        data = json.loads((FIXTURES/"ankle-review.json").read_text())
+        self.assertFalse(data["stand_clearance"])
+        self.assertIsNone(data["root_cause"])
+        self.assertEqual(data["foot_support"], "unknown")
+        self.assertEqual(len(data["attempts"]), 7)
+        for session, item in enumerate(data["attempts"], 1):
+            self.assertEqual(item["alarm_delta"], 0)
+            if item["trace"] is None:
+                self.assertIn(item["result"], ("timing_overrun", "start_rejected"))
+                continue
+            e = evidence()
+            trace = dict(item["trace"], session=session)
+            e["first"]["ankle_diagnostic"] = e["last"]["ankle_diagnostic"] = trace
+            if item["result"] == "incomplete_read":
+                self.assertIn("probe_fault", review(e)["blockers"])
+                self.assertEqual(item["incomplete_delta"], 1)
+            else:
+                self.assertEqual(review(e)["blockers"], [])
+                self.assertTrue(item["stop_readback"])
+                self.assertEqual(item["overrun_delta"] + item["incomplete_delta"], 0)
+
+    def test_isolated_fault_persists_after_current_feedback_recovers(self):
+        item = evidence()
+        trace = dict(session=1, id=24, phase=6, on=1, off=1, fault=1, reason=0,
+                     samples=4, elapsed_us=45546, target_ticks=0, end_target_ticks=0)
+        item["first"]["ankle_diagnostic"] = trace
+        self.assertIn("probe_changed_or_missing", review(item)["blockers"])
+        item["last"]["ankle_diagnostic"] = trace
+        self.assertIn("probe_fault", review(item)["blockers"])
+        trace.update(fault=0)
+        self.assertIn("probe_incomplete_return", review(item)["blockers"])
+        trace.update(target_ticks=8, elapsed_us=160000, samples=16)
+        self.assertEqual(review(item)["blockers"], [])
+        trace.update(off=0)
+        self.assertIn("probe_unconfirmed", review(item)["blockers"])
+        trace.update(off=None)
+        self.assertIn("probe_invalid", review(item)["blockers"])
+
     def test_global_off_does_not_prove_single_servo_off(self):
         for name in ("mcu_servo_debug", "mcu_calibrating"):
             for side in ("start","end"):

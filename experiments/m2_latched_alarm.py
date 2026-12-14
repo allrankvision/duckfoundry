@@ -46,13 +46,18 @@ def compare(s):
             if s['previous_valid'] & (1 << i):
                 prev = duty(s['previous_duty_raw'][i])
         rows.append(dict(motor=motor, header=header, status=status,
+                         paired_bit0=bool(header & 1 and status & 1) if present else None,
                          paired_bit1=bool(header & 2 and status & 2) if present else None,
                          voltage_dV=voltage, temp_C=s['alarm_temp'][i] if present else None,
                          peer_count=len(peers), peer_median_dV=center,
                          delta_dV=voltage-center if present and center is not None else None,
                          lower_peer_ids=[m for m,v in peers.items() if v < voltage] if present else None,
                          pwm=now, previous_pwm=prev))
+    # Report only what is common to the last complete latched frame. A
+    # voltage flag on all axes does not exclude a simultaneous encoder flag.
+    voltage_only = len(rows) == len(IDS) and all(r['header'] == r['status'] == 1 for r in rows)
     return dict(seq=s['last'], alarm_frames=s['alarms'], latest_only=True,
+                all_voltage_only=voltage_only,
                 root_cause=None, hardware_clearance=False, motors=rows)
 
 
@@ -60,5 +65,10 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('capture',type=Path)
     raw = json.loads(cli.parse_args().capture.read_text())
-    snapshot = raw['snapshot'] if 'snapshot' in raw else decode(bytes.fromhex(raw['last']['packet']))
+    # An active fault can prevent the second unloaded setup window.
+    if 'snapshot' in raw:
+        snapshot = raw['snapshot']
+    else:
+        item = raw['last'] if 'last' in raw else raw['first']
+        snapshot = decode(bytes.fromhex(item['packet']))
     print(json.dumps(compare(snapshot),indent=2,allow_nan=False))
