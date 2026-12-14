@@ -8,6 +8,9 @@ from m2_status_survey import LATCH
 
 def verify(sketch):
     bus = (sketch/'scs_bus.h').read_text()
+    # The optional boot capture sits immediately ahead of the shared parser.
+    start = ('static uint8_t bootEvidence[' if 'static uint8_t bootEvidence[' in bus
+             else 'static void parseServoRx() {')
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root/'Arduino.h').write_text('#include <stdint.h>\n')
@@ -32,7 +35,7 @@ int motorIndexById(uint8_t id) { return id==11 ? 1 : -1; }
 void applyMotorFb(int, int, int, int) { servoRxMask |= 2; }
 ''' + bus[bus.index('static int16_t hostWord'):bus.index('static int32_t hostVelSignMag')]+
         bus[bus.index('static int32_t hostVelSignMag'):bus.index('\n}',bus.index('static int32_t hostVelSignMag'))+2]+
-        bus[bus.index('static void parseServoRx() {'):bus.index('static void waitServoReply() {')] + '''
+        bus[bus.index(start):bus.index('static void waitServoReply() {')] + '''
 void sample(uint8_t error, uint8_t status, bool corrupt=false, bool shortReply=false, uint8_t duty=48) {
   beginStateRead(); ++s.seq;
   std::vector<uint8_t> pkt{255,255,11,12,error,0,8,0,0,duty,4,79,29,0,status};
