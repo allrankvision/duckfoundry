@@ -1,4 +1,4 @@
-"""Read-only v2/v3 survey cross-check. Never grants clearance or commands motion."""
+"""Read-only v2/v3/v4 survey cross-check. Never grants clearance or commands motion."""
 import json
 import time
 from urllib.request import ProxyHandler, build_opener
@@ -12,8 +12,8 @@ def packet(item):
     if item["off_snapshot"] is not True:
         raise ValueError("Expected unloaded survey")
     pair = decode(bytes.fromhex(item["packet"]))
-    if pair.get("version") not in (2, 3):
-        raise ValueError("Missing v2/v3 survey")
+    if pair.get("version") not in (2, 3, 4):
+        raise ValueError("Missing v2/v3/v4 survey")
     return pair
 
 
@@ -28,7 +28,7 @@ def review(evidence):
     issues = []
     if first["version"] != last["version"]:
         issues.append("survey_version_changed")
-    elif last["version"] == 3:
+    elif last["version"] >= 3:
         for name in ("skipped","offline","rejected"):
             if first["delivery"][name] != last["delivery"][name]:
                 issues.append("state_" + name)

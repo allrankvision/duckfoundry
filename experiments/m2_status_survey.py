@@ -122,25 +122,28 @@ def stage_host(main):
 
 def decode(packet):
     import struct
-    if len(packet) not in (120, 184, 200):
+    if len(packet) not in (120, 184, 200, 228):
         raise ValueError("Bad status pair size")
     seq, complete, incomplete, alarms, mismatch, last, valid, mask = struct.unpack_from('<6I2H', packet)
     if (valid | mask) & ~32767:
         raise ValueError("Bad status pair")
     extra = {}
-    if len(packet) in (184, 200):
+    if len(packet) in (184, 200, 228):
         valid_at_alarm, *words, prior_valid, version = struct.unpack_from('<33H', packet, 118)
-        if version != (3 if len(packet) == 200 else 2) or (valid_at_alarm | prior_valid) & ~32767:
+        if version != {184:2, 200:3, 228:4}[len(packet)] or (valid_at_alarm | prior_valid) & ~32767:
             raise ValueError("Bad duty snapshot")
         def selected(values, bits):
             return [word if (bits & (1 << i)) else None for i, word in enumerate(values)]
         extra = dict(version=version, alarm_valid=valid_at_alarm, previous_valid=prior_valid,
                      alarm_duty_raw=selected(words[:15], valid_at_alarm),
                      previous_duty_raw=selected(words[15:], prior_valid))
-    if len(packet) == 200:
+    if len(packet) >= 200:
         skipped, offline, rejected, last_rejected = struct.unpack_from("<4I", packet, 184)
         extra["delivery"] = dict(skipped=skipped, offline=offline, rejected=rejected,
                                  last_rejected=last_rejected)
+    if len(packet) == 228:
+        keys = ("write_lock", "link_lock", "capacity", "session", "short_write", "attempted", "recovered")
+        extra["delivery"].update(zip(keys,struct.unpack_from("<7I",packet,200)))
     return dict(**extra, seq=seq, complete=complete, incomplete=incomplete, alarms=alarms,
                 mismatch=mismatch, last=last, valid=valid, alarm_mask=mask,
                 **{name:list(packet[28+i*15:43+i*15]) for i,name in enumerate(
