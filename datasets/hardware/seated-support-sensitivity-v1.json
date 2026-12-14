@@ -1,0 +1,60 @@
+{
+  "schema": "duckfoundry.seated-support-sensitivity/v1",
+  "host_simulation_only": true,
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "continuous_body": true,
+  "session_reinitialized_each_cycle": true,
+  "external_force_labels_used_for_scoring_and_continuation": true,
+  "variants": [
+    {
+      "variant": 0,
+      "settings": 8,
+      "completed_five_cycles": 7,
+      "strict_five_cycles": 0,
+      "baseline_constant_friction_completed": false,
+      "rejected_after_first_cycle": {
+        "Unseen trunk orientation": 1
+      },
+      "completed_cycle_standing_s": [
+        10.58,
+        10.75
+      ],
+      "completed_cycle_peak_descent_mm_s": [
+        22.5612,
+        23.2746
+      ],
+      "completed_cycle_strict_frames_of_301": [
+        28,
+        274
+      ],
+      "completed_cycle_max_trunk_fraction": 0.5082,
+      "completed_cycle_max_drift_mm": 4.0867
+    },
+    {
+      "variant": 1,
+      "settings": 8,
+      "completed_five_cycles": 5,
+      "strict_five_cycles": 0,
+      "baseline_constant_friction_completed": false,
+      "rejected_after_first_cycle": {
+        "Outside seated encoder range": 1,
+        "Unseen trunk orientation": 2
+      },
+      "completed_cycle_standing_s": [
+        10.58,
+        10.75
+      ],
+      "completed_cycle_peak_descent_mm_s": [
+        22.5611,
+        23.2746
+      ],
+      "completed_cycle_strict_frames_of_301": [
+        32,
+        51
+      ],
+      "completed_cycle_max_trunk_fraction": 0.5436,
+      "completed_cycle_max_drift_mm": 3.6676
+    }
+  ]
+}
