@@ -26,7 +26,9 @@ class StateDelivery(unittest.TestCase):
 #include <cstdint>
 #include <cstddef>
 #define K_MSEC(x) x
-int mutex,reportReady,notifyDrops;
+int mutex,reportReady,notifyDrops,sleeps;
+bool pending = false;
+void k_msleep(int ms) {assert(ms==1); ++sleeps; if(pending) reportReady=1;}
 int k_mutex_lock(int*,int) {return mutex;}
 void k_mutex_unlock(int*) {}
 int k_sem_count_get(int*) {return reportReady;}
@@ -76,7 +78,9 @@ int main(){
     Bridge.calls=0; Bridge.rotate=false;assert(report(false)==(code<=3));
     assert(Bridge.calls==(code<=3?2:1));
   }
-  assert(delivery.attempted==3&&delivery.recovered==3);
+  assert(delivery.attempted==3&&delivery.recovered==3&&sleeps==1);
+  pending=true; Bridge.calls=0; Bridge.failure=3;
+  assert(!report(false)&&sleeps==2&&Bridge.calls==1&&delivery.attempted==3);
 }
 """
         with tempfile.TemporaryDirectory() as tmp:

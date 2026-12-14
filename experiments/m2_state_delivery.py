@@ -24,9 +24,15 @@ REPORT = """    uint8_t reason = 0;
         Bridge.getLinkTransport()->session() == reportSession) {
       // One extra attempt only when the first call did not write anything.
       // Pin the expected session across serialization and both lock acquisitions.
-      ++delivery.attempted;
-      accepted = Bridge.tryNotify("duck_state", bytes, &reason, &reportSession);
-      if (accepted) ++delivery.recovered;
+      // The serial link polls for acknowledgments every millisecond.
+      // Only the unpowered report thread waits. Recheck freshness after yielding.
+      if (reason == 3) k_msleep(1);
+      if (!k_sem_count_get(&reportReady) && bridgeSessionReady() &&
+          Bridge.getLinkTransport()->session() == reportSession) {
+        ++delivery.attempted;
+        accepted = Bridge.tryNotify("duck_state", bytes, &reason, &reportSession);
+        if (accepted) ++delivery.recovered;
+      }
     }
     if (!accepted) {"""
 
