@@ -56,3 +56,14 @@ hardware_gate.assess 只提供额外的阻断理由。缺失、错配、超期�
 [启动字节与五轮落座复核](boot-and-landing-v1.json)把一次卸力启动、模型摘要、板端 Linux 只读回放和按坐姿选择的后验实验分开。C00–07 为八个坐姿，C08–11 为延迟变化，C12–13 为头部时间常数，C14–21 为摩擦变化。分类 screen 表示通过摘要检查，entry 表示复起入口不符合，load 表示脚载不足，both 表示两者同时出现。每条分别报告轮数和最小脚载比例。单次启动重复上报只算一次。模型数值通过不代表实机验收。详见[采集、评分与失败案例](../../docs/m2-encoder-diagnostics.md)。
 
 [正常卸力后的第二种模拟坐姿](simulated-restart-v1.json)保留两组前后配对的判定和首轮脚载歧义。retrospective 为已分析的 16 组，new 为固定规则后新增的 16 组。分类沿用前表。dual_stream 来自独立评分过程，控制与观测来自同一物理模型。force_ambiguity 中仅观察跨度取自实机卸力状态，脚载全部为模型值。
+
+## 固定模型与卸力后复起
+
+[固定标定汇总](fixed-calibration-v1.json)与[复盘](../../docs/m2-encoder-diagnostics.md)记录模型修正、双流核验、反馈拒绝、延迟送达和备选方案失败。各批次复用部分起点与模型。请按组阅读，不能相加估算真机成功率。
+
+- `neck_history` 是历史反馈和短时模拟的回顾性比较。静态假设 1297、1296 与瞬时极值 1277 是颈俯仰编码值。
+- `previous_model` 的 record 为原模型。neck、sole、knee 分别只固定颈部、脚底、膝部。lower、upper、observed 对应 65.934°、66.198°、67.692°。tau040 只把头部接触时间常数改为 40 毫秒。
+- `fixed_model` 为固定标定后的条件计数。off_support 表示已观察到卸力后承重不足。short_series 表示记录未达到五轮。两类按独立评分的首次失败计数。
+- `veto_replay` 只使用存档反馈。另用 `veto_closed_loop` 记录重新执行闭环的结果。两类实验均限于仿真。
+- `paired_model` 的 screened 为参与筛选的摩擦网格，withheld 为未用于选择的交错网格。original、alternative 分别指保留方案与未采纳备选。remaining_false_candidates 只覆盖本次配对实验中跑满五轮且评分不合格的序列。
+- `delivery` 只扰动模拟反馈送达时刻。linux_replay 为板端 CPU 回放。wire_parser_synthetic 为[串口字段比较](../../docs/m2-wire-review.md)的模拟测试。均不代表实机动作或独立线路测量。
