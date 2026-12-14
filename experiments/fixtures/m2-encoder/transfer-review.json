@@ -1,0 +1,185 @@
+{
+  "scope": "simulation_only",
+  "hardware_clearance": false,
+  "physical_trials_in_batch": 0,
+  "screen": {
+    "count": 20,
+    "original": 0.812515,
+    "best": 0.984887
+  },
+  "repeated_pose": {
+    "cases": 3,
+    "rejected": 0,
+    "five_cycle_passes": 3,
+    "cycles": 15,
+    "shortest_stand_s": 11.23,
+    "max_descent_m_s": 0.021919,
+    "minimum_feet_fraction": 0.983393,
+    "minimum_single_fraction": 0.483498
+  },
+  "pose_panel": {
+    "cases": 22,
+    "rejected": 2,
+    "five_cycle_passes": 20,
+    "cycles": 100,
+    "shortest_stand_s": 11.23,
+    "max_descent_m_s": 0.025184,
+    "minimum_feet_fraction": 0.957033,
+    "minimum_single_fraction": 0.460946
+  },
+  "low_interruption": {
+    "original": {
+      "total": 336,
+      "low": 264,
+      "low_final_feet_below_90pct": 220,
+      "low_over_11_ticks": 198,
+      "low_proposals": 8,
+      "low_clearance": 0
+    },
+    "candidate": {
+      "total": 336,
+      "low": 264,
+      "low_final_feet_below_90pct": 183,
+      "low_over_11_ticks": 198,
+      "low_proposals": 45,
+      "low_clearance": 0
+    }
+  },
+  "fixed": [
+    {
+      "command_ms": 6,
+      "feedback_ms": 0,
+      "model": "fit",
+      "passed_cycles": 1,
+      "last_stop": "no_matching_route"
+    },
+    {
+      "command_ms": 6,
+      "feedback_ms": 0,
+      "model": "leg1",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 6,
+      "feedback_ms": 0,
+      "model": "leg2",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 20,
+      "feedback_ms": 10,
+      "model": "fit",
+      "passed_cycles": 1,
+      "last_stop": "no_matching_route"
+    },
+    {
+      "command_ms": 20,
+      "feedback_ms": 10,
+      "model": "leg1",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 20,
+      "feedback_ms": 10,
+      "model": "leg2",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 30,
+      "feedback_ms": 20,
+      "model": "fit",
+      "passed_cycles": 1,
+      "last_stop": "no_matching_route"
+    },
+    {
+      "command_ms": 30,
+      "feedback_ms": 20,
+      "model": "leg1",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 30,
+      "feedback_ms": 20,
+      "model": "leg2",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    }
+  ],
+  "resampled": [
+    {
+      "command_ms": 6,
+      "feedback_ms": 0,
+      "model": "fit",
+      "passed_cycles": 5,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 6,
+      "feedback_ms": 0,
+      "model": "leg1",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 6,
+      "feedback_ms": 0,
+      "model": "leg2",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 20,
+      "feedback_ms": 10,
+      "model": "fit",
+      "passed_cycles": 5,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 20,
+      "feedback_ms": 10,
+      "model": "leg1",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 20,
+      "feedback_ms": 10,
+      "model": "leg2",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 30,
+      "feedback_ms": 20,
+      "model": "fit",
+      "passed_cycles": 1,
+      "last_stop": "no_matching_route"
+    },
+    {
+      "command_ms": 30,
+      "feedback_ms": 20,
+      "model": "leg1",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    },
+    {
+      "command_ms": 30,
+      "feedback_ms": 20,
+      "model": "leg2",
+      "passed_cycles": 0,
+      "last_stop": "released"
+    }
+  ],
+  "joint_31_final_ticks": [
+    901,
+    901,
+    901,
+    899,
+    898
+  ]
+}
