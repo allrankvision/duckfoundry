@@ -76,7 +76,7 @@ HOST = '''
 _pair = None
 def receive_pair(raw):
     global _pair
-    if isinstance(raw, (list, bytes, bytearray)) and len(raw) == 184:
+    if isinstance(raw, (list, bytes, bytearray)) and len(raw) in (184, 200):
         _pair = bytes(raw).hex()
 
 def status_pair():
@@ -122,22 +122,64 @@ def stage_host(main):
 
 def decode(packet):
     import struct
-    if len(packet) not in (120, 184):
+    if len(packet) not in (120, 184, 200):
         raise ValueError("Bad status pair size")
     seq, complete, incomplete, alarms, mismatch, last, valid, mask = struct.unpack_from('<6I2H', packet)
     if (valid | mask) & ~32767:
         raise ValueError("Bad status pair")
     extra = {}
-    if len(packet) == 184:
+    if len(packet) in (184, 200):
         valid_at_alarm, *words, prior_valid, version = struct.unpack_from('<33H', packet, 118)
-        if version != 2 or (valid_at_alarm | prior_valid) & ~32767:
+        if version != (3 if len(packet) == 200 else 2) or (valid_at_alarm | prior_valid) & ~32767:
             raise ValueError("Bad duty snapshot")
         def selected(values, bits):
             return [word if (bits & (1 << i)) else None for i, word in enumerate(values)]
         extra = dict(version=version, alarm_valid=valid_at_alarm, previous_valid=prior_valid,
                      alarm_duty_raw=selected(words[:15], valid_at_alarm),
                      previous_duty_raw=selected(words[15:], prior_valid))
+    if len(packet) == 200:
+        skipped, offline, rejected, last_rejected = struct.unpack_from("<4I", packet, 184)
+        extra["delivery"] = dict(skipped=skipped, offline=offline, rejected=rejected,
+                                 last_rejected=last_rejected)
     return dict(**extra, seq=seq, complete=complete, incomplete=incomplete, alarms=alarms,
                 mismatch=mismatch, last=last, valid=valid, alarm_mask=mask,
                 **{name:list(packet[28+i*15:43+i*15]) for i,name in enumerate(
                    ['header','status','alarm_voltage','alarm_temp','temp','voltage'])})
+
+
+# Report-thread counters only. No extra bus reads, queue retries or motion requests.
+TRANSPORT = """
+struct StateDelivery {
+  uint32_t skipped, offline, rejected, lastRejected;
+};
+static_assert(sizeof(StateDelivery) == 16, "delivery ABI");
+"""
+
+
+def stage_transport(sketch):
+    """Optional v3 extension to the unloaded pair packet. Run after stage_sketch."""
+    replace(sketch/'sketch.ino', [
+        ('static void reportTask(void*, void*, void*) {',
+         TRANSPORT + '''static void reportTask(void*, void*, void*) {
+  StateDelivery delivery = {};
+  uint32_t lastSeen = 0;
+  bool seen = false;'''),
+        ('''    if (!bridgeSessionReady()) continue;
+    if (!Bridge.tryNotify("duck_state", bytes)) { atomic_inc(&notifyDrops); continue; }''',
+         '''    const uint32_t step = paired.seq - lastSeen;
+    if (seen && step > 1 && step < 0x80000000u) delivery.skipped += step - 1;
+    lastSeen = paired.seq;
+    seen = true;
+    if (!bridgeSessionReady()) { ++delivery.offline; continue; }
+    if (!Bridge.tryNotify("duck_state", bytes)) {
+      ++delivery.rejected;
+      delivery.lastRejected = paired.seq;
+      atomic_inc(&notifyDrops);
+      continue;
+    }'''),
+        ('''      payload.resize(sizeof(paired));
+      memcpy(payload.data(), &paired, sizeof(paired));''',
+         '''      payload.resize(sizeof(paired) + sizeof(delivery));
+      memcpy(payload.data(), &paired, sizeof(paired));
+      payload.data()[offsetof(StatusSurvey, version)] = 3;
+      memcpy(payload.data() + sizeof(paired), &delivery, sizeof(delivery));''')])
