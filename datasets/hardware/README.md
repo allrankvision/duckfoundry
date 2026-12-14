@@ -46,3 +46,5 @@ python3 experiments/hardware_summary.py runs/hardware/duck-01/health.json summar
 第一条需要本地清单和完整私有归档。生成按来源分组的 telemetry.jsonl.gz、带来源哈希的 health.json 及离线 index.html。第二条导出固定测量字段和批次别名，仍须人工审核。公开目录不包含原始轨迹、设备串号或现场影像。
 
 hardware_gate.assess 只提供额外的阻断理由。缺失、错配、超期、待排查、未知或仅有历史归档时均阻止新的起立预检。当前归档工具不签发放行记录，别名由操作环境指定，未自动绑定物理设备。必须另做现场检查、标定、有效期内的能力复核及原有实时保护。不要手改历史状态解除故障。
+
+[供电与姿态汇总](supply-and-posture-v1.json)分开记录历史 BIT1 前序、缺失的独立电压观测、主机模拟的支撑丢失与外力反例。成对数值按最小值和最大值排列。电机指标按轴秒统计，机身与膝部汇总按整机秒统计。姿态模拟按单轮记录，不能计入真机连续验收。详见[复核方法](../../docs/m2-encoder-diagnostics.md)。
