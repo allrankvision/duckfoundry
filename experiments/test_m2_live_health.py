@@ -32,7 +32,7 @@ def window(seq):
                mcu_command_seq=1, enabled=False, arming=False, mode="shadow",
                servo_alarms={}, mcu_watchdog=False, imu_ok=True, feedback_age_ms=1,
                raw_mask=32767, sequence_gaps=0, bad_frames=0, mcu_report_drops=0,
-               mcu_overruns=0, loop_missed=0)
+               mcu_overruns=0, loop_missed=0, mcu_servo_debug=False, mcu_calibrating=False)
     return dict(raw=raw,setup=dict(session="test",events=rows,motor_ids=list(IDS)))
 
 
@@ -43,6 +43,15 @@ def evidence(n=100):
 
 
 class LiveHealth(unittest.TestCase):
+    def test_global_off_does_not_prove_single_servo_off(self):
+        for name in ("mcu_servo_debug", "mcu_calibrating"):
+            for side in ("start","end"):
+                e = evidence()
+                e[side]["raw"][name] = True
+                self.assertIn("exclusive_mode_or_unknown", review(e)["blockers"])
+                del e[side]["raw"][name]
+                self.assertIn("exclusive_mode_or_unknown", review(e)["blockers"])
+
     def test_fresh(self):
         self.assertEqual(review(evidence())["blockers"], [])
 

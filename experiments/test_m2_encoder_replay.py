@@ -15,7 +15,10 @@ class EncoderReplay(unittest.TestCase):
         self.assertEqual(stats['count'], 24)
         self.assertEqual(stats['motors'], 12)
         self.assertEqual(stats['valid_replies'], 24)
-        self.assertEqual(stats['cleared_next_frame'], 24)
+        self.assertEqual(stats['cleared_next_frame'], 23)
+        self.assertEqual(stats['missing_next_reply'], 1)
+        self.assertEqual(stats['individual_torque_unknown'], 1)
+        self.assertEqual(stats['powered'], 23)
         self.assertEqual(stats['powered_both_frames'], 18)
 
     def test_fault_windows(self):

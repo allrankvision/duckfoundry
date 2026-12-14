@@ -35,6 +35,8 @@ def review(evidence):
     for snap in (a, b):
         raw = snap["raw"]
         rows = match_setup(raw, snap["setup"])["events"]
+        if (raw.get("mcu_servo_debug") is not False or raw.get("mcu_calibrating") is not False):
+            issues.append("exclusive_mode_or_unknown")
         if (raw["enabled"] is not False or raw["arming"] is not False
                 or raw["mode"] not in ("off","shadow") or raw["servo_alarms"] != {}
                 or raw["mcu_watchdog"] is not False or raw["imu_ok"] is not True

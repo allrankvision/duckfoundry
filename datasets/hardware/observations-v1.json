@@ -42,7 +42,9 @@
       "11": 1
     },
     "powered": 23,
-    "cleared_next_frame": 24,
+    "individual_torque_unknown": 1,
+    "cleared_next_frame": 23,
+    "missing_next_reply": 1,
     "powered_both_frames": 18,
     "valid_replies": 24
   },

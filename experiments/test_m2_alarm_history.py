@@ -6,6 +6,23 @@ from m2_alarm_history import analyze
 
 
 class AlarmHistory(unittest.TestCase):
+    def test_missing_reply_cannot_clear_or_retrigger(self):
+        def row(seq, online, codes, **kw):
+            return dict(event='servo_alarm_changed', seq=seq, time='test', mode='servo_debug',
+                        torque_enabled=False, online=online, alarm_codes=codes, **kw)
+        def check(middle):
+            rows = [row(0xffffffff, 15, {'24':2}), middle, row(1, 15, {'24':2}), row(2,15,{})]
+            return analyze(b'\n'.join(json.dumps(x).encode() for x in rows))
+        for absent in (row(0,0,{}), row(0,14,{}), row(0,14,{},missing_ids=[24]),
+                       row(0,14,{},missing_ids=[])):
+            result = check(absent)
+            self.assertEqual(result['bit1']['count'],1)
+            self.assertEqual(result['bit1']['missing_next_reply'],1)
+            self.assertEqual(result['transitions'][0]['clear_seq_delta'],3)
+        present = check(row(0,14,{},missing_ids=[23]))
+        self.assertEqual(present['bit1']['count'],2)
+        self.assertEqual(present['bit1']['cleared_next_frame'],2)
+
     def test_per_motor_transitions(self):
         rows = [dict(event='servo_alarm_changed', alarm_codes=codes, time='test', mode='policy',
                      seq=i, torque_enabled=True, online=15) for i, codes in enumerate(
