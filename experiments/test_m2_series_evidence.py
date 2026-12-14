@@ -1,0 +1,435 @@
+"""Adversarial five-cycle recordings generated in memory. No hardware or files."""
+
+import unittest
+from itertools import chain
+
+from m2_series_evidence import review
+
+SESSION = "simulated"
+SOURCE = "model"
+U32 = 2**32
+TICK_US = 20_000
+LOW = 0.071
+HIGH = 0.136
+PREP, RISE, HOLD, DESCEND, SEAT, RESTORE, RELEASED, IDLE = (
+    0x107,
+    0x101,
+    0x102,
+    0x103,
+    0x104,
+    0x109,
+    0x105,
+    0x100,
+)
+# Include both end samples, so the HOLD interval is exactly 10 s and the
+# descent exactly 6 s. The first-off to last-off interval is exactly 3 s.
+PHASES = (
+    (PREP, 3),
+    (RISE, 301),
+    (HOLD, 501),
+    (DESCEND, 301),
+    (SEAT, 151),
+    (RESTORE, 3),
+    (RELEASED, 2),
+    (IDLE, 146),
+)
+LENGTH = sum(n for _, n in PHASES)
+
+
+def start(phase, cycle=0):
+    i = LENGTH * cycle
+    for status, count in PHASES:
+        if status == phase:
+            return i
+        i += count
+    raise ValueError("Unknown phase")
+
+
+def samples():
+    for i in range(5 * LENGTH):
+        local = i % LENGTH
+        for phase, count in PHASES:
+            if local < count:
+                break
+            local -= count
+        t = local / (count - 1)
+        # A smooth positional profile with zero velocity at either endpoint.
+        blend = t * t * (3 - 2 * t)
+        height = {RISE: blend, HOLD: 1.0, DESCEND: 1 - blend}.get(phase, 0.0)
+        speed = {RISE: 1, DESCEND: -1}.get(phase, 0) * (HIGH - LOW) * t * (1 - t)
+        knee = 92 * (1 - height)
+        hip = 90 - 110 * height
+        ankle = 22 * height
+        stamp = i * TICK_US
+        sample = (stamp - 25_000_000) % U32
+        common = {
+            "source": SOURCE,
+            "session": SESSION,
+            "epoch": 0,
+            "seq": (i - 7) % U32,
+        }
+        feedback = {
+            **common,
+            "kind": "feedback",
+            "ns": (stamp + TICK_US) * 1000,
+            "transport_us": TICK_US,
+            "sample_us": sample,
+            "imu_us": sample,
+            "posture_status": phase,
+            "enabled": RISE <= phase <= SEAT,
+            "servo_errors": [0] * 15,
+            "watchdog": False,
+            "mask": 32767,
+            "imu_ok": True,
+            "fused_gravity": [0.0, 0.0, -1.0],
+            "gyro_corrected": [0.0] * 3,
+            "angles": [0.0, 0.0, hip, knee, ankle, 0.0, 0.0, -hip, -knee, -ankle]
+            + [0.0] * 5,
+        }
+        witness = {
+            **common,
+            "observed_us": sample,
+            "stamp_ns": stamp * 1000,
+            "left_fraction": 0.49,
+            "right_fraction": 0.51,
+            "left_contact": True,
+            "right_contact": True,
+            "foot_only": True,
+            "no_external_support": True,
+            "unperturbed": True,
+            "untouched": True,
+            "fallen": False,
+            "reset": False,
+            "trunk_m": LOW + height * (HIGH - LOW),
+            "xy_m": [0.0, 0.0],
+            "vz": speed,
+            "head_up": phase == HOLD,
+        }
+        yield feedback, witness
+
+
+def replace(rows, index, **changes):
+    return chain(rows[:index], [{**rows[index], **changes}], rows[index + 1 :])
+
+
+class SeriesEvidenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.feedback, cls.witness = zip(*samples(), strict=True)
+
+    def evaluate(self, feedback=None, witness=None):
+        result = review(
+            iter(self.feedback if feedback is None else feedback),
+            iter(self.witness if witness is None else witness),
+            source=SOURCE,
+            session=SESSION,
+        )
+        self.assertIs(result["real_acceptance"], False)
+        self.assertIs(result["hardware_clearance"], False)
+        return result
+
+    def reject(self, feedback=None, witness=None):
+        result = self.evaluate(feedback, witness)
+        self.assertIs(result["meets_numeric_criteria"], False)
+        self.assertTrue(result["blockers"])
+
+    def test_five_continuous_cycles_with_independent_u32_wraps(self):
+        result = self.evaluate()
+        self.assertEqual(result["blockers"], [])
+        self.assertIs(result["meets_numeric_criteria"], True)
+        self.assertEqual(len(result["cycles"]), 5)
+        for cycle in result["cycles"]:
+            self.assertEqual(cycle["stand_us"], 10_000_000)
+            self.assertEqual(cycle["seat_us"], 3_000_000)
+            self.assertEqual(cycle["off_us"], 3_000_000)
+
+    def test_feedback_kind_and_aliased_observation_are_rejected_explicitly(self):
+        for kind in ("command", None):
+            rows = list(self.feedback)
+            rows[0] = rows[0].copy()
+            if kind is None:
+                del rows[0]["kind"]
+            else:
+                rows[0]["kind"] = kind
+            self.assertEqual(self.evaluate(rows)["blockers"], ["feedback_kind"])
+        merged = {**self.feedback[0], **self.witness[0]}
+        for witness in (merged, merged.copy()):
+            result = self.evaluate(
+                chain([merged], self.feedback[1:]), chain([witness], self.witness[1:])
+            )
+            self.assertEqual(result["blockers"], ["observer_is_feedback"])
+
+    def test_completed_dwell_followed_by_bad_last_sample_cannot_be_reused(self):
+        # The preceding phase ends at the same height. Include that endpoint
+        # to give one sample of margin beyond the full required interval.
+        for phase, next_phase, reason in (
+            (HOLD, DESCEND, "short_stand"),
+            (SEAT, RESTORE, "short_seat"),
+        ):
+            i, last = start(phase) - 1, start(next_phase) - 1
+            rows, witness = list(self.feedback), list(self.witness)
+            rows[i] = {**rows[i], "posture_status": phase}
+            witness[i] = {**witness[i], "head_up": phase == HOLD}
+            self.assertTrue(self.evaluate(rows, witness)["meets_numeric_criteria"])
+            witness[last] = {
+                **witness[last],
+                "left_contact": False,
+                "left_fraction": 0.0,
+            }
+            self.assertEqual(self.evaluate(rows, witness)["blockers"], [reason])
+
+    def test_off_tail_must_remain_quiet_and_continuous_through_the_final_frame(self):
+        for i in (start(RESTORE), start(IDLE), LENGTH - 1, len(self.feedback) - 1):
+            result = self.evaluate(replace(self.feedback, i, gyro_corrected=[0, 90, 0]))
+            self.assertEqual(result["blockers"], ["off_motion"])
+            result = self.evaluate(
+                witness=replace(self.witness, i, trunk_m=LOW + 0.01, vz=0.0)
+            )
+            self.assertEqual(result["blockers"], ["off_motion"])
+        # Each clock is still aligned with its pair. Both host times jump to
+        # an exact 75 ms interval on the final observation.
+        i = len(self.feedback) - 1
+        jump_ns = 55_000_000
+        result = self.evaluate(
+            replace(self.feedback, i, ns=self.feedback[i]["ns"] + jump_ns),
+            replace(self.witness, i, stamp_ns=self.witness[i]["stamp_ns"] + jump_ns),
+        )
+        self.assertEqual(result["blockers"], ["clock_gap"])
+
+    def test_rise_must_reach_stand_height_before_the_hold(self):
+        result = self.evaluate(
+            witness=replace(self.witness, start(HOLD) - 1, trunk_m=LOW)
+        )
+        self.assertEqual(result["blockers"], ["rise_end_height"])
+
+    def test_preparation_needs_two_unperturbed_samples(self):
+        self.reject(self.feedback[2:], self.witness[2:])
+        self.reject(witness=replace(self.witness, 1, unperturbed=False))
+
+    def test_repositioning_at_start_of_next_preparation(self):
+        self.reject(
+            witness=(
+                {**w, "xy_m": [0.5, 0.0]} if i >= LENGTH else w
+                for i, w in enumerate(self.witness)
+            )
+        )
+
+    def test_horizontal_jump_cannot_be_hidden_at_the_power_edge(self):
+        for index in (start(HOLD) + 50, start(SEAT) + 70, start(RESTORE)):
+            with self.subTest(index=index):
+                result = self.evaluate(
+                    witness=(
+                        {**w, "xy_m": [0.5, 0.0]} if i >= index else w
+                        for i, w in enumerate(self.witness)
+                    )
+                )
+                self.assertEqual(result["blockers"], ["horizontal_jump"])
+
+    def test_gradual_horizontal_drift_during_stance_is_not_a_stable_hold(self):
+        first = start(HOLD)
+        result = self.evaluate(
+            witness=(
+                {**w, "xy_m": [max(0, i - first) * 0.0001, 0.0]}
+                for i, w in enumerate(self.witness)
+            )
+        )
+        self.assertEqual(result["blockers"], ["short_stand"])
+
+    def test_jaw_only_motion_cannot_demonstrate_leg_extension(self):
+        frozen = self.feedback[0]["angles"][:-1]
+        self.reject({**f, "angles": [*frozen, f["angles"][2]]} for f in self.feedback)
+
+    def test_shifted_model_witness_clock_with_correct_sequence(self):
+        for offset in (1, 2_000_000_000):
+            with self.subTest(offset=offset):
+                self.reject(
+                    witness=(
+                        {**w, "stamp_ns": w["stamp_ns"] + offset} for w in self.witness
+                    )
+                )
+
+    def test_final_reused_sample_does_not_complete_a_dwell(self):
+        for i in (
+            start(DESCEND) - 1,
+            start(RESTORE) - 1,
+            LENGTH - 1,
+            len(self.feedback) - 1,
+        ):
+            with self.subTest(index=i):
+                self.reject(
+                    replace(self.feedback, i, imu_us=self.feedback[i - 1]["imu_us"])
+                )
+
+    def test_explicit_device_claims_still_require_an_independent_timed_witness(self):
+        # Synthetic rows with device-like metadata exercise validation only.
+        def score(source="independent", calibrated=True, supervised=False, offset=0):
+            feedback = (
+                {**f, "source": "device", "supervised": supervised, "autonomous": True}
+                for f in self.feedback
+            )
+            witness = (
+                {
+                    **w,
+                    "source": source,
+                    "calibrated": calibrated,
+                    "stamp_ns": w["stamp_ns"] + offset,
+                }
+                for w in self.witness
+            )
+            r = review(feedback, witness, source="device", session=SESSION)
+            self.assertFalse(r["hardware_clearance"])
+            self.assertFalse(r["real_acceptance"])
+            self.assertFalse(r["source_authenticated"])
+            return r
+
+        for changes in (
+            {"source": "model"},
+            {"supervised": True},
+            {"calibrated": False},
+            {"offset": 75_000_000},
+        ):
+            with self.subTest(changes=changes):
+                result = score(**changes)
+                self.assertFalse(result["meets_numeric_criteria"])
+                self.assertTrue(result["blockers"])
+        # Metadata alone never upgrades a measurement to real acceptance.
+        score()
+
+    def test_no_cherry_picking_partial_or_repeated_runs(self):
+        self.reject(self.feedback[:-LENGTH], self.witness[:-LENGTH])
+        self.reject(self.feedback[:-1], self.witness[:-1])
+        self.reject(self.feedback[:LENGTH] * 5, self.witness[:LENGTH] * 5)
+        self.reject(self.feedback[LENGTH:], self.witness[LENGTH:])
+
+    def test_an_alarm_at_any_power_state_vetoes_the_series(self):
+        for phase in (PREP, RISE, HOLD, DESCEND, SEAT, RESTORE, RELEASED, IDLE):
+            with self.subTest(phase=phase):
+                self.reject(
+                    replace(self.feedback, start(phase), servo_errors=[0] * 14 + [2])
+                )
+        self.reject(
+            replace(self.feedback, len(self.feedback) - 1, servo_errors=[2] + [0] * 14)
+        )
+
+    def test_missing_duplicate_and_extra_rows(self):
+        i = start(DESCEND)
+        for loss in (-1, 1):
+            with self.subTest(change=loss):
+                f = self.feedback[:i] + self.feedback[i + loss :]
+                w = self.witness[:i] + self.witness[i + loss :]
+                self.reject(f, w)
+                self.reject(f)
+                self.reject(witness=w)
+        self.reject(witness=self.witness[:-1])
+        self.reject(witness=self.witness + self.witness[-1:])
+        self.reject(self.feedback + self.feedback[-1:])
+        self.reject(witness=())
+
+    def test_wrong_session_epoch_or_source_even_on_both_streams(self):
+        i = start(PREP, 1)
+        for change in (
+            {"source": "hardware"},
+            {"session": "other"},
+            {"epoch": 1},
+            {"seq": self.feedback[i]["seq"] + 1},
+        ):
+            with self.subTest(change=change):
+                self.reject(
+                    replace(self.feedback, i, **change),
+                    replace(self.witness, i, **change),
+                )
+                self.reject(witness=replace(self.witness, i, **change))
+
+    def test_contiguous_reindexed_tail_cannot_hide_intercycle_drop_or_reset(self):
+        for change in ("skip", "reset"):
+
+            def shifted(rows, change=change):
+                for i, x in enumerate(rows):
+                    if i >= LENGTH:
+                        seq = (x["seq"] + 1) % U32 if change == "skip" else i - LENGTH
+                        yield {**x, "seq": seq}
+                    else:
+                        yield x
+
+            with self.subTest(change=change):
+                self.reject(shifted(self.feedback), shifted(self.witness))
+
+    def test_clock_gaps_stale_and_conflicting_samples(self):
+        i = start(HOLD) + 5
+        f, w = self.feedback[i], self.witness[i]
+        for change in (
+            {"ns": f["ns"] + 75_000_000},
+            {"transport_us": 75000},
+            {"sample_us": (f["sample_us"] + 75_000) % U32},
+            {"imu_us": (f["sample_us"] - 75_000) % U32},
+            {"imu_us": self.feedback[i - 1]["imu_us"], "gyro_corrected": [0.1, 0, 0]},
+        ):
+            with self.subTest(change=change):
+                self.reject(replace(self.feedback, i, **change))
+        for change in (
+            {"stamp_ns": w["stamp_ns"] - TICK_US * 1000},
+            {"observed_us": (w["observed_us"] + 75_000) % U32},
+        ):
+            with self.subTest(change=change):
+                self.reject(witness=replace(self.witness, i, **change))
+
+    def test_invalid_feedback_and_impossible_phase_order(self):
+        for change in (
+            {"servo_errors": None},
+            {"watchdog": True},
+            {"mask": 32766},
+            {"imu_ok": False},
+            {"enabled": False},
+            {"posture_status": DESCEND},
+            {"posture_status": 0x108},
+            {"fused_gravity": [0, 0, 1]},
+        ):
+            with self.subTest(change=change):
+                self.reject(replace(self.feedback, start(RISE) + 1, **change))
+        self.reject(replace(self.feedback, start(RESTORE), enabled=True))
+        self.reject(replace(self.feedback, start(HOLD, 1), posture_status=RISE))
+        self.reject(replace(self.feedback, start(SEAT, 1), posture_status=DESCEND))
+
+    def test_assistance_fall_touch_reset_including_between_cycles(self):
+        for change in (
+            {"untouched": False},
+            {"unperturbed": False},
+            {"fallen": True},
+            {"no_external_support": False},
+            {"reset": True},
+        ):
+            with self.subTest(change=change):
+                self.reject(witness=replace(self.witness, LENGTH - 1, **change))
+
+    def test_single_foot_head_support_or_nonphysical_measurements(self):
+        for change in (
+            {"left_fraction": 0.0, "right_fraction": 1.0, "left_contact": False},
+            {"right_contact": False},
+            {"foot_only": False},
+            {"head_up": False},
+            {"left_fraction": float("nan")},
+            {"trunk_m": float("inf")},
+            {"left_fraction": 0.05, "right_fraction": 0.01},
+            {"no_external_support": 1},
+        ):
+            with self.subTest(change=change):
+                self.reject(witness=replace(self.witness, start(HOLD) + 10, **change))
+
+    def test_false_independence_and_missing_fields(self):
+        self.reject(witness=self.feedback)
+        for field in ("untouched", "no_external_support", "stamp_ns", "left_fraction"):
+            with self.subTest(field=field):
+                i = start(HOLD)
+                stripped = {k: v for k, v in self.witness[i].items() if k != field}
+                self.reject(
+                    witness=chain(self.witness[:i], [stripped], self.witness[i + 1 :])
+                )
+
+    def test_fast_drop_detected_even_if_speed_is_reported_zero(self):
+        i = start(DESCEND) + 150
+        self.reject(witness=replace(self.witness, i, vz=-1.0))
+        self.reject(witness=replace(self.witness, i, trunk_m=LOW, vz=0.0))
+
+    def test_height_change_without_joint_motion_is_not_an_autonomous_stand(self):
+        fixed = self.feedback[0]["angles"]
+        self.reject({**f, "angles": fixed} for f in self.feedback)

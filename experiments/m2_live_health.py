@@ -23,6 +23,16 @@ def _boot_pending(boot):
             and "packet" in boot and boot["packet"] in (None, ""))
 
 
+def _empty_settings(view):
+    """Only this explicit empty cache can be retried. Preserve every reply."""
+    return (isinstance(view, dict)
+            and set(view) == {"boot_only", "hardware_clearance", "simultaneous",
+                              "complete_transport", "packets"}
+            and view["boot_only"] is True and view["hardware_clearance"] is False
+            and view["simultaneous"] is False and view["complete_transport"] is False
+            and view["packets"] == [None] * 15)
+
+
 def probe_blockers(first, last):
     """An optional isolated joint trace survives a later clean feedback window."""
     field = "ankle_diagnostic"
@@ -113,6 +123,14 @@ def review(evidence):
                 s["temp"][i] >= m["temperature_limit_c"] for s in (first,last)):
             issues.append(f"temperature_{motor}")
     extra = {}
+    if "settings_capture" in evidence:
+        from m2_settings_review import review_settings
+        report = review_settings(evidence["settings_capture"], end["mcu_seq"])
+        extra["settings_review"] = report
+        issues.extend(report["blockers"])
+    if "settings_initial" in evidence:
+        if "settings_capture" not in evidence or not _empty_settings(evidence["settings_initial"]):
+            issues.append("settings_invalid_retry")
     if "reply_capture" in evidence:
         from m2_reply_review import review_replies
         cache = evidence["reply_capture"]
@@ -127,7 +145,7 @@ def review(evidence):
                 max_celsius=max(first["temp"] + last["temp"]), **extra)
 
 
-def collect(url, path, *, reply_evidence=False):
+def collect(url, path, *, reply_evidence=False, settings_evidence=False):
     client = build_opener(ProxyHandler({}))
     base = url.rstrip("/") + "/api/"
     start = time.monotonic()
@@ -149,6 +167,17 @@ def collect(url, path, *, reply_evidence=False):
                     cache[field] = get("servo/" + endpoint)
                 except (ValueError, OSError) as exc:
                     cache[field + "_error"] = type(exc).__name__
+        if settings_evidence:
+            data["settings_capture"] = None
+            try:
+                data["settings_capture"] = get("servo/boot-settings")
+                if _empty_settings(data["settings_capture"]):
+                    # One more cached GET in the same setup interval. A
+                    # concurrent fragment update can mask a complete set.
+                    data["settings_initial"] = data["settings_capture"]
+                    data["settings_capture"] = get("servo/boot-settings")
+            except (ValueError, OSError) as exc:
+                data["settings_error"] = type(exc).__name__
         seq = packet(data["first"])["seq"]
         while True:
             time.sleep(.18)

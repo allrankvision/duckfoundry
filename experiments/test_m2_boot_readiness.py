@@ -62,3 +62,62 @@ class BootReadiness(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 review(dict(data, boot=boot))
+
+
+class SettingsReadiness(unittest.TestCase):
+    def capture(self, *items):
+        data = evidence()
+        with (
+            TemporaryDirectory() as tmp,
+            patch("m2_live_health.build_opener") as client,
+            patch("m2_live_health.time.sleep"),
+        ):
+            replies = [
+                data["first"],
+                data["start"],
+                data["boot"],
+                *items,
+                data["last"],
+                data["end"],
+            ]
+            client.return_value.open.side_effect = [
+                BytesIO(json.dumps(d).encode()) if not isinstance(d, Exception) else d
+                for d in replies
+            ]
+            path = Path(tmp) / "survey.json"
+            result = collect("http://localhost", path, settings_evidence=True)
+            self.assertEqual(client.return_value.open.call_count, len(replies))
+            return result, json.loads(path.read_text())
+
+    def setUp(self):
+        from test_m2_boot_settings import fragments
+
+        self.view = {
+            "boot_only": True,
+            "hardware_clearance": False,
+            "simultaneous": False,
+            "complete_transport": True,
+            "packets": [x.hex() for x in fragments()],
+        }
+        self.empty = {**self.view, "packets": [None] * 15, "complete_transport": False}
+
+    def test_retry_empty_preserves_both_views(self):
+        r, data = self.capture(self.empty, self.view)
+        self.assertFalse(r["blockers"])
+        self.assertEqual(data["settings_initial"], self.empty)
+        self.assertEqual(data["settings_capture"], self.view)
+        data["settings_initial"] = self.view
+        self.assertIn("settings_invalid_retry", review(data)["blockers"])
+
+    def test_second_empty_or_missing_is_not_success(self):
+        for missing in (self.empty, OSError()):
+            r, data = self.capture(self.empty, missing)
+            self.assertIn("settings_pending", r["blockers"])
+            self.assertEqual(data["settings_initial"], self.empty)
+
+    def test_partial_or_malformed_not_retried(self):
+        partial = {**self.empty, "packets": self.view["packets"][:1] + [None] * 14}
+        for item in (partial, {}, None, {**self.empty, "hardware_clearance": 0}):
+            r, data = self.capture(item)
+            self.assertTrue(r["blockers"])
+            self.assertNotIn("settings_initial", data)
