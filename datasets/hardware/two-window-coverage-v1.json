@@ -1,0 +1,202 @@
+{
+  "source": "archived hardware feedback, same 15 pre-enable intervals",
+  "scope": "Fixed four-second lookback ending with last disabled sample. Time coverage only. Historical software and gains may differ. Reference geometry cannot certify weight support, real-time delivery or authorization.",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "measured_support": false,
+  "real_preparation_tested": false,
+  "short_original_covered": 0,
+  "extended_covered": 15,
+  "stationary_and_covered": 13,
+  "stationary_geometry_and_covered": 11,
+  "records": [
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2560000,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.0347,
+      "max_rate_dps": 0.9076
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": false,
+      "geometry": [
+        "Unvalidated foot geometry"
+      ],
+      "available_after_verification_us": 2559788,
+      "samples": 385,
+      "reused_imu": 1,
+      "max_ticks": 0,
+      "max_deg": 0.21998,
+      "max_rate_dps": 4.2907
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2570095,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.02959,
+      "max_rate_dps": 0.8124
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2557314,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.03606,
+      "max_rate_dps": 1.0284
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2559949,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.03403,
+      "max_rate_dps": 0.9465
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [
+        "Unvalidated foot geometry"
+      ],
+      "available_after_verification_us": 2568251,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.08089,
+      "max_rate_dps": 1.0421
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [
+        "Unvalidated foot geometry"
+      ],
+      "available_after_verification_us": 2569893,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.0418,
+      "max_rate_dps": 0.731
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2559992,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.03369,
+      "max_rate_dps": 0.648
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2569316,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.02862,
+      "max_rate_dps": 1.1121
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2575738,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.03492,
+      "max_rate_dps": 0.7418
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2570011,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.04263,
+      "max_rate_dps": 1.1341
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2560277,
+      "samples": 385,
+      "reused_imu": 108,
+      "max_ticks": 0,
+      "max_deg": 0.03015,
+      "max_rate_dps": 0.9658
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2560005,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.04656,
+      "max_rate_dps": 0.8852
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": true,
+      "geometry": [],
+      "available_after_verification_us": 2560002,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 0,
+      "max_deg": 0.13889,
+      "max_rate_dps": 1.1095
+    },
+    {
+      "short": false,
+      "timed": true,
+      "still": false,
+      "geometry": [
+        "Unvalidated foot geometry"
+      ],
+      "available_after_verification_us": 2569888,
+      "samples": 385,
+      "reused_imu": 0,
+      "max_ticks": 2,
+      "max_deg": 0.43332,
+      "max_rate_dps": 6.0937
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "offline_only": true,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "device_access": false,
+  "authenticated": false,
+  "recomputed_crc_with_plausible_alternate_pair_accepted": true,
+  "invalid_source_encode_rejections": 4,
+  "frame_bytes": 74,
+  "all_single_bit_errors_rejected": 592,
+  "negative_cases": 628,
+  "command_queue_accepts": 0,
+  "trace_slots": 155395,
+  "hold_segments": 35,
+  "hold_slots": 54420,
+  "initial_zero_without_hold_source": 70,
+  "reused_nonzero_slots": 17382,
+  "encoded": 27140,
+  "nonzero_frames": 17382,
+  "traces": 7
+}

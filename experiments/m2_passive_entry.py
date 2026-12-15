@@ -169,3 +169,43 @@ def audit(motor_ids, frames):
         "hardware_clearance": False,
         "real_acceptance": False,
     }
+
+
+def candidate12_coverage(motor_ids, frames):
+    """Measure available passive time on three clocks without issuing commands.
+
+    Check a separate 700 ms interval after the frozen reference. Require a
+    fresh IMU observation at both ends. Subsequent time is only a comparison
+    against the simulated 40 ms handoff and 2.26 s preparation budget.
+    """
+    base = audit(motor_ids, frames)
+    cut = base["reference_end_index"]
+    start = end = None
+    needed = 40_000 + 2_260_000
+
+    def span(left, right):
+        a, b = frames[left], frames[right]
+        return min(
+            (b["sample_us"] - a["sample_us"]) & MASK,
+            (b["imu_us"] - a["imu_us"]) & MASK,
+            (b["ns"] - a["ns"]) // 1000,
+        )
+
+    for i in range(cut + 1, len(frames)):
+        if frames[i]["imu_us"] == frames[i - 1]["imu_us"]:
+            continue
+        if start is None:
+            start = i
+        elif span(start, i) >= 700_000:
+            end = i
+            break
+    tail = None if end is None else span(end, len(frames) - 1)
+    return {
+        **base,
+        "verification_start_index": start,
+        "verification_end_index": end,
+        "tail_us": tail,
+        "required_tail_us": needed,
+        "timing_covered": tail is not None and tail >= needed,
+        "preparation_executed": False,
+    }

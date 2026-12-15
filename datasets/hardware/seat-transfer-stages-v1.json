@@ -1,0 +1,209 @@
+{
+  "source": "model",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "scope": "Development only. Same archived inputs reused. The first comparison includes only previously eligible starts. The four-fit development profile used model state. Neither this profile nor the original neutral-command schedule is used for the final review.",
+  "nested_inputs": 15,
+  "eligible_comparison": {
+    "before": {
+      "attempts": 19,
+      "frames": 204521,
+      "releases": 47,
+      "five": 7,
+      "tiers": [
+        {
+          "cap_deg": 0.5,
+          "eligible": 3,
+          "five": 0,
+          "legacy_too": 0,
+          "reasons": {
+            "short_series": 3
+          },
+          "minimum": null
+        },
+        {
+          "cap_deg": 1.0,
+          "eligible": 4,
+          "five": 0,
+          "legacy_too": 0,
+          "reasons": {
+            "off_support": 4
+          },
+          "minimum": null
+        },
+        {
+          "cap_deg": 1.5,
+          "eligible": 5,
+          "five": 0,
+          "legacy_too": 0,
+          "reasons": {
+            "off_support": 5
+          },
+          "minimum": null
+        },
+        {
+          "cap_deg": 2.0,
+          "eligible": 7,
+          "five": 7,
+          "legacy_too": 0,
+          "reasons": {},
+          "minimum": {
+            "stand_us": 10760000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9287630596345734
+          }
+        }
+      ]
+    },
+    "late_only": {
+      "attempts": 19,
+      "frames": 267073,
+      "releases": 59,
+      "five": 10,
+      "tiers": [
+        {
+          "cap_deg": 0.5,
+          "eligible": 3,
+          "five": 0,
+          "legacy_too": 0,
+          "reasons": {
+            "short_series": 3
+          },
+          "minimum": null
+        },
+        {
+          "cap_deg": 1.0,
+          "eligible": 4,
+          "five": 0,
+          "legacy_too": 0,
+          "reasons": {
+            "off_support": 4
+          },
+          "minimum": null
+        },
+        {
+          "cap_deg": 1.5,
+          "eligible": 5,
+          "five": 3,
+          "legacy_too": 0,
+          "reasons": {
+            "off_support": 1,
+            "short_series": 1
+          },
+          "minimum": {
+            "stand_us": 10760000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9851291808525062
+          }
+        },
+        {
+          "cap_deg": 2.0,
+          "eligible": 7,
+          "five": 7,
+          "legacy_too": 0,
+          "reasons": {},
+          "minimum": {
+            "stand_us": 10760000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9934673191568014
+          }
+        }
+      ]
+    },
+    "shared_profile": {
+      "attempts": 19,
+      "frames": 435425,
+      "releases": 95,
+      "five": 19,
+      "tiers": [
+        {
+          "cap_deg": 0.5,
+          "eligible": 3,
+          "five": 3,
+          "legacy_too": 0,
+          "reasons": {},
+          "minimum": {
+            "stand_us": 10760000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9915686645668983
+          }
+        },
+        {
+          "cap_deg": 1.0,
+          "eligible": 4,
+          "five": 4,
+          "legacy_too": 0,
+          "reasons": {},
+          "minimum": {
+            "stand_us": 10760000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9907908413939557
+          }
+        },
+        {
+          "cap_deg": 1.5,
+          "eligible": 5,
+          "five": 5,
+          "legacy_too": 0,
+          "reasons": {},
+          "minimum": {
+            "stand_us": 10760000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9938796827720536
+          }
+        },
+        {
+          "cap_deg": 2.0,
+          "eligible": 7,
+          "five": 7,
+          "legacy_too": 0,
+          "reasons": {},
+          "minimum": {
+            "stand_us": 10760000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9940576244721522
+          }
+        }
+      ]
+    }
+  },
+  "other_first_stage_outcomes": {
+    "Unseen trunk orientation": 25,
+    "archived_foot_geometry": 16
+  },
+  "exploratory": {
+    "window": {
+      "attempts": 44,
+      "started": 43,
+      "five": 43
+    },
+    "drag": {
+      "attempts": 7,
+      "started": 7,
+      "five": 0
+    },
+    "double": {
+      "attempts": 7,
+      "started": 7,
+      "five": 6
+    },
+    "noisy": {
+      "attempts": 7,
+      "started": 6,
+      "five": 6
+    },
+    "tilted": {
+      "attempts": 7,
+      "started": 2,
+      "five": 2
+    }
+  },
+  "original_ankle_or_knee_cause_confirmed": false
+}

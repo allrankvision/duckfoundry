@@ -4,7 +4,7 @@ import math
 import unittest
 from copy import deepcopy
 
-from m2_passive_entry import audit
+from m2_passive_entry import audit, candidate12_coverage
 
 AXES = (10, 11, 12, 13, 14, 20, 21, 22, 23, 24, 30, 31, 32, 33, 34)
 TICK = 360 / 4095
@@ -287,6 +287,55 @@ class PassiveEvidenceTest(unittest.TestCase):
             rows[-1]["fused_gravity"] = [0, 0, -norm]
             with self.subTest(norm=norm), self.assertRaisesRegex(ValueError, "gravity"):
                 audit(AXES, rows)
+
+
+class Candidate12Coverage(unittest.TestCase):
+    def test_exact_disjoint_coverage_on_wrap(self):
+        for wrap in (70, 110, 230):
+            result = candidate12_coverage(AXES, samples(372, wrap=wrap))
+            self.assertEqual(result["reference_end_index"], 70)
+            self.assertEqual(result["verification_start_index"], 71)
+            self.assertEqual(result["verification_end_index"], 141)
+            self.assertEqual(result["tail_us"], 2_300_000)
+            self.assertTrue(result["timing_covered"])
+            self.assertFalse(result["hardware_clearance"])
+            self.assertFalse(result["real_acceptance"])
+            self.assertFalse(result["preparation_executed"])
+
+    def test_shorter_legacy_window(self):
+        result = candidate12_coverage(AXES, samples())
+        self.assertTrue(result["stationary_only"])
+        self.assertFalse(result["timing_covered"])
+
+    def test_no_rounding_up_on_any_clock(self):
+        for field in ("sample_us", "imu_us", "ns"):
+            rows = samples(372)
+            rows[-1][field] -= 1
+            result = candidate12_coverage(AXES, rows)
+            self.assertEqual(result["tail_us"], 2_299_999)
+            self.assertFalse(result["timing_covered"])
+
+    def test_shared_endpoint_or_reused_imu_is_not_another_sample(self):
+        for index in (71, 141):
+            rows = samples(372)
+            rows[index]["imu_us"] = rows[index - 1]["imu_us"]
+            result = candidate12_coverage(AXES, rows)
+            self.assertEqual(result["verification_end_index"], 142)
+            self.assertFalse(result["timing_covered"])
+
+    def test_late_motion_does_not_redefine_reference(self):
+        rows = samples(372)
+        rows[-1]["angles"][4] = 12 * TICK
+        result = candidate12_coverage(AXES, rows)
+        self.assertTrue(result["timing_covered"])
+        self.assertTrue(result["reference"]["within_bounds"])
+        self.assertFalse(result["stationary_only"])
+
+    def test_reject_late_alarm(self):
+        rows = samples(372)
+        rows[-1]["servo_errors"][4] = 2
+        with self.assertRaisesRegex(ValueError, "alarm"):
+            candidate12_coverage(AXES, rows)
 
 
 if __name__ == "__main__":
