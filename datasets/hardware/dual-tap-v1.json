@@ -1,0 +1,102 @@
+{
+  "offline_only": true,
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "independent_hardware_taps": 0,
+  "historical_root_cause": null,
+  "historical_pair_reference_count": 1,
+  "historical_raw_uart_available": false,
+  "historical_reconstruction": false,
+  "synthetic_parser_cases": {
+    "stand15": {
+      "clean": {
+        "complete": true,
+        "abnormal": false,
+        "latched": false,
+        "checksum_rejection": false
+      },
+      "alarm": {
+        "complete": true,
+        "abnormal": true,
+        "latched": true,
+        "checksum_rejection": false
+      },
+      "two_bit_invalid": {
+        "complete": false,
+        "abnormal": true,
+        "latched": false,
+        "checksum_rejection": true
+      },
+      "clean_pwm": {
+        "complete": true,
+        "abnormal": false,
+        "latched": false,
+        "checksum_rejection": false
+      }
+    },
+    "settings2": {
+      "clean": {
+        "complete": true,
+        "abnormal": false,
+        "latched": false,
+        "checksum_rejection": false
+      },
+      "alarm": {
+        "complete": true,
+        "abnormal": true,
+        "latched": true,
+        "checksum_rejection": false
+      },
+      "two_bit_invalid": {
+        "complete": false,
+        "abnormal": true,
+        "latched": false,
+        "checksum_rejection": true
+      },
+      "clean_pwm": {
+        "complete": true,
+        "abnormal": false,
+        "latched": false,
+        "checksum_rejection": false
+      }
+    }
+  },
+  "synthetic_dual_tap_cases": {
+    "matched_alarm": {
+      "comparison": "all_observed_fields_agree",
+      "target_bit_difference": 0,
+      "reason": null,
+      "controller_pair": true,
+      "branch_pair": true
+    },
+    "checksum_bit_difference": {
+      "comparison": "wire_observations_differ",
+      "target_bit_difference": 3,
+      "reason": null,
+      "controller_pair": true,
+      "branch_pair": false
+    },
+    "pwm_bit_difference": {
+      "comparison": "wire_observations_differ",
+      "target_bit_difference": 3,
+      "reason": null,
+      "controller_pair": true,
+      "branch_pair": false
+    },
+    "latch_disagreement": {
+      "comparison": "wire_agrees_latch_differs",
+      "target_bit_difference": 0,
+      "reason": null,
+      "controller_pair": false,
+      "branch_pair": false
+    },
+    "invalid_tap_checksum": {
+      "comparison": "unknown",
+      "target_bit_difference": null,
+      "reason": "incomplete_wire_review",
+      "controller_pair": null,
+      "branch_pair": null
+    }
+  },
+  "scope": "Parser tests use a model packet compatible with selected archived fields. Public comparison examples use entirely synthetic windows. No real two-ended capture, attribution or power waveform."
+}

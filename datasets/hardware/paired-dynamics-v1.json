@@ -1,0 +1,132 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "scope": "Reused simulation inputs. The two software revisions agree on all six uncompressed streams per started series. No physical load input or camera. Neutralization and kinematic posture estimates use simulated sensor packets, candidate support is not measured support.",
+  "nominal_inputs": 60,
+  "reused_stress_inputs": 21,
+  "finished": {
+    "nominal": 43,
+    "stress": 21
+  },
+  "not_started": {
+    "geometry": 16,
+    "orientation": 1
+  },
+  "uncompressed_streams": 384,
+  "summary": {
+    "series": 64,
+    "cycles": 320,
+    "series_issues": 0,
+    "round_blockers": {},
+    "ticks": 1455882,
+    "evidence_counts": {
+      "camera_labels": 0,
+      "timed_video": 0,
+      "calibrated_feet": 0,
+      "foot_only_label_vs_any_other_N": 22,
+      "raw_ge90_qualified_lt90": 0,
+      "mode7_marker_1": 679141,
+      "mode7_marker_2": 640,
+      "disarm_age_20000_us": 320,
+      "host_rows": 679781
+    },
+    "paired_rounds": 320,
+    "current_tick_confirmations": 320,
+    "minimum_ms": {
+      "stand_ms": 10780,
+      "seat_ms": 6030,
+      "off_ms": 3040,
+      "first_lower_source_hold_ms": 10750,
+      "stand_flag_tail_to_transition_ms": 10000,
+      "seat_flag_tail_to_transition_ms": 3000,
+      "middle_descent_ms": 2230
+    },
+    "peak_descent_mm_s": 21.8076,
+    "stand": {
+      "messages": 193415,
+      "source_invalid": 0,
+      "perturbed_sources": 149,
+      "paired_in_flight_after_transition": 0,
+      "source_pressure_loss": 0,
+      "in_transit_pressure_loss": 0,
+      "before_source_window": 140452,
+      "after_source_window": 52814,
+      "eligible_not_sent": 1841,
+      "outside_pre_phase": 320,
+      "outside_post_phase": 640,
+      "first_ready_delay_ms": [
+        0,
+        720
+      ],
+      "rounds_with_broken_pulse_trains": 320
+    },
+    "seat": {
+      "messages": 79732,
+      "source_invalid": 0,
+      "perturbed_sources": 0,
+      "paired_in_flight_after_transition": 320,
+      "source_pressure_loss": 0,
+      "in_transit_pressure_loss": 0,
+      "before_source_window": 0,
+      "after_source_window": 79732,
+      "eligible_not_sent": 22194,
+      "outside_pre_phase": 320,
+      "outside_post_phase": 640,
+      "first_ready_delay_ms": [
+        0,
+        0
+      ],
+      "rounds_with_broken_pulse_trains": 320
+    },
+    "pressure": {
+      "pre_transfer_only": {
+        "least_foot": 0.0,
+        "minimum_sum": 0.3976791,
+        "minimum_raw": 0.3976791,
+        "single_or_none": 10,
+        "below_90": 15300,
+        "other_floor": 18787
+      },
+      "required": {
+        "least_foot": 0.1070198,
+        "minimum_sum": 0.9339728,
+        "minimum_raw": 0.9339728,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      },
+      "hold": {
+        "least_foot": 0.1070198,
+        "minimum_sum": 0.9339728,
+        "minimum_raw": 0.9339728,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      },
+      "down": {
+        "least_foot": 0.3471199,
+        "minimum_sum": 0.9718862,
+        "minimum_raw": 0.9718862,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      },
+      "seat": {
+        "least_foot": 0.3994733,
+        "minimum_sum": 0.9862944,
+        "minimum_raw": 0.9862944,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      },
+      "off": {
+        "least_foot": 0.4073921,
+        "minimum_sum": 0.986691,
+        "minimum_raw": 0.9907908,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      }
+    }
+  }
+}
