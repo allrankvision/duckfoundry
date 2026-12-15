@@ -1,0 +1,533 @@
+{
+  "default": {
+    "guarded": {
+      "all": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8490,
+        "first_gain_slots": [
+          0
+        ],
+        "gain_writes": 0,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 15
+      },
+      "cycle_per_route": {
+        "edges": 2,
+        "first_gain": 3315,
+        "first_off": 3284,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 3328,
+        "ordered": 1,
+        "overruns": 30,
+        "reads": 30,
+        "released": 3328,
+        "stop_count": 39,
+        "stop_miss": 0
+      },
+      "direct_per_route": {
+        "edges": 2,
+        "first_gain": 81,
+        "first_off": 50,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 94,
+        "ordered": 1,
+        "overruns": 30,
+        "reads": 30,
+        "released": 0,
+        "stop_count": 32,
+        "stop_miss": 0
+      },
+      "drop_reads": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8490,
+        "first_gain_slots": [
+          0
+        ],
+        "gain_writes": 0,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 0
+      },
+      "edge": {
+        "alarm_locks": 192,
+        "missed_direct_off": 0,
+        "restarts_after_visible_alarm": 0,
+        "trials": 384
+      },
+      "faults": {
+        "cases": 26,
+        "first_100_post_event_peak_us": 12560,
+        "names": [
+          "drop_one_read",
+          "wrong",
+          "duplicate",
+          "error",
+          "crc",
+          "partial",
+          "nonsense",
+          "late",
+          "echo",
+          "short_tx",
+          "state_gap",
+          "state_dup",
+          "nonzero"
+        ],
+        "overrun_cases": 2,
+        "smallest_delay_slots_before_gain": 31
+      },
+      "header_per_route": {
+        "edges": 1,
+        "first_gain": 80,
+        "first_off": 49,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 93,
+        "ordered": 1,
+        "overruns": 15,
+        "reads": 30,
+        "released": 0,
+        "stop_count": 32,
+        "stop_miss": 0
+      },
+      "one": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8490,
+        "first_gain_slots": [
+          0
+        ],
+        "gain_writes": 0,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 1
+      },
+      "one_recover": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8610,
+        "first_gain_slots": [
+          125,
+          128,
+          130,
+          132,
+          134,
+          135,
+          136
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 0
+      },
+      "one_stale": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8490,
+        "first_gain_slots": [
+          0
+        ],
+        "gain_writes": 0,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 1
+      },
+      "recovery": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8610,
+        "first_gain_slots": [
+          136
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 0
+      },
+      "stale": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8610,
+        "first_gain_slots": [
+          80
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 28,
+        "loaded_axes_at_end_each": 15
+      }
+    },
+    "prior": {
+      "all": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8530,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 28,
+        "loaded_axes_at_end_each": 15
+      },
+      "cycle_per_route": {
+        "edges": 2,
+        "first_gain": 3285,
+        "first_off": 3284,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 3298,
+        "ordered": 0,
+        "overruns": 30,
+        "reads": 0,
+        "released": 3298,
+        "stop_count": 39,
+        "stop_miss": 0
+      },
+      "direct_per_route": {
+        "edges": 2,
+        "first_gain": 51,
+        "first_off": 50,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 64,
+        "ordered": 0,
+        "overruns": 30,
+        "reads": 0,
+        "released": 0,
+        "stop_count": 32,
+        "stop_miss": 0
+      },
+      "drop_reads": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8530,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 0
+      },
+      "header_per_route": {
+        "edges": 1,
+        "first_gain": 50,
+        "first_off": 49,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 63,
+        "ordered": 0,
+        "overruns": 15,
+        "reads": 0,
+        "released": 0,
+        "stop_count": 32,
+        "stop_miss": 0
+      },
+      "one": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8530,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 420,
+        "loaded_axes_at_end_each": 1
+      },
+      "one_recover": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8530,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 420,
+        "loaded_axes_at_end_each": 0
+      },
+      "one_stale": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8530,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 420,
+        "loaded_axes_at_end_each": 1
+      },
+      "recovery": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8530,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 28,
+        "loaded_axes_at_end_each": 0
+      },
+      "stale": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8530,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 28,
+        "loaded_axes_at_end_each": 15
+      }
+    }
+  },
+  "failure_control": "stale returns valid zero in both sweeps, while all OFF broadcasts are discarded",
+  "hardware_clearance": false,
+  "model": "native C++ control loop with deterministic in-memory bus and synthetic host",
+  "paired": {
+    "guarded": {
+      "all": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8940,
+        "first_gain_slots": [
+          0
+        ],
+        "gain_writes": 0,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 15
+      },
+      "cycle_per_route": {
+        "edges": 2,
+        "first_gain": 3315,
+        "first_off": 3284,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 3328,
+        "ordered": 1,
+        "overruns": 30,
+        "reads": 30,
+        "released": 3328,
+        "stop_count": 39,
+        "stop_miss": 0
+      },
+      "direct_per_route": {
+        "edges": 2,
+        "first_gain": 81,
+        "first_off": 50,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 94,
+        "ordered": 1,
+        "overruns": 30,
+        "reads": 30,
+        "released": 0,
+        "stop_count": 32,
+        "stop_miss": 0
+      },
+      "drop_reads": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8940,
+        "first_gain_slots": [
+          0
+        ],
+        "gain_writes": 0,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 0
+      },
+      "edge": {
+        "alarm_locks": 288,
+        "missed_direct_off": 0,
+        "restarts_after_visible_alarm": 0,
+        "trials": 384
+      },
+      "faults": {
+        "cases": 26,
+        "first_100_post_event_peak_us": 12580,
+        "names": [
+          "drop_one_read",
+          "wrong",
+          "duplicate",
+          "error",
+          "crc",
+          "partial",
+          "nonsense",
+          "late",
+          "echo",
+          "short_tx",
+          "state_gap",
+          "state_dup",
+          "nonzero"
+        ],
+        "overrun_cases": 2,
+        "smallest_delay_slots_before_gain": 31
+      },
+      "header_per_route": {
+        "edges": 1,
+        "first_gain": 80,
+        "first_off": 49,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 93,
+        "ordered": 1,
+        "overruns": 15,
+        "reads": 30,
+        "released": 0,
+        "stop_count": 32,
+        "stop_miss": 0
+      },
+      "one": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8940,
+        "first_gain_slots": [
+          0
+        ],
+        "gain_writes": 0,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 1
+      },
+      "one_recover": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 9060,
+        "first_gain_slots": [
+          125,
+          128,
+          130,
+          132,
+          134,
+          135,
+          136
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 0
+      },
+      "one_stale": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8940,
+        "first_gain_slots": [
+          0
+        ],
+        "gain_writes": 0,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 1
+      },
+      "recovery": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 9060,
+        "first_gain_slots": [
+          136
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 0
+      },
+      "stale": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 9060,
+        "first_gain_slots": [
+          80
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 28,
+        "loaded_axes_at_end_each": 15
+      }
+    },
+    "prior": {
+      "all": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8980,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 28,
+        "loaded_axes_at_end_each": 15
+      },
+      "cycle_per_route": {
+        "edges": 2,
+        "first_gain": 3285,
+        "first_off": 3284,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 3298,
+        "ordered": 0,
+        "overruns": 30,
+        "reads": 0,
+        "released": 3298,
+        "stop_count": 39,
+        "stop_miss": 0
+      },
+      "direct_per_route": {
+        "edges": 2,
+        "first_gain": 51,
+        "first_off": 50,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 64,
+        "ordered": 0,
+        "overruns": 30,
+        "reads": 0,
+        "released": 0,
+        "stop_count": 32,
+        "stop_miss": 0
+      },
+      "drop_reads": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8980,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 0,
+        "loaded_axes_at_end_each": 0
+      },
+      "header_per_route": {
+        "edges": 1,
+        "first_gain": 50,
+        "first_off": 49,
+        "gain_count": 14,
+        "gain_while_any_on": 0,
+        "last_gain": 63,
+        "ordered": 0,
+        "overruns": 15,
+        "reads": 0,
+        "released": 0,
+        "stop_count": 32,
+        "stop_miss": 0
+      },
+      "one": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8980,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 420,
+        "loaded_axes_at_end_each": 1
+      },
+      "one_recover": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8980,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 420,
+        "loaded_axes_at_end_each": 0
+      },
+      "one_stale": {
+        "cases": 30,
+        "first_100_post_event_peak_us": 8980,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 420,
+        "gain_writes_with_any_on": 420,
+        "loaded_axes_at_end_each": 1
+      },
+      "recovery": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8980,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 28,
+        "loaded_axes_at_end_each": 0
+      },
+      "stale": {
+        "cases": 2,
+        "first_100_post_event_peak_us": 8980,
+        "first_gain_slots": [
+          50
+        ],
+        "gain_writes": 28,
+        "gain_writes_with_any_on": 28,
+        "loaded_axes_at_end_each": 15
+      }
+    }
+  },
+  "physical_off_confirmed": false,
+  "real_acceptance": false
+}

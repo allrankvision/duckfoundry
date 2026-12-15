@@ -139,3 +139,35 @@ class Records(unittest.TestCase):
             self.assertEqual(
                 loss["gain_writes_while_enabled"], 0 if name == "c12" else 14
             )
+
+    def test_register_confirmation_uses_separate_bus_truth(self):
+        data = self.read("release-readback")
+        self.assertFalse(data["physical_off_confirmed"])
+        for label in ("default", "paired"):
+            variant = data[label]
+            before, after = variant["prior"], variant["guarded"]
+            for key in ("all", "one", "one_stale", "one_recover", "recovery"):
+                self.assertEqual(before[key]["cases"], after[key]["cases"])
+                self.assertEqual(
+                    before[key]["gain_writes_with_any_on"], 14 * before[key]["cases"]
+                )
+                self.assertEqual(after[key]["gain_writes_with_any_on"], 0)
+            for key in ("all", "one", "one_stale", "drop_reads"):
+                self.assertEqual(after[key]["gain_writes"], 0)
+            self.assertEqual(after["drop_reads"]["loaded_axes_at_end_each"], 0)
+            self.assertEqual(after["stale"]["loaded_axes_at_end_each"], 15)
+            self.assertEqual(after["stale"]["gain_writes_with_any_on"], 28)
+            self.assertEqual(after["recovery"]["gain_writes"], 28)
+            self.assertEqual(after["edge"]["restarts_after_visible_alarm"], 0)
+            self.assertEqual(after["edge"]["missed_direct_off"], 0)
+            faults = after["faults"]
+            self.assertEqual(faults["cases"], 2 * len(faults["names"]))
+            self.assertGreater(faults["first_100_post_event_peak_us"], 10_000)
+            self.assertEqual(faults["overrun_cases"], 2)
+            self.assertEqual(faults["smallest_delay_slots_before_gain"], 31)
+            cycle = after["cycle_per_route"]
+            old = before["cycle_per_route"]
+            self.assertEqual(cycle["first_off"], old["first_off"])
+            self.assertEqual(cycle["released"] - old["released"], 30)
+            self.assertEqual(cycle["reads"], 30)
+            self.assertEqual(cycle["released"] - cycle["first_off"], 44)
