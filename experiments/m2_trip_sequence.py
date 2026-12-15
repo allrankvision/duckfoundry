@@ -85,3 +85,61 @@ def review(rows):
         "hardware_clearance": False,
         "real_acceptance": False,
     }
+
+
+REPEAT_COLUMNS = (
+    "relative_slot",
+    "count",
+    "phase",
+    "simulated_power",
+    "session_fault",
+    "reference_healthy",
+    "reference_ready",
+    "old_repeat_flag",
+    "revised_repeat_flag",
+)
+
+
+def review_repeat(spans, slots):
+    """Count repeat indications inconsistent with the local restart reference.
+
+    Each run starts at a zero-based slot and includes its starting slot.
+    A clear result cannot establish admission, support or physical release.
+    The command has already been applied at the first marked reply.
+    """
+    if type(slots) is not int or slots <= 0 or not spans:
+        raise ValueError("Missing replay duration")
+    seen = old = revised = powered_later = 0
+    first_trip = None
+    for row in spans:
+        if (
+            not isinstance(row, (tuple, list))
+            or len(row) != len(REPEAT_COLUMNS)
+            or any(type(value) is not int for value in row)
+            or any(value not in (0, 1) for value in row[3:])
+            or not 0 <= row[2] <= 9
+        ):
+            raise ValueError("Invalid repeat record")
+        start, n, phase, power, fault, healthy, ready, before, after = row
+        if start != seen or n <= 0 or start + n > slots:
+            raise ValueError("Discontinuous repeat record")
+        if ready and not healthy:
+            raise ValueError("Invalid local reference state")
+        if fault and first_trip is None:
+            first_trip = start
+        if phase != 0 or power or fault or not (healthy and ready):
+            old += before * n
+            revised += after * n
+        powered_later += power * (n - int(start == 0))
+        seen += n
+    if seen != slots:
+        raise ValueError("Truncated repeat record")
+    return {
+        "first_fault_slot": first_trip,
+        "old_conflict_slots": old,
+        "revised_conflict_slots": revised,
+        "powered_slots_after_mark": powered_later,
+        "physical_release_confirmed": False,
+        "hardware_clearance": False,
+        "real_acceptance": False,
+    }

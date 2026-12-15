@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from m2_trip_sequence import COLUMNS, review
+from m2_trip_sequence import COLUMNS, REPEAT_COLUMNS, review, review_repeat
 
 DATA = Path(__file__).resolve().parents[1] / "datasets/hardware/trip-sequence-v1.json"
 
@@ -84,3 +84,59 @@ class TripSequence(unittest.TestCase):
         extra[8] += 1
         with self.assertRaisesRegex(ValueError, "Extra gain write"):
             review(self.rows + [extra])
+
+
+class RepeatSignals(unittest.TestCase):
+    def test_paired_injections(self):
+        data = json.loads(DATA.with_name("restart-interlock-v1.json").read_bytes())
+        self.assertEqual(data["columns"], list(REPEAT_COLUMNS))
+        self.assertEqual(data["source"], "model")
+        cases = data["cases"]
+        reports = [review_repeat(c["spans"], c["slots"]) for c in cases]
+        self.assertEqual(len(reports), 24)
+        self.assertEqual(sum(bool(r["old_conflict_slots"]) for r in reports), 7)
+        self.assertEqual(sum(r["old_conflict_slots"] for r in reports), 532)
+        self.assertFalse(any(r["revised_conflict_slots"] for r in reports))
+        self.assertEqual(sum(r["first_fault_slot"] == 1 for r in reports), 17)
+        self.assertEqual(sum(r["first_fault_slot"] is None for r in reports), 7)
+        self.assertFalse(any(r["powered_slots_after_mark"] for r in reports))
+        self.assertEqual(sum(c["power_edge_before_reply"] for c in cases), 2)
+        self.assertEqual(sum(c["repeat_attempted"] for c in cases), 12)
+        self.assertFalse(any(c["repeat_accepted"] for c in cases))
+        for r in reports:
+            self.assertFalse(r["real_acceptance"] or r["hardware_clearance"])
+            self.assertFalse(r["physical_release_confirmed"])
+
+    def test_idle_without_reference_is_insufficient(self):
+        rows = [[0, 3, 0, 0, 0, 1, 0, 0, 1], [3, 2, 0, 0, 0, 1, 1, 1, 1]]
+        r = review_repeat(rows, 5)
+        self.assertEqual(r["old_conflict_slots"], 0)
+        self.assertEqual(r["revised_conflict_slots"], 3)
+
+    def test_power_already_applied_on_marked_slot(self):
+        rows = [[0, 2, 1, 1, 0, 0, 0, 0, 0], [2, 4, 8, 0, 1, 0, 0, 0, 0]]
+        r = review_repeat(rows, 6)
+        self.assertEqual(r["powered_slots_after_mark"], 1)
+        self.assertEqual(r["first_fault_slot"], 2)
+
+    def test_session_fault_and_non_idle_each_veto_a_ready_reference(self):
+        rows = [[0, 1, 0, 0, 1, 1, 1, 1, 1], [1, 1, 5, 0, 0, 1, 1, 1, 1]]
+        result = review_repeat(rows, 2)
+        self.assertEqual(result["revised_conflict_slots"], 2)
+        self.assertEqual(result["first_fault_slot"], 0)
+
+    def test_no_gaps_or_truncation(self):
+        part = [0, 3, 0, 0, 0, 0, 0, 0, 0]
+        for start in (0, 2, 4):
+            with self.assertRaises(ValueError):
+                review_repeat([part, [start, *part[1:]]], 7)
+        for total in (0, 2, 4, True):
+            with self.assertRaises(ValueError):
+                review_repeat([part], total)
+
+    def test_invalid_states_and_types(self):
+        for column, value in ((0, False), (1, 0), (2, 10), (3, 1.0), (6, 1), (8, 2)):
+            row = [0, 1, 0, 0, 0, 0, 0, 0, 0]
+            row[column] = value
+            with self.assertRaises(ValueError):
+                review_repeat([row], 1)
