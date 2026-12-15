@@ -1,7 +1,7 @@
 """Adversarial five-cycle recordings generated in memory. No hardware or files."""
 
 import unittest
-from itertools import chain
+from itertools import chain, pairwise
 
 from m2_series_evidence import review
 
@@ -198,7 +198,10 @@ class SeriesEvidenceTests(unittest.TestCase):
 
     def test_rise_must_reach_stand_height_before_the_hold(self):
         result = self.evaluate(
-            witness=replace(self.witness, start(HOLD) - 1, trunk_m=LOW)
+            witness=(
+                dict(w, trunk_m=min(w["trunk_m"], 0.124)) if i < start(HOLD) else w
+                for i, w in enumerate(self.witness)
+            )
         )
         self.assertEqual(result["blockers"], ["rise_end_height"])
 
@@ -433,3 +436,231 @@ class SeriesEvidenceTests(unittest.TestCase):
     def test_height_change_without_joint_motion_is_not_an_autonomous_stand(self):
         fixed = self.feedback[0]["angles"]
         self.reject({**f, "angles": fixed} for f in self.feedback)
+
+    def test_free_model_requires_explicit_evidence_through_final_idle(self):
+        free = [{**w, "free_dynamics": True} for w in self.witness]
+        complete = self.evaluate(witness=free)
+        self.assertTrue(complete["free_model_candidate"])
+        self.assertFalse(complete["source_authenticated"])
+        for i, marker in ((0, False), (start(HOLD, 2), 1), (-1, None)):
+            with self.subTest(frame=i):
+                changed = free.copy()
+                changed[i] = {**self.witness[i], "free_dynamics": marker}
+                if marker is None:
+                    del changed[i]["free_dynamics"]
+                result = self.evaluate(witness=changed)
+                self.assertTrue(result["meets_numeric_criteria"])
+                self.assertFalse(result["free_model_candidate"])
+        failed = self.evaluate(witness=replace(free, len(free) - 1, fallen=True))
+        self.assertFalse(failed["free_model_candidate"])
+        self.assertFalse(self.evaluate()["free_model_candidate"])
+
+    def test_device_clock_domains_must_agree_with_bound(self):
+        # Shift both host time origins so a lagging observation has a positive
+        # time even in the first frame. The observation precedes sampling by
+        # 5 ms, in addition to the original sample-to-receipt delay.
+        def check(skew_ns):
+            feedback = (
+                {
+                    **f,
+                    "source": "device",
+                    "supervised": False,
+                    "autonomous": True,
+                    "ns": f["ns"] + 100_000_000,
+                }
+                for f in self.feedback
+            )
+            observations = (
+                {
+                    **w,
+                    "source": "independent",
+                    "calibrated": True,
+                    "free_dynamics": True,
+                    "stamp_ns": w["stamp_ns"] + 95_000_000 + skew_ns,
+                    "observed_us": (w["observed_us"] - 5_000) % U32,
+                }
+                for w in self.witness
+            )
+            result = review(feedback, observations, source="device", session=SESSION)
+            for k in (
+                "source_authenticated",
+                "free_model_candidate",
+                "hardware_clearance",
+                "real_acceptance",
+            ):
+                self.assertFalse(result[k])
+            return result
+
+        self.assertTrue(check(0)["meets_numeric_criteria"])
+        self.assertTrue(check(9_999_999)["meets_numeric_criteria"])
+        for skew in (-10_000_000, 10_000_000):
+            self.assertEqual(check(skew)["blockers"], ["clock_disagreement"])
+
+    def test_whitespace_session_does_not_identify_a_capture(self):
+        session = "  \t"
+        result = review(
+            ({**f, "session": session} for f in self.feedback),
+            ({**w, "session": session} for w in self.witness),
+            session=session,
+            source=SOURCE,
+        )
+        self.assertEqual(result["blockers"], ["identity"])
+
+    def test_visibility_and_assistance_are_explicit_vetoes(self):
+        for key, value in (
+            ("camera_ok", False),
+            ("camera_ok", 1),
+            ("occluded", True),
+            ("occluded", None),
+            ("assisted", True),
+            ("assisted", 0),
+        ):
+            with self.subTest(key=key, value=value):
+                w = replace(self.witness, start(IDLE), **{key: value})
+                self.assertEqual(
+                    self.evaluate(witness=w)["blockers"], ["intervention_or_fall"]
+                )
+
+    def test_positive_load_without_corresponding_contact_is_invalid(self):
+        for key in ("left_contact", "right_contact"):
+            with self.subTest(key=key):
+                w = replace(self.witness, 0, **{key: False})
+                self.assertEqual(
+                    self.evaluate(witness=w)["blockers"], ["contact_disagreement"]
+                )
+
+    def test_repeat_preparation_retains_previous_support_and_steady_requirements(self):
+        for change in (
+            {"left_fraction": 0.0, "left_contact": False, "right_fraction": 1.0},
+            {"trunk_m": LOW + 0.014},
+            {"vz": -0.051},
+        ):
+            with self.subTest(change=change):
+                result = self.evaluate(witness=replace(self.witness, LENGTH, **change))
+                self.assertEqual(result["blockers"], ["repeat_preparation"])
+        result = self.evaluate(
+            feedback=replace(self.feedback, LENGTH + 1, gyro_corrected=[0, 90, 0])
+        )
+        self.assertEqual(result["blockers"], ["repeat_preparation"])
+
+    def test_preparation_keeps_original_reference_through_second_step(self):
+        # Each step is legal by itself, but the cumulative displacement exceeds
+        # the allowable radius from the preceding unpowered seat.
+        obs = list(self.witness)
+        for i, x in enumerate((0.014, 0.028, 0.028), start=LENGTH):
+            obs[i] = {**obs[i], "xy_m": [x, 0.0]}
+        result = self.evaluate(witness=obs)
+        self.assertEqual(result["blockers"], ["repeat_preparation"])
+        self.assertEqual(result["first_failure_index"], LENGTH + 1)
+
+    def test_unpowered_encoder_steps_at_phase_boundaries(self):
+        for i in (start(RESTORE), start(RELEASED), start(IDLE), LENGTH):
+            with self.subTest(frame=i):
+                angles = self.feedback[i]["angles"].copy()
+                angles[3] -= 6.01
+                result = self.evaluate(
+                    feedback=replace(self.feedback, i, angles=angles)
+                )
+                self.assertEqual(result["blockers"], ["unpowered_joint_jump"])
+
+    def test_powered_phases_cannot_hide_horizontal_jumps(self):
+        for i in (start(RISE) + 2, start(DESCEND) + 100):
+            with self.subTest(frame=i):
+                result = self.evaluate(
+                    witness=replace(self.witness, i, xy_m=[0.5, 0.0])
+                )
+                self.assertEqual(result["blockers"], ["horizontal_jump"])
+
+    def test_first_low_rise_can_transfer_once_but_cannot_lose_support_afterward(self):
+        single = {"left_contact": False, "left_fraction": 0.0, "right_fraction": 1.0}
+        result = self.evaluate(witness=replace(self.witness, start(RISE), **single))
+        self.assertTrue(result["meets_numeric_criteria"])
+        for i in (start(RISE, 1), start(HOLD) - 1):
+            with self.subTest(frame=i):
+                result = self.evaluate(witness=replace(self.witness, i, **single))
+                self.assertEqual(result["blockers"], ["rise_support"])
+        # Once above seated height, a later return to that zone does not
+        # entitle the same cycle to a second unsupported transfer.
+        crossed = next(i for i, w in enumerate(self.witness) if w["trunk_m"] > 0.0859)
+        w = replace(self.witness, crossed + 1, trunk_m=0.0858, **single)
+        self.assertEqual(self.evaluate(witness=w)["blockers"], ["rise_support"])
+
+    def test_descent_requires_bilateral_load_through_seat_entry(self):
+        for i in (start(DESCEND), start(DESCEND) + 100, start(SEAT)):
+            for change in (
+                {"left_fraction": 0.0, "left_contact": False, "right_fraction": 1.0},
+                {"left_fraction": 0.45, "right_fraction": 0.449},
+            ):
+                with self.subTest(frame=i, change=change):
+                    result = self.evaluate(witness=replace(self.witness, i, **change))
+                    self.assertEqual(result["blockers"], ["descent_support"])
+
+    def test_fast_ascent_during_descent_is_also_invalid(self):
+        i = start(DESCEND) + 150
+        for change in (
+            {"vz": 8.0},
+            {"trunk_m": self.witness[i]["trunk_m"] + 0.005, "vz": 0.0},
+        ):
+            with self.subTest(change=change):
+                result = self.evaluate(witness=replace(self.witness, i, **change))
+                self.assertEqual(result["blockers"], ["rapid_descent"])
+
+    def test_slow_descent_reversal_and_undershoot(self):
+        for heights in ((HIGH, 0.085, 0.125, LOW), (HIGH, 0.080, 0.054, LOW)):
+            with self.subTest(heights=heights):
+                observations = list(self.witness)
+                for j, (a, b) in enumerate(pairwise(heights)):
+                    for n in range(100):
+                        i = start(DESCEND) + 100 * j + n
+                        t = n / 100
+                        z = a + (b - a) * t * t * (3 - 2 * t)
+                        speed = (b - a) * 3 * t * (1 - t)
+                        observations[i] = {**observations[i], "trunk_m": z, "vz": speed}
+                result = self.evaluate(witness=observations)
+                self.assertLess(result["cycles"][0]["peak_descent_m_s"], 0.05)
+                self.assertEqual(result["blockers"], ["descent_reversal"])
+
+    def test_mid_descent_interval_separates_initial_wait_from_moving_time(self):
+        # Four seconds of waiting followed by the nominal path at triple
+        # speed. Both the normal and compressed profiles meet the speed cap.
+        observations = list(self.witness)
+        feedback = list(self.feedback)
+        begin = start(DESCEND)
+        for offset in range(301):
+            i = begin + offset
+            j = begin + max(0, offset - 200) * 3
+            src = self.witness[j]
+            observations[i] = {
+                **observations[i],
+                "trunk_m": src["trunk_m"],
+                "vz": src["vz"] * 3,
+            }
+            feedback[i] = {**feedback[i], "angles": self.feedback[j]["angles"]}
+        result = self.evaluate(feedback, observations)
+        self.assertTrue(result["meets_numeric_criteria"])
+        paused, normal = result["cycles"][:2]
+        self.assertEqual(paused["descent_us"], normal["descent_us"])
+        self.assertEqual(normal["middle_descent_us"], 2_700_000)
+        self.assertEqual(paused["middle_descent_us"], 900_000)
+
+    def test_discontinuous_first_powered_sample_cannot_start_a_new_pose(self):
+        for i in (
+            start(RISE),
+            start(RISE, 1),
+            start(RISE) + 60,
+            start(HOLD) + 35,
+            start(SEAT) + 40,
+        ):
+            with self.subTest(i=i):
+                w = replace(self.witness, i, trunk_m=self.witness[i]["trunk_m"] + 0.02)
+                self.assertEqual(
+                    self.evaluate(witness=w)["blockers"], ["vertical_jump"]
+                )
+                angles = self.feedback[i]["angles"].copy()
+                angles[3] += 50
+                self.assertEqual(
+                    self.evaluate(feedback=replace(self.feedback, i, angles=angles))[
+                        "blockers"
+                    ],
+                    ["powered_joint_jump"],
+                )

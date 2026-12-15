@@ -67,3 +67,11 @@ hardware_gate.assess 只提供额外的阻断理由。缺失、错配、超期�
 - `veto_replay` 只使用存档反馈。另用 `veto_closed_loop` 记录重新执行闭环的结果。两类实验均限于仿真。
 - `paired_model` 的 screened 为参与筛选的摩擦网格，withheld 为未用于选择的交错网格。original、alternative 分别指保留方案与未采纳备选。remaining_false_candidates 只覆盖本次配对实验中跑满五轮且评分不合格的序列。
 - `delivery` 只扰动模拟反馈送达时刻。linux_replay 为板端 CPU 回放。wire_parser_synthetic 为[串口字段比较](../../docs/m2-wire-review.md)的模拟测试。均不代表实机动作或独立线路测量。
+
+## 首轮自由准备与历史报警关联
+
+[首次起立与复起](free-start-v1.json) · [两次正常卸力回放](passive-release-v1.json) · [报警和整机反馈配对](alarm-linkage-v1.json) · [方法与边界](../../docs/m2-encoder-diagnostics.md)
+
+- 首次起立数据来自仿真。after_settling 包含参与选择的条件，new_conditions 在参考固定后生成。stress 为保留的压力测试。eligible 只表示模拟入口条件满足。five_free_cycles 按完整序列计数。原始帧计数包含对照和中断，不能据此估计实机成功概率。
+- 回放中的漂移为相对首次卸力时刻的编码增量。正值代表原码增加。四轴顺序为两侧髋俯仰和膝关节，先左后右。拟合样本只有两条相近轨迹，各参数组合反复使用这两条记录。摩擦模型未通过独立实物检验。
+- 报警配对中的微秒值为相邻采样或首个卸力反馈的时间差，无法表示报警持续时长。整机同步写入计数不覆盖单轴写入。旧日志配对只补充既有事件的时间关系，不能增加事件总数或补出缺失的逐帧状态字节。

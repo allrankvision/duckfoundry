@@ -1,0 +1,197 @@
+{
+  "schema": "duckfoundry.alarm-linkage/v1",
+  "offline_only": true,
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "alarm_root_cause": null,
+  "windows": {
+    "event_windows": 24,
+    "trace_groups": 31,
+    "native_code_missing_frames": 9994,
+    "full_sequence_candidates": 55,
+    "mismatched_windows": 49,
+    "matched": [
+      {
+        "axis": 22,
+        "joint_frames": 51,
+        "trace_codes": false,
+        "preceding_gap_us": 9966,
+        "next_gap_us": 10033,
+        "next_enabled": true,
+        "next_alarm_lost_reply": false,
+        "off_steps": 4,
+        "first_off_us": 38895,
+        "alarm_to_next_position_delta_deg": 0.0,
+        "alarm_to_next_target_delta_deg": 0.0,
+        "age_ms_of_shared_bus_voltage": 51.3
+      },
+      {
+        "axis": 12,
+        "joint_frames": 50,
+        "trace_codes": false,
+        "preceding_gap_us": 10132,
+        "next_gap_us": 101083,
+        "next_enabled": false,
+        "next_alarm_lost_reply": false,
+        "off_steps": 1,
+        "first_off_us": 101083,
+        "alarm_to_next_position_delta_deg": 3.6923,
+        "alarm_to_next_target_delta_deg": 0.0,
+        "age_ms_of_shared_bus_voltage": 84.2
+      },
+      {
+        "axis": 13,
+        "joint_frames": 41,
+        "trace_codes": true,
+        "preceding_gap_us": 10060,
+        "next_gap_us": 100951,
+        "next_enabled": false,
+        "next_alarm_lost_reply": false,
+        "off_steps": 1,
+        "first_off_us": 100951,
+        "alarm_to_next_position_delta_deg": 0.0,
+        "alarm_to_next_target_delta_deg": 0.0,
+        "age_ms_of_shared_bus_voltage": 93.5
+      },
+      {
+        "axis": 21,
+        "joint_frames": 50,
+        "trace_codes": true,
+        "preceding_gap_us": 10063,
+        "next_gap_us": 101225,
+        "next_enabled": false,
+        "next_alarm_lost_reply": false,
+        "off_steps": 1,
+        "first_off_us": 101225,
+        "alarm_to_next_position_delta_deg": -0.0879,
+        "alarm_to_next_target_delta_deg": 0.0,
+        "age_ms_of_shared_bus_voltage": 59.9
+      },
+      {
+        "axis": 31,
+        "joint_frames": 51,
+        "trace_codes": true,
+        "preceding_gap_us": 9793,
+        "next_gap_us": 8775,
+        "next_enabled": false,
+        "next_alarm_lost_reply": false,
+        "off_steps": 1,
+        "first_off_us": 8775,
+        "alarm_to_next_position_delta_deg": 0.0,
+        "alarm_to_next_target_delta_deg": 0.0,
+        "age_ms_of_shared_bus_voltage": 7.8
+      },
+      {
+        "axis": 11,
+        "joint_frames": 51,
+        "trace_codes": true,
+        "preceding_gap_us": 9552,
+        "next_gap_us": 8780,
+        "next_enabled": false,
+        "next_alarm_lost_reply": false,
+        "off_steps": 1,
+        "first_off_us": 8780,
+        "alarm_to_next_position_delta_deg": 0.0,
+        "alarm_to_next_target_delta_deg": 0.0,
+        "age_ms_of_shared_bus_voltage": 77.9
+      }
+    ],
+    "matched_frames": 294,
+    "added_uncoded_window_frames": 101,
+    "updated_telemetry": false,
+    "independent_voltage_records": 0,
+    "independent_uart_records": 0
+  },
+  "sync_writes": {
+    "ordered": [
+      {
+        "axis": 13,
+        "initial_sync_count": 0,
+        "on_frames": 2,
+        "final_sync_count": 2,
+        "max_on_interval_us": 10060,
+        "first_off_flag4": true,
+        "failure_reason": 2,
+        "host_gaps_between_surveys": 50,
+        "mcu_overruns_between_surveys": 24
+      },
+      {
+        "axis": 21,
+        "initial_sync_count": 0,
+        "on_frames": 346,
+        "final_sync_count": 346,
+        "max_on_interval_us": 10505,
+        "first_off_flag4": true,
+        "failure_reason": 2,
+        "host_gaps_between_surveys": 0,
+        "mcu_overruns_between_surveys": 24
+      },
+      {
+        "axis": 31,
+        "initial_sync_count": 0,
+        "on_frames": 3357,
+        "final_sync_count": 3357,
+        "max_on_interval_us": 10599,
+        "first_off_flag4": true,
+        "failure_reason": 2,
+        "host_gaps_between_surveys": 53,
+        "mcu_overruns_between_surveys": 18
+      },
+      {
+        "axis": null,
+        "initial_sync_count": 0,
+        "on_frames": 3982,
+        "final_sync_count": 3982,
+        "max_on_interval_us": 10600,
+        "first_off_flag4": false,
+        "failure_reason": 0,
+        "host_gaps_between_surveys": 80,
+        "mcu_overruns_between_surveys": 24
+      },
+      {
+        "axis": 11,
+        "initial_sync_count": 3982,
+        "on_frames": 536,
+        "final_sync_count": 4518,
+        "max_on_interval_us": 10605,
+        "first_off_flag4": true,
+        "failure_reason": 2,
+        "host_gaps_between_surveys": 25,
+        "mcu_overruns_between_surveys": 23
+      },
+      {
+        "axis": 24,
+        "initial_sync_count": 0,
+        "on_frames": 2041,
+        "final_sync_count": 2041,
+        "max_on_interval_us": 10673,
+        "first_off_flag4": true,
+        "failure_reason": 2,
+        "host_gaps_between_surveys": 60,
+        "mcu_overruns_between_surveys": 42
+      }
+    ],
+    "previous_control_to_next_alarm": {
+      "missing_feedback_between_clips": 1583,
+      "clip_spacing_us": 15839991,
+      "added_writes_between_snapshots": 0,
+      "same_host_session": true,
+      "same_bridge_marker": true,
+      "servo_power_continuity": null
+    },
+    "active_intervals_with_sequence_gaps": 0,
+    "active_intervals_with_missing_axes": 0,
+    "enabled_samples": 10264,
+    "effective_target_current": null
+  },
+  "settings": {
+    "survey_files": 35,
+    "failed_before_capture": 1,
+    "host_session_and_bridge_marker_pairs": 5,
+    "settings_surveys": 6,
+    "settings_session_pairs": 1,
+    "ankle_probes_with_zero_full_body_counter": 2,
+    "immediate_pre_post_44_45_pairs": 0,
+    "measured_servo_power_interruptions": 0
+  }
+}

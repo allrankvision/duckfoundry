@@ -1,0 +1,556 @@
+{
+  "schema": "duckfoundry.passive-release-summary/v1",
+  "source": "retrospective_model_vs_two_archived_normal_releases",
+  "axes": [
+    12,
+    13,
+    22,
+    23
+  ],
+  "drift_sign": "encoder_relative_to_first_off",
+  "grid": {
+    "shared": 580,
+    "split": 324,
+    "sensitivity": 36,
+    "contact_diagnostics": 32
+  },
+  "observed": [
+    {
+      "n": 10,
+      "frames": 297,
+      "end_s": 3.009568,
+      "span_ticks": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "final_ticks": [
+        0,
+        0,
+        -2,
+        0
+      ],
+      "right_hip_first_minus_two_s": 1.019563,
+      "persistence": {
+        "hk_rmse_ticks": 0.867988,
+        "gravity_rmse_deg": 0.141753
+      },
+      "best_per_metric_including_in_sample": {
+        "hk_rmse_ticks": 1.436671,
+        "gravity_rmse_deg": 0.891323
+      }
+    },
+    {
+      "n": 13,
+      "frames": 294,
+      "end_s": 3.00967,
+      "span_ticks": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "final_ticks": [
+        0,
+        0,
+        -2,
+        0
+      ],
+      "right_hip_first_minus_two_s": 0.066372,
+      "persistence": {
+        "hk_rmse_ticks": 0.994884,
+        "gravity_rmse_deg": 0.014033
+      },
+      "best_per_metric_including_in_sample": {
+        "hk_rmse_ticks": 1.460835,
+        "gravity_rmse_deg": 0.816652
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "assumed_neck_static_code": 1297,
+      "shared_peak_width": {
+        "rmse_ticks": [
+          {
+            "fit": 10,
+            "evaluate": 13,
+            "grid_choice": [
+              12,
+              10
+            ],
+            "numerical_ties": 14,
+            "held_out": {
+              "hk_rmse_ticks": 1.460835,
+              "gravity_rmse_deg": 1.489482,
+              "integer_rmse_ticks": 1.485711,
+              "legs_rmse_deg": 0.192987
+            }
+          },
+          {
+            "fit": 13,
+            "evaluate": 10,
+            "grid_choice": [
+              12,
+              2
+            ],
+            "numerical_ties": 8,
+            "held_out": {
+              "hk_rmse_ticks": 1.437363,
+              "gravity_rmse_deg": 1.648689,
+              "integer_rmse_ticks": 1.460343,
+              "legs_rmse_deg": 0.201936
+            }
+          }
+        ],
+        "gravity_deg": [
+          {
+            "fit": 10,
+            "evaluate": 13,
+            "grid_choice": [
+              2.5,
+              20
+            ],
+            "numerical_ties": 1,
+            "held_out": {
+              "hk_rmse_ticks": 20.163376,
+              "gravity_rmse_deg": 0.938018,
+              "integer_rmse_ticks": 20.157761,
+              "legs_rmse_deg": 1.131024
+            }
+          },
+          {
+            "fit": 13,
+            "evaluate": 10,
+            "grid_choice": [
+              2.5,
+              80
+            ],
+            "numerical_ties": 1,
+            "held_out": {
+              "hk_rmse_ticks": 19.378205,
+              "gravity_rmse_deg": 1.063638,
+              "integer_rmse_ticks": 19.390523,
+              "legs_rmse_deg": 1.090875
+            }
+          }
+        ]
+      },
+      "split_hip_knee_at_40": {
+        "rmse_ticks": [
+          {
+            "fit": 10,
+            "evaluate": 13,
+            "grid_choice": [
+              12,
+              8
+            ],
+            "numerical_ties": 6,
+            "held_out": {
+              "hk_rmse_ticks": 1.460835,
+              "gravity_rmse_deg": 1.489482,
+              "integer_rmse_ticks": 1.485711,
+              "legs_rmse_deg": 0.192987
+            }
+          },
+          {
+            "fit": 13,
+            "evaluate": 10,
+            "grid_choice": [
+              12,
+              8
+            ],
+            "numerical_ties": 3,
+            "held_out": {
+              "hk_rmse_ticks": 1.436671,
+              "gravity_rmse_deg": 1.648593,
+              "integer_rmse_ticks": 1.460054,
+              "legs_rmse_deg": 0.201925
+            }
+          }
+        ],
+        "gravity_deg": [
+          {
+            "fit": 10,
+            "evaluate": 13,
+            "grid_choice": [
+              16,
+              2.5
+            ],
+            "numerical_ties": 1,
+            "held_out": {
+              "hk_rmse_ticks": 21.257136,
+              "gravity_rmse_deg": 0.818656,
+              "integer_rmse_ticks": 21.258365,
+              "legs_rmse_deg": 1.191319
+            }
+          },
+          {
+            "fit": 13,
+            "evaluate": 10,
+            "grid_choice": [
+              12,
+              2.5
+            ],
+            "numerical_ties": 2,
+            "held_out": {
+              "hk_rmse_ticks": 22.245783,
+              "gravity_rmse_deg": 0.894561,
+              "integer_rmse_ticks": 22.243375,
+              "legs_rmse_deg": 1.248181
+            }
+          }
+        ]
+      },
+      "fixed_profiles": [
+        {
+          "n": 10,
+          "narrow_range_ticks": [
+            30.287789,
+            32.982142
+          ],
+          "initial_model_sole_gap_mm": 1.468055,
+          "original_peak_2": {
+            "hk_rmse_ticks": 31.701327,
+            "gravity_rmse_deg": 1.246004,
+            "saturation_fraction": [
+              0.020598,
+              0.990033,
+              0.0,
+              1.0
+            ],
+            "final_ticks": [
+              -11.746659,
+              -38.554299,
+              -0.507441,
+              80.486722
+            ]
+          },
+          "width_40_by_peak": [
+            {
+              "peak": 2,
+              "hk_rmse_ticks": 31.701327,
+              "gravity_rmse_deg": 1.246004
+            },
+            {
+              "peak": 4,
+              "hk_rmse_ticks": 3.17132,
+              "gravity_rmse_deg": 1.68364
+            },
+            {
+              "peak": 8,
+              "hk_rmse_ticks": 1.772398,
+              "gravity_rmse_deg": 1.671884
+            },
+            {
+              "peak": 12,
+              "hk_rmse_ticks": 1.436671,
+              "gravity_rmse_deg": 1.648593
+            },
+            {
+              "peak": 16,
+              "hk_rmse_ticks": 1.436671,
+              "gravity_rmse_deg": 1.648593
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "narrow_range_ticks": [
+            29.743109,
+            32.499017
+          ],
+          "initial_model_sole_gap_mm": 1.239847,
+          "original_peak_2": {
+            "hk_rmse_ticks": 31.168971,
+            "gravity_rmse_deg": 1.205616,
+            "saturation_fraction": [
+              0.019934,
+              0.991362,
+              0.0,
+              1.0
+            ],
+            "final_ticks": [
+              -10.835933,
+              -38.511442,
+              -0.531895,
+              79.599139
+            ]
+          },
+          "width_40_by_peak": [
+            {
+              "peak": 2,
+              "hk_rmse_ticks": 31.168971,
+              "gravity_rmse_deg": 1.205616
+            },
+            {
+              "peak": 4,
+              "hk_rmse_ticks": 2.892534,
+              "gravity_rmse_deg": 1.526123
+            },
+            {
+              "peak": 8,
+              "hk_rmse_ticks": 1.629902,
+              "gravity_rmse_deg": 1.508467
+            },
+            {
+              "peak": 12,
+              "hk_rmse_ticks": 1.460835,
+              "gravity_rmse_deg": 1.489482
+            },
+            {
+              "peak": 16,
+              "hk_rmse_ticks": 1.46084,
+              "gravity_rmse_deg": 1.48948
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assumed_neck_static_code": 1296,
+      "shared_peak_width": {
+        "rmse_ticks": [
+          {
+            "fit": 10,
+            "evaluate": 13,
+            "grid_choice": [
+              12,
+              2
+            ],
+            "numerical_ties": 16,
+            "held_out": {
+              "hk_rmse_ticks": 1.461505,
+              "gravity_rmse_deg": 1.489564,
+              "integer_rmse_ticks": 1.485998,
+              "legs_rmse_deg": 0.193081
+            }
+          },
+          {
+            "fit": 13,
+            "evaluate": 10,
+            "grid_choice": [
+              12,
+              2
+            ],
+            "numerical_ties": 16,
+            "held_out": {
+              "hk_rmse_ticks": 1.437512,
+              "gravity_rmse_deg": 1.648538,
+              "integer_rmse_ticks": 1.460921,
+              "legs_rmse_deg": 0.20205
+            }
+          }
+        ],
+        "gravity_deg": [
+          {
+            "fit": 10,
+            "evaluate": 13,
+            "grid_choice": [
+              2.5,
+              20
+            ],
+            "numerical_ties": 1,
+            "held_out": {
+              "hk_rmse_ticks": 20.538265,
+              "gravity_rmse_deg": 0.941335,
+              "integer_rmse_ticks": 20.540915,
+              "legs_rmse_deg": 1.151706
+            }
+          },
+          {
+            "fit": 13,
+            "evaluate": 10,
+            "grid_choice": [
+              2.5,
+              80
+            ],
+            "numerical_ties": 1,
+            "held_out": {
+              "hk_rmse_ticks": 19.402713,
+              "gravity_rmse_deg": 1.060073,
+              "integer_rmse_ticks": 19.418576,
+              "legs_rmse_deg": 1.092249
+            }
+          }
+        ]
+      },
+      "split_hip_knee_at_40": {
+        "rmse_ticks": [
+          {
+            "fit": 10,
+            "evaluate": 13,
+            "grid_choice": [
+              12,
+              8
+            ],
+            "numerical_ties": 6,
+            "held_out": {
+              "hk_rmse_ticks": 1.461505,
+              "gravity_rmse_deg": 1.489564,
+              "integer_rmse_ticks": 1.485998,
+              "legs_rmse_deg": 0.193081
+            }
+          },
+          {
+            "fit": 13,
+            "evaluate": 10,
+            "grid_choice": [
+              12,
+              8
+            ],
+            "numerical_ties": 6,
+            "held_out": {
+              "hk_rmse_ticks": 1.437512,
+              "gravity_rmse_deg": 1.648538,
+              "integer_rmse_ticks": 1.460921,
+              "legs_rmse_deg": 0.20205
+            }
+          }
+        ],
+        "gravity_deg": [
+          {
+            "fit": 10,
+            "evaluate": 13,
+            "grid_choice": [
+              12,
+              2.5
+            ],
+            "numerical_ties": 2,
+            "held_out": {
+              "hk_rmse_ticks": 21.43373,
+              "gravity_rmse_deg": 0.816652,
+              "integer_rmse_ticks": 21.438896,
+              "legs_rmse_deg": 1.201057
+            }
+          },
+          {
+            "fit": 13,
+            "evaluate": 10,
+            "grid_choice": [
+              12,
+              2.5
+            ],
+            "numerical_ties": 2,
+            "held_out": {
+              "hk_rmse_ticks": 22.511192,
+              "gravity_rmse_deg": 0.891323,
+              "integer_rmse_ticks": 22.516379,
+              "legs_rmse_deg": 1.262828
+            }
+          }
+        ]
+      },
+      "fixed_profiles": [
+        {
+          "n": 10,
+          "narrow_range_ticks": [
+            30.349452,
+            33.032444
+          ],
+          "initial_model_sole_gap_mm": 1.468055,
+          "original_peak_2": {
+            "hk_rmse_ticks": 31.757803,
+            "gravity_rmse_deg": 1.244582,
+            "saturation_fraction": [
+              0.021262,
+              0.990033,
+              0.0,
+              1.0
+            ],
+            "final_ticks": [
+              -11.753367,
+              -38.532607,
+              -0.507506,
+              80.48179
+            ]
+          },
+          "width_40_by_peak": [
+            {
+              "peak": 2,
+              "hk_rmse_ticks": 31.757803,
+              "gravity_rmse_deg": 1.244582
+            },
+            {
+              "peak": 4,
+              "hk_rmse_ticks": 3.30846,
+              "gravity_rmse_deg": 1.687049
+            },
+            {
+              "peak": 8,
+              "hk_rmse_ticks": 1.673952,
+              "gravity_rmse_deg": 1.667185
+            },
+            {
+              "peak": 12,
+              "hk_rmse_ticks": 1.437512,
+              "gravity_rmse_deg": 1.648538
+            },
+            {
+              "peak": 16,
+              "hk_rmse_ticks": 1.437512,
+              "gravity_rmse_deg": 1.648538
+            }
+          ]
+        },
+        {
+          "n": 13,
+          "narrow_range_ticks": [
+            29.818958,
+            32.52085
+          ],
+          "initial_model_sole_gap_mm": 1.239847,
+          "original_peak_2": {
+            "hk_rmse_ticks": 31.238628,
+            "gravity_rmse_deg": 1.204565,
+            "saturation_fraction": [
+              0.019934,
+              0.991362,
+              0.0,
+              1.0
+            ],
+            "final_ticks": [
+              -10.786394,
+              -38.444386,
+              -0.530861,
+              79.595951
+            ]
+          },
+          "width_40_by_peak": [
+            {
+              "peak": 2,
+              "hk_rmse_ticks": 31.238628,
+              "gravity_rmse_deg": 1.204565
+            },
+            {
+              "peak": 4,
+              "hk_rmse_ticks": 2.882888,
+              "gravity_rmse_deg": 1.523864
+            },
+            {
+              "peak": 8,
+              "hk_rmse_ticks": 1.582452,
+              "gravity_rmse_deg": 1.50455
+            },
+            {
+              "peak": 12,
+              "hk_rmse_ticks": 1.461505,
+              "gravity_rmse_deg": 1.489564
+            },
+            {
+              "peak": 16,
+              "hk_rmse_ticks": 1.461505,
+              "gravity_rmse_deg": 1.489564
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "independent_new_hardware_trials": 0,
+  "measured_support": false,
+  "identified_friction": false,
+  "hardware_clearance": false,
+  "real_acceptance": false
+}

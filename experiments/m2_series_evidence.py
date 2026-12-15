@@ -107,7 +107,10 @@ def _sample(f, w, session, source, prev):
         w["no_external_support"] is True
         and w["untouched"] is True
         and w["reset"] is False
-        and w["fallen"] is False,
+        and w["fallen"] is False
+        and w.get("assisted", False) is False
+        and w.get("occluded", False) is False
+        and w.get("camera_ok", True) is True,
         "intervention_or_fall",
     )
     _check(
@@ -153,6 +156,11 @@ def _sample(f, w, session, source, prev):
         and (source != "model" or (ns - stamp == transport * 1000 and ref == sample)),
         "observer_alignment",
     )
+    if source == "device":
+        # Both observations are mapped to the host and sample time bases.
+        # A disagreement of a full acquisition period loses frame identity.
+        expected_ns = (transport + _delta(sample, ref)) * 1000
+        _check(abs(ns - stamp - expected_ns) < 10_000_000, "clock_disagreement")
     if phase != HOLD:
         _check(w["unperturbed"], "unexpected_disturbance")
     clock = (sample, imu, ns, ref, stamp)
@@ -191,6 +199,10 @@ def _sample(f, w, session, source, prev):
     )
     left, right = w["left_fraction"], w["right_fraction"]
     _check(all(_finite(x) and x >= 0 for x in (left, right, left + right)), "load")
+    _check(
+        (not left or w["left_contact"]) and (not right or w["right_contact"]),
+        "contact_disagreement",
+    )
     both = left > 0 and right > 0 and w["left_contact"] and w["right_contact"]
     state = SupportObservation(
         both,
@@ -205,22 +217,32 @@ def _sample(f, w, session, source, prev):
 
 
 def review(feedback, observations, *, source, session, seat_m=0.0709, stand_m=0.139158):
-    """A veto applies to the whole sequence, including its idle tail."""
+    """A veto applies to the whole sequence, including its idle tail.
+
+    Numerical model results can include prescribed preparation. Only mark a
+    free simulation when every observation explicitly reports free integration.
+    Neither the label nor this check proves provenance.
+    """
     report = {
         "source": source,
         "cycles": [],
         "blockers": [],
         "frames": 0,
         "meets_numeric_criteria": False,
+        "free_model_candidate": False,
         "real_acceptance": False,
         "source_authenticated": False,
         "hardware_clearance": False,
     }
     prev = phase = window = cycle = off_origin = last_pos = None
     window_xy = None
+    previous_angles = None
+    free_model = source == "model"
     try:
         _check(
-            source in ("device", "model") and isinstance(session, str) and session,
+            source in ("device", "model")
+            and isinstance(session, str)
+            and session.strip(),
             "identity",
         )
         _check(
@@ -230,9 +252,29 @@ def review(feedback, observations, *, source, session, seat_m=0.0709, stand_m=0.
         for f, w in zip_longest(feedback, observations):
             report["frames"] += 1
             current, state, prev = _sample(f, w, session, source, prev)
+            free_model = free_model and w.get("free_dynamics") is True
             clock, _, seq, _, reused = prev
             high, low = state.classify(stand_m, seat_m)
             z = state.trunk_m
+            bearing = state.both_feet and state.ground_weight_fraction >= 0.9
+            xy = tuple(w["xy_m"])
+            if last_pos:
+                _check(dist(last_pos[3], xy) <= 0.015, "horizontal_jump")
+                # Check continuity at both edges of RISE as well as in motion.
+                # These coarse consistency limits are not an actuator model.
+                _check(
+                    max(
+                        abs(x - y)
+                        for x, y in zip(f["angles"], previous_angles, strict=True)
+                    )
+                    <= 6,
+                    "powered_joint_jump"
+                    if current in POWERED
+                    else "unpowered_joint_jump",
+                )
+                if current in (RISE, HOLD, SEAT):
+                    _check(abs(z - last_pos[0]) <= 0.015, "vertical_jump")
+            previous_angles = tuple(f["angles"])
             if current != phase:
                 if phase is None:
                     _check(current in (IDLE, PREP), "truncated_start")
@@ -251,6 +293,8 @@ def review(feedback, observations, *, source, session, seat_m=0.0709, stand_m=0.
                             "between_cycle_shift",
                         )
                     prep_xy = tuple(w["xy_m"])
+                    repeat_origin = off_origin
+                    transferred = repeat_origin is not None
                     cycle = {
                         "start_seq": seq,
                         "preparation_samples": 0,
@@ -259,6 +303,7 @@ def review(feedback, observations, *, source, session, seat_m=0.0709, stand_m=0.
                         "off_us": 0,
                         "off_samples": 0,
                         "peak_descent_m_s": 0.0,
+                        "middle_descent_us": None,
                         "min_off_foot_fraction": None,
                     }
                     report["cycles"].append(cycle)
@@ -285,6 +330,8 @@ def review(feedback, observations, *, source, session, seat_m=0.0709, stand_m=0.
                         "short_stand",
                     )
                     down = clock
+                    descent_low = z
+                    upper_crossing = None
                 if current == SEAT:
                     cycle["descent_us"] = _elapsed(down, clock)
                     _check(
@@ -309,21 +356,41 @@ def review(feedback, observations, *, source, session, seat_m=0.0709, stand_m=0.
             descent_rate = (
                 (last_pos[0] - z) * 1e9 / (clock[4] - last_pos[1]) if last_pos else 0.0
             )
+            if current == PREP and repeat_origin is not None:
+                _check(
+                    low
+                    and dist(repeat_origin[:2], xy) <= 0.015
+                    and abs(z - repeat_origin[2]) <= 0.015
+                    and abs(descent_rate) <= 0.05
+                    and radians(hypot(*f["gyro_corrected"])) <= 1,
+                    "repeat_preparation",
+                )
+            if current == RISE:
+                # A deep initial seat may still be supported by the trunk.
+                # Once the body exits that zone it must stay on both feet.
+                transferred = transferred or z > seat_m + 0.015
+                _check(not transferred or bearing, "rise_support")
             if current == DOWN or (
                 current == SEAT and last_pos and last_pos[2] == DOWN
             ):
+                _check(bearing, "descent_support")
                 speed = max(
-                    -state.vertical_speed_m_s,
-                    descent_rate,
-                    0.0,
+                    abs(state.vertical_speed_m_s),
+                    abs(descent_rate),
                 )
                 cycle["peak_descent_m_s"] = max(speed, cycle["peak_descent_m_s"])
                 _check(speed <= 0.10, "rapid_descent")
-            xy = tuple(w["xy_m"])
-            # Preserve the same 15 mm horizontal limit across transitions
-            # into a stationary phase, including the first unpowered sample.
-            if current in (HOLD, SEAT, RESTORE, RELEASED, IDLE) and last_pos:
-                _check(dist(last_pos[3], xy) <= 0.015, "horizontal_jump")
+                descent_low = min(descent_low, z)
+                _check(
+                    descent_low >= seat_m - 0.015 and z - descent_low <= 0.015,
+                    "descent_reversal",
+                )
+                # Report actual travel separately from waiting in DOWN.
+                progress = (stand_m - z) / (stand_m - seat_m)
+                if progress >= 0.2 and upper_crossing is None:
+                    upper_crossing = clock
+                if progress >= 0.8 and cycle["middle_descent_us"] is None:
+                    cycle["middle_descent_us"] = _elapsed(upper_crossing, clock)
             last_pos = z, clock[4], phase, xy
             if cycle is None:
                 continue
@@ -371,6 +438,7 @@ def review(feedback, observations, *, source, session, seat_m=0.0709, stand_m=0.
         )
         _check(len(report["cycles"]) >= 5, "short_series")
         report["meets_numeric_criteria"] = True
+        report["free_model_candidate"] = free_model
     except (ValueError, TypeError, IndexError, KeyError, OverflowError) as exc:
         report["blockers"].append(
             str(exc) if isinstance(exc, ValueError) else "malformed_stream"
