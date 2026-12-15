@@ -1,0 +1,45 @@
+{
+  "schema": "duckfoundry.preparation-write-check/v1",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "host_only": true,
+  "serial_mock": true,
+  "motor_response_verified": false,
+  "guard_cases": 807,
+  "non_time_changes": 0,
+  "rows_with_timing_changes": 176,
+  "changed_simulated_times": [
+    {
+      "signal": "enable",
+      "difference_us": -600,
+      "rows": 176
+    },
+    {
+      "signal": "first_enabled_feedback",
+      "difference_us": -600,
+      "rows": 176
+    },
+    {
+      "signal": "source_sample",
+      "difference_us": -600,
+      "rows": 86
+    },
+    {
+      "signal": "state_read",
+      "difference_us": -600,
+      "rows": 176
+    }
+  ],
+  "position_audit": {
+    "original": {
+      "position_packets": 287,
+      "axis_goals": 315,
+      "zero_current_pairs": 315
+    },
+    "candidate": {
+      "position_packets": 243,
+      "axis_goals": 271,
+      "zero_current_pairs": 0
+    }
+  }
+}

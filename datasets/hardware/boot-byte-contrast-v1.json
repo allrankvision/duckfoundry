@@ -1,0 +1,148 @@
+{
+  "schema": "duckfoundry.boot-byte-contrast/v1",
+  "origin": "two_archived_off_state_surveys",
+  "operator_confirmed_servo_power_cycle": true,
+  "servo_supply_recorded_independently": false,
+  "boot_markers_differ": true,
+  "boot_caches_differ": true,
+  "canonical_archive_bindings_verified": 2,
+  "deployment_files_per_manifest": 29,
+  "local_release_plus_overlay_matches_candidate": true,
+  "archived_both_ends_verification_claims": 2,
+  "same_controller_package_digest": true,
+  "flash_readback": false,
+  "axes": 15,
+  "before": {
+    "settings_capture_us": 1830751,
+    "boot_temperature_c": [
+      23,
+      29
+    ],
+    "boot_voltage_dV": [
+      76,
+      77
+    ],
+    "status_temperature_c": [
+      23,
+      28
+    ],
+    "status_voltage_dV": [
+      75,
+      76
+    ],
+    "sampled_status_cycles_delta": 100,
+    "status_alarm_count_at_end": 0,
+    "status_error_slots_at_end": 0,
+    "empty_origin_reports_at_own_times": 3,
+    "raw_boot_windows": 210,
+    "raw_settings_windows": 300,
+    "torque_off_reads": 45,
+    "position_goal_writes_counted": 0,
+    "distinct_host_feedback_in_two_excerpts": 89,
+    "feedback_ids_outside_excerpts_within_span": 5,
+    "host_loop_missed_delta": 0,
+    "mcu_notify_drops_delta": 0,
+    "mcu_overrun_delta": 0,
+    "sync_pair_delivered_without_new_skips": true,
+    "address_69_histogram": {
+      "3": 4,
+      "4": 9,
+      "5": 2
+    },
+    "address_70_histogram": {
+      "0": 15
+    },
+    "address_44_45_histogram": {
+      "0,0": 2,
+      "52,1": 13
+    },
+    "target_equals_protection_pairs": 13
+  },
+  "after": {
+    "settings_capture_us": 1830645,
+    "boot_temperature_c": [
+      23,
+      25
+    ],
+    "boot_voltage_dV": [
+      77,
+      78
+    ],
+    "status_temperature_c": [
+      23,
+      25
+    ],
+    "status_voltage_dV": [
+      77,
+      78
+    ],
+    "sampled_status_cycles_delta": 100,
+    "status_alarm_count_at_end": 0,
+    "status_error_slots_at_end": 0,
+    "empty_origin_reports_at_own_times": 3,
+    "raw_boot_windows": 210,
+    "raw_settings_windows": 300,
+    "torque_off_reads": 45,
+    "position_goal_writes_counted": 0,
+    "distinct_host_feedback_in_two_excerpts": 71,
+    "feedback_ids_outside_excerpts_within_span": 0,
+    "host_loop_missed_delta": 1,
+    "mcu_notify_drops_delta": 0,
+    "mcu_overrun_delta": 0,
+    "sync_pair_delivered_without_new_skips": true,
+    "address_69_histogram": {
+      "3": 1,
+      "4": 10,
+      "5": 4
+    },
+    "address_70_histogram": {
+      "0": 15
+    },
+    "address_44_45_histogram": {
+      "52,1": 15
+    },
+    "target_equals_protection_pairs": 15
+  },
+  "common_bytes_by_address": {
+    "0": 3,
+    "1": 46,
+    "3": 10,
+    "4": 31,
+    "13": 80,
+    "14": 100,
+    "15": 40,
+    "16": 232,
+    "17": 3,
+    "18": 52,
+    "19": 13,
+    "20": 4,
+    "21": 5,
+    "22": 10,
+    "28": 52,
+    "29": 1,
+    "33": 4,
+    "38": 200,
+    "46": 0,
+    "47": 0,
+    "48": 232,
+    "49": 3,
+    "50": 5,
+    "51": 10
+  },
+  "settings_changed_axis_counts": {
+    "44": 2,
+    "45": 2,
+    "69": 7
+  },
+  "changed_target_pair_axes_both_ankles": true,
+  "saved_and_live_torque_limit_pairs_agree": true,
+  "saved_live_and_boot_cache_pd_agree": true,
+  "simultaneous": false,
+  "atomic_words": false,
+  "effective_current": null,
+  "loaded_behavior_observed": false,
+  "raw_uart_observed": false,
+  "root_cause": null,
+  "hardware_clearance": false,
+  "real_acceptance": false
+}

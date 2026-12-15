@@ -1,0 +1,138 @@
+{
+  "schema": "duckfoundry.position-writer-review/v1",
+  "offline_only": true,
+  "archive": {
+    "verified_deployment_archives": 5,
+    "probe_attempts": 7,
+    "accepted_starts": 6,
+    "failed_starts_unknown_phase": 1,
+    "distinct_targeted_ankles": 2,
+    "interrupted_moves": 1,
+    "completed_moves": 2,
+    "completed_move_samples_each": 17,
+    "inferred_goal_calls_per_completed_move": 9,
+    "minimum_goal_calls_across_attempts": 22,
+    "full_body_write_counters_all_zero": true,
+    "probes_with_immediate_register_pairs": 0,
+    "operator_confirmed_power_cycle": true,
+    "pre_cycle_zero_44_45_matches_only_tested_axes": true,
+    "post_cycle_all_match_28_29": true,
+    "all_zero_46_47_both_surveys": true,
+    "continuous_power_from_probe_to_first_survey": null,
+    "actual_servo_acceptance_of_position_payloads": null,
+    "atomic_words": false,
+    "effective_current": null
+  },
+  "test_method": "host_cpp_extracted_handlers_and_in_memory_uart",
+  "direct_cases_per_version": 27,
+  "queue_cases_per_version": 54,
+  "stale_stop_cases_per_version": 28,
+  "comparable_direct_traces_same_decoded_values": 23,
+  "comparison": {
+    "probe_archive": {
+      "width_per_position": 6,
+      "bytes_single": 13,
+      "bytes_sync": 113,
+      "first_81_mock_axis_goals": 315,
+      "first_81_mock_axis_goals_covering_44_to_47": 315,
+      "extra_goals_per_direct_cancel": {
+        "stop": 0,
+        "exit": 1,
+        "enter": 1
+      },
+      "queue_active": 16,
+      "queue_extra_goals": 40,
+      "stale_active": 16,
+      "stale_extra_goals": 16,
+      "stale_mismatches_rejected": 8
+    },
+    "survey_archive": {
+      "width_per_position": 6,
+      "bytes_single": 13,
+      "bytes_sync": 113,
+      "first_81_mock_axis_goals": 315,
+      "first_81_mock_axis_goals_covering_44_to_47": 315,
+      "extra_goals_per_direct_cancel": {
+        "stop": 0,
+        "exit": 1,
+        "enter": 1
+      },
+      "queue_active": 16,
+      "queue_extra_goals": 40,
+      "stale_active": 16,
+      "stale_extra_goals": 16,
+      "stale_mismatches_rejected": 8
+    },
+    "candidate4": {
+      "width_per_position": 6,
+      "bytes_single": 13,
+      "bytes_sync": 113,
+      "first_81_mock_axis_goals": 315,
+      "first_81_mock_axis_goals_covering_44_to_47": 315,
+      "extra_goals_per_direct_cancel": {
+        "stop": 0,
+        "exit": 1,
+        "enter": 1
+      },
+      "queue_active": 16,
+      "queue_extra_goals": 40,
+      "stale_active": 16,
+      "stale_extra_goals": 16,
+      "stale_mismatches_rejected": 8
+    },
+    "candidate5": {
+      "width_per_position": 2,
+      "bytes_single": 9,
+      "bytes_sync": 53,
+      "first_81_mock_axis_goals": 287,
+      "first_81_mock_axis_goals_covering_44_to_47": 0,
+      "extra_goals_per_direct_cancel": {
+        "stop": 0,
+        "exit": 0,
+        "enter": 0
+      },
+      "queue_active": 16,
+      "queue_extra_goals": 16,
+      "stale_active": 16,
+      "stale_extra_goals": 8,
+      "stale_mismatches_rejected": 8
+    },
+    "candidate6": {
+      "width_per_position": 2,
+      "bytes_single": 9,
+      "bytes_sync": 53,
+      "first_81_mock_axis_goals": 271,
+      "first_81_mock_axis_goals_covering_44_to_47": 0,
+      "extra_goals_per_direct_cancel": {
+        "stop": 0,
+        "exit": 0,
+        "enter": 0
+      },
+      "queue_active": 0,
+      "queue_extra_goals": 0,
+      "stale_active": 24,
+      "stale_extra_goals": 0,
+      "stale_mismatches_rejected": 24
+    },
+    "candidate7": {
+      "width_per_position": 2,
+      "bytes_single": 9,
+      "bytes_sync": 53,
+      "first_81_mock_axis_goals": 271,
+      "first_81_mock_axis_goals_covering_44_to_47": 0,
+      "extra_goals_per_direct_cancel": {
+        "stop": 0,
+        "exit": 0,
+        "enter": 0
+      },
+      "queue_active": 0,
+      "queue_extra_goals": 0,
+      "stale_active": 0,
+      "stale_extra_goals": 0,
+      "stale_mismatches_rejected": 24
+    }
+  },
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "alarm_root_cause": null
+}
