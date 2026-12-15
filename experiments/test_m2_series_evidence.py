@@ -112,6 +112,31 @@ def replace(rows, index, **changes):
     return chain(rows[:index], [{**rows[index], **changes}], rows[index + 1 :])
 
 
+def device_witness(w, i, *, origin_ns=0, tick_ns=TICK_US * 1000):
+    """Synthetic independent 30 Hz video, pose and faster foot-load streams."""
+    frame = (i * tick_ns * 30) // 1_000_000_000
+    return {
+        **w,
+        "source": "independent",
+        "calibrated": True,
+        "camera_ok": True,
+        "occluded": False,
+        "assisted": False,
+        "manual_repositioned": False,
+        "video_frame": frame,
+        "video_start_ns": origin_ns + (frame * 1_000_000_000 + 29) // 30,
+        "video_end_ns": origin_ns + ((frame + 1) * 1_000_000_000 + 29) // 30,
+        "pose_seq": (i - 11) % U32,
+        "pose_calibration_id": "test-pose",
+        "load_source": "calibrated_feet",
+        "load_calibration_id": "test-load",
+        "load_seq": (2 * i - 5) % U32,
+        "load_observed_us": w["observed_us"],
+        "load_stamp_ns": w["stamp_ns"] + origin_ns,
+        "stamp_ns": w["stamp_ns"] + origin_ns,
+    }
+
+
 class SeriesEvidenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -272,12 +297,12 @@ class SeriesEvidenceTests(unittest.TestCase):
             )
             witness = (
                 {
-                    **w,
+                    **device_witness(w, i),
                     "source": source,
                     "calibrated": calibrated,
                     "stamp_ns": w["stamp_ns"] + offset,
                 }
-                for w in self.witness
+                for i, w in enumerate(self.witness)
             )
             r = review(feedback, witness, source="device", session=SESSION)
             self.assertFalse(r["hardware_clearance"])
@@ -296,7 +321,7 @@ class SeriesEvidenceTests(unittest.TestCase):
                 self.assertFalse(result["meets_numeric_criteria"])
                 self.assertTrue(result["blockers"])
         # Metadata alone never upgrades a measurement to real acceptance.
-        score()
+        self.assertTrue(score()["meets_numeric_criteria"])
 
     def test_no_cherry_picking_partial_or_repeated_runs(self):
         self.reject(self.feedback[:-LENGTH], self.witness[:-LENGTH])
@@ -472,14 +497,12 @@ class SeriesEvidenceTests(unittest.TestCase):
             )
             observations = (
                 {
-                    **w,
-                    "source": "independent",
-                    "calibrated": True,
+                    **device_witness(w, i, origin_ns=100_000_000),
                     "free_dynamics": True,
                     "stamp_ns": w["stamp_ns"] + 95_000_000 + skew_ns,
                     "observed_us": (w["observed_us"] - 5_000) % U32,
                 }
-                for w in self.witness
+                for i, w in enumerate(self.witness)
             )
             result = review(feedback, observations, source="device", session=SESSION)
             for k in (
@@ -664,3 +687,177 @@ class SeriesEvidenceTests(unittest.TestCase):
                     ],
                     ["powered_joint_jump"],
                 )
+
+
+class DeviceWitnessTests(unittest.TestCase):
+    """Numerical checks only. Every acquisition in this fixture is synthetic."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.feedback = []
+        cls.witness = []
+        for i, (f, w) in enumerate(samples()):
+            cls.feedback.append(
+                {**f, "source": "device", "autonomous": True, "supervised": False}
+            )
+            cls.witness.append(device_witness(w, i))
+
+    def score(self, witness, feedback=None):
+        r = review(
+            self.feedback if feedback is None else feedback,
+            witness,
+            source="device",
+            session=SESSION,
+        )
+        self.assertFalse(r["real_acceptance"])
+        self.assertFalse(r["hardware_clearance"])
+        self.assertFalse(r["source_authenticated"])
+        return r
+
+    def reject(self, i, row, blocker):
+        r = self.score(chain(self.witness[:i], (row,), self.witness[i + 1 :]))
+        self.assertEqual(r["blockers"], [blocker])
+        self.assertEqual(r["first_failure_index"], i)
+        self.assertFalse(r["meets_numeric_criteria"])
+
+    def test_require_explicit_camera_and_intervention_status(self):
+        for k in ("camera_ok", "occluded", "assisted", "manual_repositioned"):
+            for missing in (True, False):
+                row = self.witness[1].copy()
+                if missing:
+                    del row[k]
+                else:
+                    row[k] = int(row[k])
+                with self.subTest(field=k, missing=missing):
+                    self.reject(
+                        1,
+                        row,
+                        "unverified_observation"
+                        if missing or k == "manual_repositioned"
+                        else "intervention_or_fall",
+                    )
+        self.reject(
+            LENGTH,
+            {**self.witness[LENGTH], "manual_repositioned": True},
+            "unverified_observation",
+        )
+        for key in ("manual_repositioned", "assisted", "occluded", "camera_ok"):
+            f = replace(self.feedback, 0, **{key: key != "camera_ok"})
+            self.assertEqual(
+                self.score(self.witness, f)["blockers"], ["unverified_observation"]
+            )
+
+    def test_distinct_acquisitions_and_fixed_calibration(self):
+        for k in ("load_seq", "pose_seq", "load_stamp_ns", "load_observed_us"):
+            with self.subTest(field=k):
+                row = self.witness[1].copy()
+                del row[k]
+                self.reject(1, row, "measurement_clock")
+                self.reject(1, {**row, k: False}, "measurement_clock")
+        for k in ("pose_seq", "load_seq"):
+            for change in (0, -1):
+                self.reject(
+                    1,
+                    {**self.witness[1], k: self.witness[0][k] + change},
+                    "measurement_reuse_or_gap",
+                )
+        self.reject(
+            1,
+            {
+                **self.witness[1],
+                "load_stamp_ns": 0,
+                "load_observed_us": self.witness[0]["load_observed_us"],
+            },
+            "measurement_reuse_or_gap",
+        )
+        for key in ("load_calibration_id", "pose_calibration_id"):
+            self.reject(1, {**self.witness[1], key: " "}, "measurement_source")
+            self.reject(1, {**self.witness[1], key: "other"}, "calibration_changed")
+        self.reject(
+            0,
+            {**self.witness[0], "load_source": "projected_geometry"},
+            "measurement_source",
+        )
+
+    def test_30_hz_video_can_cover_100_hz_feedback_without_retiming(self):
+        # Twice as many source samples, with new sensor timestamps and
+        # counters. One native video interval spans three or four samples.
+        fs, ws = [], []
+        for i, (f, w) in enumerate(samples()):
+            for part in (0, 1):
+                j = 2 * i + part
+                ns = j * 10_000_000
+                us = (f["sample_us"] + part * 10_000) % U32
+                fs.append(
+                    {
+                        **f,
+                        "source": "device",
+                        "seq": j,
+                        "ns": ns + 20_000_000,
+                        "sample_us": us,
+                        "imu_us": us,
+                        "autonomous": True,
+                        "supervised": False,
+                    }
+                )
+                obs = {**w, "seq": j, "stamp_ns": ns, "observed_us": us}
+                ws.append(device_witness(obs, j, tick_ns=10_000_000))
+        self.assertEqual(ws[0]["video_frame"], ws[3]["video_frame"])
+        self.assertNotEqual(ws[0]["video_frame"], ws[4]["video_frame"])
+        self.assertTrue(self.score(ws, fs)["meets_numeric_criteria"])
+        for key in ("pose_seq", "load_seq"):
+            bad = replace(ws, 1, **{key: ws[0][key]})
+            self.assertEqual(
+                self.score(bad, fs)["blockers"], ["measurement_reuse_or_gap"]
+            )
+
+    def test_retimed_or_missing_video_interval_is_not_coverage(self):
+        self.reject(
+            1, {**self.witness[1], "video_end_ns": 20_000_000}, "video_coverage"
+        )
+        self.reject(1, {**self.witness[1], "video_frame": False}, "video_coverage")
+        self.reject(
+            1, {**self.witness[1], "video_end_ns": 75_000_000}, "video_coverage"
+        )
+        self.reject(
+            1, {**self.witness[1], "video_end_ns": 30_000_000}, "video_discontinuity"
+        )
+        self.reject(2, {**self.witness[2], "video_frame": 0}, "video_discontinuity")
+        self.reject(
+            2, {**self.witness[2], "video_start_ns": 39_000_000}, "video_discontinuity"
+        )
+
+    def test_force_age_and_force_clock_also_bound_dwell(self):
+        i = 3
+        row = self.witness[i]
+        self.reject(
+            i,
+            {**row, "load_observed_us": (row["observed_us"] + 1) % U32},
+            "load_alignment",
+        )
+        self.reject(
+            i, {**row, "load_stamp_ns": row["stamp_ns"] - 10_000_000}, "load_alignment"
+        )
+        self.reject(
+            i,
+            {
+                **row,
+                "load_stamp_ns": row["stamp_ns"] - 55_000_000,
+                "load_observed_us": (row["observed_us"] - 55_000) % U32,
+            },
+            "load_alignment",
+        )
+        for index, reason in (
+            (start(DESCEND) - 1, "short_stand"),
+            (len(self.witness) - 1, "incomplete_release"),
+        ):
+            row = self.witness[index]
+            r = self.score(
+                replace(
+                    self.witness,
+                    index,
+                    load_stamp_ns=row["stamp_ns"] - 1000,
+                    load_observed_us=(row["observed_us"] - 1) % U32,
+                )
+            )
+            self.assertEqual(r["blockers"], [reason])

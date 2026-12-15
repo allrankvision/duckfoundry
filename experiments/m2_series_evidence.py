@@ -6,6 +6,15 @@ trunk/head motion in the ground frame, including an uninterrupted review of
 assistance, handling and falls. Never substitute projected sole geometry.
 A host simulation may use model truth, explicitly labelled as such. Numerical
 agreement cannot authenticate a device, calibration or recording.
+
+For device data, observed_us and stamp_ns date the independent ground pose
+in MCU and host time. load_observed_us and load_stamp_ns date the paired
+left/right foot measurements on those clocks. pose_seq and load_seq are
+native unsigned sample counters, not the feedback pairing key. Keep both
+calibration IDs fixed. A reviewed video interval [video_start_ns, video_end_ns)
+on the host clock can cover several feedback samples. Its video_frame is
+the original first frame number. Never synthesize extra sensor samples by
+copying video frames. Retain the original streams for independent review.
 """
 
 from itertools import zip_longest
@@ -16,6 +25,7 @@ from firmware.posture_support import SupportObservation
 # Independent protocol-v1 reference. The scorer must run without a control
 # package, route table, or assumptions from the online restart decision.
 AGE_US = 75_000
+CLOCK_DISAGREEMENT_NS = 10_000_000
 UNIT = 360 / 4095
 IDLE, RISE, HOLD, DOWN, SEAT, RELEASED, STOP, PREP, FAULT, RESTORE = range(10)
 NEXT = {
@@ -57,13 +67,78 @@ def _check(ok, why):
 
 
 def _elapsed(first, last):
-    return min(
+    duration = min(
         _delta(last[0], first[0]),
         _delta(last[1], first[1]),
         (last[2] - first[2]) // 1000,
         _delta(last[3], first[3]),
         (last[4] - first[4]) // 1000,
     )
+    if len(first) == 5:
+        return duration
+    # Device dwell must also be observed on the foot-load clocks.
+    return min(duration, _delta(last[5], first[5]), (last[6] - first[6]) // 1000)
+
+
+def _device_measurements(f, w, previous):
+    """Validate acquisition claims, independently of nominal feedback timing."""
+    _check(
+        w.get("assisted") is False
+        and w.get("manual_repositioned") is False
+        and w.get("occluded") is False
+        and w.get("camera_ok") is True
+        and f.get("camera_ok", True) is True
+        and f.get("occluded", False) is False
+        and f.get("assisted", False) is False
+        and f.get("manual_repositioned", False) is False,
+        "unverified_observation",
+    )
+    calibration = w.get("pose_calibration_id"), w.get("load_calibration_id")
+    _check(
+        w.get("load_source") == "calibrated_feet"
+        and all(isinstance(key, str) and key.strip() for key in calibration),
+        "measurement_source",
+    )
+    pose, load = w.get("pose_seq"), w.get("load_seq")
+    ref, stamp = w.get("load_observed_us"), w.get("load_stamp_ns")
+    _check(
+        all(_u32(v) for v in (pose, load, ref)) and type(stamp) is int and stamp >= 0,
+        "measurement_clock",
+    )
+    age = f["transport_us"] + _delta(f["sample_us"], ref)
+    delay = f["ns"] - stamp
+    _check(
+        age < AGE_US
+        and 0 <= delay < AGE_US * 1000
+        and abs(delay - age * 1000) < CLOCK_DISAGREEMENT_NS,
+        "load_alignment",
+    )
+    video = w.get("video_frame"), w.get("video_start_ns"), w.get("video_end_ns")
+    frame, start, end = video
+    sample_ns = f["ns"] - f["transport_us"] * 1000
+    _check(
+        all(type(v) is int and v >= 0 for v in video)
+        and start <= sample_ns < end
+        and end - start < AGE_US * 1000,
+        "video_coverage",
+    )
+    if previous is not None:
+        ids, old_pose, old_load, old_ref, old_stamp, old_video = previous
+        _check(ids == calibration, "calibration_changed")
+        _check(
+            0 < _delta(pose, old_pose) < 2**31
+            and 0 < _delta(load, old_load) < 2**31
+            and 0 < _delta(ref, old_ref) < AGE_US
+            and 0 < stamp - old_stamp < AGE_US * 1000,
+            "measurement_reuse_or_gap",
+        )
+        # Review adjacent native intervals without assigning the same
+        # frame a new timestamp when feedback runs faster than video.
+        _check(
+            video == old_video or (frame > old_video[0] and start == old_video[2]),
+            "video_discontinuity",
+        )
+    return calibration, pose, load, ref, stamp, video
 
 
 def _sample(f, w, session, source, prev):
@@ -160,7 +235,9 @@ def _sample(f, w, session, source, prev):
         # Both observations are mapped to the host and sample time bases.
         # A disagreement of a full acquisition period loses frame identity.
         expected_ns = (transport + _delta(sample, ref)) * 1000
-        _check(abs(ns - stamp - expected_ns) < 10_000_000, "clock_disagreement")
+        _check(
+            abs(ns - stamp - expected_ns) < CLOCK_DISAGREEMENT_NS, "clock_disagreement"
+        )
     if phase != HOLD:
         _check(w["unperturbed"], "unexpected_disturbance")
     clock = (sample, imu, ns, ref, stamp)
@@ -235,6 +312,7 @@ def review(feedback, observations, *, source, session, seat_m=0.0709, stand_m=0.
         "hardware_clearance": False,
     }
     prev = phase = window = cycle = off_origin = last_pos = None
+    measurements = None
     window_xy = None
     previous_angles = None
     free_model = source == "model"
@@ -254,6 +332,9 @@ def review(feedback, observations, *, source, session, seat_m=0.0709, stand_m=0.
             current, state, prev = _sample(f, w, session, source, prev)
             free_model = free_model and w.get("free_dynamics") is True
             clock, _, seq, _, reused = prev
+            if source == "device":
+                measurements = _device_measurements(f, w, measurements)
+                clock = (*clock, w["load_observed_us"], w["load_stamp_ns"])
             high, low = state.classify(stand_m, seat_m)
             z = state.trunk_m
             bearing = state.both_feet and state.ground_weight_fraction >= 0.9
