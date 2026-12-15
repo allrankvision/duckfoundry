@@ -1,0 +1,389 @@
+{
+  "offline_only": true,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "production_change": false,
+  "deployment": false,
+  "hardware_io": false,
+  "host_implementation": "candidate7 single-axis packer with restricted memory capture",
+  "independent_model_addresses": 2,
+  "cases_per_address": 52,
+  "blocked_before_capture_per_address": 17,
+  "rejected_after_capture_per_address": 33,
+  "conditional_control_per_address": 1,
+  "known_false_acceptances_per_address": 1,
+  "counterexample": "lost write and two stale same-size matching replies",
+  "no_ack_with_applied_value_rejected": true,
+  "lost_and_unsupported_no_ack_replies_identical": true,
+  "positive_and_false_acceptance_replies_identical": true,
+  "same_value_uninformative": true,
+  "forbidden_writes": 0,
+  "max_memory_commands_per_case": 1,
+  "all_terminal_states_isolated": true,
+  "observations": [
+    {
+      "case": "normal",
+      "index": null,
+      "captures": 1,
+      "required_flags": "0",
+      "observed_flags": 0
+    },
+    {
+      "case": "same",
+      "index": null,
+      "captures": 0,
+      "required_flags": "NoChange",
+      "observed_flags": 16384
+    },
+    {
+      "case": "bad_prior",
+      "index": null,
+      "captures": 0,
+      "required_flags": "BadPrior",
+      "observed_flags": 4096
+    },
+    {
+      "case": "prior_torque",
+      "index": null,
+      "captures": 0,
+      "required_flags": "Torque",
+      "observed_flags": 256
+    },
+    {
+      "case": "pre_late_torque",
+      "index": null,
+      "captures": 0,
+      "required_flags": "Torque",
+      "observed_flags": 4352
+    },
+    {
+      "case": "pre_moving",
+      "index": null,
+      "captures": 0,
+      "required_flags": "Movement",
+      "observed_flags": 2048
+    },
+    {
+      "case": "pre_speed",
+      "index": null,
+      "captures": 0,
+      "required_flags": "Movement",
+      "observed_flags": 2048
+    },
+    {
+      "case": "pre_alarm",
+      "index": null,
+      "captures": 0,
+      "required_flags": "Alarm",
+      "observed_flags": 32
+    },
+    {
+      "case": "pre_timeout",
+      "index": null,
+      "captures": 0,
+      "required_flags": "Timeout",
+      "observed_flags": 1
+    },
+    {
+      "case": "read_width_rejected",
+      "index": null,
+      "captures": 0,
+      "required_flags": "Alarm|Shape",
+      "observed_flags": 48
+    },
+    {
+      "case": "state_echo",
+      "index": null,
+      "captures": 0,
+      "required_flags": "Echo|Shape",
+      "observed_flags": 144
+    },
+    {
+      "case": "pre_goal_changed",
+      "index": null,
+      "captures": 0,
+      "required_flags": "BadPrior",
+      "observed_flags": 4096
+    },
+    {
+      "case": "one_equal",
+      "index": 42,
+      "captures": 0,
+      "required_flags": "OneByteOnly",
+      "observed_flags": 32768
+    },
+    {
+      "case": "partial",
+      "index": 42,
+      "captures": 1,
+      "required_flags": "GoalMismatch",
+      "observed_flags": 65536
+    },
+    {
+      "case": "one_equal",
+      "index": 43,
+      "captures": 0,
+      "required_flags": "OneByteOnly",
+      "observed_flags": 32768
+    },
+    {
+      "case": "partial",
+      "index": 43,
+      "captures": 1,
+      "required_flags": "GoalMismatch",
+      "observed_flags": 65536
+    },
+    {
+      "case": "prior_neighbor",
+      "index": 44,
+      "captures": 0,
+      "required_flags": "Neighbor",
+      "observed_flags": 512
+    },
+    {
+      "case": "neighbor",
+      "index": 44,
+      "captures": 1,
+      "required_flags": "Neighbor",
+      "observed_flags": 512
+    },
+    {
+      "case": "prior_neighbor",
+      "index": 45,
+      "captures": 0,
+      "required_flags": "Neighbor",
+      "observed_flags": 512
+    },
+    {
+      "case": "neighbor",
+      "index": 45,
+      "captures": 1,
+      "required_flags": "Neighbor",
+      "observed_flags": 512
+    },
+    {
+      "case": "prior_neighbor",
+      "index": 46,
+      "captures": 0,
+      "required_flags": "Neighbor",
+      "observed_flags": 512
+    },
+    {
+      "case": "neighbor",
+      "index": 46,
+      "captures": 1,
+      "required_flags": "Neighbor",
+      "observed_flags": 512
+    },
+    {
+      "case": "prior_neighbor",
+      "index": 47,
+      "captures": 0,
+      "required_flags": "Neighbor",
+      "observed_flags": 512
+    },
+    {
+      "case": "neighbor",
+      "index": 47,
+      "captures": 1,
+      "required_flags": "Neighbor",
+      "observed_flags": 512
+    },
+    {
+      "case": "lost",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Timeout|GoalMismatch",
+      "observed_flags": 65537
+    },
+    {
+      "case": "silent_unsupported",
+      "index": null,
+      "captures": 1,
+      "required_flags": "GoalMismatch",
+      "observed_flags": 65536
+    },
+    {
+      "case": "unsupported_without_ack",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Timeout|GoalMismatch",
+      "observed_flags": 65537
+    },
+    {
+      "case": "rejected",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Alarm|GoalMismatch",
+      "observed_flags": 65568
+    },
+    {
+      "case": "no_ack",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Timeout",
+      "observed_flags": 1
+    },
+    {
+      "case": "late_ack",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Deadline",
+      "observed_flags": 2
+    },
+    {
+      "case": "write_echo",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Echo",
+      "observed_flags": 144
+    },
+    {
+      "case": "write_alarm",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Alarm|Extra",
+      "observed_flags": 96
+    },
+    {
+      "case": "post_torque",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Torque",
+      "observed_flags": 256
+    },
+    {
+      "case": "post_late_torque",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Torque",
+      "observed_flags": 256
+    },
+    {
+      "case": "residual_changed",
+      "index": null,
+      "captures": 1,
+      "required_flags": "GoalMismatch",
+      "observed_flags": 65536
+    },
+    {
+      "case": "post_moving",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Movement",
+      "observed_flags": 2048
+    },
+    {
+      "case": "post_speed",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Movement",
+      "observed_flags": 2048
+    },
+    {
+      "case": "post_alarm",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Alarm",
+      "observed_flags": 32
+    },
+    {
+      "case": "read_timeout",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Timeout",
+      "observed_flags": 1
+    },
+    {
+      "case": "read_echo",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Echo",
+      "observed_flags": 144
+    },
+    {
+      "case": "wrong_id",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Identity",
+      "observed_flags": 8
+    },
+    {
+      "case": "truncated",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Malformed",
+      "observed_flags": 4
+    },
+    {
+      "case": "checksum",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Malformed",
+      "observed_flags": 4
+    },
+    {
+      "case": "duplicate",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Extra",
+      "observed_flags": 64
+    },
+    {
+      "case": "late_read",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Deadline",
+      "observed_flags": 2
+    },
+    {
+      "case": "short_alarm",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Alarm|Extra",
+      "observed_flags": 112
+    },
+    {
+      "case": "full_alarm",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Alarm|Extra",
+      "observed_flags": 96
+    },
+    {
+      "case": "after_valid_alarm",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Alarm|Extra",
+      "observed_flags": 112
+    },
+    {
+      "case": "late_previous_ack",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Extra|Shape",
+      "observed_flags": 80
+    },
+    {
+      "case": "tail_alarm",
+      "index": null,
+      "captures": 1,
+      "required_flags": "Alarm|TailBytes",
+      "observed_flags": 8224
+    },
+    {
+      "case": "tail_late",
+      "index": null,
+      "captures": 1,
+      "required_flags": "TailBytes",
+      "observed_flags": 8192
+    },
+    {
+      "case": "old_reply_twice",
+      "index": null,
+      "captures": 1,
+      "required_flags": "0",
+      "observed_flags": 0
+    }
+  ]
+}
