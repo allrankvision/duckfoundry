@@ -1,0 +1,92 @@
+{
+  "scope": "torque-disabled hardware reports only, two status samples followed by two setup captures and a later recent-event log",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "snapshot": {
+    "status_snapshots": 2,
+    "axes_per_status": 15,
+    "range_V": [
+      7.0,
+      7.1
+    ],
+    "status_enabled": false,
+    "arming": false,
+    "command_vector_zero": true,
+    "position_write_counter": 0,
+    "boot_cache_matches_reference": true,
+    "current_settings_verified": false,
+    "survey_alarm_count": 0,
+    "empty_origin_slots": 3,
+    "sequence_gap_counter": 8,
+    "report_delivery": {
+      "capacity": 36,
+      "attempted": 37,
+      "recovered": 29,
+      "rejected": 8,
+      "short_write": 0
+    }
+  },
+  "physical_torque_verified": false,
+  "direct_bus_measurement": false,
+  "required_minimum_V": 7.5,
+  "voltage_pass": false,
+  "disabled_setup_pairs": 1,
+  "root_cause": null,
+  "window": {
+    "frames": 2398,
+    "span_s": 24.006763,
+    "alarm_frames": 0,
+    "missing_sequence_numbers": 0,
+    "previous_gaps_unpowered": 8,
+    "unique_joint_vectors": 1,
+    "reused_imu": 158,
+    "maximum_imu_step_us": 20142,
+    "maximum_local_sensor_age_us": 11097,
+    "maximum_receipt_gap_ms": 22.546644,
+    "transport_bound_known": false,
+    "max_body_speed_deg_s": 0.9474038218922863,
+    "max_slope_deg": [
+      5.660895790263665,
+      4.932377570787487
+    ],
+    "max_midpoint_gap_mm": 0.3098559480142171,
+    "flat_count": 2398,
+    "load": "unknown",
+    "closest_archive_counts": 78
+  },
+  "clock_diagnostic": {
+    "complete_21_frame_windows": 2378,
+    "fixed_100Hz_imu_matches": 0,
+    "elapsed_time_rows": {
+      "short": 21,
+      "covered": 2219,
+      "repeated": 158
+    },
+    "scope": "three local clocks, offline only, no one-way delay or support measurement",
+    "model_recheck": {
+      "final": 26,
+      "unpowered": 8
+    }
+  },
+  "later_gap": {
+    "missing": 62,
+    "sample_delta_us": 630000,
+    "host_delta_us": 441,
+    "powered": [
+      false,
+      false
+    ],
+    "drops": [
+      0,
+      0
+    ],
+    "overruns": [
+      0,
+      0
+    ],
+    "after_last_archived_seq": 449,
+    "pre_counter": 8,
+    "post_counter": 70,
+    "causal_attribution": false
+  }
+}

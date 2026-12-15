@@ -1,0 +1,313 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "scope": "Synthetic replies in a virtual UART and memory registers. All times are simulated. Stop is a bus command, not proof of torque. A missed reply is a separate protection and is not labelled as an alarm. No physical root cause established.",
+  "application_lifetime_only": true,
+  "causal_attribution": false,
+  "normal_repeated_enable_checked": true,
+  "programs": {
+    "c12": {
+      "reads_status_byte": true,
+      "axes_exercised": 15,
+      "routes": 2,
+      "relative_injection_slots": 8,
+      "baseline": {
+        "alarm_sticky_mask": 0,
+        "cycles_off_after_event": 426600,
+        "faulted_by_next_slot": 1440,
+        "loaded_at_event": 900,
+        "locked_end": 720,
+        "overrun_nonzero": 0,
+        "re_enable_or_first_on_after_event_no_off": 0,
+        "re_enable_or_first_on_after_event_with_off": 720,
+        "restore_nominal_end": 720,
+        "stop_commands": 23040,
+        "stop_miss": 0,
+        "trials": 1440
+      },
+      "latched": {
+        "alarm_sticky_mask": 1440,
+        "cycles_off_after_event": 434880,
+        "faulted_by_next_slot": 1440,
+        "loaded_at_event": 900,
+        "locked_end": 1440,
+        "overrun_nonzero": 0,
+        "re_enable_or_first_on_after_event_no_off": 0,
+        "re_enable_or_first_on_after_event_with_off": 0,
+        "restore_nominal_end": 1440,
+        "stop_commands": 23040,
+        "stop_miss": 0,
+        "trials": 1440
+      },
+      "single_omission_either_build": {
+        "alarm_sticky_mask": 0,
+        "cycles_off_after_event": 142200,
+        "faulted_by_next_slot": 480,
+        "loaded_at_event": 300,
+        "locked_end": 240,
+        "overrun_nonzero": 120,
+        "re_enable_or_first_on_after_event_no_off": 0,
+        "re_enable_or_first_on_after_event_with_off": 240,
+        "reason_distribution": {
+          "0": 90,
+          "2": 270,
+          "41": 120
+        },
+        "restore_nominal_end": 240,
+        "sample_to_off_us": [
+          3280,
+          3730
+        ],
+        "stop_commands": 7680,
+        "stop_miss": 0,
+        "trials": 480,
+        "wait_us": [
+          6040,
+          6040
+        ]
+      },
+      "by_injection": {
+        "header": {
+          "trials": 480,
+          "loaded_at_event": 300,
+          "faulted_by_next_slot": 480,
+          "alarm_sticky_mask": 480,
+          "overrun_nonzero": 0,
+          "reply_end_to_off_us": [
+            6920,
+            9610
+          ]
+        },
+        "data": {
+          "trials": 480,
+          "loaded_at_event": 300,
+          "faulted_by_next_slot": 480,
+          "alarm_sticky_mask": 480,
+          "overrun_nonzero": 0,
+          "reply_end_to_off_us": [
+            6920,
+            9610
+          ]
+        },
+        "both": {
+          "trials": 480,
+          "loaded_at_event": 300,
+          "faulted_by_next_slot": 480,
+          "alarm_sticky_mask": 480,
+          "overrun_nonzero": 0,
+          "reply_end_to_off_us": [
+            6920,
+            9610
+          ]
+        }
+      },
+      "all_stop_broadcasts_lost": {
+        "ticks_sending_stop": 302,
+        "axes_still_enabled": 15,
+        "gain_writes_while_enabled": 0,
+        "new_enable_commands": 0,
+        "physical_torque_measured": false
+      }
+    },
+    "default": {
+      "reads_status_byte": false,
+      "axes_exercised": 3,
+      "routes": 2,
+      "relative_injection_slots": 8,
+      "baseline": {
+        "alarm_sticky_mask": 0,
+        "cycles_off_after_event": 39408,
+        "faulted_by_next_slot": 192,
+        "loaded_at_event": 120,
+        "locked_end": 96,
+        "overrun_nonzero": 192,
+        "re_enable_or_first_on_after_event_no_off": 0,
+        "re_enable_or_first_on_after_event_with_off": 96,
+        "restore_nominal_end": 96,
+        "stop_commands": 3072,
+        "stop_miss": 0,
+        "trials": 192
+      },
+      "latched": {
+        "alarm_sticky_mask": 192,
+        "cycles_off_after_event": 57984,
+        "faulted_by_next_slot": 192,
+        "loaded_at_event": 120,
+        "locked_end": 192,
+        "overrun_nonzero": 192,
+        "re_enable_or_first_on_after_event_no_off": 0,
+        "re_enable_or_first_on_after_event_with_off": 0,
+        "restore_nominal_end": 192,
+        "stop_commands": 3072,
+        "stop_miss": 0,
+        "trials": 192
+      },
+      "single_omission_either_build": {
+        "alarm_sticky_mask": 0,
+        "cycles_off_after_event": 19704,
+        "faulted_by_next_slot": 96,
+        "loaded_at_event": 60,
+        "locked_end": 48,
+        "overrun_nonzero": 96,
+        "re_enable_or_first_on_after_event_no_off": 0,
+        "re_enable_or_first_on_after_event_with_off": 48,
+        "reason_distribution": {
+          "0": 24,
+          "2": 72
+        },
+        "restore_nominal_end": 48,
+        "sample_to_off_us": [
+          2620,
+          2700
+        ],
+        "stop_commands": 1536,
+        "stop_miss": 0,
+        "trials": 96,
+        "wait_us": [
+          6020,
+          6020
+        ]
+      },
+      "by_injection": {
+        "header": {
+          "trials": 96,
+          "loaded_at_event": 60,
+          "faulted_by_next_slot": 96,
+          "alarm_sticky_mask": 96,
+          "overrun_nonzero": 96,
+          "reply_end_to_off_us": [
+            6690,
+            8590
+          ]
+        },
+        "data": {
+          "trials": 96,
+          "loaded_at_event": 60,
+          "faulted_by_next_slot": 24,
+          "alarm_sticky_mask": 0,
+          "overrun_nonzero": 96
+        },
+        "both": {
+          "trials": 96,
+          "loaded_at_event": 60,
+          "faulted_by_next_slot": 96,
+          "alarm_sticky_mask": 96,
+          "overrun_nonzero": 96,
+          "reply_end_to_off_us": [
+            6690,
+            8590
+          ]
+        }
+      },
+      "all_stop_broadcasts_lost": {
+        "ticks_sending_stop": 302,
+        "axes_still_enabled": 15,
+        "gain_writes_while_enabled": 14,
+        "new_enable_commands": 0,
+        "physical_torque_measured": false
+      }
+    },
+    "paired": {
+      "reads_status_byte": true,
+      "axes_exercised": 3,
+      "routes": 2,
+      "relative_injection_slots": 8,
+      "baseline": {
+        "alarm_sticky_mask": 0,
+        "cycles_off_after_event": 59112,
+        "faulted_by_next_slot": 288,
+        "loaded_at_event": 180,
+        "locked_end": 144,
+        "overrun_nonzero": 288,
+        "re_enable_or_first_on_after_event_no_off": 0,
+        "re_enable_or_first_on_after_event_with_off": 144,
+        "restore_nominal_end": 144,
+        "stop_commands": 4608,
+        "stop_miss": 0,
+        "trials": 288
+      },
+      "latched": {
+        "alarm_sticky_mask": 288,
+        "cycles_off_after_event": 86976,
+        "faulted_by_next_slot": 288,
+        "loaded_at_event": 180,
+        "locked_end": 288,
+        "overrun_nonzero": 288,
+        "re_enable_or_first_on_after_event_no_off": 0,
+        "re_enable_or_first_on_after_event_with_off": 0,
+        "restore_nominal_end": 288,
+        "stop_commands": 4608,
+        "stop_miss": 0,
+        "trials": 288
+      },
+      "single_omission_either_build": {
+        "alarm_sticky_mask": 0,
+        "cycles_off_after_event": 19704,
+        "faulted_by_next_slot": 96,
+        "loaded_at_event": 60,
+        "locked_end": 48,
+        "overrun_nonzero": 96,
+        "re_enable_or_first_on_after_event_no_off": 0,
+        "re_enable_or_first_on_after_event_with_off": 48,
+        "reason_distribution": {
+          "0": 24,
+          "2": 72
+        },
+        "restore_nominal_end": 48,
+        "sample_to_off_us": [
+          2600,
+          2680
+        ],
+        "stop_commands": 1536,
+        "stop_miss": 0,
+        "trials": 96,
+        "wait_us": [
+          6040,
+          6040
+        ]
+      },
+      "by_injection": {
+        "header": {
+          "trials": 96,
+          "loaded_at_event": 60,
+          "faulted_by_next_slot": 96,
+          "alarm_sticky_mask": 96,
+          "overrun_nonzero": 96,
+          "reply_end_to_off_us": [
+            6240,
+            8560
+          ]
+        },
+        "data": {
+          "trials": 96,
+          "loaded_at_event": 60,
+          "faulted_by_next_slot": 96,
+          "alarm_sticky_mask": 96,
+          "overrun_nonzero": 96,
+          "reply_end_to_off_us": [
+            6240,
+            8560
+          ]
+        },
+        "both": {
+          "trials": 96,
+          "loaded_at_event": 60,
+          "faulted_by_next_slot": 96,
+          "alarm_sticky_mask": 96,
+          "overrun_nonzero": 96,
+          "reply_end_to_off_us": [
+            6240,
+            8560
+          ]
+        }
+      },
+      "all_stop_broadcasts_lost": {
+        "ticks_sending_stop": 302,
+        "axes_still_enabled": 15,
+        "gain_writes_while_enabled": 14,
+        "new_enable_commands": 0,
+        "physical_torque_measured": false
+      }
+    }
+  }
+}

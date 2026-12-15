@@ -1,0 +1,237 @@
+{
+  "scope": "Mock MCU command ordering, host-only handoff, no real motion. ARM cross-link checked separately. No on-device scheduling claim.",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "relinked_reference_exact": true,
+  "runtime_stack_proven": false,
+  "paired_firmware_profiles": 2,
+  "original_per_profile": {
+    "motion_after_off": 0,
+    "off_after_motion": 105,
+    "stale_post_read": 0,
+    "fresh_post_read": 105,
+    "duplicate_stop": 105,
+    "malformed_after_stop": 105,
+    "off_while_disconnected": 105,
+    "cut_race": 0,
+    "expired_fence_fresh": 105
+  },
+  "candidate_per_profile": {
+    "motion_after_off": 105,
+    "off_after_motion": 105,
+    "stale_post_read": 420,
+    "fresh_post_read": 105,
+    "duplicate_stop": 105,
+    "malformed_after_stop": 105,
+    "off_while_disconnected": 105,
+    "cut_race": 105,
+    "expired_fence_fresh": 105,
+    "mutex_pairs_preserving_stop": 500,
+    "mutex_pairs_racing_consumer_preserving_stop": 500
+  },
+  "native_cases_per_route_per_variant": 18,
+  "routes": 2,
+  "variants": 2,
+  "virtual_control_period_ms": 10,
+  "pre_enable_stop_overwritten_on_ticks": [
+    8,
+    0
+  ],
+  "active_stop_off_delay_ticks": [
+    8,
+    0
+  ],
+  "post_read_candidate_delay_ticks": 1,
+  "candidate_restart_after_idle_ms": 20,
+  "candidate_restarted_after_rollback": true,
+  "host_adapter_base": {
+    "legacy_base": [
+      {
+        "first_intent_ms": 500,
+        "first_streak_ms": 500,
+        "transferred_before_ack": true,
+        "intent_at_10s": true,
+        "streak_at_10s_ms": 10000
+      },
+      {
+        "first_intent_ms": 500,
+        "first_streak_ms": 500,
+        "transferred_before_ack": true,
+        "intent_at_10s": true,
+        "streak_at_10s_ms": 1000
+      }
+    ],
+    "workspace_base": [
+      {
+        "first_intent_ms": 10000,
+        "first_streak_ms": 10000,
+        "transferred_before_ack": false,
+        "intent_at_10s": true,
+        "streak_at_10s_ms": 10000
+      },
+      {
+        "intent_at_10s": false,
+        "streak_at_10s_ms": 1000,
+        "first_intent_ms": 19000,
+        "first_streak_ms": 10000,
+        "transferred_before_ack": false
+      }
+    ]
+  },
+  "fresh_opener_and_old_active_intent_can_be_identical": true,
+  "wire_format_changed": false,
+  "replay_across_boot_prevented": false,
+  "host_handoff": {
+    "hardware_clearance": false,
+    "real_acceptance": false,
+    "stage": "offline mocked host and archived simulation",
+    "route_comparison": {
+      "historical_pre": {
+        "settings2": {
+          "n": 15,
+          "matched": 3,
+          "min_closest_ticks": 0,
+          "max_closest_ticks": 292
+        },
+        "capture19": {
+          "n": 15,
+          "matched": 0,
+          "min_closest_ticks": 78,
+          "max_closest_ticks": 294
+        },
+        "shadow_only": {
+          "n": 15,
+          "matched": 5,
+          "min_closest_ticks": 0,
+          "max_closest_ticks": 258
+        },
+        "model_only": {
+          "n": 15,
+          "matched": 0,
+          "min_closest_ticks": 65,
+          "max_closest_ticks": 424
+        }
+      },
+      "snapshots": {
+        "settings2": {
+          "n": 4,
+          "matched": 0,
+          "min_closest_ticks": 277,
+          "max_closest_ticks": 278
+        },
+        "capture19": {
+          "n": 4,
+          "matched": 0,
+          "min_closest_ticks": 83,
+          "max_closest_ticks": 83
+        },
+        "shadow_only": {
+          "n": 4,
+          "matched": 0,
+          "min_closest_ticks": 78,
+          "max_closest_ticks": 78
+        },
+        "model_only": {
+          "n": 4,
+          "matched": 0,
+          "min_closest_ticks": 300,
+          "max_closest_ticks": 301
+        }
+      },
+      "model_first_prep_proxy": {
+        "settings2": {
+          "n": 64,
+          "matched": 6,
+          "min_closest_ticks": 0,
+          "max_closest_ticks": 292
+        },
+        "capture19": {
+          "n": 64,
+          "matched": 6,
+          "min_closest_ticks": 78,
+          "max_closest_ticks": 294
+        },
+        "shadow_only": {
+          "n": 64,
+          "matched": 10,
+          "min_closest_ticks": 0,
+          "max_closest_ticks": 159
+        },
+        "model_only": {
+          "n": 64,
+          "matched": 0,
+          "min_closest_ticks": 65,
+          "max_closest_ticks": 315
+        }
+      },
+      "model_pre_restart": {
+        "settings2": {
+          "n": 256,
+          "matched": 0,
+          "min_closest_ticks": 66,
+          "max_closest_ticks": 86
+        },
+        "capture19": {
+          "n": 256,
+          "matched": 0,
+          "min_closest_ticks": 299,
+          "max_closest_ticks": 300
+        },
+        "shadow_only": {
+          "n": 256,
+          "matched": 0,
+          "min_closest_ticks": 66,
+          "max_closest_ticks": 74
+        },
+        "model_only": {
+          "n": 256,
+          "matched": 256,
+          "min_closest_ticks": 1,
+          "max_closest_ticks": 5
+        }
+      }
+    },
+    "isolated_tests": {
+      "reject": 68,
+      "allow": 4
+    },
+    "model_timestamp_experiment": {
+      "control_timestamp": {
+        "rows": 4,
+        "confirmation_ages_us": [
+          40000,
+          40000,
+          40000,
+          40000
+        ],
+        "passive_elapsed_us": [
+          3000000,
+          3000000,
+          3000000,
+          3000000
+        ]
+      },
+      "dqs2_timestamp": {
+        "rows": 4,
+        "confirmation_ages_us": [
+          42790,
+          42790,
+          42790,
+          42790
+        ],
+        "passive_elapsed_us": [
+          3010000,
+          3010000,
+          3010000,
+          3010000
+        ]
+      }
+    },
+    "unresolved": [
+      "trusted transport bound absent in receiver",
+      "no MCU handoff consumption",
+      "dynamic entry routes not transferred",
+      "support and host authorizations mocked"
+    ]
+  }
+}
