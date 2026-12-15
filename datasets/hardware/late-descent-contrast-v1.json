@@ -1,0 +1,366 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "scope": "Reused development input. Anchors, admission, timing and independent review fixed. Single and paired changes to late descent and seated goals. Signed relative ticks for one side, mirrored on the other. Pair minima cover 301 release samples.",
+  "cap_deg": [
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "matrix": [
+    {
+      "hip_knee_delta_ticks": [
+        0,
+        0
+      ],
+      "conditions": [
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "short_series"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.981928
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.690813
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.725651
+        },
+        {
+          "releases": 5,
+          "joint_five": true,
+          "blockers": [],
+          "registered_rejections": 0,
+          "min_first_pair": 0.9749
+        }
+      ]
+    },
+    {
+      "hip_knee_delta_ticks": [
+        -4,
+        0
+      ],
+      "conditions": [
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "short_series"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.976817
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.645622
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.813656
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "short_series"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.975807
+        }
+      ]
+    },
+    {
+      "hip_knee_delta_ticks": [
+        4,
+        0
+      ],
+      "conditions": [
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "short_series"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.979408
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.585629
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.710733
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.879334
+        }
+      ]
+    },
+    {
+      "hip_knee_delta_ticks": [
+        0,
+        -4
+      ],
+      "conditions": [
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "short_series"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.978805
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.701567
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.666377
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.870427
+        }
+      ]
+    },
+    {
+      "hip_knee_delta_ticks": [
+        0,
+        4
+      ],
+      "conditions": [
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "short_series"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.98141
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.692222
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.834335
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "short_series"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.975433
+        }
+      ]
+    },
+    {
+      "hip_knee_delta_ticks": [
+        -4,
+        -4
+      ],
+      "conditions": [
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "short_series"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.977662
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.620934
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.678578
+        },
+        {
+          "releases": 5,
+          "joint_five": true,
+          "blockers": [],
+          "registered_rejections": 0,
+          "min_first_pair": 0.97529
+        }
+      ]
+    },
+    {
+      "hip_knee_delta_ticks": [
+        4,
+        4
+      ],
+      "conditions": [
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "short_series"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.984724
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.742464
+        },
+        {
+          "releases": 1,
+          "joint_five": false,
+          "blockers": [
+            "off_support"
+          ],
+          "registered_rejections": 1,
+          "min_first_pair": 0.77157
+        },
+        {
+          "releases": 5,
+          "joint_five": true,
+          "blockers": [],
+          "registered_rejections": 0,
+          "min_first_pair": 0.945985
+        }
+      ]
+    }
+  ],
+  "lag_scope": "Three reused inputs with 2 degree model cap. First target available at enable vs normal 30 ms delay.",
+  "first_target": [
+    [
+      {
+        "releases": 5,
+        "joint_five": true,
+        "blockers": [],
+        "registered_rejections": 0,
+        "min_first_pair": 0.9749
+      },
+      {
+        "releases": 5,
+        "joint_five": true,
+        "blockers": [],
+        "registered_rejections": 0,
+        "min_first_pair": 0.9749
+      }
+    ],
+    [
+      {
+        "releases": 5,
+        "joint_five": true,
+        "blockers": [],
+        "registered_rejections": 0,
+        "min_first_pair": 0.978561
+      },
+      {
+        "releases": 5,
+        "joint_five": true,
+        "blockers": [],
+        "registered_rejections": 0,
+        "min_first_pair": 0.978561
+      }
+    ],
+    [
+      {
+        "releases": 5,
+        "joint_five": true,
+        "blockers": [],
+        "registered_rejections": 0,
+        "min_first_pair": 0.980258
+      },
+      {
+        "releases": 5,
+        "joint_five": true,
+        "blockers": [],
+        "registered_rejections": 0,
+        "min_first_pair": 0.980258
+      }
+    ]
+  ]
+}

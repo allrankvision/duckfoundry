@@ -1,0 +1,102 @@
+{
+  "scope": "Fixed model traces only. No new dynamics or hardware runs.",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "measured_support": false,
+  "starts": 7,
+  "cycles_per_start": 5,
+  "cycles": 35,
+  "feedback_frames": 148209,
+  "model_stand_range_ms": [
+    10630,
+    19540
+  ],
+  "active_ready_to_fade_ms": 9260,
+  "fade_start_to_descent_range_ms": [
+    1710,
+    10620
+  ],
+  "streams": "Ideal synchronized IMU and encoders, 20 ms fixed upstream delay, no native alarms.",
+  "timing": {
+    "basis": "Longest consecutive flags clipped to original phase boundaries. Flags arriving after that phase are dropped. Longer physical dwell untested.",
+    "scenario_order": [
+      "synthetic healthy",
+      "sample phase and health at receipt",
+      "same with 5 ms compute and 15 ms return"
+    ],
+    "phase_order": [
+      "standing",
+      "seated"
+    ],
+    "all_cycles_streak_ms": [
+      [
+        500,
+        3000
+      ],
+      [
+        500,
+        3000
+      ],
+      [
+        480,
+        2980
+      ]
+    ],
+    "cycles_proving_500ms": [
+      35,
+      35,
+      0
+    ],
+    "cycles_proving_3000ms": [
+      35,
+      35,
+      0
+    ],
+    "first_flag_shift_ms": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        20,
+        30
+      ]
+    ],
+    "model_release_to_disarm_ms": 30,
+    "mock_heartbeat_source_age_ms": 0
+  },
+  "fault_probes": {
+    "scope": "Isolated candidate interfaces on one cycle. Full MCU transition not replayed.",
+    "injected_alarm_masked_by_synthetic_input_count": 2,
+    "standing_flags_with_health_before_and_after_injection": [
+      52,
+      0
+    ],
+    "seated_flags_with_health_before_and_after_injection": [
+      311,
+      301
+    ],
+    "prior_neutral_still_true_on_injected_edge": true,
+    "fresh_hold_validation_rejected": true
+  },
+  "passive_restart": {
+    "scope": "Observer reset per cycle, paired comparison with identical traces.",
+    "disabled_to_model_delivery_ms": 3040,
+    "proposals_with_model_reference": 35,
+    "orientation_rejections_archive_only": 35,
+    "unseen_at_compute_per_window": 4,
+    "unseen_at_delivery_per_window": 2,
+    "alarm_injections": 140,
+    "simulated_local_vetoes": 140
+  },
+  "archived_entry_sensitivity": {
+    "inputs": 15,
+    "eligible": 11,
+    "archived_changes": 0,
+    "suffix_reversals": 11
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "offline_only": true,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "device_access": false,
+  "packet_delivery_proven": false,
+  "physical_target_proven": false,
+  "readback_authenticated": false,
+  "baseline_sweep_axes": 15,
+  "forward_and_reverse_reads": 30,
+  "unloaded_first_goal_writes": 1,
+  "read_budget_us": 6000,
+  "max_goal_window_us_exclusive": 400000,
+  "nominal_control_period_us": 10000,
+  "nominal_prepare_to_enable_request_us": {
+    "11": 1780530,
+    "12": 2260000
+  },
+  "host_adapter_runs": 4,
+  "routes": 2,
+  "axis_selections": 15,
+  "candidate12_rejection_cases": 930,
+  "candidate12_known_false_accept_cases": 60,
+  "candidate11": {
+    "clean": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 3240
+    },
+    "lost": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 30,
+      "peak_work_us": 3240
+    },
+    "all_same_lost": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 3240
+    },
+    "lost_axis": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 30,
+      "peak_work_us": 3240
+    },
+    "unchanged": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 3240
+    }
+  },
+  "candidate12": {
+    "clean": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "lost": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "all_same_lost": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "lost_axis": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "unchanged": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "one_stale": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "both_stale": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 30,
+      "peak_work_us": 8770
+    },
+    "after_verify": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 30,
+      "peak_work_us": 8770
+    },
+    "short_read": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8790
+    },
+    "short_write": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "base_missing": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "base_duplicate": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "base_invalid": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "missing_goal": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "second_drop": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "duplicate_goal": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "duplicate_second": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "after_off": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "write_alarm": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "alarm_goal": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "wrong_id": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "checksum": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "truncated": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "noise": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "echo_goal": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "late_goal": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9050
+    },
+    "drift": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "state_missing": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 12490
+    },
+    "bad_imu": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "orphan_edge": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "no_host": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "stop": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "overdue": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "prep_alarm": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "active_alarm": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "wrap": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "expired_pulse": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8770
+    },
+    "deadline": {
+      "runs": 30,
+      "enable_requests": 0,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 9020
+    },
+    "just_in_time": {
+      "runs": 30,
+      "enable_requests": 30,
+      "mismatching_model_at_enable": 0,
+      "peak_work_us": 8809
+    }
+  }
+}
