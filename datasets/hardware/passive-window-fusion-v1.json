@@ -1,0 +1,857 @@
+{
+  "schema": "duckfoundry.passive-window-and-fusion.v1",
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "historical_test_bus": {
+    "windows": 15,
+    "fixed_header_any_entry": 3,
+    "hypothetical_local_entry": 11,
+    "first_segment_samples": [
+      71,
+      72
+    ],
+    "followup_us": [
+      2289893,
+      2299988
+    ],
+    "whole_window_ranges": {
+      "span_ticks": [
+        0,
+        0
+      ],
+      "direction_deg": [
+        0.026933,
+        0.2753
+      ],
+      "tilt_deg": [
+        0.286935,
+        3.162155
+      ],
+      "gyro_deg_s": [
+        0.64797,
+        1.95981
+      ]
+    },
+    "cases_vetoed_by_test_bus": {
+      "4018": 22,
+      "5042": 11,
+      "1202": 11
+    },
+    "negative_controls": 44,
+    "scope": "Stationary only. Simulated bus, nominal configuration. No raw acceleration, used gravity at 9.8 m/s^2. Health cannot be inferred."
+  },
+  "measurement": "Reconstructed counts sampled every 10 ms at trunk origin. Same offline calibration in synthesis and fusion. Baseline excludes noise, location error and I/O jitter. Replayed every fused sample including warm-up. Model-only physics re-score used actual model attitude and angular rate.",
+  "simulation": "Per-window hypothetical entry plus existing restart library, host test bus, simulated contact and friction parameters. 15 archived segments x 2 neck settings x 2 hip friction settings. No posture resets. Four variants per window are not independent trials. Zero-gain comparisons only on completed matches.",
+  "comparison": "Pairs ordered [zero gain, directional]. 3D gravity deflection relative to onset. 10 ms samples over 1.12 s from first forced sample. Five sequential pulses, previous states can differ. Fixed model envelopes are not the installed controller.",
+  "nominal": {
+    "conditions": 60,
+    "matched_outcomes_ideal_and_fused": {
+      "orientation": 40,
+      "archive_geometry": 16,
+      "complete": 4
+    },
+    "distinct_windows_reaching_hold": 1,
+    "filtered": {
+      "completed_five_cycles": 4,
+      "cycles": 20,
+      "frames": 79916,
+      "max_fusion_error_deg": 0.485366,
+      "clipped_frames": 0,
+      "max_correction_ticks": 10,
+      "physics_rescore": {
+        "stand_us": [
+          10570000,
+          10720000
+        ],
+        "off_us": [
+          3040000,
+          3040000
+        ],
+        "descent_us": [
+          6000000,
+          6000000
+        ],
+        "peak_descent_m_s": [
+          0.022582,
+          0.023638
+        ],
+        "min_off_foot_fraction": [
+          0.992957,
+          0.994488
+        ]
+      }
+    },
+    "zero_gain": {
+      "completed_five_cycles": 4,
+      "cycles": 20,
+      "frames": 79852,
+      "max_fusion_error_deg": 0.478885,
+      "clipped_frames": 0,
+      "max_correction_ticks": 0,
+      "physics_rescore": {
+        "stand_us": [
+          10570000,
+          10700000
+        ],
+        "off_us": [
+          3040000,
+          3040000
+        ],
+        "descent_us": [
+          6000000,
+          6000000
+        ],
+        "peak_descent_m_s": [
+          0.022387,
+          0.022932
+        ],
+        "min_off_foot_fraction": [
+          0.992957,
+          0.994488
+        ]
+      }
+    },
+    "paired_holds": [
+      {
+        "push_N": [
+          0.8,
+          0
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.482956,
+          0.373076
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.1051,
+          0.127802
+        ],
+        "mean_integral_deg_s": [
+          0.172494,
+          0.161352
+        ]
+      },
+      {
+        "push_N": [
+          -0.34,
+          0
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.352787,
+          0.345108
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.245552,
+          0.047484
+        ],
+        "mean_integral_deg_s": [
+          0.261015,
+          0.082669
+        ]
+      },
+      {
+        "push_N": [
+          0,
+          1.2
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.650856,
+          0.498853
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.137554,
+          0.106911
+        ],
+        "mean_integral_deg_s": [
+          0.188609,
+          0.163049
+        ]
+      },
+      {
+        "push_N": [
+          0,
+          -1.2
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.230192,
+          0.228069
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.049709,
+          0.05358
+        ],
+        "mean_integral_deg_s": [
+          0.059745,
+          0.057291
+        ]
+      },
+      {
+        "push_N": [
+          0.7,
+          0.7
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.413704,
+          0.382325
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.072786,
+          0.116062
+        ],
+        "mean_integral_deg_s": [
+          0.10705,
+          0.151841
+        ]
+      }
+    ],
+    "all_pairs": {
+      "pairs": 20,
+      "lower_peak": 20,
+      "lower_after_1s": 8,
+      "mean_peak_deg": [
+        0.426099,
+        0.365486
+      ],
+      "mean_after_1s_deg": [
+        0.12214,
+        0.090368
+      ]
+    }
+  },
+  "roll_sensitivity_only_deg": 1.164,
+  "rotated_start_and_reference": {
+    "conditions": 60,
+    "matched_outcomes_ideal_and_fused": {
+      "complete": 12,
+      "archive_geometry": 16,
+      "orientation": 28,
+      "transformed_geometry": 4
+    },
+    "distinct_windows_reaching_hold": 3,
+    "filtered": {
+      "completed_five_cycles": 12,
+      "cycles": 60,
+      "frames": 239760,
+      "max_fusion_error_deg": 0.477907,
+      "clipped_frames": 0,
+      "max_correction_ticks": 10,
+      "physics_rescore": {
+        "stand_us": [
+          10570000,
+          10720000
+        ],
+        "off_us": [
+          3040000,
+          3040000
+        ],
+        "descent_us": [
+          6000000,
+          6000000
+        ],
+        "peak_descent_m_s": [
+          0.022485,
+          0.023677
+        ],
+        "min_off_foot_fraction": [
+          0.992957,
+          0.994488
+        ]
+      }
+    },
+    "zero_gain": {
+      "completed_five_cycles": 12,
+      "cycles": 60,
+      "frames": 239556,
+      "max_fusion_error_deg": 0.47257,
+      "clipped_frames": 0,
+      "max_correction_ticks": 0,
+      "physics_rescore": {
+        "stand_us": [
+          10570000,
+          10700000
+        ],
+        "off_us": [
+          3040000,
+          3040000
+        ],
+        "descent_us": [
+          6000000,
+          6000000
+        ],
+        "peak_descent_m_s": [
+          0.022365,
+          0.022933
+        ],
+        "min_off_foot_fraction": [
+          0.992957,
+          0.994488
+        ]
+      }
+    },
+    "paired_holds": [
+      {
+        "push_N": [
+          0.8,
+          0
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.482954,
+          0.373075
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.104931,
+          0.128687
+        ],
+        "mean_integral_deg_s": [
+          0.172488,
+          0.16141
+        ]
+      },
+      {
+        "push_N": [
+          -0.34,
+          0
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.352929,
+          0.345316
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.245495,
+          0.033039
+        ],
+        "mean_integral_deg_s": [
+          0.261049,
+          0.072207
+        ]
+      },
+      {
+        "push_N": [
+          0,
+          1.2
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.643081,
+          0.493044
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.139846,
+          0.118839
+        ],
+        "mean_integral_deg_s": [
+          0.18938,
+          0.170954
+        ]
+      },
+      {
+        "push_N": [
+          0,
+          -1.2
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.229463,
+          0.22694
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.04857,
+          0.055061
+        ],
+        "mean_integral_deg_s": [
+          0.058749,
+          0.058669
+        ]
+      },
+      {
+        "push_N": [
+          0.7,
+          0.7
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.414047,
+          0.382557
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.072623,
+          0.115344
+        ],
+        "mean_integral_deg_s": [
+          0.107126,
+          0.151782
+        ]
+      }
+    ],
+    "all_pairs": {
+      "pairs": 60,
+      "lower_peak": 60,
+      "lower_after_1s": 24,
+      "mean_peak_deg": [
+        0.424495,
+        0.364187
+      ],
+      "mean_after_1s_deg": [
+        0.122293,
+        0.090194
+      ]
+    }
+  },
+  "synthetic_noise_scope": "Only the four completed nominal conditions. One seed per condition. Independent Gaussian noise per axis from archived static calibration standard deviations before quantization. Active and fixed compared with same seed indexed by sample, no real vibration or clock drift.",
+  "synthetic_noise": {
+    "conditions": 4,
+    "matched_outcomes_ideal_and_fused": {
+      "complete": 4
+    },
+    "distinct_windows_reaching_hold": 1,
+    "filtered": {
+      "completed_five_cycles": 4,
+      "cycles": 20,
+      "frames": 79907,
+      "max_fusion_error_deg": 0.499577,
+      "clipped_frames": 0,
+      "max_correction_ticks": 11,
+      "physics_rescore": {
+        "stand_us": [
+          10560000,
+          10730000
+        ],
+        "off_us": [
+          3040000,
+          3040000
+        ],
+        "descent_us": [
+          6000000,
+          6000000
+        ],
+        "peak_descent_m_s": [
+          0.022365,
+          0.023716
+        ],
+        "min_off_foot_fraction": [
+          0.992956,
+          0.994488
+        ]
+      }
+    },
+    "zero_gain": {
+      "completed_five_cycles": 4,
+      "cycles": 20,
+      "frames": 79856,
+      "max_fusion_error_deg": 0.509464,
+      "clipped_frames": 0,
+      "max_correction_ticks": 0,
+      "physics_rescore": {
+        "stand_us": [
+          10560000,
+          10700000
+        ],
+        "off_us": [
+          3040000,
+          3040000
+        ],
+        "descent_us": [
+          6000000,
+          6000000
+        ],
+        "peak_descent_m_s": [
+          0.022387,
+          0.022932
+        ],
+        "min_off_foot_fraction": [
+          0.992956,
+          0.994492
+        ]
+      }
+    },
+    "paired_holds": [
+      {
+        "push_N": [
+          0.8,
+          0
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.482956,
+          0.375673
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.1051,
+          0.10902
+        ],
+        "mean_integral_deg_s": [
+          0.172494,
+          0.145124
+        ]
+      },
+      {
+        "push_N": [
+          -0.34,
+          0
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.352787,
+          0.345158
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.245552,
+          0.039626
+        ],
+        "mean_integral_deg_s": [
+          0.261015,
+          0.075597
+        ]
+      },
+      {
+        "push_N": [
+          0,
+          1.2
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.650859,
+          0.488919
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.137553,
+          0.121748
+        ],
+        "mean_integral_deg_s": [
+          0.188608,
+          0.172545
+        ]
+      },
+      {
+        "push_N": [
+          0,
+          -1.2
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.230192,
+          0.231189
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.049709,
+          0.058556
+        ],
+        "mean_integral_deg_s": [
+          0.059745,
+          0.064643
+        ]
+      },
+      {
+        "push_N": [
+          0.7,
+          0.7
+        ],
+        "pulse_ms": 120,
+        "mean_peak_excursion_deg": [
+          0.413704,
+          0.381397
+        ],
+        "mean_error_1s_after_push_deg": [
+          0.072786,
+          0.117682
+        ],
+        "mean_integral_deg_s": [
+          0.10705,
+          0.15213
+        ]
+      }
+    ],
+    "all_pairs": {
+      "pairs": 20,
+      "lower_peak": 17,
+      "lower_after_1s": 9,
+      "mean_peak_deg": [
+        0.426099,
+        0.364467
+      ],
+      "mean_after_1s_deg": [
+        0.12214,
+        0.089326
+      ]
+    }
+  },
+  "tuning_experiment": {
+    "scope": "Nominal geometry only. Same four completed conditions. Five successive pushes each in same order as nominal.paired_holds. No deployment. Each variant also passed five cycles and independent re-score in each condition.",
+    "metrics": "Mean peak and 1 s post-pulse residual in degrees. Area is the sum of angular error sampled every 10 ms times 0.01 s. Travel is sum of absolute tick changes across all correction axes per hold. Changes and nonzero are frame counts.",
+    "variants": {
+      "imu": "80 ms lead, 0.35 tick hysteresis, baseline",
+      "imu-noise": "same gains plus synthetic noise",
+      "fixed-noise": "zero gains plus synthetic noise",
+      "h47-noise": "0.47 tick hysteresis plus synthetic noise",
+      "l60-noise": "60 ms lead plus synthetic noise"
+    },
+    "comparison": {
+      "fixed-noise": {
+        "all_pairs": {
+          "peak": 0.426099,
+          "residual": 0.12214,
+          "area": 0.157782,
+          "travel": 0,
+          "changes": 0,
+          "nonzero": 0
+        },
+        "by_direction": [
+          {
+            "peak": 0.482956,
+            "residual": 0.1051,
+            "area": 0.172494,
+            "travel": 0,
+            "changes": 0,
+            "nonzero": 0
+          },
+          {
+            "peak": 0.352787,
+            "residual": 0.245552,
+            "area": 0.261015,
+            "travel": 0,
+            "changes": 0,
+            "nonzero": 0
+          },
+          {
+            "peak": 0.650859,
+            "residual": 0.137553,
+            "area": 0.188608,
+            "travel": 0,
+            "changes": 0,
+            "nonzero": 0
+          },
+          {
+            "peak": 0.230192,
+            "residual": 0.049709,
+            "area": 0.059745,
+            "travel": 0,
+            "changes": 0,
+            "nonzero": 0
+          },
+          {
+            "peak": 0.413704,
+            "residual": 0.072786,
+            "area": 0.10705,
+            "travel": 0,
+            "changes": 0,
+            "nonzero": 0
+          }
+        ]
+      },
+      "imu": {
+        "all_pairs": {
+          "peak": 0.365486,
+          "residual": 0.090368,
+          "area": 0.12324,
+          "travel": 97.2,
+          "changes": 34.65,
+          "nonzero": 838.6
+        },
+        "by_direction": [
+          {
+            "peak": 0.373076,
+            "residual": 0.127802,
+            "area": 0.161352,
+            "travel": 100,
+            "changes": 38,
+            "nonzero": 865
+          },
+          {
+            "peak": 0.345108,
+            "residual": 0.047484,
+            "area": 0.082669,
+            "travel": 104,
+            "changes": 37.5,
+            "nonzero": 892
+          },
+          {
+            "peak": 0.498853,
+            "residual": 0.106911,
+            "area": 0.163049,
+            "travel": 157,
+            "changes": 52.25,
+            "nonzero": 902
+          },
+          {
+            "peak": 0.228069,
+            "residual": 0.05358,
+            "area": 0.057291,
+            "travel": 36,
+            "changes": 13,
+            "nonzero": 631
+          },
+          {
+            "peak": 0.382325,
+            "residual": 0.116062,
+            "area": 0.151841,
+            "travel": 89,
+            "changes": 32.5,
+            "nonzero": 903
+          }
+        ]
+      },
+      "imu-noise": {
+        "all_pairs": {
+          "peak": 0.364467,
+          "residual": 0.089326,
+          "area": 0.122008,
+          "travel": 186,
+          "changes": 76.2,
+          "nonzero": 880.4
+        },
+        "by_direction": [
+          {
+            "peak": 0.375673,
+            "residual": 0.10902,
+            "area": 0.145124,
+            "travel": 178,
+            "changes": 74.5,
+            "nonzero": 891.75
+          },
+          {
+            "peak": 0.345158,
+            "residual": 0.039626,
+            "area": 0.075597,
+            "travel": 193,
+            "changes": 79.5,
+            "nonzero": 872.75
+          },
+          {
+            "peak": 0.488919,
+            "residual": 0.121748,
+            "area": 0.172545,
+            "travel": 247,
+            "changes": 92.5,
+            "nonzero": 902.25
+          },
+          {
+            "peak": 0.231189,
+            "residual": 0.058556,
+            "area": 0.064643,
+            "travel": 116,
+            "changes": 49.5,
+            "nonzero": 825
+          },
+          {
+            "peak": 0.381397,
+            "residual": 0.117682,
+            "area": 0.15213,
+            "travel": 196,
+            "changes": 85,
+            "nonzero": 910.25
+          }
+        ]
+      },
+      "h47-noise": {
+        "all_pairs": {
+          "peak": 0.369963,
+          "residual": 0.090934,
+          "area": 0.124502,
+          "travel": 131.8,
+          "changes": 50.15,
+          "nonzero": 869.9
+        },
+        "by_direction": [
+          {
+            "peak": 0.378849,
+            "residual": 0.111251,
+            "area": 0.148461,
+            "travel": 113,
+            "changes": 44,
+            "nonzero": 891.25
+          },
+          {
+            "peak": 0.347224,
+            "residual": 0.044936,
+            "area": 0.081481,
+            "travel": 132,
+            "changes": 52.5,
+            "nonzero": 870.75
+          },
+          {
+            "peak": 0.509416,
+            "residual": 0.129669,
+            "area": 0.18275,
+            "travel": 214,
+            "changes": 74.75,
+            "nonzero": 906.5
+          },
+          {
+            "peak": 0.230089,
+            "residual": 0.056837,
+            "area": 0.061802,
+            "travel": 71,
+            "changes": 28.25,
+            "nonzero": 775.25
+          },
+          {
+            "peak": 0.384239,
+            "residual": 0.111978,
+            "area": 0.148018,
+            "travel": 129,
+            "changes": 51.25,
+            "nonzero": 905.75
+          }
+        ]
+      },
+      "l60-noise": {
+        "all_pairs": {
+          "peak": 0.39265,
+          "residual": 0.102988,
+          "area": 0.136496,
+          "travel": 131,
+          "changes": 51.85,
+          "nonzero": 865.2
+        },
+        "by_direction": [
+          {
+            "peak": 0.398594,
+            "residual": 0.124115,
+            "area": 0.162334,
+            "travel": 99,
+            "changes": 43,
+            "nonzero": 904.5
+          },
+          {
+            "peak": 0.350075,
+            "residual": 0.056676,
+            "area": 0.087444,
+            "travel": 120,
+            "changes": 51.75,
+            "nonzero": 867.75
+          },
+          {
+            "peak": 0.592766,
+            "residual": 0.15938,
+            "area": 0.216387,
+            "travel": 231,
+            "changes": 79,
+            "nonzero": 904.5
+          },
+          {
+            "peak": 0.23146,
+            "residual": 0.052328,
+            "area": 0.059204,
+            "travel": 68,
+            "changes": 27.75,
+            "nonzero": 742.25
+          },
+          {
+            "peak": 0.390356,
+            "residual": 0.122439,
+            "area": 0.15711,
+            "travel": 137,
+            "changes": 57.75,
+            "nonzero": 907
+          }
+        ]
+      }
+    }
+  }
+}

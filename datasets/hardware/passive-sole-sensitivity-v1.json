@@ -1,0 +1,576 @@
+{
+  "schema": "duckfoundry.passive-sole-contact.v1",
+  "scope": "offline passive simulation only",
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "live_model_changed": false,
+  "physical_load_measured": false,
+  "design": {
+    "cold": [
+      16,
+      4,
+      40,
+      true
+    ],
+    "dt_s": 0.002,
+    "duration_s": 3.0,
+    "historical_windows": 15,
+    "models": 54,
+    "runs": 810,
+    "replicated_in_reverse": 90,
+    "goal_deg": 0.75,
+    "initial": "First observed joint angles and gravity, zero velocities, level floor. Free motion with finite resistance.",
+    "metric": "Angle in degrees between final simulated gravity and measured gravity nearest 3 seconds.",
+    "families": "Shared sole contact time constant in ms and damping ratio. Optional flat box fitted to the bottom slice in mm.",
+    "tail": "Last 0.5 s, sampled every 10 ms. A contact requires a point above 0.05 N. Force is simulated and divided by weight.",
+    "bilateral90": "Both soles in contact and together carrying at least 90 percent of weight in all tail samples. Diagnostic only.",
+    "drift": "Largest absolute joint displacement per run, in unrounded encoder ticks. Peak sampled every 10 ms.",
+    "ranking": "Mean angular error over 14 other windows per fold. Each finalist is fitted on 15 windows before external use."
+  },
+  "best_possible_in_grid": {
+    "max_within_goal_for_one_model": 1,
+    "windows_with_any_model_within_goal": 1,
+    "second_smallest_per_window_minimum_deg": 1.079795
+  },
+  "finalists": [
+    {
+      "config": {
+        "index": 0,
+        "family": "base",
+        "ms": 20,
+        "ratio": 1.0,
+        "box_bottom_mm": null
+      },
+      "in_sample": {
+        "n": 15,
+        "mae": 2.840503,
+        "median": 2.136319,
+        "max_deg": 8.89051,
+        "within_goal": 1,
+        "decreased": 0,
+        "increased": 0,
+        "all_tail_bilateral": 14,
+        "tail_feet_only": 8,
+        "tail_ge90_bilateral": 11,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.006998,
+        "max_tail_angle": 0.002005,
+        "max_tail_penetration": 0.471021,
+        "final_encoder_same": 9,
+        "final_drift_mean": 3.518263,
+        "final_drift_max": 12.673982,
+        "max_peak_drift": 12.673982,
+        "posthoc_mae_excluding_two_largest_baseline_errors": 2.011474
+      }
+    },
+    {
+      "config": {
+        "index": 1,
+        "family": "time",
+        "ms": 4,
+        "ratio": 1.0,
+        "box_bottom_mm": null
+      },
+      "in_sample": {
+        "n": 15,
+        "mae": 2.307445,
+        "median": 2.017866,
+        "max_deg": 5.209789,
+        "within_goal": 1,
+        "decreased": 9,
+        "increased": 6,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 11,
+        "tail_ge90_bilateral": 11,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.005503,
+        "max_tail_angle": 0.002289,
+        "max_tail_penetration": 0.026013,
+        "final_encoder_same": 0,
+        "final_drift_mean": 19.454775,
+        "final_drift_max": 140.298837,
+        "max_peak_drift": 140.298837,
+        "posthoc_mae_excluding_two_largest_baseline_errors": 2.077576
+      }
+    },
+    {
+      "config": {
+        "index": 20,
+        "family": "damping",
+        "ms": 20,
+        "ratio": 3.0,
+        "box_bottom_mm": null
+      },
+      "in_sample": {
+        "n": 15,
+        "mae": 2.287786,
+        "median": 1.810263,
+        "max_deg": 7.312319,
+        "within_goal": 0,
+        "decreased": 9,
+        "increased": 6,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 5,
+        "tail_ge90_bilateral": 9,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.787123,
+        "max_tail_angle": 0.005222,
+        "max_tail_penetration": 1.662701,
+        "final_encoder_same": 9,
+        "final_drift_mean": 2.551438,
+        "final_drift_max": 9.131336,
+        "max_peak_drift": 9.131336,
+        "posthoc_mae_excluding_two_largest_baseline_errors": 1.882537
+      }
+    },
+    {
+      "config": {
+        "index": 22,
+        "family": "geometry",
+        "ms": 20,
+        "ratio": 1.0,
+        "box_bottom_mm": 0.15
+      },
+      "in_sample": {
+        "n": 15,
+        "mae": 2.504209,
+        "median": 2.144315,
+        "max_deg": 8.957595,
+        "within_goal": 1,
+        "decreased": 6,
+        "increased": 9,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 9,
+        "tail_ge90_bilateral": 10,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.003627,
+        "max_tail_angle": 0.001757,
+        "max_tail_penetration": 0.701738,
+        "final_encoder_same": 9,
+        "final_drift_mean": 3.52928,
+        "final_drift_max": 12.47251,
+        "max_peak_drift": 12.47251,
+        "posthoc_mae_excluding_two_largest_baseline_errors": 2.014192
+      }
+    },
+    {
+      "config": {
+        "index": 42,
+        "family": "joint",
+        "ms": 40,
+        "ratio": 2.0,
+        "box_bottom_mm": null
+      },
+      "in_sample": {
+        "n": 15,
+        "mae": 2.223362,
+        "median": 1.942379,
+        "max_deg": 4.601471,
+        "within_goal": 1,
+        "decreased": 8,
+        "increased": 7,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 3,
+        "tail_ge90_bilateral": 5,
+        "tail_contact_change_windows": 1,
+        "max_tail_rate": 0.49956,
+        "max_tail_angle": 0.012923,
+        "max_tail_penetration": 2.967132,
+        "final_encoder_same": 9,
+        "final_drift_mean": 1.360086,
+        "final_drift_max": 6.77724,
+        "max_peak_drift": 6.77724,
+        "posthoc_mae_excluding_two_largest_baseline_errors": 1.985655
+      }
+    },
+    {
+      "config": {
+        "index": 48,
+        "family": "flat_time",
+        "ms": 12,
+        "ratio": 1.0,
+        "box_bottom_mm": 0.15
+      },
+      "in_sample": {
+        "n": 15,
+        "mae": 2.222569,
+        "median": 2.201235,
+        "max_deg": 4.191036,
+        "within_goal": 1,
+        "decreased": 5,
+        "increased": 10,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 13,
+        "tail_ge90_bilateral": 13,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.004287,
+        "max_tail_angle": 0.001738,
+        "max_tail_penetration": 0.386557,
+        "final_encoder_same": 8,
+        "final_drift_mean": 5.515808,
+        "final_drift_max": 17.221073,
+        "max_peak_drift": 17.221073,
+        "posthoc_mae_excluding_two_largest_baseline_errors": 2.064603
+      }
+    }
+  ],
+  "leave_one_window_out": {
+    "time": {
+      "candidate_count": 14,
+      "selected_counts": {
+        "1": 13,
+        "11": 1,
+        "12": 1
+      },
+      "finalist_index": 1,
+      "metrics": {
+        "n": 15,
+        "mae": 2.54926,
+        "median": 2.017866,
+        "max_deg": 8.395244,
+        "within_goal": 1,
+        "decreased": 9,
+        "increased": 6,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 11,
+        "tail_ge90_bilateral": 11,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.005503,
+        "max_tail_angle": 0.002289,
+        "max_tail_penetration": 1.662548,
+        "final_encoder_same": 1,
+        "final_drift_mean": 9.90006,
+        "final_drift_max": 71.098083,
+        "max_peak_drift": 71.111154
+      }
+    },
+    "damping": {
+      "candidate_count": 8,
+      "selected_counts": {
+        "20": 15
+      },
+      "finalist_index": 20,
+      "metrics": {
+        "n": 15,
+        "mae": 2.287786,
+        "median": 1.810263,
+        "max_deg": 7.312319,
+        "within_goal": 0,
+        "decreased": 9,
+        "increased": 6,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 5,
+        "tail_ge90_bilateral": 9,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.787123,
+        "max_tail_angle": 0.005222,
+        "max_tail_penetration": 1.662701,
+        "final_encoder_same": 9,
+        "final_drift_mean": 2.551438,
+        "final_drift_max": 9.131336,
+        "max_peak_drift": 9.131336
+      }
+    },
+    "flat": {
+      "candidate_count": 6,
+      "selected_counts": {
+        "22": 14,
+        "21": 1
+      },
+      "finalist_index": 22,
+      "metrics": {
+        "n": 15,
+        "mae": 2.80773,
+        "median": 2.144315,
+        "max_deg": 8.957595,
+        "within_goal": 1,
+        "decreased": 6,
+        "increased": 9,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 8,
+        "tail_ge90_bilateral": 10,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.011622,
+        "max_tail_angle": 0.002535,
+        "max_tail_penetration": 0.698217,
+        "final_encoder_same": 9,
+        "final_drift_mean": 3.450141,
+        "final_drift_max": 11.285428,
+        "max_peak_drift": 11.285428
+      }
+    },
+    "single": {
+      "candidate_count": 26,
+      "selected_counts": {
+        "20": 11,
+        "1": 4
+      },
+      "finalist_index": 20,
+      "metrics": {
+        "n": 15,
+        "mae": 2.506397,
+        "median": 1.810263,
+        "max_deg": 7.312319,
+        "within_goal": 0,
+        "decreased": 7,
+        "increased": 8,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 5,
+        "tail_ge90_bilateral": 9,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.787123,
+        "max_tail_angle": 0.005222,
+        "max_tail_penetration": 1.662701,
+        "final_encoder_same": 8,
+        "final_drift_mean": 8.158478,
+        "final_drift_max": 71.098083,
+        "max_peak_drift": 71.111154
+      }
+    },
+    "mesh": {
+      "candidate_count": 42,
+      "selected_counts": {
+        "42": 13,
+        "20": 1,
+        "1": 1
+      },
+      "finalist_index": 42,
+      "metrics": {
+        "n": 15,
+        "mae": 2.492089,
+        "median": 1.942379,
+        "max_deg": 7.312319,
+        "within_goal": 1,
+        "decreased": 8,
+        "increased": 7,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 2,
+        "tail_ge90_bilateral": 4,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.49956,
+        "max_tail_angle": 0.012923,
+        "max_tail_penetration": 2.692672,
+        "final_encoder_same": 9,
+        "final_drift_mean": 5.879109,
+        "final_drift_max": 71.098083,
+        "max_peak_drift": 71.111154
+      }
+    },
+    "all": {
+      "candidate_count": 54,
+      "selected_counts": {
+        "42": 7,
+        "20": 1,
+        "48": 7
+      },
+      "finalist_index": 48,
+      "metrics": {
+        "n": 15,
+        "mae": 2.689308,
+        "median": 2.201235,
+        "max_deg": 7.312319,
+        "within_goal": 1,
+        "decreased": 3,
+        "increased": 12,
+        "all_tail_bilateral": 15,
+        "tail_feet_only": 7,
+        "tail_ge90_bilateral": 9,
+        "tail_contact_change_windows": 0,
+        "max_tail_rate": 0.49956,
+        "max_tail_angle": 0.012923,
+        "max_tail_penetration": 2.692672,
+        "final_encoder_same": 9,
+        "final_drift_mean": 4.041466,
+        "final_drift_max": 17.221073,
+        "max_peak_drift": 17.221073
+      }
+    }
+  },
+  "external_scope": "Two same-pose static checks, neither has a time-matched 3 s target. They are not independent trials.",
+  "static_checks": {
+    "repeat": {
+      "anchor_spacing_s": 1.079923,
+      "unobserved_frames": 64,
+      "measured_angle_change_deg": 0.013517,
+      "joint_codes_unchanged": true,
+      "models": [
+        {
+          "index": 0,
+          "error_deg": 1.986834,
+          "bilateral": true,
+          "feet_only": true,
+          "min_pair_load": 1.0,
+          "min_single_load": 0.328823,
+          "contact_changes": 0,
+          "tail_penetration_mm": 0.442467,
+          "tail_rate_dps": 0.00216,
+          "tail_angle_deg": 0.001066,
+          "final_drift_ticks": 2.935262,
+          "quantized_drift_ticks": 3
+        },
+        {
+          "index": 1,
+          "error_deg": 7.227614,
+          "bilateral": true,
+          "feet_only": false,
+          "min_pair_load": 0.796262,
+          "min_single_load": 0.328776,
+          "contact_changes": 0,
+          "tail_penetration_mm": 0.02638,
+          "tail_rate_dps": 0.001702,
+          "tail_angle_deg": 0.000843,
+          "final_drift_ticks": 187.833162,
+          "quantized_drift_ticks": 188
+        },
+        {
+          "index": 20,
+          "error_deg": 2.757471,
+          "bilateral": true,
+          "feet_only": true,
+          "min_pair_load": 0.997381,
+          "min_single_load": 0.316998,
+          "contact_changes": 0,
+          "tail_penetration_mm": 1.988012,
+          "tail_rate_dps": 1.981671,
+          "tail_angle_deg": 0.009194,
+          "final_drift_ticks": 2.208554,
+          "quantized_drift_ticks": 2
+        },
+        {
+          "index": 22,
+          "error_deg": 2.051467,
+          "bilateral": true,
+          "feet_only": true,
+          "min_pair_load": 1.0,
+          "min_single_load": 0.316561,
+          "contact_changes": 0,
+          "tail_penetration_mm": 0.639636,
+          "tail_rate_dps": 0.00209,
+          "tail_angle_deg": 0.001037,
+          "final_drift_ticks": 3.092601,
+          "quantized_drift_ticks": 3
+        },
+        {
+          "index": 42,
+          "error_deg": 3.080399,
+          "bilateral": true,
+          "feet_only": false,
+          "min_pair_load": 0.927105,
+          "min_single_load": 0.315949,
+          "contact_changes": 37,
+          "tail_penetration_mm": 3.271203,
+          "tail_rate_dps": 1.84757,
+          "tail_angle_deg": 0.008234,
+          "final_drift_ticks": 0.498282,
+          "quantized_drift_ticks": 0
+        },
+        {
+          "index": 48,
+          "error_deg": 1.961886,
+          "bilateral": true,
+          "feet_only": true,
+          "min_pair_load": 1.0,
+          "min_single_load": 0.313683,
+          "contact_changes": 0,
+          "tail_penetration_mm": 0.335278,
+          "tail_rate_dps": 0.001814,
+          "tail_angle_deg": 0.000902,
+          "final_drift_ticks": 11.995208,
+          "quantized_drift_ticks": 12
+        }
+      ]
+    },
+    "prior": {
+      "anchor_spacing_s": 0.269922,
+      "unobserved_frames": 0,
+      "measured_angle_change_deg": 0.012241,
+      "joint_codes_unchanged": true,
+      "models": [
+        {
+          "index": 0,
+          "error_deg": 1.912431,
+          "bilateral": true,
+          "feet_only": true,
+          "min_pair_load": 1.0,
+          "min_single_load": 0.329088,
+          "contact_changes": 0,
+          "tail_penetration_mm": 0.441936,
+          "tail_rate_dps": 0.002144,
+          "tail_angle_deg": 0.001059,
+          "final_drift_ticks": 3.250042,
+          "quantized_drift_ticks": 3
+        },
+        {
+          "index": 1,
+          "error_deg": 6.891189,
+          "bilateral": true,
+          "feet_only": false,
+          "min_pair_load": 0.81107,
+          "min_single_load": 0.32729,
+          "contact_changes": 0,
+          "tail_penetration_mm": 0.013878,
+          "tail_rate_dps": 0.001742,
+          "tail_angle_deg": 0.000861,
+          "final_drift_ticks": 197.474998,
+          "quantized_drift_ticks": 197
+        },
+        {
+          "index": 20,
+          "error_deg": 2.697829,
+          "bilateral": true,
+          "feet_only": true,
+          "min_pair_load": 0.998073,
+          "min_single_load": 0.318902,
+          "contact_changes": 0,
+          "tail_penetration_mm": 1.990196,
+          "tail_rate_dps": 1.611498,
+          "tail_angle_deg": 0.007399,
+          "final_drift_ticks": 2.490418,
+          "quantized_drift_ticks": 2
+        },
+        {
+          "index": 22,
+          "error_deg": 2.009019,
+          "bilateral": true,
+          "feet_only": true,
+          "min_pair_load": 1.0,
+          "min_single_load": 0.317071,
+          "contact_changes": 0,
+          "tail_penetration_mm": 0.639904,
+          "tail_rate_dps": 0.002101,
+          "tail_angle_deg": 0.001042,
+          "final_drift_ticks": 2.504802,
+          "quantized_drift_ticks": 3
+        },
+        {
+          "index": 42,
+          "error_deg": 3.036289,
+          "bilateral": true,
+          "feet_only": false,
+          "min_pair_load": 0.927372,
+          "min_single_load": 0.316405,
+          "contact_changes": 40,
+          "tail_penetration_mm": 3.271513,
+          "tail_rate_dps": 1.83402,
+          "tail_angle_deg": 0.006355,
+          "final_drift_ticks": 0.36648,
+          "quantized_drift_ticks": 0
+        },
+        {
+          "index": 48,
+          "error_deg": 1.78577,
+          "bilateral": true,
+          "feet_only": true,
+          "min_pair_load": 1.0,
+          "min_single_load": 0.31529,
+          "contact_changes": 0,
+          "tail_penetration_mm": 0.335841,
+          "tail_rate_dps": 0.001861,
+          "tail_angle_deg": 0.000925,
+          "final_drift_ticks": 8.413249,
+          "quantized_drift_ticks": 8
+        }
+      ]
+    }
+  }
+}

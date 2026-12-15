@@ -1,0 +1,251 @@
+{
+  "schema": "duckfoundry.hold-replay.v1",
+  "offline_only": true,
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "model_scope": "Holds reached in existing simulations. Conditions sharing an initial pose are not independent trials.",
+  "replay_scope": "Fixed hold reference, local phase, 20 ms delayed model feedback, scheduled fade at 25 s. No independent witness used.",
+  "observer_limits": "Gravity and angular velocity are ideal model channels. No physical fusion, timing, actuation or load fidelity established.",
+  "hold_branches": {
+    "nominal": {
+      "distinct_historical_starts": 1,
+      "series": 4,
+      "hold_segments": 20,
+      "hold_samples": 23192,
+      "updates": 22552,
+      "nonzero_updates": 17860,
+      "changed_frames": 444,
+      "readiness_ms": [
+        620
+      ],
+      "first_nonzero_ms": [
+        850,
+        860
+      ],
+      "peak_ticks_by_hold_in_every_series": [
+        5,
+        4,
+        14,
+        6,
+        5
+      ],
+      "max_peak_deg": 1.230769,
+      "max_after_fade_nonzero_frames": 0,
+      "signed_tick_range_by_joint": {
+        "14": [
+          -2,
+          3
+        ],
+        "24": [
+          -3,
+          2
+        ],
+        "11": [
+          -14,
+          6
+        ],
+        "21": [
+          -14,
+          6
+        ],
+        "12": [
+          -4,
+          5
+        ],
+        "22": [
+          -5,
+          4
+        ]
+      }
+    },
+    "roll": {
+      "distinct_historical_starts": 3,
+      "series": 12,
+      "hold_segments": 60,
+      "hold_samples": 69600,
+      "updates": 67680,
+      "nonzero_updates": 54144,
+      "changed_frames": 1320,
+      "readiness_ms": [
+        620
+      ],
+      "first_nonzero_ms": [
+        850,
+        860
+      ],
+      "peak_ticks_by_hold_in_every_series": [
+        5,
+        4,
+        14,
+        6,
+        5
+      ],
+      "max_peak_deg": 1.230769,
+      "max_after_fade_nonzero_frames": 0,
+      "signed_tick_range_by_joint": {
+        "14": [
+          -2,
+          3
+        ],
+        "24": [
+          -3,
+          2
+        ],
+        "11": [
+          -14,
+          6
+        ],
+        "21": [
+          -14,
+          6
+        ],
+        "12": [
+          -4,
+          5
+        ],
+        "22": [
+          -5,
+          4
+        ]
+      }
+    }
+  },
+  "matched_summary_fields": 12,
+  "candidate_comparison": {
+    "scope": "Unmodified C++ trajectory only, ideal tracking to hold, fixed auxiliary joint. Two routes, steady flag high and low. Same 14 delayed joint angles.",
+    "held_samples": 92792,
+    "controller_evaluations": 371168,
+    "departures_from_fixed_target": 0,
+    "max_measured_position_error_ticks": 16
+  },
+  "archived_replay": {
+    "scope": "Prior observed hold replay, one gain profile. Receipt age is an optimistic lower bound. Alarms preserved.",
+    "prior_comparison_matched": true,
+    "all_profile_paired_updates": 3939,
+    "without_hold": 3,
+    "cases": [
+      {
+        "clock": "sample",
+        "phase": "target_proxy",
+        "frames": 1522,
+        "max_age_us": 9237,
+        "max_update_gap_us": 10510,
+        "imu_repeats_total": 0,
+        "updates": 0,
+        "nonzero_updates": 0,
+        "peak_ticks": 0,
+        "stop": "no_quiet_window",
+        "alarms": {}
+      },
+      {
+        "clock": "receipt",
+        "phase": "target_proxy",
+        "frames": 1522,
+        "max_age_us": 23041,
+        "max_update_gap_us": 18481,
+        "imu_repeats_total": 0,
+        "updates": 0,
+        "nonzero_updates": 0,
+        "peak_ticks": 0,
+        "stop": "stale",
+        "alarms": {}
+      },
+      {
+        "clock": "sample",
+        "phase": "mcu_holding",
+        "frames": 1357,
+        "max_age_us": 9420,
+        "max_update_gap_us": 10600,
+        "imu_repeats_total": 0,
+        "updates": 1313,
+        "nonzero_updates": 0,
+        "peak_ticks": 0,
+        "stop": null,
+        "alarms": {}
+      },
+      {
+        "clock": "receipt",
+        "phase": "mcu_holding",
+        "frames": 1357,
+        "max_age_us": 22397,
+        "max_update_gap_us": 11435,
+        "imu_repeats_total": 0,
+        "updates": 0,
+        "nonzero_updates": 0,
+        "peak_ticks": 0,
+        "stop": "stale",
+        "alarms": {}
+      },
+      {
+        "clock": "sample",
+        "phase": "mcu_holding",
+        "frames": 707,
+        "max_age_us": 11500,
+        "max_update_gap_us": 20084,
+        "imu_repeats_total": 28,
+        "updates": 0,
+        "nonzero_updates": 0,
+        "peak_ticks": 0,
+        "stop": "source_or_update_gap",
+        "alarms": {
+          "24/0x02": 1
+        }
+      },
+      {
+        "clock": "receipt",
+        "phase": "mcu_holding",
+        "frames": 707,
+        "max_age_us": 14781,
+        "max_update_gap_us": 25653,
+        "imu_repeats_total": 28,
+        "updates": 0,
+        "nonzero_updates": 0,
+        "peak_ticks": 0,
+        "stop": "source_or_update_gap",
+        "alarms": {
+          "24/0x02": 1
+        }
+      }
+    ]
+  },
+  "separate_filtered_replay": {
+    "scope": "C++ host-only state and tick comparison against Python using fused feedback from matched holds. Synchronous 10 ms, 20 ms queue, current local phase assumed. No solver state used or writes performed.",
+    "series": 16,
+    "holds": 80,
+    "totals": {
+      "frames": 92876,
+      "updates": 90316,
+      "nonzero": 67225,
+      "changed": 2683
+    },
+    "distinct": {
+      "trim_ms": [
+        320
+      ],
+      "ready_ms": [
+        620
+      ],
+      "first_ms": [
+        850,
+        870
+      ],
+      "lower_ms": [
+        10180
+      ],
+      "peak": [
+        4,
+        5,
+        6,
+        10
+      ]
+    },
+    "latched_failures_tested": 22,
+    "handoff_combinations_checked": 32,
+    "counter_wraps": [
+      "sample",
+      "imu",
+      "seq"
+    ],
+    "nonzero_fade_blocked": true
+  }
+}

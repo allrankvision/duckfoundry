@@ -1,0 +1,1124 @@
+{
+  "source": "offline_conditional_support_diagnostic",
+  "measured_support_established": false,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "assumptions": [
+    "stationary pose",
+    "no external loads",
+    "level plane",
+    "vertical ground reactions",
+    "V2 masses and fixed geometry",
+    "horizontal sensitivity +/-5 mm per axis",
+    "unverified vertical bands"
+  ],
+  "ratio": "left tread / both treads; undefined if no positive lower bound on both combined",
+  "condition": "each tread positive and combined at least 90 percent of weight",
+  "real_unlabelled_consensus_2_and_4_mm": {
+    "poses": 42,
+    "categories": {
+      "ambiguous": 27,
+      "unknown": 15
+    },
+    "direction": {
+      "unknown": 42
+    },
+    "condition_called": 0
+  },
+  "bands_mm": {
+    "0.25": {
+      "real_unlabelled": {
+        "total": 42,
+        "infeasible": 42,
+        "conditional_90": 0,
+        "support_categories": {},
+        "direction": {},
+        "near_floor": {
+          "trunk": 0,
+          "hip": 0,
+          "leg": 0,
+          "foot_shell": 0,
+          "head": 0
+        }
+      },
+      "model_18_at_3s": {
+        "frames": 18,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 18,
+          "defined": 18,
+          "median_width": 0.2546318305011775
+        },
+        "meets": 14,
+        "called": 14,
+        "false_positive": 0,
+        "positive_not_called": 0,
+        "direction": {
+          "called": 4,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 1,
+          "wrong": 0,
+          "observed": 1
+        }
+      },
+      "model_18_first_two_samples": {
+        "frames": 36,
+        "inconsistent_labels": 2,
+        "infeasible": 29,
+        "ratio": {
+          "covered": 0,
+          "defined": 5,
+          "median_width": 0.26136509561623916
+        },
+        "meets": 9,
+        "called": 5,
+        "false_positive": 1,
+        "positive_not_called": 5,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 17
+        }
+      },
+      "previous_model_first_release": {
+        "frames": 9632,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 9626,
+          "defined": 9632,
+          "median_width": 0.30057247103900897
+        },
+        "meets": 7992,
+        "called": 7508,
+        "false_positive": 4,
+        "positive_not_called": 488,
+        "direction": {
+          "called": 6,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 6,
+          "wrong": 6,
+          "observed": 0
+        }
+      },
+      "previous_model_prep": {
+        "frames": 1376,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 1376,
+          "defined": 1376,
+          "median_width": 0.2940011033706252
+        },
+        "meets": 731,
+        "called": 776,
+        "false_positive": 115,
+        "positive_not_called": 70,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_whole_3s_sequences": {
+        "sequences": 32,
+        "ground_truth_meets": 26,
+        "all_frames_called": 24,
+        "false_positive": 0,
+        "positive_not_called": 2
+      }
+    },
+    "0.5": {
+      "real_unlabelled": {
+        "total": 42,
+        "infeasible": 37,
+        "conditional_90": 5,
+        "support_categories": {
+          "both_required": 5
+        },
+        "direction": {
+          "unknown": 5
+        },
+        "near_floor": {
+          "trunk": 0,
+          "hip": 0,
+          "leg": 0,
+          "foot_shell": 0,
+          "head": 0
+        }
+      },
+      "model_18_at_3s": {
+        "frames": 18,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 18,
+          "defined": 18,
+          "median_width": 0.38780225603099894
+        },
+        "meets": 14,
+        "called": 9,
+        "false_positive": 0,
+        "positive_not_called": 5,
+        "direction": {
+          "called": 4,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 1,
+          "wrong": 0,
+          "observed": 1
+        }
+      },
+      "model_18_first_two_samples": {
+        "frames": 36,
+        "inconsistent_labels": 2,
+        "infeasible": 22,
+        "ratio": {
+          "covered": 1,
+          "defined": 12,
+          "median_width": 0.28298113245679624
+        },
+        "meets": 9,
+        "called": 12,
+        "false_positive": 4,
+        "positive_not_called": 1,
+        "direction": {
+          "called": 1,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 17
+        }
+      },
+      "previous_model_first_release": {
+        "frames": 9632,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 9632,
+          "defined": 9632,
+          "median_width": 0.3708963010565257
+        },
+        "meets": 7992,
+        "called": 7466,
+        "false_positive": 0,
+        "positive_not_called": 526,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_prep": {
+        "frames": 1376,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 1376,
+          "defined": 1376,
+          "median_width": 0.6678855329875161
+        },
+        "meets": 731,
+        "called": 430,
+        "false_positive": 0,
+        "positive_not_called": 301,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_whole_3s_sequences": {
+        "sequences": 32,
+        "ground_truth_meets": 26,
+        "all_frames_called": 24,
+        "false_positive": 0,
+        "positive_not_called": 2
+      }
+    },
+    "1.0": {
+      "real_unlabelled": {
+        "total": 42,
+        "infeasible": 28,
+        "conditional_90": 8,
+        "support_categories": {
+          "both_required": 14
+        },
+        "direction": {
+          "unknown": 14
+        },
+        "near_floor": {
+          "trunk": 7,
+          "hip": 0,
+          "leg": 0,
+          "foot_shell": 0,
+          "head": 0
+        }
+      },
+      "model_18_at_3s": {
+        "frames": 18,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 18,
+          "defined": 18,
+          "median_width": 0.6700757926281866
+        },
+        "meets": 14,
+        "called": 7,
+        "false_positive": 0,
+        "positive_not_called": 7,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 1
+        }
+      },
+      "model_18_first_two_samples": {
+        "frames": 36,
+        "inconsistent_labels": 2,
+        "infeasible": 15,
+        "ratio": {
+          "covered": 6,
+          "defined": 16,
+          "median_width": 0.40712051694428464
+        },
+        "meets": 9,
+        "called": 12,
+        "false_positive": 6,
+        "positive_not_called": 3,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 17
+        }
+      },
+      "previous_model_first_release": {
+        "frames": 9632,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 9632,
+          "defined": 9632,
+          "median_width": 0.4531601791627476
+        },
+        "meets": 7992,
+        "called": 6300,
+        "false_positive": 0,
+        "positive_not_called": 1692,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_prep": {
+        "frames": 1376,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 1376,
+          "defined": 1376,
+          "median_width": 1.0
+        },
+        "meets": 731,
+        "called": 0,
+        "false_positive": 0,
+        "positive_not_called": 731,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_whole_3s_sequences": {
+        "sequences": 32,
+        "ground_truth_meets": 26,
+        "all_frames_called": 20,
+        "false_positive": 0,
+        "positive_not_called": 6
+      }
+    },
+    "1.5": {
+      "real_unlabelled": {
+        "total": 42,
+        "infeasible": 19,
+        "conditional_90": 14,
+        "support_categories": {
+          "ambiguous": 8,
+          "both_required": 15
+        },
+        "direction": {
+          "unknown": 22,
+          "right": 1
+        },
+        "near_floor": {
+          "trunk": 9,
+          "hip": 0,
+          "leg": 0,
+          "foot_shell": 0,
+          "head": 0
+        }
+      },
+      "model_18_at_3s": {
+        "frames": 18,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 18,
+          "defined": 18,
+          "median_width": 1.0
+        },
+        "meets": 14,
+        "called": 4,
+        "false_positive": 0,
+        "positive_not_called": 10,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 1
+        }
+      },
+      "model_18_first_two_samples": {
+        "frames": 36,
+        "inconsistent_labels": 2,
+        "infeasible": 10,
+        "ratio": {
+          "covered": 9,
+          "defined": 19,
+          "median_width": 0.4659751702652679
+        },
+        "meets": 9,
+        "called": 12,
+        "false_positive": 9,
+        "positive_not_called": 6,
+        "direction": {
+          "called": 1,
+          "wrong_or_equal": 1
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 17
+        }
+      },
+      "previous_model_first_release": {
+        "frames": 9632,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 9632,
+          "defined": 9632,
+          "median_width": 0.7339420620179258
+        },
+        "meets": 7992,
+        "called": 162,
+        "false_positive": 0,
+        "positive_not_called": 7830,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_prep": {
+        "frames": 1376,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 1376,
+          "defined": 1376,
+          "median_width": 1.0
+        },
+        "meets": 731,
+        "called": 0,
+        "false_positive": 0,
+        "positive_not_called": 731,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_whole_3s_sequences": {
+        "sequences": 32,
+        "ground_truth_meets": 26,
+        "all_frames_called": 0,
+        "false_positive": 0,
+        "positive_not_called": 26
+      }
+    },
+    "2.0": {
+      "real_unlabelled": {
+        "total": 42,
+        "infeasible": 15,
+        "conditional_90": 10,
+        "support_categories": {
+          "ambiguous": 17,
+          "both_required": 10
+        },
+        "direction": {
+          "unknown": 26,
+          "right": 1
+        },
+        "near_floor": {
+          "trunk": 18,
+          "hip": 0,
+          "leg": 0,
+          "foot_shell": 4,
+          "head": 0
+        }
+      },
+      "model_18_at_3s": {
+        "frames": 18,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 18,
+          "defined": 18,
+          "median_width": 1.0
+        },
+        "meets": 14,
+        "called": 3,
+        "false_positive": 0,
+        "positive_not_called": 11,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 1
+        }
+      },
+      "model_18_first_two_samples": {
+        "frames": 36,
+        "inconsistent_labels": 2,
+        "infeasible": 7,
+        "ratio": {
+          "covered": 11,
+          "defined": 21,
+          "median_width": 0.6645212015465459
+        },
+        "meets": 9,
+        "called": 10,
+        "false_positive": 8,
+        "positive_not_called": 7,
+        "direction": {
+          "called": 1,
+          "wrong_or_equal": 1
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 17
+        }
+      },
+      "previous_model_first_release": {
+        "frames": 9632,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 9202,
+          "defined": 9202,
+          "median_width": 0.9730900365501817
+        },
+        "meets": 7992,
+        "called": 0,
+        "false_positive": 0,
+        "positive_not_called": 7992,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_prep": {
+        "frames": 1376,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 1376,
+          "defined": 1376,
+          "median_width": 1.0
+        },
+        "meets": 731,
+        "called": 0,
+        "false_positive": 0,
+        "positive_not_called": 731,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_whole_3s_sequences": {
+        "sequences": 32,
+        "ground_truth_meets": 26,
+        "all_frames_called": 0,
+        "false_positive": 0,
+        "positive_not_called": 26
+      }
+    },
+    "4.0": {
+      "real_unlabelled": {
+        "total": 42,
+        "infeasible": 1,
+        "conditional_90": 2,
+        "support_categories": {
+          "ambiguous": 39,
+          "both_required": 2
+        },
+        "direction": {
+          "unknown": 40,
+          "left": 1
+        },
+        "near_floor": {
+          "trunk": 34,
+          "hip": 0,
+          "leg": 4,
+          "foot_shell": 10,
+          "head": 0
+        }
+      },
+      "model_18_at_3s": {
+        "frames": 18,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 16,
+          "defined": 16,
+          "median_width": 1.0
+        },
+        "meets": 14,
+        "called": 0,
+        "false_positive": 0,
+        "positive_not_called": 14,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 1
+        }
+      },
+      "model_18_first_two_samples": {
+        "frames": 36,
+        "inconsistent_labels": 2,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 20,
+          "defined": 25,
+          "median_width": 1.0
+        },
+        "meets": 9,
+        "called": 2,
+        "false_positive": 2,
+        "positive_not_called": 9,
+        "direction": {
+          "called": 1,
+          "wrong_or_equal": 1
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 17
+        }
+      },
+      "previous_model_first_release": {
+        "frames": 9632,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 0,
+          "defined": 0,
+          "median_width": null
+        },
+        "meets": 7992,
+        "called": 0,
+        "false_positive": 0,
+        "positive_not_called": 7992,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_prep": {
+        "frames": 1376,
+        "inconsistent_labels": 0,
+        "infeasible": 0,
+        "ratio": {
+          "covered": 0,
+          "defined": 0,
+          "median_width": null
+        },
+        "meets": 731,
+        "called": 0,
+        "false_positive": 0,
+        "positive_not_called": 731,
+        "direction": {
+          "called": 0,
+          "wrong_or_equal": 0
+        },
+        "sole_exclusive": {
+          "called": 0,
+          "wrong": 0,
+          "observed": 0
+        }
+      },
+      "previous_model_whole_3s_sequences": {
+        "sequences": 32,
+        "ground_truth_meets": 26,
+        "all_frames_called": 0,
+        "false_positive": 0,
+        "positive_not_called": 26
+      }
+    }
+  },
+  "detached_model_ground_loads_at_3s": {
+    "hip": {
+      "load_positive": 1,
+      "max_weight_fraction": 0.04496067461291561
+    },
+    "trunk": {
+      "load_positive": 7,
+      "max_weight_fraction": 0.2453303240141391
+    },
+    "leg": {
+      "load_positive": 2,
+      "max_weight_fraction": 0.3257671014718605
+    },
+    "head": {
+      "load_positive": 0,
+      "max_weight_fraction": 0
+    },
+    "foot_shell": {
+      "load_positive": 0,
+      "max_weight_fraction": 0
+    }
+  },
+  "sensitivity": {
+    "hardware_clearance": false,
+    "real_acceptance": false,
+    "measured_support_established": false,
+    "sampling": {
+      "seed": 8519,
+      "draws_per_pose": 16,
+      "tick_deg": 0.08791208791208792,
+      "joint_perturbation_ticks": [
+        -0.5,
+        0.5
+      ],
+      "distribution": "independent uniform",
+      "gravity": "unchanged",
+      "exhaustive": false
+    },
+    "real_unlabelled": {
+      "poses": 42,
+      "bands_mm": {
+        "0.25": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "0.5": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 1,
+            "total_draws_changed": 2
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "1.0": {
+          "feasible": {
+            "poses_changed": 2,
+            "total_draws_changed": 6
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 4,
+            "total_draws_changed": 15
+          },
+          "conditional_90": {
+            "poses_changed": 2,
+            "total_draws_changed": 7
+          }
+        },
+        "1.5": {
+          "feasible": {
+            "poses_changed": 2,
+            "total_draws_changed": 10
+          },
+          "direction": {
+            "poses_changed": 1,
+            "total_draws_changed": 12
+          },
+          "support": {
+            "poses_changed": 2,
+            "total_draws_changed": 10
+          },
+          "conditional_90": {
+            "poses_changed": 2,
+            "total_draws_changed": 10
+          }
+        },
+        "2.0": {
+          "feasible": {
+            "poses_changed": 1,
+            "total_draws_changed": 8
+          },
+          "direction": {
+            "poses_changed": 1,
+            "total_draws_changed": 11
+          },
+          "support": {
+            "poses_changed": 2,
+            "total_draws_changed": 16
+          },
+          "conditional_90": {
+            "poses_changed": 1,
+            "total_draws_changed": 8
+          }
+        },
+        "4.0": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 1,
+            "total_draws_changed": 2
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        }
+      }
+    },
+    "model_18_end": {
+      "poses": 18,
+      "bands_mm": {
+        "0.25": {
+          "feasible": {
+            "poses_changed": 1,
+            "total_draws_changed": 1
+          },
+          "direction": {
+            "poses_changed": 1,
+            "total_draws_changed": 1
+          },
+          "support": {
+            "poses_changed": 1,
+            "total_draws_changed": 1
+          },
+          "conditional_90": {
+            "poses_changed": 2,
+            "total_draws_changed": 4
+          }
+        },
+        "0.5": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 1,
+            "total_draws_changed": 3
+          },
+          "support": {
+            "poses_changed": 1,
+            "total_draws_changed": 3
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "1.0": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 2,
+            "total_draws_changed": 6
+          },
+          "conditional_90": {
+            "poses_changed": 1,
+            "total_draws_changed": 9
+          }
+        },
+        "1.5": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "2.0": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "4.0": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        }
+      }
+    },
+    "repeat_unlabelled": {
+      "poses": 2,
+      "bands_mm": {
+        "0.25": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "0.5": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "1.0": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "1.5": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "2.0": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        },
+        "4.0": {
+          "feasible": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "direction": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "support": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          },
+          "conditional_90": {
+            "poses_changed": 0,
+            "total_draws_changed": 0
+          }
+        }
+      }
+    }
+  }
+}

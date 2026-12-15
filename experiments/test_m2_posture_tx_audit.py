@@ -35,6 +35,42 @@ def check(records):
 
 
 class CausalTest(unittest.TestCase):
+    def test_source_link_does_not_create_or_shorten_an_ack(self):
+        first = fb(0, U32 - 1)
+        cmd = tx(0, 4_000_000)
+        events = [first, cmd, fb(1, U32 - 1), tx(1, 14_000_000), fb(2, 1)]
+        legacy = check(events)
+        self.assertNotIn("tx_without_source_feedback", legacy)
+        self.assertNotIn("tx_with_source_feedback", legacy)
+        cmd["source_feedback"] = {
+            k: first[k] for k in ("seq", "sample_us", "imu_us", "command_seq")
+        }
+        result = check(events)
+        self.assertEqual(result["bounds"], legacy["bounds"])
+        self.assertEqual(result["tx_with_source_feedback"], 1)
+        self.assertEqual(result["tx_without_source_feedback"], 1)
+        self.assertEqual({k: result[k] for k in legacy}, legacy)
+        self.assertEqual(result["tx_acked"], 1)
+        self.assertEqual(result["superseded_tx"], 1)
+
+    def test_reject_mismatched_incomplete_or_reused_source(self):
+        first = fb(0, 0)
+        ref = {k: first[k] for k in ("seq", "sample_us", "imu_us", "command_seq")}
+        invalid = [None, [], dict(ref, extra=0)]
+        for key, value in ref.items():
+            invalid.append({k: v for k, v in ref.items() if k != key})
+            for v in (False, U32, (value + 1) % U32):
+                invalid.append({**ref, key: v})
+        for source in invalid:
+            command = dict(tx(1, 4_000_000), source_feedback=source)
+            with (
+                self.subTest(source=source),
+                self.assertRaisesRegex(ValueError, "source feedback"),
+            ):
+                check([first, command])
+        with self.assertRaisesRegex(ValueError, "source feedback"):
+            check([first, fb(1, 0), dict(tx(1, 14_000_000), source_feedback=ref)])
+
     def test_first_ack_and_retention_are_different(self):
         events = [fb(0, 7), tx(8, 4_000_000, 12_900_000), fb(1, 8), fb(2, 8)]
         copy = deepcopy(events)

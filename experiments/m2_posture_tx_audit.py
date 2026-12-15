@@ -19,6 +19,7 @@ from collections import deque
 U32 = 1 << 32
 HALF = U32 // 2
 LIMIT_US = 75_000
+SOURCE_KEYS = ("seq", "sample_us", "imu_us", "command_seq")
 
 
 def _uint(v):
@@ -57,7 +58,7 @@ def audit(events, *, session):
     pending = {}
     anchors = deque()
     points = []
-    linked = unknown = emitted = superseded = 0
+    linked = unknown = emitted = superseded = referenced = 0
     for e in events:
         if type(e) is not dict or type(e.get("kind")) is not str:
             raise ValueError("invalid event")
@@ -77,6 +78,20 @@ def audit(events, *, session):
         if kind == "posture_tx":
             if last_fb is None:
                 raise ValueError("missing earlier feedback")
+            # Optional on older journals and dispatches without a posture
+            # input (e.g. disarm). Never infer a missing input from proximity.
+            if "source_feedback" in e:
+                source = e["source_feedback"]
+                if (
+                    type(source) is not dict
+                    or len(source) != len(SOURCE_KEYS)
+                    or any(
+                        not _uint(source.get(k)) or source[k] != last_fb[k]
+                        for k in SOURCE_KEYS
+                    )
+                ):
+                    raise ValueError("inconsistent source feedback")
+                referenced += 1
             pre = e.get("send_ns")
             if not _ns(pre) or not last_host <= pre <= ns:
                 raise ValueError("send interval")
@@ -149,7 +164,7 @@ def audit(events, *, session):
         )
     if not points:
         raise ValueError("no feedback")
-    return {
+    result = {
         "kind": "conditional_causal_upper_bounds",
         "provenance_authenticated": False,
         "hardware_clearance": False,
@@ -161,3 +176,9 @@ def audit(events, *, session):
         "superseded_tx": superseded,
         "bounds": points,
     }
+    # Old saved reports are rechecked by exact equality. Preserve their
+    # original shape whenever there are no recorded input references.
+    if referenced:
+        result["tx_with_source_feedback"] = referenced
+        result["tx_without_source_feedback"] = emitted - referenced
+    return result

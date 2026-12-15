@@ -1,0 +1,169 @@
+{
+  "mode": "shadow",
+  "offline_only": true,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "command_path": false,
+  "firmware_deployed": false,
+  "scope": "reference generation only",
+  "fixed_bank": {
+    "routes": 10,
+    "prefix_rows": 210,
+    "total_rows": 2217,
+    "columns": 14,
+    "all_cells_equal_to_python": true,
+    "all_stored_digests_match": true
+  },
+  "actual_candidate8_tables_against_registered": [
+    {
+      "fixed_bank_slot": 6,
+      "prefix": {
+        "differing_rows": 193,
+        "differing_cells": 1110,
+        "max_abs_ticks": 54
+      },
+      "tail": {
+        "differing_rows": 506,
+        "differing_cells": 4553,
+        "max_abs_ticks": 54
+      },
+      "whole": {
+        "differing_rows": 699,
+        "differing_cells": 5663,
+        "max_abs_ticks": 54
+      }
+    },
+    {
+      "fixed_bank_slot": 8,
+      "prefix": {
+        "differing_rows": 196,
+        "differing_cells": 1114,
+        "max_abs_ticks": 54
+      },
+      "tail": {
+        "differing_rows": 506,
+        "differing_cells": 4553,
+        "max_abs_ticks": 54
+      },
+      "whole": {
+        "differing_rows": 702,
+        "differing_cells": 5667,
+        "max_abs_ticks": 54
+      }
+    }
+  ],
+  "window_replay": {
+    "unique_endpoints": 485,
+    "encoder_only_cold_table_matches_before_health_screen": 6,
+    "single_window_decisions": {
+      "Invalid or active feedback": 14,
+      "Outside seated encoder range": 12,
+      "Encoder sequence gap in torque-off interval": 1,
+      "ok": 403,
+      "Unseen trunk orientation": 1,
+      "Unvalidated foot geometry": 54
+    },
+    "single_window_distinct_medians": 19,
+    "single_window_fixed_slot_or_zero": {
+      "4": 1,
+      "7": 33,
+      "5": 3,
+      "8": 1,
+      "6": 2,
+      "0": 187,
+      "9": 176
+    },
+    "single_window_cold_encoder_matches_after_health_screen": 3,
+    "same_record_pairs": 229,
+    "standard_pair_decisions": {
+      "ok": 46,
+      "Non-contiguous observations": 153,
+      "Outside seated encoder range": 3,
+      "Unvalidated foot geometry": 27
+    },
+    "standard_distinct_medians": 6,
+    "standard_fixed_slot_or_zero": {
+      "7": 2,
+      "9": 3,
+      "0": 41
+    },
+    "standard_pair_cold_encoder_matches": 0,
+    "local_pair_decisions": {
+      "ok": 48,
+      "Non-contiguous observations": 154,
+      "Unvalidated foot geometry": 27
+    },
+    "local_distinct_medians": 8,
+    "additional_local_pairs_by_original_block": {
+      "Outside seated encoder range": 2
+    },
+    "standard_rows_counted_with_overlap": 4098,
+    "full_trajectory_comparisons": 94,
+    "all_decisions_and_generated_cells_identical_to_python": true
+  },
+  "focus": {
+    "post_reset": {
+      "pair_end_delta_us": 269922,
+      "cold_error_ticks": [
+        295,
+        277
+      ],
+      "nearest_registered_ticks": 78,
+      "fixed_slot_or_zero": 0,
+      "registered_envelope_block": true,
+      "local_shadow_matches_python": true
+    },
+    "later_board_snapshot": {
+      "pair_end_delta_us": 299997,
+      "cold_error_ticks": [
+        296,
+        278
+      ],
+      "nearest_registered_ticks": 78,
+      "fixed_slot_or_zero": 0,
+      "registered_envelope_block": true,
+      "local_shadow_matches_python": true
+    },
+    "agreement_with_prior_hypothesis_digest": true,
+    "cross_check_earlier_frozen_reference_on_later_window": true,
+    "cross_check_earlier_frozen_reference_max_ticks": 1,
+    "cross_check_earlier_frozen_reference_max_gravity_deg": 0.13348423492456407,
+    "new_window_recomputed_cells_different_from_earlier": 432,
+    "new_window_max_tick_difference": 1,
+    "weight_support": "unknown",
+    "physical_pose_independence_assumed": false
+  },
+  "precision": {
+    "double_nearest_even_verified": true,
+    "non_nearest_rejected": true,
+    "binary32_simulated_mismatches": 1,
+    "counterexample_slot_frame0_column0_abs_ticks": [
+      4,
+      60,
+      8,
+      1
+    ]
+  },
+  "controls": {
+    "negative_controls": 60,
+    "decisions": {
+      "Invalid or active feedback": 15,
+      "Unsteady, low supply or latched failure": 6,
+      "Invalid setup": 6,
+      "Non-contiguous observations": 6,
+      "Invalid feedback in setup": 4,
+      "Encoder clock gap in torque-off interval": 1,
+      "Encoder sequence gap in torque-off interval": 1,
+      "Encoder disagreement or drift": 16,
+      "Less than 0.43 s of prior torque-off feedback": 1,
+      "malformed input": 3,
+      "Unseen trunk orientation": 1
+    },
+    "valid_invalid_alternations_clearing_prior_output": 4,
+    "synthetic_positive_boundaries": [
+      "modulo_wrap",
+      "11_ticks",
+      "0.74_degrees"
+    ]
+  }
+}
