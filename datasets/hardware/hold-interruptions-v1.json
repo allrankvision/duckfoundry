@@ -1,0 +1,584 @@
+{
+  "mode": "synthetic_feedback_compiled_board_mock",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "scope": "All times relative to holding, in ms. Timers are aggregate summaries of injected situations. The two host versions share one mock MCU. Loss is aligned to transmission, not wall time. Stale ends at rejection. Canceled ends at 13.5 s. Only steady continues to restoring.",
+  "pairs": [
+    {
+      "scenario": "steady",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "restoring_after_seat",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 9970,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "restoring_after_seat",
+        "descent_ms": 10040,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 10060,
+        "first_lower_sent_ms": 10020,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "late",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 560,
+        "evidence_at_descent_ms": 570,
+        "owner_change_ms": 9920,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19440,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 19460,
+        "first_lower_sent_ms": 19420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "visible",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 740,
+        "evidence_at_descent_ms": 750,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19260,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 19280,
+        "first_lower_sent_ms": 19240,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "between",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 150,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19860,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 19880,
+        "first_lower_sent_ms": 19840,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "missed_head",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 150,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19860,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 19880,
+        "first_lower_sent_ms": 19840,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "fast_z",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 770,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19260,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10030,
+        "owner_change_ms": 19280,
+        "first_lower_sent_ms": 19240,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "jump_z",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 770,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19260,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10030,
+        "owner_change_ms": 19280,
+        "first_lower_sent_ms": 19240,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "stale",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "source_age",
+        "descent_ms": null,
+        "streak_when_entered_ms": null,
+        "evidence_at_descent_ms": null,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "source_age",
+        "descent_ms": null,
+        "streak_when_entered_ms": null,
+        "evidence_at_descent_ms": null,
+        "owner_change_ms": null,
+        "first_lower_sent_ms": null,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "cancel",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 9970,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "rejected"
+      },
+      "after": {
+        "result": "canceled_no_descent",
+        "descent_ms": null,
+        "streak_when_entered_ms": null,
+        "evidence_at_descent_ms": null,
+        "owner_change_ms": null,
+        "first_lower_sent_ms": null,
+        "confirm_retry": "none",
+        "cancel": "accepted"
+      }
+    },
+    {
+      "scenario": "supervised",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10060,
+        "streak_when_entered_ms": 10020,
+        "evidence_at_descent_ms": 10030,
+        "owner_change_ms": 10040,
+        "first_lower_sent_ms": 10040,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 10060,
+        "streak_when_entered_ms": 10020,
+        "evidence_at_descent_ms": 10030,
+        "owner_change_ms": 10080,
+        "first_lower_sent_ms": 10040,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "supervised_loss",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10080,
+        "streak_when_entered_ms": 10040,
+        "evidence_at_descent_ms": 10,
+        "owner_change_ms": 10040,
+        "first_lower_sent_ms": 10040,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 20280,
+        "streak_when_entered_ms": 10200,
+        "evidence_at_descent_ms": 10210,
+        "owner_change_ms": 20300,
+        "first_lower_sent_ms": 10040,
+        "confirm_retry": "accepted",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "auto_loss",
+      "jitter_and_wrap": false,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 9550,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 20060,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 20080,
+        "first_lower_sent_ms": 10020,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "steady",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "restoring_after_seat",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 9970,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "restoring_after_seat",
+        "descent_ms": 10040,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 10080,
+        "first_lower_sent_ms": 10020,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "late",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 560,
+        "evidence_at_descent_ms": 570,
+        "owner_change_ms": 9920,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19440,
+        "streak_when_entered_ms": 10000,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 19480,
+        "first_lower_sent_ms": 19420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "visible",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 740,
+        "evidence_at_descent_ms": 750,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19260,
+        "streak_when_entered_ms": 10010,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 19280,
+        "first_lower_sent_ms": 19240,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "between",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 150,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19860,
+        "streak_when_entered_ms": 10010,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 19880,
+        "first_lower_sent_ms": 19840,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "missed_head",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 150,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19860,
+        "streak_when_entered_ms": 10010,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 19880,
+        "first_lower_sent_ms": 19840,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "fast_z",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 770,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19260,
+        "streak_when_entered_ms": 10010,
+        "evidence_at_descent_ms": 10030,
+        "owner_change_ms": 19280,
+        "first_lower_sent_ms": 19240,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "jump_z",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 770,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 19260,
+        "streak_when_entered_ms": 10010,
+        "evidence_at_descent_ms": 10030,
+        "owner_change_ms": 19280,
+        "first_lower_sent_ms": 19240,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "stale",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "source_age",
+        "descent_ms": null,
+        "streak_when_entered_ms": null,
+        "evidence_at_descent_ms": null,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "source_age",
+        "descent_ms": null,
+        "streak_when_entered_ms": null,
+        "evidence_at_descent_ms": null,
+        "owner_change_ms": null,
+        "first_lower_sent_ms": null,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "cancel",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 9970,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "rejected"
+      },
+      "after": {
+        "result": "canceled_no_descent",
+        "descent_ms": null,
+        "streak_when_entered_ms": null,
+        "evidence_at_descent_ms": null,
+        "owner_change_ms": null,
+        "first_lower_sent_ms": null,
+        "confirm_retry": "none",
+        "cancel": "accepted"
+      }
+    },
+    {
+      "scenario": "supervised",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10060,
+        "streak_when_entered_ms": 10030,
+        "evidence_at_descent_ms": 10030,
+        "owner_change_ms": 10040,
+        "first_lower_sent_ms": 10040,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 10060,
+        "streak_when_entered_ms": 10030,
+        "evidence_at_descent_ms": 10030,
+        "owner_change_ms": 10080,
+        "first_lower_sent_ms": 10040,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "supervised_loss",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10600,
+        "streak_when_entered_ms": 500,
+        "evidence_at_descent_ms": 530,
+        "owner_change_ms": 10040,
+        "first_lower_sent_ms": 10040,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 20300,
+        "streak_when_entered_ms": 10200,
+        "evidence_at_descent_ms": 10230,
+        "owner_change_ms": 20320,
+        "first_lower_sent_ms": 10040,
+        "confirm_retry": "accepted",
+        "cancel": "not_tested"
+      }
+    },
+    {
+      "scenario": "auto_loss",
+      "jitter_and_wrap": true,
+      "before": {
+        "result": "descent",
+        "descent_ms": 10000,
+        "streak_when_entered_ms": 9540,
+        "evidence_at_descent_ms": 9550,
+        "owner_change_ms": 420,
+        "first_lower_sent_ms": 420,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      },
+      "after": {
+        "result": "descent",
+        "descent_ms": 20060,
+        "streak_when_entered_ms": 10010,
+        "evidence_at_descent_ms": 10010,
+        "owner_change_ms": 20080,
+        "first_lower_sent_ms": 10020,
+        "confirm_retry": "none",
+        "cancel": "not_tested"
+      }
+    }
+  ]
+}
