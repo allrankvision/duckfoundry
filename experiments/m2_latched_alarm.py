@@ -1,4 +1,8 @@
-"""Offline comparison of the latest latched HD-1910 reply with its bus peers."""
+"""Offline comparison of the latest latched HD-1910 fields with bus peers.
+
+Legacy paired_bitN means field overlap. On duplicated replies the two
+latched fields can come from different packets of the same read window.
+"""
 import argparse
 import json
 from pathlib import Path
@@ -57,6 +61,8 @@ def compare(s):
     # voltage flag on all axes does not exclude a simultaneous encoder flag.
     voltage_only = len(rows) == len(IDS) and all(r['header'] == r['status'] == 1 for r in rows)
     return dict(seq=s['last'], alarm_frames=s['alarms'], latest_only=True,
+                paired_bit_scope='latched_field_overlap_only',
+                same_packet_verified=None,
                 all_voltage_only=voltage_only,
                 root_cause=None, hardware_clearance=False, motors=rows)
 

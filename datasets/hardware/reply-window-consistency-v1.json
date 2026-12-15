@@ -1,0 +1,402 @@
+{
+  "scope": "host C++ control loop with synthetic UART and register file",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "hardware_tested": false,
+  "compiled_only": true,
+  "physical_request_verified": false,
+  "root_cause": null,
+  "initial_suite_per_revision": 520,
+  "initial_scenarios": {
+    "clean": 30,
+    "header": 30,
+    "status": 30,
+    "paired": 30,
+    "clean_duplicate": 30,
+    "overwritten": 30,
+    "split": 30,
+    "clean_first": 30,
+    "mixed_bits": 30,
+    "short_status": 30,
+    "partial_first": 30,
+    "partial_second": 30,
+    "missing": 30,
+    "corrupt": 30,
+    "write_only": 30,
+    "read_bad_return": 30,
+    "drained_only": 30,
+    "boundary_write_only": 2,
+    "boundary_enable_bad_return": 2,
+    "boundary_read_bad_return": 2,
+    "boundary_overwritten": 2,
+    "boundary_clean_duplicate": 2
+  },
+  "duplicate_comparison": {
+    "repeats_per_condition": 30,
+    "old_overwritten_missing": 30,
+    "old_false_same_packet_overlap": 30,
+    "candidate_overwritten_missing": 0,
+    "candidate_false_same_packet_overlap": 0,
+    "drained_only_alarm_outside_collection_invisible_both": 30
+  },
+  "unchanged_prior_setup_regression": 752,
+  "host_adapters": 4,
+  "longer_follow_up": {
+    "ticks": 75,
+    "axis_count": 15,
+    "route_count": 2,
+    "per_revision": 630,
+    "number_scenarios": 21,
+    "totals": {
+      "8": {
+        "header": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "invalid_sign": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "invalid_small": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "one_stuck": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 420,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "no_off": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 420,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "short_off": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 420,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "early_drop": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 60,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "duplicate": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "once": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "no_read": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "short_read": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "crc": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "single_zero": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 420,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "rearm_last": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "stale_zero": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 420,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "old_then_late": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 420,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "concurrent_missing": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 14
+        },
+        "rearm": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 0,
+          "work_over_budget_ticks": 0
+        },
+        "goal_lost": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "enable_bad_return": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "write_only": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        }
+      },
+      "11": {
+        "header": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 30,
+          "work_over_budget_ticks": 0
+        },
+        "invalid_sign": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 30,
+          "work_over_budget_ticks": 0
+        },
+        "invalid_small": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 30,
+          "work_over_budget_ticks": 0
+        },
+        "one_stuck": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "no_off": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "short_off": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "early_drop": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": 31,
+          "work_over_budget_ticks": 0
+        },
+        "duplicate": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "once": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": [
+            31,
+            45
+          ],
+          "work_over_budget_ticks": 0
+        },
+        "no_read": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "short_read": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "crc": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "single_zero": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "rearm_last": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 420,
+          "read_count_before_first_restore": 30,
+          "work_over_budget_ticks": 0
+        },
+        "stale_zero": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 30,
+          "gain_writes_during_nonzero_torque": 420,
+          "read_count_before_first_restore": 30,
+          "work_over_budget_ticks": 0
+        },
+        "old_then_late": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "concurrent_missing": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "rearm": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "goal_lost": {
+          "model_torque_nonzero_at_end": 30,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "enable_bad_return": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 30,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        },
+        "write_only": {
+          "model_torque_nonzero_at_end": 0,
+          "software_off_model_on_cases": 0,
+          "restored_all_gains": 0,
+          "gain_writes_during_nonzero_torque": 0,
+          "read_count_before_first_restore": null,
+          "work_over_budget_ticks": 0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Serial software return count does not prove physical delivery.",
+    "No verified attribution of a matching late reply to the requested register.",
+    "Persistent stale zeros and reactivation after last read remain counterexamples.",
+    "First goal silently lost can still be followed by enable. No deployment."
+  ]
+}

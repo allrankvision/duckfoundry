@@ -1,4 +1,8 @@
-"""Pair ERROR with HD-1910 register 65 inside one checksum-verified reply."""
+"""Collect ERROR and HD-1910 register 65 from verified state replies.
+
+With duplicates the latched header can include bits from other replies.
+Use the same-window DQO2 common mask to check for bits in one full reply.
+"""
 from m2_boot_survey import overlay
 
 DECL = """

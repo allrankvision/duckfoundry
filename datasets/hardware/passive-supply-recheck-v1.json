@@ -1,0 +1,58 @@
+{
+  "scope": "two separate read-only observations, no intervening host trace",
+  "earlier": {
+    "status_snapshots": 2,
+    "axes_per_status": 15,
+    "range_V": [
+      7.5,
+      7.6
+    ],
+    "status_enabled": false,
+    "arming": false,
+    "command_vector_zero": true,
+    "position_write_counter": 0,
+    "boot_cache_matches_reference": true,
+    "current_settings_verified": false,
+    "survey_alarm_count": 0,
+    "empty_origin_slots": 3,
+    "sequence_gap_counter": 3,
+    "report_delivery": {
+      "capacity": 6,
+      "attempted": 6,
+      "recovered": 3,
+      "rejected": 3,
+      "short_write": 0
+    }
+  },
+  "later": {
+    "status_snapshots": 2,
+    "axes_per_status": 15,
+    "range_V": [
+      7.4,
+      7.4
+    ],
+    "status_enabled": false,
+    "arming": false,
+    "command_vector_zero": true,
+    "position_write_counter": 0,
+    "boot_cache_matches_reference": true,
+    "current_settings_verified": false,
+    "survey_alarm_count": 0,
+    "empty_origin_slots": 3,
+    "sequence_gap_counter": 4,
+    "report_delivery": {
+      "capacity": 12,
+      "attempted": 12,
+      "recovered": 8,
+      "rejected": 4,
+      "short_write": 0
+    }
+  },
+  "minimum_configured_prepare_V": 7.5,
+  "passed_voltage_gate": false,
+  "direct_bus_measurement": false,
+  "physical_torque_verified": false,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "root_cause": null
+}
