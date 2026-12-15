@@ -1,0 +1,740 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "source": "fake bridge, generated receiver and native echo, virtual timing",
+  "fast": {
+    "schema": "m2-probe-shadow-v1",
+    "state": "finished",
+    "reason": "elapsed",
+    "hz": 100,
+    "requested_ms": 24000,
+    "observed_ms": 24000,
+    "worker_running": false,
+    "counts": {
+      "attempted": 2400,
+      "sent": 2400,
+      "skipped_probe_slots": 0,
+      "callbacks": 2400,
+      "wrapped": 2400,
+      "legacy": 0,
+      "timed": 2400,
+      "same_imu": 0,
+      "missing_sequences": 0,
+      "duplicate_or_backward": 0,
+      "invalid_envelope": 0,
+      "identity_mismatch": 0,
+      "arrival_lt20": 2400,
+      "arrival_le20": 2400,
+      "commit_lt20": 2400,
+      "commit_le20": 2400,
+      "including_imu_lt20": 2400,
+      "including_imu_le20": 2400,
+      "fresh_imu_lt20": 2400
+    },
+    "latency_us": {
+      "scheduler_lateness": {
+        "n": 2400,
+        "minimum": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "maximum": 0
+      },
+      "notify": {
+        "n": 2400,
+        "minimum": 0,
+        "p50": 120,
+        "p95": 120,
+        "p99": 120,
+        "maximum": 120
+      },
+      "legacy_callback": {
+        "n": 2400,
+        "minimum": 400,
+        "p50": 400,
+        "p95": 400,
+        "p99": 400,
+        "maximum": 400
+      },
+      "arrival_gap": {
+        "n": 2400,
+        "minimum": 8000,
+        "p50": 10000,
+        "p95": 10000,
+        "p99": 10000,
+        "maximum": 10000
+      },
+      "sample_gap": {
+        "n": 2400,
+        "minimum": 10000,
+        "p50": 10000,
+        "p95": 10000,
+        "p99": 10000,
+        "maximum": 10000
+      },
+      "matched_notify_to_arrival": {
+        "n": 2400,
+        "minimum": 8000,
+        "p50": 8000,
+        "p95": 8000,
+        "p99": 8000,
+        "maximum": 8000
+      },
+      "send_to_arrival": {
+        "n": 2400,
+        "minimum": 8000,
+        "p50": 8000,
+        "p95": 8000,
+        "p99": 8000,
+        "maximum": 8000
+      },
+      "send_to_commit": {
+        "n": 2400,
+        "minimum": 8400,
+        "p50": 8400,
+        "p95": 8400,
+        "p99": 8400,
+        "maximum": 8400
+      },
+      "including_imu": {
+        "n": 2400,
+        "minimum": 11560,
+        "p50": 11560,
+        "p95": 11560,
+        "p99": 11560,
+        "maximum": 11560
+      }
+    },
+    "expected_slots": 2400,
+    "denominator": 2400,
+    "fraction_of_requested": {
+      "arrival_lt20": 1.0,
+      "arrival_le20": 1.0,
+      "commit_lt20": 1.0,
+      "commit_le20": 1.0,
+      "including_imu_lt20": 1.0,
+      "including_imu_le20": 1.0,
+      "fresh_imu_lt20": 1.0
+    },
+    "fraction_of_callbacks": {
+      "arrival_lt20": 1.0,
+      "arrival_le20": 1.0,
+      "commit_lt20": 1.0,
+      "commit_le20": 1.0,
+      "including_imu_lt20": 1.0,
+      "including_imu_le20": 1.0,
+      "fresh_imu_lt20": 1.0
+    },
+    "hardware_clearance": false,
+    "real_acceptance": false
+  },
+  "slow": {
+    "schema": "m2-probe-shadow-v1",
+    "state": "finished",
+    "reason": "elapsed",
+    "hz": 50,
+    "requested_ms": 24000,
+    "observed_ms": 24000,
+    "worker_running": false,
+    "counts": {
+      "attempted": 1200,
+      "sent": 1200,
+      "skipped_probe_slots": 0,
+      "callbacks": 2400,
+      "wrapped": 2400,
+      "legacy": 0,
+      "timed": 2400,
+      "same_imu": 0,
+      "missing_sequences": 0,
+      "duplicate_or_backward": 0,
+      "invalid_envelope": 0,
+      "identity_mismatch": 0,
+      "arrival_lt20": 2400,
+      "arrival_le20": 2400,
+      "commit_lt20": 2400,
+      "commit_le20": 2400,
+      "including_imu_lt20": 1200,
+      "including_imu_le20": 1200,
+      "fresh_imu_lt20": 1200
+    },
+    "latency_us": {
+      "scheduler_lateness": {
+        "n": 1200,
+        "minimum": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "maximum": 0
+      },
+      "notify": {
+        "n": 1200,
+        "minimum": 0,
+        "p50": 120,
+        "p95": 120,
+        "p99": 120,
+        "maximum": 120
+      },
+      "legacy_callback": {
+        "n": 2400,
+        "minimum": 400,
+        "p50": 400,
+        "p95": 400,
+        "p99": 400,
+        "maximum": 400
+      },
+      "arrival_gap": {
+        "n": 2400,
+        "minimum": 8000,
+        "p50": 10000,
+        "p95": 10000,
+        "p99": 10000,
+        "maximum": 10000
+      },
+      "sample_gap": {
+        "n": 2400,
+        "minimum": 10000,
+        "p50": 10000,
+        "p95": 10000,
+        "p99": 10000,
+        "maximum": 10000
+      },
+      "matched_notify_to_arrival": {
+        "n": 2400,
+        "minimum": 8000,
+        "p50": 8000,
+        "p95": 18000,
+        "p99": 18000,
+        "maximum": 18000
+      },
+      "send_to_arrival": {
+        "n": 2400,
+        "minimum": 8000,
+        "p50": 8000,
+        "p95": 18000,
+        "p99": 18000,
+        "maximum": 18000
+      },
+      "send_to_commit": {
+        "n": 2400,
+        "minimum": 8400,
+        "p50": 8400,
+        "p95": 18400,
+        "p99": 18400,
+        "maximum": 18400
+      },
+      "including_imu": {
+        "n": 2400,
+        "minimum": 11560,
+        "p50": 11560,
+        "p95": 21560,
+        "p99": 21560,
+        "maximum": 21560
+      }
+    },
+    "expected_slots": 2400,
+    "denominator": 2400,
+    "fraction_of_requested": {
+      "arrival_lt20": 1.0,
+      "arrival_le20": 1.0,
+      "commit_lt20": 1.0,
+      "commit_le20": 1.0,
+      "including_imu_lt20": 0.5,
+      "including_imu_le20": 0.5,
+      "fresh_imu_lt20": 0.5
+    },
+    "fraction_of_callbacks": {
+      "arrival_lt20": 1.0,
+      "arrival_le20": 1.0,
+      "commit_lt20": 1.0,
+      "commit_le20": 1.0,
+      "including_imu_lt20": 0.5,
+      "including_imu_le20": 0.5,
+      "fresh_imu_lt20": 0.5
+    },
+    "hardware_clearance": false,
+    "real_acceptance": false
+  },
+  "boundary": {
+    "schema": "m2-probe-shadow-v1",
+    "state": "finished",
+    "reason": "elapsed",
+    "hz": 100,
+    "requested_ms": 100,
+    "observed_ms": 100,
+    "worker_running": false,
+    "counts": {
+      "attempted": 10,
+      "sent": 10,
+      "skipped_probe_slots": 0,
+      "callbacks": 10,
+      "wrapped": 10,
+      "legacy": 0,
+      "timed": 10,
+      "same_imu": 0,
+      "missing_sequences": 0,
+      "duplicate_or_backward": 0,
+      "invalid_envelope": 0,
+      "identity_mismatch": 0,
+      "arrival_lt20": 10,
+      "arrival_le20": 10,
+      "commit_lt20": 10,
+      "commit_le20": 10,
+      "including_imu_lt20": 0,
+      "including_imu_le20": 10,
+      "fresh_imu_lt20": 0
+    },
+    "latency_us": {
+      "scheduler_lateness": {
+        "n": 10,
+        "minimum": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "maximum": 0
+      },
+      "notify": {
+        "n": 10,
+        "minimum": 0,
+        "p50": 120,
+        "p95": 120,
+        "p99": 120,
+        "maximum": 120
+      },
+      "legacy_callback": {
+        "n": 10,
+        "minimum": 400,
+        "p50": 400,
+        "p95": 400,
+        "p99": 400,
+        "maximum": 400
+      },
+      "arrival_gap": {
+        "n": 10,
+        "minimum": 8000,
+        "p50": 10000,
+        "p95": 10000,
+        "p99": 10000,
+        "maximum": 10000
+      },
+      "sample_gap": {
+        "n": 10,
+        "minimum": 10000,
+        "p50": 10000,
+        "p95": 10000,
+        "p99": 10000,
+        "maximum": 10000
+      },
+      "matched_notify_to_arrival": {
+        "n": 10,
+        "minimum": 8000,
+        "p50": 8000,
+        "p95": 8000,
+        "p99": 8000,
+        "maximum": 8000
+      },
+      "send_to_arrival": {
+        "n": 10,
+        "minimum": 8000,
+        "p50": 8000,
+        "p95": 8000,
+        "p99": 8000,
+        "maximum": 8000
+      },
+      "send_to_commit": {
+        "n": 10,
+        "minimum": 8400,
+        "p50": 8400,
+        "p95": 8400,
+        "p99": 8400,
+        "maximum": 8400
+      },
+      "including_imu": {
+        "n": 10,
+        "minimum": 20000,
+        "p50": 20000,
+        "p95": 20000,
+        "p99": 20000,
+        "maximum": 20000
+      }
+    },
+    "expected_slots": 10,
+    "denominator": 10,
+    "fraction_of_requested": {
+      "arrival_lt20": 1.0,
+      "arrival_le20": 1.0,
+      "commit_lt20": 1.0,
+      "commit_le20": 1.0,
+      "including_imu_lt20": 0.0,
+      "including_imu_le20": 1.0,
+      "fresh_imu_lt20": 0.0
+    },
+    "fraction_of_callbacks": {
+      "arrival_lt20": 1.0,
+      "arrival_le20": 1.0,
+      "commit_lt20": 1.0,
+      "commit_le20": 1.0,
+      "including_imu_lt20": 0.0,
+      "including_imu_le20": 1.0,
+      "fresh_imu_lt20": 0.0
+    },
+    "hardware_clearance": false,
+    "real_acceptance": false
+  },
+  "legacy": {
+    "schema": "m2-probe-shadow-v1",
+    "state": "finished",
+    "reason": "elapsed",
+    "hz": 100,
+    "requested_ms": 100,
+    "observed_ms": 100,
+    "worker_running": false,
+    "counts": {
+      "attempted": 10,
+      "sent": 10,
+      "skipped_probe_slots": 0,
+      "callbacks": 9,
+      "wrapped": 0,
+      "legacy": 9,
+      "timed": 0,
+      "same_imu": 0,
+      "missing_sequences": 0,
+      "duplicate_or_backward": 0,
+      "invalid_envelope": 0,
+      "identity_mismatch": 0,
+      "arrival_lt20": 0,
+      "arrival_le20": 0,
+      "commit_lt20": 0,
+      "commit_le20": 0,
+      "including_imu_lt20": 0,
+      "including_imu_le20": 0,
+      "fresh_imu_lt20": 0
+    },
+    "latency_us": {
+      "scheduler_lateness": {
+        "n": 10,
+        "minimum": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "maximum": 0
+      },
+      "notify": {
+        "n": 10,
+        "minimum": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "maximum": 0
+      },
+      "legacy_callback": {
+        "n": 9,
+        "minimum": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "maximum": 0
+      },
+      "arrival_gap": {
+        "n": 9,
+        "minimum": 10000,
+        "p50": 10000,
+        "p95": 10000,
+        "p99": 10000,
+        "maximum": 10000
+      },
+      "sample_gap": {
+        "n": 9,
+        "minimum": 10000,
+        "p50": 10000,
+        "p95": 10000,
+        "p99": 10000,
+        "maximum": 10000
+      }
+    },
+    "expected_slots": 10,
+    "denominator": 10,
+    "fraction_of_requested": {
+      "arrival_lt20": 0.0,
+      "arrival_le20": 0.0,
+      "commit_lt20": 0.0,
+      "commit_le20": 0.0,
+      "including_imu_lt20": 0.0,
+      "including_imu_le20": 0.0,
+      "fresh_imu_lt20": 0.0
+    },
+    "fraction_of_callbacks": {
+      "arrival_lt20": 0.0,
+      "arrival_le20": 0.0,
+      "commit_lt20": 0.0,
+      "commit_le20": 0.0,
+      "including_imu_lt20": 0.0,
+      "including_imu_le20": 0.0,
+      "fresh_imu_lt20": 0.0
+    },
+    "hardware_clearance": false,
+    "real_acceptance": false
+  },
+  "negative": {
+    "legacy": "lost_echo",
+    "alarm19": "non_idle_or_unhealthy",
+    "alarm21": "non_idle_or_unhealthy",
+    "invalid_crc": "malformed_frame",
+    "identity_mismatch": "malformed_frame",
+    "short": "malformed_frame",
+    "wrong_token": "echo_rejected",
+    "unknown_boot": "echo_rejected",
+    "replayed": "feedback_gap",
+    "skip": "feedback_gap",
+    "mcu_restart": "source_changed",
+    "epoch": "source_changed",
+    "bad_clock": "clock_changed",
+    "notify_failed": "send_failed",
+    "expired_imu": "feedback_gap",
+    "blocked_consumer": "non_idle_or_unhealthy",
+    "old_link": "echo_rejected",
+    "changed_bridge": "source_changed",
+    "lost_echo": "lost_echo",
+    "generation": "source_changed",
+    "busy": "source_changed",
+    "no_power": "non_idle_or_unhealthy",
+    "health_degraded": "non_idle_or_unhealthy",
+    "watchdog": "non_idle_or_unhealthy",
+    "probe_slot_stall": "closed",
+    "close": "closed",
+    "no_initial_state": "no_idle_feedback",
+    "unsupported": "unsupported_or_no_reply",
+    "repeat_imu": "not credited as fresh",
+    "late_alarm": "legacy alarm retained after close",
+    "old_echo_during_new_notify": "earlier committed challenge remains measurable"
+  },
+  "replay": {
+    "hardware_clearance": false,
+    "real_acceptance": false,
+    "stage": "archived off sequence, timing and angles with synthetic probe delivery and inertial bytes",
+    "synthetic_probe_to_arrival_min_us": 8000,
+    "synthetic_old_handler_us": 400,
+    "asynchronous": {
+      "schema": "m2-probe-shadow-v1",
+      "state": "finished",
+      "reason": "elapsed",
+      "hz": 100,
+      "requested_ms": 24000,
+      "observed_ms": 24000,
+      "worker_running": false,
+      "counts": {
+        "attempted": 2400,
+        "sent": 2400,
+        "skipped_probe_slots": 0,
+        "callbacks": 2396,
+        "wrapped": 2396,
+        "legacy": 0,
+        "timed": 2396,
+        "same_imu": 158,
+        "missing_sequences": 0,
+        "duplicate_or_backward": 0,
+        "invalid_envelope": 0,
+        "identity_mismatch": 0,
+        "arrival_lt20": 2396,
+        "arrival_le20": 2396,
+        "commit_lt20": 2396,
+        "commit_le20": 2396,
+        "including_imu_lt20": 2258,
+        "including_imu_le20": 2258,
+        "fresh_imu_lt20": 2238
+      },
+      "latency_us": {
+        "scheduler_lateness": {
+          "n": 2400,
+          "minimum": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 287,
+          "maximum": 396
+        },
+        "notify": {
+          "n": 2400,
+          "minimum": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "maximum": 0
+        },
+        "legacy_callback": {
+          "n": 2396,
+          "minimum": 400,
+          "p50": 400,
+          "p95": 400,
+          "p99": 400,
+          "maximum": 400
+        },
+        "arrival_gap": {
+          "n": 2396,
+          "minimum": 724,
+          "p50": 10052,
+          "p95": 14519,
+          "p99": 17811,
+          "maximum": 22547
+        },
+        "sample_gap": {
+          "n": 2396,
+          "minimum": 9485,
+          "p50": 10000,
+          "p95": 10131,
+          "p99": 10381,
+          "maximum": 10515
+        },
+        "matched_notify_to_arrival": {
+          "n": 2396,
+          "minimum": 8003,
+          "p50": 13040,
+          "p95": 17486,
+          "p99": 17896,
+          "maximum": 18203
+        },
+        "send_to_arrival": {
+          "n": 2396,
+          "minimum": 8003,
+          "p50": 13040,
+          "p95": 17486,
+          "p99": 17896,
+          "maximum": 18203
+        },
+        "send_to_commit": {
+          "n": 2396,
+          "minimum": 8403,
+          "p50": 13440,
+          "p95": 17886,
+          "p99": 18296,
+          "maximum": 18603
+        },
+        "including_imu": {
+          "n": 2396,
+          "minimum": 8631,
+          "p50": 14591,
+          "p95": 20687,
+          "p99": 28592,
+          "maximum": 29224
+        }
+      },
+      "expected_slots": 2400,
+      "denominator": 2400,
+      "fraction_of_requested": {
+        "arrival_lt20": 0.9983333333333333,
+        "arrival_le20": 0.9983333333333333,
+        "commit_lt20": 0.9983333333333333,
+        "commit_le20": 0.9983333333333333,
+        "including_imu_lt20": 0.9408333333333333,
+        "including_imu_le20": 0.9408333333333333,
+        "fresh_imu_lt20": 0.9325
+      },
+      "fraction_of_callbacks": {
+        "arrival_lt20": 1.0,
+        "arrival_le20": 1.0,
+        "commit_lt20": 1.0,
+        "commit_le20": 1.0,
+        "including_imu_lt20": 0.9424040066777963,
+        "including_imu_le20": 0.9424040066777963,
+        "fresh_imu_lt20": 0.9340567612687813
+      },
+      "hardware_clearance": false,
+      "real_acceptance": false
+    },
+    "desktop_only": {
+      "legacy_us": {
+        "n": 7200,
+        "minimum": 7,
+        "p50": 8,
+        "p95": 9,
+        "p99": 11,
+        "maximum": 4179
+      },
+      "wrapped_with_legacy_us": {
+        "n": 7200,
+        "minimum": 18,
+        "p50": 19,
+        "p95": 22,
+        "p99": 41,
+        "maximum": 10615
+      },
+      "export_us": {
+        "n": 30,
+        "minimum": 99,
+        "p50": 102,
+        "p95": 120,
+        "p99": 127,
+        "maximum": 127
+      }
+    }
+  },
+  "native": {
+    "hardware_clearance": false,
+    "real_acceptance": false,
+    "offline_only": true,
+    "model": "host C++ with actual seriallink pure memory peers",
+    "arm_cross_linked": true,
+    "arm_executed": false,
+    "passive_only": true,
+    "raw_sizes": [
+      246,
+      265,
+      267
+    ],
+    "envelope_sizes": [
+      302,
+      321,
+      323
+    ],
+    "status_success_phases": 10,
+    "seed_failure_injections": 6,
+    "bind_failure_injections": 2,
+    "disabled_without_cs_rng": true,
+    "rejected_command_modes": 255,
+    "simulated_write_packets_checked": 262144,
+    "allowed_broadcast_torque_off_only": true,
+    "native_default_window_credits": 4,
+    "native_default_frames_per_wrapped_state": 2,
+    "immediate_full_notifications_before_backpressure": 2,
+    "host_router_or_hardware_tested": false,
+    "boot_uniqueness_proven": false,
+    "new_arm_imports": [
+      "z_impl_sys_csrand_get"
+    ],
+    "observed_runtime_export_confirmed_in_cache": true
+  },
+  "arm": {
+    "timed": {
+      "text": 440240,
+      "data": 123344,
+      "control_stack": {
+        "max_frame": 2472,
+        "known_call_chain_bytes": 3496,
+        "allocation": 4096,
+        "remaining_before_unknowns": 600
+      },
+      "runtime_proven": false
+    },
+    "tracing": {
+      "text": 434168,
+      "data": 116444,
+      "control_stack": {
+        "max_frame": 2392,
+        "known_call_chain_bytes": 3392,
+        "allocation": 4096,
+        "remaining_before_unknowns": 704
+      },
+      "runtime_proven": false
+    },
+    "acknowledged": {
+      "text": 434960,
+      "data": 116900,
+      "control_stack": {
+        "max_frame": 2400,
+        "known_call_chain_bytes": 3400,
+        "allocation": 4096,
+        "remaining_before_unknowns": 696
+      },
+      "runtime_proven": false
+    }
+  },
+  "assembly": "Only timed is the passive probe with timing and reply trace. Tracing and acknowledged are separate offline comparison builds."
+}

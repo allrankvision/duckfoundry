@@ -1,0 +1,1947 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "source": "Virtual UART only, not evidence that hardware replies or torque ever drops. Conditions reuse the same two simulated routes.",
+  "identical_virtual_bus_transcripts": 32,
+  "periodic_without_conflict_latch": {
+    "tests": 30,
+    "any_energized_at_gain": 14,
+    "gain_writes_with_any_on": 196,
+    "all_addressed": 30,
+    "no_gain_writes": 16,
+    "torque_read_started": 30,
+    "latched": 30,
+    "still_on_at_end": 30,
+    "over_budget": 0,
+    "max_work_us": 9040,
+    "max_extra_transactions": 1,
+    "missing_broadcast": 0
+  },
+  "all_cases": {
+    "prior": {
+      "tests": 1080,
+      "any_energized_at_gain": 692,
+      "gain_writes_with_any_on": 9662,
+      "all_addressed": 0,
+      "no_gain_writes": 128,
+      "torque_read_started": 1078,
+      "latched": 1030,
+      "still_on_at_end": 830,
+      "over_budget": 2,
+      "max_work_us": 10620,
+      "max_extra_transactions": 1,
+      "missing_broadcast": 0
+    },
+    "candidate": {
+      "tests": 1080,
+      "any_energized_at_gain": 32,
+      "gain_writes_with_any_on": 448,
+      "all_addressed": 1078,
+      "no_gain_writes": 696,
+      "torque_read_started": 510,
+      "latched": 1040,
+      "still_on_at_end": 252,
+      "over_budget": 2,
+      "max_work_us": 10610,
+      "max_extra_transactions": 1,
+      "missing_broadcast": 0
+    }
+  },
+  "cases": {
+    "clean": {
+      "prior": {
+        "tests": 6,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 6,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 6,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 6,
+        "no_gain_writes": 0,
+        "torque_read_started": 6,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "cycleFault": {
+      "prior": {
+        "tests": 10,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 10,
+        "latched": 0,
+        "still_on_at_end": 10,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 10,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 10,
+        "no_gain_writes": 10,
+        "torque_read_started": 0,
+        "latched": 10,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9090,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc1+zero1": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+mute": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+lost": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc1+zero1+lost": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+short": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+before+lost": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+dirty": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+partial": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+crc": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+wrong": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+delay": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+late": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+tail": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+old": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 30,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+old+forward": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 30,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+old+periodic": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 30,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+echo": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+prior": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+dup": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+word": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+suffix": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+prefix": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+error": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 30,
+        "gain_writes_with_any_on": 420,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 0,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+old": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 30,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+readmute": {
+      "prior": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 30,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 30,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 30,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 30,
+        "no_gain_writes": 30,
+        "torque_read_started": 30,
+        "latched": 30,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+lostall": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 0,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 8950,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+muteall": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 0,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 8950,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+firstmute": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 0,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+roundlost": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 0,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+oldall": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+firstlost": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 0,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+starve": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 2,
+        "torque_read_started": 0,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 3290,
+        "max_extra_transactions": 0,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 2,
+        "torque_read_started": 0,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 3290,
+        "max_extra_transactions": 0,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+budget": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+stall": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 2,
+        "max_work_us": 10620,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 0,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 2,
+        "max_work_us": 10610,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+plain": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9030,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9030,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+gainmute": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 2,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 2,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bcTemp+zero": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+oldall": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 2,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+before": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "bc+zero+lostall+before": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 2,
+        "gain_writes_with_any_on": 28,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 0,
+        "latched": 2,
+        "still_on_at_end": 2,
+        "over_budget": 0,
+        "max_work_us": 8950,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_wrong": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_duplicate": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_error": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_crc": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_partial": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_nonsense": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_late": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9090,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9090,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_nonzero": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9020,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_echo": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_drop_one_read": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_drop_reads": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 2,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 8950,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 2,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9010,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_state_gap": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "legacy_state_dup": {
+      "prior": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 2,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 2,
+        "no_gain_writes": 0,
+        "torque_read_started": 2,
+        "latched": 2,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "syncdrop": {
+      "prior": {
+        "tests": 146,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 146,
+        "latched": 146,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 146,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 146,
+        "no_gain_writes": 0,
+        "torque_read_started": 146,
+        "latched": 146,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "state_syncerr": {
+      "prior": {
+        "tests": 18,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 18,
+        "latched": 18,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 18,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 18,
+        "no_gain_writes": 0,
+        "torque_read_started": 18,
+        "latched": 18,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "state_syncbit": {
+      "prior": {
+        "tests": 18,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 18,
+        "latched": 18,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 18,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 18,
+        "no_gain_writes": 0,
+        "torque_read_started": 18,
+        "latched": 18,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "state_syncdup": {
+      "prior": {
+        "tests": 18,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 18,
+        "latched": 0,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 18,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 18,
+        "no_gain_writes": 0,
+        "torque_read_started": 18,
+        "latched": 0,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "state_budget": {
+      "prior": {
+        "tests": 18,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 18,
+        "latched": 0,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 18,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 18,
+        "no_gain_writes": 0,
+        "torque_read_started": 18,
+        "latched": 0,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    },
+    "wrap": {
+      "prior": {
+        "tests": 8,
+        "any_energized_at_gain": 8,
+        "gain_writes_with_any_on": 112,
+        "all_addressed": 0,
+        "no_gain_writes": 0,
+        "torque_read_started": 8,
+        "latched": 8,
+        "still_on_at_end": 8,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      },
+      "candidate": {
+        "tests": 8,
+        "any_energized_at_gain": 0,
+        "gain_writes_with_any_on": 0,
+        "all_addressed": 8,
+        "no_gain_writes": 4,
+        "torque_read_started": 4,
+        "latched": 8,
+        "still_on_at_end": 0,
+        "over_budget": 0,
+        "max_work_us": 9040,
+        "max_extra_transactions": 1,
+        "missing_broadcast": 0
+      }
+    }
+  },
+  "normal_release_ticks": [
+    58,
+    73
+  ],
+  "definition": "An affected case has at least one recovery gain write with at least one simulated torque register still enabled. Acknowledgements have no transaction ID. Physical acknowledgement support is unknown."
+}

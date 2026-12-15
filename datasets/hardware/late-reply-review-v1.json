@@ -1,0 +1,220 @@
+{
+  "source": "C12 synthetic serial replay. Identical injected bytes, separate boots. No device.",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "root_cause": null,
+  "groups": {
+    "late": {
+      "cases": 480,
+      "unchanged": 0,
+      "before": {
+        "goals": 480,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 480,
+        "gain_while_any_on": 0
+      },
+      "after": {
+        "goals": 0,
+        "sticky": 480,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 0,
+        "gain_while_any_on": 0
+      },
+      "to_off_us": [
+        6980,
+        9550
+      ],
+      "outside_witness": 480
+    },
+    "split": {
+      "cases": 300,
+      "unchanged": 0,
+      "before": {
+        "goals": 300,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 300,
+        "gain_while_any_on": 0
+      },
+      "after": {
+        "goals": 0,
+        "sticky": 300,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 0,
+        "gain_while_any_on": 0
+      },
+      "to_off_us": [
+        6780,
+        7060
+      ],
+      "outside_witness": 300
+    },
+    "phase": {
+      "cases": 192,
+      "unchanged": 0,
+      "before": {
+        "goals": 192,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 192,
+        "gain_while_any_on": 0
+      },
+      "after": {
+        "goals": 0,
+        "sticky": 192,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 0,
+        "gain_while_any_on": 0
+      },
+      "outside_witness": 192
+    },
+    "controls": {
+      "cases": 36,
+      "unchanged": 16,
+      "before": {
+        "goals": 36,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 36,
+        "gain_while_any_on": 0
+      },
+      "after": {
+        "goals": 16,
+        "sticky": 16,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 16,
+        "gain_while_any_on": 0
+      },
+      "outside_witness": 16
+    },
+    "existing": {
+      "cases": 180,
+      "unchanged": 180,
+      "before": {
+        "goals": 0,
+        "sticky": 120,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 0,
+        "gain_while_any_on": 0
+      },
+      "after": {
+        "goals": 0,
+        "sticky": 120,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 0,
+        "gain_while_any_on": 0
+      },
+      "outside_witness": 0
+    },
+    "cycle": {
+      "cases": 2,
+      "unchanged": 2,
+      "before": {
+        "goals": 0,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 2,
+        "gain_while_any_on": 0
+      },
+      "after": {
+        "goals": 0,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 2,
+        "gain_while_any_on": 0
+      },
+      "outside_witness": 0
+    },
+    "stop": {
+      "cases": 8,
+      "unchanged": 8,
+      "before": {
+        "goals": 0,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 4,
+        "gain_while_any_on": 0
+      },
+      "after": {
+        "goals": 0,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 4,
+        "gain_while_any_on": 0
+      },
+      "outside_witness": 0
+    },
+    "wrap": {
+      "cases": 16,
+      "unchanged": 0,
+      "before": {
+        "goals": 16,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 16,
+        "gain_while_any_on": 0
+      },
+      "after": {
+        "goals": 0,
+        "sticky": 16,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 0,
+        "gain_while_any_on": 0
+      },
+      "to_off_us": [
+        6980,
+        9550
+      ],
+      "outside_witness": 16
+    },
+    "lost_off": {
+      "cases": 2,
+      "unchanged": 0,
+      "before": {
+        "goals": 2,
+        "sticky": 0,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 2,
+        "gain_while_any_on": 0
+      },
+      "after": {
+        "goals": 0,
+        "sticky": 2,
+        "stop_miss": 0,
+        "overruns_after": 0,
+        "final_on": 2,
+        "gain_while_any_on": 2
+      },
+      "outside_witness": 2
+    }
+  },
+  "pairs": 1216,
+  "metric": "Each before/after metric counts cases with a nonzero value. Goals count cases with further position sends after injection. Lost OFF represents a separate counterexample.",
+  "goal_packets_after_late": {
+    "no_stop": 302,
+    "periodic_stop": 12,
+    "with_observer": 0
+  },
+  "checked_dumps": 1216,
+  "normal_release_ticks": 58,
+  "noise_bytes_checked": 2000000,
+  "generated_frames_checked": 100000
+}
