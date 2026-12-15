@@ -1,0 +1,409 @@
+{
+  "source": "model",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "columns": [
+    "first_slot",
+    "count",
+    "lower_requested",
+    "standing_indicated"
+  ],
+  "step_us": 20000,
+  "scope": "One synthetic hold. Paired counterfactual replays of recorded clean sensor inputs; stop at first descent or at 11.76 s. A host indication is not independent standing evidence. The false-standing case also asserts the standing indication for 161 pulses.",
+  "cases": {
+    "no_request": {
+      "previous": {
+        "case": "intent_none",
+        "count": 589,
+        "start_lower": false,
+        "spans": [
+          [
+            0,
+            563,
+            0,
+            0
+          ],
+          [
+            563,
+            26,
+            0,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 11760000,
+          "last_request_age_us": null,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": false,
+          "descent_before_minimum_hold": false,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      },
+      "revised": {
+        "case": "intent_none",
+        "count": 589,
+        "start_lower": false,
+        "spans": [
+          [
+            0,
+            563,
+            0,
+            0
+          ],
+          [
+            563,
+            26,
+            0,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 11760000,
+          "last_request_age_us": null,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": false,
+          "descent_before_minimum_hold": false,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      }
+    },
+    "early_then_cancel": {
+      "previous": {
+        "case": "intent_early",
+        "count": 589,
+        "start_lower": true,
+        "spans": [
+          [
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            60,
+            1,
+            1,
+            0
+          ],
+          [
+            61,
+            502,
+            0,
+            0
+          ],
+          [
+            563,
+            26,
+            0,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 11760000,
+          "last_request_age_us": 10560000,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": true,
+          "descent_before_minimum_hold": false,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      },
+      "revised": {
+        "case": "intent_early",
+        "count": 589,
+        "start_lower": false,
+        "spans": [
+          [
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            60,
+            1,
+            1,
+            0
+          ],
+          [
+            61,
+            502,
+            0,
+            0
+          ],
+          [
+            563,
+            26,
+            0,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 11760000,
+          "last_request_age_us": 10560000,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": false,
+          "descent_before_minimum_hold": false,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      }
+    },
+    "false_standing_and_early_request": {
+      "previous": {
+        "case": "intent_pair",
+        "count": 86,
+        "start_lower": true,
+        "spans": [
+          [
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            60,
+            1,
+            1,
+            1
+          ],
+          [
+            61,
+            25,
+            0,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 1700000,
+          "last_request_age_us": 500000,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": true,
+          "descent_before_minimum_hold": true,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      },
+      "revised": {
+        "case": "intent_pair",
+        "count": 589,
+        "start_lower": false,
+        "spans": [
+          [
+            0,
+            60,
+            0,
+            0
+          ],
+          [
+            60,
+            1,
+            1,
+            1
+          ],
+          [
+            61,
+            160,
+            0,
+            1
+          ],
+          [
+            221,
+            342,
+            0,
+            0
+          ],
+          [
+            563,
+            26,
+            0,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 11760000,
+          "last_request_age_us": 10560000,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": false,
+          "descent_before_minimum_hold": false,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      }
+    },
+    "withdraw_last_pulse": {
+      "previous": {
+        "case": "intent_withdraw",
+        "count": 589,
+        "start_lower": true,
+        "spans": [
+          [
+            0,
+            563,
+            0,
+            0
+          ],
+          [
+            563,
+            24,
+            0,
+            1
+          ],
+          [
+            587,
+            1,
+            1,
+            1
+          ],
+          [
+            588,
+            1,
+            0,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 11760000,
+          "last_request_age_us": 20000,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": true,
+          "descent_before_minimum_hold": false,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      },
+      "revised": {
+        "case": "intent_withdraw",
+        "count": 589,
+        "start_lower": false,
+        "spans": [
+          [
+            0,
+            563,
+            0,
+            0
+          ],
+          [
+            563,
+            24,
+            0,
+            1
+          ],
+          [
+            587,
+            1,
+            1,
+            1
+          ],
+          [
+            588,
+            1,
+            0,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 11760000,
+          "last_request_age_us": 20000,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": false,
+          "descent_before_minimum_hold": false,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      }
+    },
+    "renewed_request": {
+      "previous": {
+        "case": "intent_real",
+        "count": 589,
+        "start_lower": true,
+        "spans": [
+          [
+            0,
+            563,
+            0,
+            0
+          ],
+          [
+            563,
+            24,
+            0,
+            1
+          ],
+          [
+            587,
+            2,
+            1,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 11760000,
+          "last_request_age_us": 0,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": false,
+          "descent_before_minimum_hold": false,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      },
+      "revised": {
+        "case": "intent_real",
+        "count": 589,
+        "start_lower": true,
+        "spans": [
+          [
+            0,
+            563,
+            0,
+            0
+          ],
+          [
+            563,
+            24,
+            0,
+            1
+          ],
+          [
+            587,
+            2,
+            1,
+            1
+          ]
+        ],
+        "review": {
+          "hold_us": 11760000,
+          "last_request_age_us": 0,
+          "standing_signal_us": 500000,
+          "descent_without_current_request": false,
+          "descent_before_minimum_hold": false,
+          "descent_without_half_second_signal": false,
+          "physical_support_verified": false,
+          "hardware_clearance": false,
+          "real_acceptance": false
+        }
+      }
+    }
+  }
+}

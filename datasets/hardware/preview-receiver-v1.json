@@ -1,0 +1,50 @@
+{
+  "offline_only": true,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "hardware_observed": false,
+  "registered": false,
+  "firmware_upload": false,
+  "model_traces": 7,
+  "model_holds": 35,
+  "synthetic_idle_witness": true,
+  "synthetic_preview_epoch": true,
+  "same_record_offset_oracle": true,
+  "session_frames": 27140,
+  "nonzero_model_frames": 17382,
+  "normal_command_queue_accepts": 0,
+  "negative_cases": 633,
+  "additional_session_rejections": 3,
+  "replayed_epoch_after_recreation_can_match": true,
+  "bit_flip_cases": 592,
+  "budget": {
+    "limit": {
+      "text": 786432,
+      "data": 262144
+    },
+    "remaining": {
+      "text": 354684,
+      "data": 147184
+    },
+    "checked_archived_sources": 13,
+    "baseline_elf_byte_match": true,
+    "arm_object_undefined_symbols": [
+      "memcmp",
+      "memset"
+    ],
+    "arm_static_instance_bytes": 108,
+    "largest_single_stack_frame_bytes": 264,
+    "baseline": {
+      "text": 429376,
+      "data": 113316
+    },
+    "retained_module": {
+      "text": 431748,
+      "data": 114960
+    },
+    "delta": {
+      "text": 2372,
+      "data": 1644
+    }
+  }
+}
