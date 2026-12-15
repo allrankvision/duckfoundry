@@ -1,0 +1,22 @@
+{
+  "matched_one_missing_report": true,
+  "adjacent_reports_unpowered": true,
+  "delta": {
+    "skipped": 0,
+    "offline": 0,
+    "rejected": 1,
+    "write_lock": 0,
+    "link_lock": 0,
+    "capacity": 2,
+    "session": 0,
+    "short_write": 0,
+    "attempted": 2,
+    "recovered": 1
+  },
+  "sample_interval_us": 19992,
+  "host_interval_us": 12560,
+  "retry_failure_reason": null,
+  "missing_servo_status": null,
+  "hardware_clearance": false,
+  "real_acceptance": false
+}
