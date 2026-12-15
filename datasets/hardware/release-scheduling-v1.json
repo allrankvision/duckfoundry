@@ -1,0 +1,169 @@
+{
+  "scope": "native C++ deterministic single-thread memory bus, no device",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "hard_realtime_proven": false,
+  "mcu_tick_us": 10000,
+  "virtual_us_per_byte": 10,
+  "unchanged_response_allowance_us": 6000,
+  "minimum_free_us_for_post_sample_work": 6900,
+  "new_schedule": "compat",
+  "alarm_cases": "known axis with valid header, status or both, complete or short, late or conflicting repeats",
+  "gap_injections": "one missing axis per trial, relative slots 2..59, two routes",
+  "unresolved": [
+    "persistently stale zeros",
+    "serial blocking after admission",
+    "insufficient budget stalls rollback",
+    "timing outside release"
+  ],
+  "regressions": {
+    "paired": {
+      "prior": {
+        "normal_release_ticks": 44,
+        "normal_second_on_edge": true,
+        "full_normal_test_overruns": 30,
+        "missing_axis_sweep": {
+          "cases": 116,
+          "overruns": 88,
+          "range_us": [
+            6350,
+            12700
+          ]
+        },
+        "observed_alarms": {
+          "cases": 54,
+          "overruns": 18,
+          "peak_us": 12540,
+          "stored_and_locked": 54
+        },
+        "event_work_us": {
+          "state_gap": 12580,
+          "gain_gap": 29280,
+          "gain_error": 30080,
+          "stall": 10540
+        },
+        "faulted_sync_wait_us": 6040,
+        "sample_to_mock_tick_end_normal_peak_us": 0,
+        "gain_writes_with_any_torque_bit": {
+          "one": 0,
+          "all": 0,
+          "one_stale": 0,
+          "stale": 14
+        },
+        "stalled_rollback_writes": 14,
+        "plain_header_only_gain_reads": 140,
+        "plain_header_only_nominal_at_end": true
+      },
+      "compat": {
+        "normal_release_ticks": 58,
+        "normal_second_on_edge": true,
+        "full_normal_test_overruns": 30,
+        "missing_axis_sweep": {
+          "cases": 116,
+          "overruns": 0,
+          "range_us": [
+            6430,
+            6430
+          ]
+        },
+        "observed_alarms": {
+          "cases": 54,
+          "overruns": 0,
+          "peak_us": 6390,
+          "stored_and_locked": 54
+        },
+        "event_work_us": {
+          "state_gap": 6430,
+          "gain_gap": 8960,
+          "gain_error": 9040,
+          "stall": 10620
+        },
+        "faulted_sync_wait_us": 6040,
+        "sample_to_mock_tick_end_normal_peak_us": 6250,
+        "gain_writes_with_any_torque_bit": {
+          "one": 0,
+          "all": 0,
+          "one_stale": 0,
+          "stale": 14
+        },
+        "stalled_rollback_writes": 0,
+        "plain_header_only_gain_reads": 28,
+        "plain_header_only_nominal_at_end": true
+      }
+    },
+    "c12": {
+      "prior": {
+        "normal_release_ticks": 44,
+        "normal_second_on_edge": true,
+        "full_normal_test_overruns": 0,
+        "missing_axis_sweep": {
+          "cases": 116,
+          "overruns": 88,
+          "range_us": [
+            6350,
+            12660
+          ]
+        },
+        "observed_alarms": {
+          "cases": 54,
+          "overruns": 18,
+          "peak_us": 12620,
+          "stored_and_locked": 54
+        },
+        "event_work_us": {
+          "state_gap": 12660,
+          "gain_gap": 29200,
+          "gain_error": 30000,
+          "stall": 10620
+        },
+        "faulted_sync_wait_us": 6040,
+        "sample_to_mock_tick_end_normal_peak_us": 0,
+        "gain_writes_with_any_torque_bit": {
+          "one": 0,
+          "all": 0,
+          "one_stale": 0,
+          "stale": 14
+        },
+        "stalled_rollback_writes": 14,
+        "plain_header_only_gain_reads": 140,
+        "plain_header_only_nominal_at_end": true
+      },
+      "compat": {
+        "normal_release_ticks": 58,
+        "normal_second_on_edge": true,
+        "full_normal_test_overruns": 0,
+        "missing_axis_sweep": {
+          "cases": 116,
+          "overruns": 0,
+          "range_us": [
+            6430,
+            6430
+          ]
+        },
+        "observed_alarms": {
+          "cases": 54,
+          "overruns": 0,
+          "peak_us": 6390,
+          "stored_and_locked": 54
+        },
+        "event_work_us": {
+          "state_gap": 6430,
+          "gain_gap": 8960,
+          "gain_error": 9040,
+          "stall": 10620
+        },
+        "faulted_sync_wait_us": 6040,
+        "sample_to_mock_tick_end_normal_peak_us": 6250,
+        "gain_writes_with_any_torque_bit": {
+          "one": 0,
+          "all": 0,
+          "one_stale": 0,
+          "stale": 14
+        },
+        "stalled_rollback_writes": 0,
+        "plain_header_only_gain_reads": 28,
+        "plain_header_only_nominal_at_end": true
+      }
+    }
+  }
+}

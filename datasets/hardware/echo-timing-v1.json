@@ -1,0 +1,222 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "archived_passive": {
+    "rows": 2398,
+    "submit_count": 1201,
+    "tick_count": 1200,
+    "end_to_end_proxy_us": {
+      "n": 2395,
+      "minimum": 12525,
+      "median": 25452,
+      "p99": 39793,
+      "maximum": 43022
+    },
+    "tick_to_post_submit_us": {
+      "n": 2395,
+      "minimum": 2221,
+      "median": 3479,
+      "p99": 11438,
+      "maximum": 14399
+    },
+    "trusted_bounds": 0,
+    "reason": "DISARM seq can repeat. No challenge, reboot identity or per-frame link."
+  },
+  "tests": {
+    "rejected": {
+      "frozen_not_renewed": "expired or foreign frozen evidence",
+      "same_packet": "replay or gap",
+      "seq_replay": "replay or gap",
+      "seq_skip": "replay or gap",
+      "sample_replay": "replay or gap",
+      "imu_future": "transport and IMU expired",
+      "old_nonce": "replay or gap",
+      "raw_corruption": "checksum mismatch",
+      "rebound_seq": "mismatched DQS2 identity",
+      "rebound_sample": "mismatched DQS2 identity",
+      "rebound_imu": "mismatched DQS2 identity",
+      "missing_challenge": "unknown challenge or boot",
+      "boot_change": "MCU restarted or link changed",
+      "new_link": "MCU restarted or link changed",
+      "new_bridge": "connection changed",
+      "epoch": "connection changed",
+      "trace": "connection changed",
+      "recovery": "connection changed",
+      "clock_rollback": "invalid host clock",
+      "late_reply": "transport and IMU expired",
+      "late_commit": "receipt discontinuity",
+      "expired_after_commit": "transport and IMU expired",
+      "mixed_callback": "interleaved feedback",
+      "changed_event": "feedback identity changed",
+      "reused_ticket": "reused or foreign receipt",
+      "prepopulated_bound": "feedback identity changed",
+      "missing_geometry": "incomplete feedback",
+      "short": "unknown timing envelope",
+      "inflight": "reconnect",
+      "lost_rpc": "probe send refused",
+      "rpc_wait": "probe call expired",
+      "same_seq_different_state": "feedback identity changed",
+      "duplicate_sender": "concurrent probe send",
+      "wrong_receipt": "reused or foreign receipt",
+      "revoked_in_call": "reconnect",
+      "nested_response": "unknown challenge or boot",
+      "unsupported_old_payload": "unknown timing envelope",
+      "foreign_feedback": "not the current feedback",
+      "suspend": "transport and IMU expired",
+      "crc_corrupt": "checksum mismatch",
+      "new_host": "unknown challenge or boot",
+      "age_rounding": "transport and IMU expired",
+      "boot_missing": "MCU rejected missing boot identity",
+      "zero_elapsed": "transport and IMU expired",
+      "nonce_reuse_after_eviction": "invalid challenge",
+      "wrong_control_seq": "MCU refused bind",
+      "wrong_report_snapshot": "MCU refused seal",
+      "link_changed_during_reporting": "MCU refused seal",
+      "concurrent_reconnect": "changed during send"
+    },
+    "positive": [
+      "pre-call send stamp and pre-sample latch with upward rounding",
+      "sequence and acquisition wrap with the same challenge",
+      "last admissible microsecond with 2 ms IMU lag",
+      "preserved 19-byte alarm detail",
+      "preserved 21-byte alarm detail"
+    ],
+    "n_rejected": 49,
+    "n_positive": 5
+  },
+  "model_cases": [
+    {
+      "probe_period_us": 20000,
+      "host_to_mcu_us": 3000,
+      "mcu_to_host_us": 3000,
+      "extra_processing_us": 0,
+      "tick_phase_us": 2700,
+      "bound_us": {
+        "n": 22209,
+        "minimum": 13010,
+        "median": 23010,
+        "p99": 29170,
+        "maximum": 29320
+      },
+      "first_rejection": null,
+      "diagnostic_expired_rows": 0,
+      "candidate_freeze_age_including_imu_us": [
+        15720,
+        25720,
+        15720,
+        25720,
+        15720
+      ],
+      "previous_four_before_rpc": 4,
+      "previous_four_after_rpc": 4,
+      "assumed_rpc_us": 12000
+    },
+    {
+      "probe_period_us": 20000,
+      "host_to_mcu_us": 20000,
+      "mcu_to_host_us": 20000,
+      "extra_processing_us": 0,
+      "tick_phase_us": 0,
+      "bound_us": {
+        "n": 22209,
+        "minimum": 42710,
+        "median": 49020,
+        "p99": 58870,
+        "maximum": 59020
+      },
+      "first_rejection": null,
+      "diagnostic_expired_rows": 0,
+      "candidate_freeze_age_including_imu_us": [
+        55420,
+        45420,
+        55420,
+        45420,
+        55420
+      ],
+      "previous_four_before_rpc": 2,
+      "previous_four_after_rpc": 0,
+      "assumed_rpc_us": 12000
+    },
+    {
+      "probe_period_us": 20000,
+      "host_to_mcu_us": 20000,
+      "mcu_to_host_us": 20000,
+      "extra_processing_us": 0,
+      "tick_phase_us": 100,
+      "bound_us": {
+        "n": 22209,
+        "minimum": 52610,
+        "median": 62610,
+        "p99": 68770,
+        "maximum": 68920
+      },
+      "first_rejection": {
+        "index": 0,
+        "reason": "transport and IMU expired"
+      },
+      "diagnostic_expired_rows": 640,
+      "candidate_freeze_age_including_imu_us": [
+        55320,
+        65320,
+        55320,
+        65320,
+        55320
+      ],
+      "previous_four_before_rpc": 0,
+      "previous_four_after_rpc": 0,
+      "assumed_rpc_us": 12000
+    },
+    {
+      "probe_period_us": 20000,
+      "host_to_mcu_us": 20000,
+      "mcu_to_host_us": 20000,
+      "extra_processing_us": 0,
+      "tick_phase_us": 9800,
+      "bound_us": {
+        "n": 22209,
+        "minimum": 42910,
+        "median": 52910,
+        "p99": 59070,
+        "maximum": 59220
+      },
+      "first_rejection": null,
+      "diagnostic_expired_rows": 0,
+      "candidate_freeze_age_including_imu_us": [
+        45620,
+        55620,
+        45620,
+        55620,
+        45620
+      ],
+      "previous_four_before_rpc": 2,
+      "previous_four_after_rpc": 0,
+      "assumed_rpc_us": 12000
+    },
+    {
+      "probe_period_us": 10000,
+      "host_to_mcu_us": 20000,
+      "mcu_to_host_us": 20000,
+      "extra_processing_us": 0,
+      "tick_phase_us": 0,
+      "bound_us": {
+        "n": 22209,
+        "minimum": 42710,
+        "median": 43160,
+        "p99": 48940,
+        "maximum": 49020
+      },
+      "first_rejection": null,
+      "diagnostic_expired_rows": 0,
+      "candidate_freeze_age_including_imu_us": [
+        45420,
+        45420,
+        45420,
+        45420,
+        45420
+      ],
+      "previous_four_before_rpc": 4,
+      "previous_four_after_rpc": 0,
+      "assumed_rpc_us": 12000
+    }
+  ]
+}
