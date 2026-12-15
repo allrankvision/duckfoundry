@@ -1,0 +1,349 @@
+{
+  "offline_only": true,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "production_change": false,
+  "archived": {
+    "same_report_task_source": true,
+    "pair_sample_difference": 84902,
+    "before": {
+      "sequence_gaps": 1,
+      "mcu_overruns": 0,
+      "mcu_report_drops": 0,
+      "bad_frames": 0,
+      "loop_missed": 72,
+      "all_notify_drops": 82,
+      "skipped": 0,
+      "offline": 0,
+      "rejected": 1,
+      "write_lock": 0,
+      "link_lock": 0,
+      "capacity": 2,
+      "session": 0,
+      "short_write": 0,
+      "attempted": 2,
+      "recovered": 1
+    },
+    "after": {
+      "sequence_gaps": 3,
+      "mcu_overruns": 0,
+      "mcu_report_drops": 0,
+      "bad_frames": 0,
+      "loop_missed": 76,
+      "all_notify_drops": 158,
+      "skipped": 0,
+      "offline": 0,
+      "rejected": 3,
+      "write_lock": 0,
+      "link_lock": 0,
+      "capacity": 5,
+      "session": 0,
+      "short_write": 0,
+      "attempted": 5,
+      "recovered": 2
+    },
+    "delta": {
+      "sequence_gaps": 2,
+      "mcu_overruns": 0,
+      "mcu_report_drops": 0,
+      "bad_frames": 0,
+      "loop_missed": 4,
+      "all_notify_drops": 76,
+      "skipped": 0,
+      "offline": 0,
+      "rejected": 2,
+      "write_lock": 0,
+      "link_lock": 0,
+      "capacity": 3,
+      "session": 0,
+      "short_write": 0,
+      "attempted": 3,
+      "recovered": 1
+    },
+    "observed_gap_edges": [
+      {
+        "sample_delta_us": 19992,
+        "host_delta_us": 12560,
+        "previous_report_slot_mod20_if_no_startup_loss": 0,
+        "directly_matches_last_rejected": true
+      },
+      {
+        "sample_delta_us": 19990,
+        "host_delta_us": 13919,
+        "previous_report_slot_mod20_if_no_startup_loss": 0,
+        "directly_matches_last_rejected": false
+      },
+      {
+        "sample_delta_us": 19727,
+        "host_delta_us": 13614,
+        "previous_report_slot_mod20_if_no_startup_loss": 0,
+        "directly_matches_last_rejected": true
+      }
+    ],
+    "retry_failure_reasons_observed": false,
+    "ack_delay_observed": false,
+    "host_counters_exactly_synchronous_with_pair": false
+  },
+  "host_cpp_checks": {
+    "forced_cases": 186,
+    "non_idle_profiles_compared": 9,
+    "all_passed": true
+  },
+  "synthetic": {
+    "frames_per_phase": 500,
+    "period_ms": 10,
+    "phases": 20,
+    "simulated_ack_lag_ms": {
+      "0": {
+        "original": {
+          "capacity": 0,
+          "retried": 0,
+          "recovered": 0,
+          "rejected": 0,
+          "auxiliary_failures": 0,
+          "drops": 0,
+          "raw": 500,
+          "diagnostics": 1000,
+          "combined": 0,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        },
+        "early_raw": {
+          "capacity": 0,
+          "retried": 0,
+          "recovered": 0,
+          "rejected": 0,
+          "auxiliary_failures": 0,
+          "drops": 0,
+          "raw": 520,
+          "diagnostics": 1000,
+          "combined": 0,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        },
+        "combined_offline_only": {
+          "capacity": 0,
+          "retried": 0,
+          "recovered": 0,
+          "rejected": 0,
+          "auxiliary_failures": 0,
+          "drops": 0,
+          "raw": 500,
+          "diagnostics": 1000,
+          "combined": 1000,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        }
+      },
+      "10": {
+        "original": {
+          "capacity": 79,
+          "retried": 79,
+          "recovered": 79,
+          "rejected": 0,
+          "auxiliary_failures": 99,
+          "drops": 99,
+          "raw": 480,
+          "diagnostics": 956,
+          "combined": 0,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        },
+        "early_raw": {
+          "capacity": 104,
+          "retried": 104,
+          "recovered": 104,
+          "rejected": 0,
+          "auxiliary_failures": 93,
+          "drops": 93,
+          "raw": 519,
+          "diagnostics": 956,
+          "combined": 0,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 1
+        },
+        "combined_offline_only": {
+          "capacity": 29,
+          "retried": 29,
+          "recovered": 29,
+          "rejected": 0,
+          "auxiliary_failures": 35,
+          "drops": 35,
+          "raw": 500,
+          "diagnostics": 1000,
+          "combined": 1000,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        }
+      },
+      "11": {
+        "original": {
+          "capacity": 10,
+          "retried": 10,
+          "recovered": 0,
+          "rejected": 10,
+          "auxiliary_failures": 84,
+          "drops": 94,
+          "raw": 492,
+          "diagnostics": 991,
+          "combined": 0,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        },
+        "early_raw": {
+          "capacity": 13,
+          "retried": 13,
+          "recovered": 0,
+          "rejected": 13,
+          "auxiliary_failures": 114,
+          "drops": 127,
+          "raw": 516,
+          "diagnostics": 991,
+          "combined": 0,
+          "phases_with_more_rejects": 3,
+          "phases_with_more_aux_failures": 3
+        },
+        "combined_offline_only": {
+          "capacity": 6,
+          "retried": 6,
+          "recovered": 0,
+          "rejected": 6,
+          "auxiliary_failures": 61,
+          "drops": 67,
+          "raw": 500,
+          "diagnostics": 1000,
+          "combined": 1000,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        }
+      },
+      "12": {
+        "original": {
+          "capacity": 10,
+          "retried": 10,
+          "recovered": 0,
+          "rejected": 10,
+          "auxiliary_failures": 84,
+          "drops": 94,
+          "raw": 492,
+          "diagnostics": 991,
+          "combined": 0,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        },
+        "early_raw": {
+          "capacity": 13,
+          "retried": 13,
+          "recovered": 0,
+          "rejected": 13,
+          "auxiliary_failures": 114,
+          "drops": 127,
+          "raw": 516,
+          "diagnostics": 991,
+          "combined": 0,
+          "phases_with_more_rejects": 3,
+          "phases_with_more_aux_failures": 3
+        },
+        "combined_offline_only": {
+          "capacity": 6,
+          "retried": 6,
+          "recovered": 0,
+          "rejected": 6,
+          "auxiliary_failures": 61,
+          "drops": 67,
+          "raw": 500,
+          "diagnostics": 1000,
+          "combined": 1000,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        }
+      },
+      "15": {
+        "original": {
+          "capacity": 10,
+          "retried": 10,
+          "recovered": 0,
+          "rejected": 10,
+          "auxiliary_failures": 84,
+          "drops": 94,
+          "raw": 492,
+          "diagnostics": 991,
+          "combined": 0,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        },
+        "early_raw": {
+          "capacity": 13,
+          "retried": 13,
+          "recovered": 0,
+          "rejected": 13,
+          "auxiliary_failures": 114,
+          "drops": 127,
+          "raw": 516,
+          "diagnostics": 991,
+          "combined": 0,
+          "phases_with_more_rejects": 3,
+          "phases_with_more_aux_failures": 3
+        },
+        "combined_offline_only": {
+          "capacity": 6,
+          "retried": 6,
+          "recovered": 0,
+          "rejected": 6,
+          "auxiliary_failures": 61,
+          "drops": 67,
+          "raw": 500,
+          "diagnostics": 1000,
+          "combined": 1000,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        }
+      },
+      "22": {
+        "original": {
+          "capacity": 585,
+          "retried": 585,
+          "recovered": 0,
+          "rejected": 585,
+          "auxiliary_failures": 26,
+          "drops": 611,
+          "raw": 479,
+          "diagnostics": 950,
+          "combined": 0,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 0
+        },
+        "early_raw": {
+          "capacity": 625,
+          "retried": 625,
+          "recovered": 0,
+          "rejected": 625,
+          "auxiliary_failures": 17,
+          "drops": 642,
+          "raw": 480,
+          "diagnostics": 939,
+          "combined": 0,
+          "phases_with_more_rejects": 17,
+          "phases_with_more_aux_failures": 4
+        },
+        "combined_offline_only": {
+          "capacity": 527,
+          "retried": 527,
+          "recovered": 0,
+          "rejected": 527,
+          "auxiliary_failures": 28,
+          "drops": 555,
+          "raw": 480,
+          "diagnostics": 960,
+          "combined": 960,
+          "phases_with_more_rejects": 0,
+          "phases_with_more_aux_failures": 8
+        }
+      }
+    },
+    "wire_baud_modeled": false,
+    "host_parser_verified": false,
+    "accepted_bytes_conserved": true,
+    "production_candidate_selected": false
+  }
+}

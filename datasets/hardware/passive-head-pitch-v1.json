@@ -1,0 +1,472 @@
+{
+  "schema": "duckfoundry.passive-head-pitch/v1",
+  "source": "archived_feedback_and_unpowered_simulation",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "physical_friction_identified": false,
+  "live_model_changed": false,
+  "windows": {
+    "historical_idle": 15,
+    "unpowered_recheck": 1,
+    "normal_release": 2,
+    "fault_release": 4,
+    "stationary_pitch_windows": 18,
+    "base_frames": 6146,
+    "shared_geometry": true
+  },
+  "static_pitch": {
+    "no_initial_limit_clipping": true,
+    "gravity_demand_mNm": [
+      42.2451,
+      46.2479
+    ],
+    "positive_gap_idle": 4,
+    "measured_pitch_drift_ticks": 0,
+    "baseline_friction_mNm": 31.6067,
+    "current_gravity_mNm": 45.683,
+    "current_head_trunk_gap_mm": 0.5715,
+    "current_first_contact_ms": 70,
+    "current_prior_model_samples_reproduced": 44
+  },
+  "error": {
+    "units": "quantized pitch encoder ticks",
+    "early_seconds": 0.7,
+    "aggregation": "RMS over samples after initialization, idle mean gives equal weight to each window"
+  },
+  "controls": {
+    "baseline": {
+      "current_early_ticks": 12.345,
+      "current_span": 13.0,
+      "idle_mean_full_ticks": 2.3191,
+      "idle_exact": 5,
+      "release14_early_ticks": 2.247,
+      "release14_full_ticks": 1.0756,
+      "release14_span": 59.0,
+      "release14_first_contact_ms": 174,
+      "release12_full_ticks": 236.3982,
+      "release15_full_ticks": 169.8251
+    },
+    "floor": {
+      "current_early_ticks": 9.4052,
+      "current_span": 10.0,
+      "idle_mean_full_ticks": 1.9888,
+      "idle_exact": 5,
+      "release14_early_ticks": 49.1221,
+      "release14_full_ticks": 51.6168,
+      "release14_span": 7.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 231.1624,
+      "release15_full_ticks": 169.5738
+    },
+    "speed": {
+      "current_early_ticks": 11.3591,
+      "current_span": 12.0,
+      "idle_mean_full_ticks": 2.1581,
+      "idle_exact": 5,
+      "release14_early_ticks": 11.3318,
+      "release14_full_ticks": 5.222,
+      "release14_span": 60.0,
+      "release14_first_contact_ms": 278,
+      "release12_full_ticks": 235.0863,
+      "release15_full_ticks": 170.5632
+    },
+    "baseline_imp": {
+      "current_early_ticks": 12.345,
+      "current_span": 13.0,
+      "idle_mean_full_ticks": 2.1777,
+      "idle_exact": 7,
+      "release14_early_ticks": 2.247,
+      "release14_full_ticks": 1.3576,
+      "release14_span": 59.0,
+      "release14_first_contact_ms": 174,
+      "release12_full_ticks": 238.6541,
+      "release15_full_ticks": 170.5831
+    },
+    "floor_imp": {
+      "current_early_ticks": 9.4052,
+      "current_span": 10.0,
+      "idle_mean_full_ticks": 1.5829,
+      "idle_exact": 10,
+      "release14_early_ticks": 49.1221,
+      "release14_full_ticks": 52.2164,
+      "release14_span": 5.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 239.3503,
+      "release15_full_ticks": 169.1494
+    },
+    "baseline_fast": {
+      "current_early_ticks": 12.3329,
+      "current_span": 13.0,
+      "idle_mean_full_ticks": 2.1115,
+      "idle_exact": 8,
+      "release14_early_ticks": 2.247,
+      "release14_full_ticks": 1.3576,
+      "release14_span": 59.0,
+      "release14_first_contact_ms": 174,
+      "release12_full_ticks": 226.3865,
+      "release15_full_ticks": 170.567
+    },
+    "floor_fast": {
+      "current_early_ticks": 9.4052,
+      "current_span": 10.0,
+      "idle_mean_full_ticks": 1.5827,
+      "idle_exact": 10,
+      "release14_early_ticks": 49.1221,
+      "release14_full_ticks": 52.2164,
+      "release14_span": 5.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 234.366,
+      "release15_full_ticks": 169.0991
+    },
+    "speed_fast": {
+      "current_early_ticks": 11.3591,
+      "current_span": 12.0,
+      "idle_mean_full_ticks": 1.7155,
+      "idle_exact": 10,
+      "release14_early_ticks": 11.4154,
+      "release14_full_ticks": 5.2841,
+      "release14_span": 60.0,
+      "release14_first_contact_ms": 280,
+      "release12_full_ticks": 226.5472,
+      "release15_full_ticks": 170.5586
+    },
+    "no_shell": {
+      "current_early_ticks": 67.0521,
+      "current_span": 79.0,
+      "idle_mean_full_ticks": 73.0614,
+      "idle_exact": 0,
+      "release14_early_ticks": 59.2843,
+      "release14_full_ticks": 67.9086,
+      "release14_span": 133.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 236.3982,
+      "release15_full_ticks": 867.112
+    }
+  },
+  "velocity_sweep": {
+    "base": {
+      "current_early_ticks": 12.345,
+      "current_span": 13.0,
+      "idle_mean_full_ticks": 2.3191,
+      "idle_exact": 5,
+      "release14_early_ticks": 2.247,
+      "release14_full_ticks": 1.0756,
+      "release14_span": 59.0,
+      "release14_first_contact_ms": 174,
+      "release12_full_ticks": 236.3982,
+      "release15_full_ticks": 169.8251
+    },
+    "3-2": {
+      "current_early_ticks": 12.3039,
+      "current_span": 13.0,
+      "idle_mean_full_ticks": 2.2343,
+      "idle_exact": 5,
+      "release14_early_ticks": 8.1713,
+      "release14_full_ticks": 3.7991,
+      "release14_span": 60.0,
+      "release14_first_contact_ms": 244,
+      "release12_full_ticks": 235.5448,
+      "release15_full_ticks": 170.497
+    },
+    "3-10": {
+      "current_early_ticks": 11.3137,
+      "current_span": 12.0,
+      "idle_mean_full_ticks": 2.132,
+      "idle_exact": 5,
+      "release14_early_ticks": 33.3914,
+      "release14_full_ticks": 34.3094,
+      "release14_span": 24.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 235.5371,
+      "release15_full_ticks": 170.6142
+    },
+    "3-40": {
+      "current_early_ticks": 9.393,
+      "current_span": 10.0,
+      "idle_mean_full_ticks": 1.9616,
+      "idle_exact": 5,
+      "release14_early_ticks": 50.0385,
+      "release14_full_ticks": 52.1092,
+      "release14_span": 6.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 231.6972,
+      "release15_full_ticks": 170.9867
+    },
+    "4-2": {
+      "current_early_ticks": 11.6644,
+      "current_span": 13.0,
+      "idle_mean_full_ticks": 1.9606,
+      "idle_exact": 5,
+      "release14_early_ticks": 53.8448,
+      "release14_full_ticks": 56.1388,
+      "release14_span": 2.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 237.4548,
+      "release15_full_ticks": 169.0988
+    },
+    "4-10": {
+      "current_early_ticks": 0.5477,
+      "current_span": 1.0,
+      "idle_mean_full_ticks": 1.8397,
+      "idle_exact": 5,
+      "release14_early_ticks": 53.8448,
+      "release14_full_ticks": 56.1388,
+      "release14_span": 2.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 200.2862,
+      "release15_full_ticks": 169.36
+    },
+    "4-40": {
+      "current_early_ticks": 0.5345,
+      "current_span": 1.0,
+      "idle_mean_full_ticks": 1.627,
+      "idle_exact": 5,
+      "release14_early_ticks": 53.8448,
+      "release14_full_ticks": 56.1388,
+      "release14_span": 2.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 227.6352,
+      "release15_full_ticks": 173.5329
+    },
+    "6-2": {
+      "current_early_ticks": 0.3162,
+      "current_span": 1.0,
+      "idle_mean_full_ticks": 1.8822,
+      "idle_exact": 5,
+      "release14_early_ticks": 53.8448,
+      "release14_full_ticks": 56.1388,
+      "release14_span": 2.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 201.2084,
+      "release15_full_ticks": 169.2018
+    },
+    "6-10": {
+      "current_early_ticks": 0.3162,
+      "current_span": 1.0,
+      "idle_mean_full_ticks": 1.3471,
+      "idle_exact": 5,
+      "release14_early_ticks": 53.8448,
+      "release14_full_ticks": 56.1388,
+      "release14_span": 2.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 220.5496,
+      "release15_full_ticks": 170.6793
+    },
+    "6-40": {
+      "current_early_ticks": 0.3162,
+      "current_span": 1.0,
+      "idle_mean_full_ticks": 1.0471,
+      "idle_exact": 5,
+      "release14_early_ticks": 53.8448,
+      "release14_full_ticks": 56.1388,
+      "release14_span": 2.0,
+      "release14_first_contact_ms": null,
+      "release12_full_ticks": 245.6578,
+      "release15_full_ticks": 169.8631
+    }
+  },
+  "velocity_law": "base * (2 + (peak - 2) * exp(-(angular_speed_deg_s / width_deg_s)^2))",
+  "law_input": "instantaneous simulated joint speed",
+  "peak_values": [
+    3,
+    4,
+    6
+  ],
+  "width_deg_s": [
+    2,
+    10,
+    40
+  ],
+  "causal_velocity": {
+    "windows_in_samples": [
+      3,
+      5,
+      10,
+      20
+    ],
+    "initializations": [
+      "pitch",
+      "neck_pair",
+      "all_joints",
+      "all_joints_and_gyro"
+    ],
+    "scenarios_per_release_per_law": 16,
+    "observed_releases": [
+      10,
+      13,
+      14
+    ],
+    "strictly_previous_healthy_powered_frames": true,
+    "release14_excluded_alarm_frames": 1,
+    "release14_latest_used_ms_before_off": 18.332,
+    "release14_estimated_pitch_deg_s": [
+      -9.5631,
+      -7.0295
+    ],
+    "release10_and_13_pitch_exact": true,
+    "release14_observed_span": 60,
+    "release14": {
+      "base": {
+        "zero_early_ticks": 2.247,
+        "zero_full_ticks": 1.0756,
+        "causal_early_ticks": [
+          3.0782,
+          4.059
+        ],
+        "causal_full_ticks": [
+          1.4417,
+          1.8695
+        ],
+        "causal_span": [
+          59.0,
+          61.0
+        ]
+      },
+      "3-2": {
+        "zero_early_ticks": 8.1713,
+        "zero_full_ticks": 3.7991,
+        "causal_early_ticks": [
+          7.446,
+          8.9388
+        ],
+        "causal_full_ticks": [
+          3.4626,
+          4.1413
+        ],
+        "causal_span": [
+          59.0,
+          60.0
+        ]
+      },
+      "3-10": {
+        "zero_early_ticks": 33.3914,
+        "zero_full_ticks": 34.3094,
+        "causal_early_ticks": [
+          11.2861,
+          38.1979
+        ],
+        "causal_full_ticks": [
+          5.2063,
+          39.525
+        ],
+        "causal_span": [
+          19.0,
+          60.0
+        ]
+      },
+      "3-40": {
+        "zero_early_ticks": 50.0385,
+        "zero_full_ticks": 52.1092,
+        "causal_early_ticks": [
+          49.8792,
+          50.4425
+        ],
+        "causal_full_ticks": [
+          52.0395,
+          52.8937
+        ],
+        "causal_span": [
+          5.0,
+          6.0
+        ]
+      },
+      "4-2": {
+        "zero_early_ticks": 53.8448,
+        "zero_full_ticks": 56.1388,
+        "causal_early_ticks": [
+          53.8448,
+          53.8448
+        ],
+        "causal_full_ticks": [
+          56.3706,
+          56.4981
+        ],
+        "causal_span": [
+          2.0,
+          2.0
+        ]
+      },
+      "4-10": {
+        "zero_early_ticks": 53.8448,
+        "zero_full_ticks": 56.1388,
+        "causal_early_ticks": [
+          53.8448,
+          53.8448
+        ],
+        "causal_full_ticks": [
+          56.3706,
+          56.4878
+        ],
+        "causal_span": [
+          2.0,
+          2.0
+        ]
+      },
+      "4-40": {
+        "zero_early_ticks": 53.8448,
+        "zero_full_ticks": 56.1388,
+        "causal_early_ticks": [
+          53.8448,
+          53.8448
+        ],
+        "causal_full_ticks": [
+          56.3706,
+          56.4878
+        ],
+        "causal_span": [
+          2.0,
+          2.0
+        ]
+      },
+      "6-2": {
+        "zero_early_ticks": 53.8448,
+        "zero_full_ticks": 56.1388,
+        "causal_early_ticks": [
+          53.8448,
+          53.8448
+        ],
+        "causal_full_ticks": [
+          56.3706,
+          56.4981
+        ],
+        "causal_span": [
+          2.0,
+          2.0
+        ]
+      },
+      "6-10": {
+        "zero_early_ticks": 53.8448,
+        "zero_full_ticks": 56.1388,
+        "causal_early_ticks": [
+          53.8448,
+          53.8448
+        ],
+        "causal_full_ticks": [
+          56.3706,
+          56.4878
+        ],
+        "causal_span": [
+          2.0,
+          2.0
+        ]
+      },
+      "6-40": {
+        "zero_early_ticks": 53.8448,
+        "zero_full_ticks": 56.1388,
+        "causal_early_ticks": [
+          53.8448,
+          53.8448
+        ],
+        "causal_full_ticks": [
+          56.3706,
+          56.4878
+        ],
+        "causal_span": [
+          2.0,
+          2.0
+        ]
+      }
+    }
+  },
+  "decision": "no_single_velocity_law_improved_both_stationary_and_moving_releases"
+}

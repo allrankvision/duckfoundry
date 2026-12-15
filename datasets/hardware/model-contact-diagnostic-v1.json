@@ -1,0 +1,180 @@
+{
+  "schema": "duckfoundry.model-contact-diagnostic/v1",
+  "source": "model",
+  "archived_scores_unchanged": true,
+  "production_rules_changed": false,
+  "input_series": {
+    "series": 39,
+    "five_releases_recorded": 34,
+    "original_numeric_passes": 28,
+    "original_feedback_rejections": 5,
+    "original_contact_rejections": 6,
+    "frames": 656420,
+    "prep_frames": 7525,
+    "conflicting_frames": 6
+  },
+  "by_matrix": {
+    "measured": {
+      "series": 13,
+      "five_releases_recorded": 11,
+      "original_numeric_passes": 8,
+      "original_feedback_rejections": 2,
+      "original_contact_rejections": 3,
+      "frames": 212388,
+      "prep_frames": 2451,
+      "conflicting_frames": 3
+    },
+    "overrun": {
+      "series": 13,
+      "five_releases_recorded": 11,
+      "original_numeric_passes": 8,
+      "original_feedback_rejections": 2,
+      "original_contact_rejections": 3,
+      "frames": 212388,
+      "prep_frames": 2451,
+      "conflicting_frames": 3
+    },
+    "roll": {
+      "series": 13,
+      "five_releases_recorded": 12,
+      "original_numeric_passes": 12,
+      "original_feedback_rejections": 1,
+      "original_contact_rejections": 0,
+      "frames": 231644,
+      "prep_frames": 2623,
+      "conflicting_frames": 0
+    }
+  },
+  "shares": {
+    "rejected_for_contact_per_series": 0.15384615384615385,
+    "rejected_for_contact_per_five_releases": 0.17647058823529413,
+    "conflicting_frames_per_frame": 9.140489320861644e-06,
+    "conflicting_prep_frames_per_prep_frame": 0.0007973421926910299
+  },
+  "point_reconstruction": {
+    "unpowered_samples": 156,
+    "model_weight_N": 7.758729000000001,
+    "trunk_height_and_bilateral_load_fractions_reproduced_exactly": true,
+    "per_point_strict_greater_than_N": 0.05,
+    "left_and_right_fraction_use_unfiltered_sums": true,
+    "point_forces_from_model_replay_only": true
+  },
+  "distinct_event_patterns": [
+    {
+      "case": 3,
+      "matrices": [
+        "measured",
+        "overrun"
+      ],
+      "event": {
+        "first_prep_relative_ms": 40,
+        "first_cycle": true,
+        "enabled": false,
+        "zero_based_sequence": 2,
+        "side": "right",
+        "left_sum_N": 10.575131885838754,
+        "left_weight_fraction": 1.3629979711675395,
+        "right_weight_fraction": 0.0031042495017645963,
+        "right_sum_N": 0.024085030632576526,
+        "right_point_forces_N": [
+          0.00866323012607873,
+          0.006125535266457706,
+          0.0,
+          0.009296265240040088
+        ],
+        "right_max_point_N": 0.009296265240040088,
+        "right_points_above_0_05_N": 0,
+        "right_contact": false,
+        "left_contact": true,
+        "foot_only": false,
+        "right_neighbor_weight_fractions_20_60_ms": [
+          0.7037866557258657,
+          0.261369108857753
+        ],
+        "right_neighbor_contacts_20_60_ms": [
+          true,
+          true
+        ],
+        "original_rejection": "contact_disagreement"
+      }
+    },
+    {
+      "case": 5,
+      "matrices": [
+        "measured",
+        "overrun"
+      ],
+      "event": {
+        "first_prep_relative_ms": 40,
+        "first_cycle": true,
+        "enabled": false,
+        "zero_based_sequence": 2,
+        "side": "right",
+        "left_sum_N": 10.579316221622262,
+        "left_weight_fraction": 1.3635372780286903,
+        "right_weight_fraction": 0.0027021044867649607,
+        "right_sum_N": 0.020964896442493417,
+        "right_point_forces_N": [
+          0.00762522577685142,
+          0.005077935963529748,
+          0.0,
+          0.00826173470211225
+        ],
+        "right_max_point_N": 0.00826173470211225,
+        "right_points_above_0_05_N": 0,
+        "right_contact": false,
+        "left_contact": true,
+        "foot_only": false,
+        "right_neighbor_weight_fractions_20_60_ms": [
+          0.7039465865824113,
+          0.2949276860955112
+        ],
+        "right_neighbor_contacts_20_60_ms": [
+          true,
+          true
+        ],
+        "original_rejection": "contact_disagreement"
+      }
+    },
+    {
+      "case": 6,
+      "matrices": [
+        "measured",
+        "overrun"
+      ],
+      "event": {
+        "first_prep_relative_ms": 40,
+        "first_cycle": true,
+        "enabled": false,
+        "zero_based_sequence": 2,
+        "side": "right",
+        "left_sum_N": 10.530344536957438,
+        "left_weight_fraction": 1.3572254601182019,
+        "right_weight_fraction": 0.018310237888923046,
+        "right_sum_N": 0.14206417370568603,
+        "right_point_forces_N": [
+          0.04438300770795804,
+          0.04259680812268847,
+          0.010334286069866921,
+          0.04475007180517259
+        ],
+        "right_max_point_N": 0.04475007180517259,
+        "right_points_above_0_05_N": 0,
+        "right_contact": false,
+        "left_contact": true,
+        "foot_only": false,
+        "right_neighbor_weight_fractions_20_60_ms": [
+          0.7039465865824113,
+          0.29246819371499466
+        ],
+        "right_neighbor_contacts_20_60_ms": [
+          true,
+          true
+        ],
+        "original_rejection": "contact_disagreement"
+      }
+    }
+  ],
+  "hardware_clearance": false,
+  "real_acceptance": false
+}
