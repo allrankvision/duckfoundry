@@ -6,6 +6,7 @@ from copy import deepcopy
 from unittest import TestCase
 
 from m2_boot_settings import REGS
+from m2_boot_survey import FIELDS, IDS
 from m2_live_health import review
 from m2_reply_review import SLOTS
 from m2_settings_comparison import compare_settings, survey_digest
@@ -42,7 +43,14 @@ def mock_capture(boot, *, split=True):
 
     def setup(seq):
         result = window(seq)
+        for row in result["setup"]["events"]:
+            row["imu_us"] = row["sample_us"]
         result["raw"].update(
+            boot_pd={str(axis): {"p": 5 + i, "d": 10} for i, axis in enumerate(IDS)},
+            bench_imu_us=result["setup"]["events"][-1]["imu_us"],
+            voltage_v=7.9,
+            voltage_age_ms=100,
+            servo_voltage_v={str(axis): 7.9 for axis in IDS},
             cal_done=[False] * 15,
             mcu_invalid_commands=0,
             arm_failed=False,
@@ -61,6 +69,8 @@ def mock_capture(boot, *, split=True):
     for i, p in enumerate(parts):
         p[4:8] = (n + 105 + i * 20).to_bytes(4, "little")
         p[12:15] = (1900000 + boot).to_bytes(3, "little")
+        p[22 + 10 * REGS.index(50)] = 5 + i
+        p[22 + 10 * REGS.index(51)] = 10
         for addr, v in ((28, 52), (29, 1), (44, 52), (45, 1)):
             p[22 + 10 * REGS.index(addr)] = (
                 0 if split and i in (4, 9) and addr > 40 else v
@@ -139,6 +149,138 @@ class Comparison(TestCase):
     def test_repeated_values_new_boot(self):
         self.b = mock_capture(2)
         self.assertEqual(self.run_comparison()["witnessed_comparison"], "same_split")
+
+    def modify_boot(self, field, value):
+        p = bytearray.fromhex(self.b["boot"]["packet"])
+        p[4 + 2 + FIELDS.index(field)] = value
+        self.b["boot"]["packet"] = p.hex()
+
+    def test_boot_voltage_can_disagree_with_later_readings(self):
+        for voltage in (74, 87, 120):
+            self.modify_boot("decivolts", voltage)
+            self.assertEqual(review(self.b)["blockers"], [])
+            self.blocked("after_boot_voltage_uncertain")
+        self.modify_boot("decivolts", 75)
+        # Voltage snapshots are not simultaneous.
+        self.assertEqual(self.run_comparison()["blockers"], [])
+        self.modify_boot("max_decivolts", 78)
+        self.blocked("after_paired_voltage_uncertain")
+        self.blocked("after_status_voltage_uncertain")
+
+    def test_median_cannot_hide_a_bad_channel_or_incomplete_packet(self):
+        for value in (7.4, 8.7, 12.0, None, False, "7.9"):
+            self.a["start"]["raw"]["servo_voltage_v"]["24"] = value
+            self.blocked("before_status_voltage_uncertain")
+        self.a = mock_capture(1)
+        axis = self.b["end"]["raw"]["servo_voltage_v"]
+        axis.pop("10")
+        self.blocked("after_status_voltage_uncertain")
+        axis["99"] = 7.9
+        self.blocked("after_status_voltage_uncertain")
+
+    def test_cache_age_and_median_consistency(self):
+        for key, value in (
+            ("voltage_v", 7.8),
+            ("voltage_v", 12.0),
+            ("voltage_age_ms", 3000.001),
+            ("voltage_age_ms", True),
+            ("voltage_age_ms", -1),
+            ("servo_voltage_v", None),
+        ):
+            with self.subTest(key=key, value=value):
+                self.b = mock_capture(2)
+                self.b["end"]["raw"][key] = value
+                self.blocked("after_status_voltage_uncertain")
+        raw = self.b["end"]["raw"]
+        raw["voltage_age_ms"] = 3000
+        raw["servo_voltage_v"] = {str(axis): 8.6 for axis in IDS}
+        raw["voltage_v"] = 8.6
+        self.assertEqual(self.run_comparison()["blockers"], [])
+
+    def test_imu_ages_include_latest_receipt_and_prior_rows(self):
+        end = self.b["end"]
+        rows = end["setup"]["events"]
+        for bad in (rows[0]["sample_us"] - 75_000, 0, True, -1, 2**32):
+            rows[0]["imu_us"] = bad
+            self.blocked("after_setup_imu_uncertain")
+        rows[0]["imu_us"] = rows[0]["sample_us"]
+        rows[1]["imu_us"] = rows[0]["imu_us"] - 1
+        self.blocked("after_setup_imu_uncertain")
+        rows[1]["imu_us"] = rows[0]["imu_us"]
+        self.assertEqual(self.run_comparison()["blockers"], [])
+        end["raw"]["feedback_age_ms"] = 10
+        for lag in (64_999, 65_000):
+            for row in rows:
+                row["imu_us"] = row["sample_us"] - lag
+            end["raw"]["bench_imu_us"] = rows[-1]["imu_us"]
+            if lag == 64_999:
+                self.assertEqual(self.run_comparison()["blockers"], [])
+            else:
+                self.blocked("after_setup_imu_uncertain")
+
+    def test_false_and_float_are_not_zero_status_bytes(self):
+        for code in (False, 0.0):
+            self.b["end"]["setup"]["events"][0]["servo_errors"][0] = code
+            self.blocked("after_setup_servo_status_invalid")
+        self.b = mock_capture(2)
+        self.b["last"]["ankle_diagnostic"]["on"] = False
+        self.blocked("after_individual_probe_history")
+
+    def test_complete_settings_cannot_replace_a_missing_group_read(self):
+        for side in ("start", "end"):
+            for value in (None, {}, [], {"10": {"p": 5, "d": 10}}):
+                with self.subTest(side=side, value=value):
+                    self.b = mock_capture(2)
+                    self.b[side]["raw"]["boot_pd"] = value
+                    self.assertEqual(
+                        review(self.b)["settings_review"]["valid_windows"], 300
+                    )
+                    self.blocked("after_boot_pd_incomplete")
+        self.b = mock_capture(2)
+        del self.a["end"]["raw"]["boot_pd"]
+        self.blocked("before_boot_pd_incomplete")
+
+    def test_gain_cache_requires_the_exact_logical_axes(self):
+        pd = self.b["start"]["raw"]["boot_pd"]
+        pd["99"] = pd.pop("24")
+        self.blocked("after_boot_pd_incomplete")
+        pd["24"] = pd.pop("99")
+        pd["14"], pd["24"] = pd["24"], pd["14"]
+        self.blocked("after_boot_pd_mismatch")
+        pd["14"], pd["24"] = pd["24"], pd["14"]
+        self.assertEqual(self.run_comparison()["blockers"], [])
+
+    def test_gain_bytes_are_integers_without_extra_or_missing_fields(self):
+        for gains in (
+            None,
+            {"p": 5},
+            {"p": 5, "d": 10, "extra": 0},
+            {"p": 5.0, "d": 10},
+            {"p": 5, "d": True},
+            {"p": -1, "d": 10},
+            {"p": 5, "d": 256},
+        ):
+            with self.subTest(gains=gains):
+                self.b["end"]["raw"]["boot_pd"]["10"] = gains
+                self.blocked("after_boot_pd_invalid")
+
+    def test_stable_wrong_cache_and_one_changed_endpoint_are_both_rejected(self):
+        self.a["start"]["raw"]["boot_pd"]["33"]["p"] += 1
+        self.blocked("before_boot_pd_mismatch")
+        for side in ("start", "end"):
+            self.b[side]["raw"]["boot_pd"]["24"]["d"] += 1
+        self.blocked("after_boot_pd_mismatch")
+        self.assertIn("before_boot_pd_mismatch", self.run_comparison()["blockers"])
+
+    def test_gain_check_never_waives_power_evidence_or_other_faults(self):
+        self.b["end"]["raw"]["mcu_runtime"]["servo_writes"] = 1
+        self.b["start"]["raw"]["boot_pd"].pop("24")
+        result = compare_settings(self.a, self.b)
+        self.assertIn("after_boot_pd_incomplete", result["blockers"])
+        self.assertIn("after_write_history_uncertain", result["blockers"])
+        self.assertIn("servo_power_interruption_unconfirmed", result["blockers"])
+        self.assertIsNone(result["witnessed_comparison"])
+        self.assertFalse(result["hardware_clearance"])
 
     def test_descriptive_without_witness(self):
         result = compare_settings(self.a, self.b)

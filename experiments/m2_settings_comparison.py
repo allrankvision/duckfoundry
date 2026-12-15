@@ -9,18 +9,22 @@ No identity, timestamp, raw session ID or digest is returned.
 
 A complete comparison describes separately sampled bytes. It cannot
 establish atomic words, effective current, a cause or permission to move.
+The broadcast temporary gain cache may contain late replies. Agreement
+with DQJ1 is only a consistency check, never evidence of power sequencing.
 """
 
 import hashlib
 import json
 import re
 from collections import Counter
+from statistics import median
 
 from m2_boot_settings import decode
 from m2_boot_survey import IDS
 from m2_boot_survey import decode as inventory
 from m2_live_health import packet, review
 from m2_reply_review import SLOTS
+from m2_setup_window import match_setup
 
 
 def survey_digest(data):
@@ -34,6 +38,83 @@ def _histogram(pairs):
         {"low": a, "high": b, "axes": count}
         for (a, b), count in sorted(Counter(pairs).items())
     ]
+
+
+def _check_boot_pd(raw, rows, issues):
+    """Cross-check the earlier group read against individual DQJ1 bytes."""
+    cache = raw.get("boot_pd")
+    if not isinstance(cache, dict) or set(cache) != {str(axis) for axis in IDS}:
+        issues.add("boot_pd_incomplete")
+        return
+    for axis, row in zip(IDS, rows, strict=True):
+        gains = cache[str(axis)]
+        if (
+            not isinstance(gains, dict)
+            or set(gains) != {"p", "d"}
+            or any(type(v) is not int or not 0 <= v <= 255 for v in gains.values())
+        ):
+            issues.add("boot_pd_invalid")
+        elif (gains["p"], gains["d"]) != (row[50], row[51]):
+            issues.add("boot_pd_mismatch")
+
+
+def _voltage_ok(cfg, decivolts):
+    """Keep the status survey window and each axis's own configured limits."""
+    return (
+        75 <= decivolts <= 86
+        and cfg["min_decivolts"] <= decivolts <= cfg["max_decivolts"]
+    )
+
+
+def _check_setup(snap, cfg, issues):
+    raw = snap["raw"]
+    # The host reports the median of the available voltage channels. Check
+    # every channel of this packet, without equating different acquisition times.
+    volts = raw.get("servo_voltage_v")
+    summary = raw.get("voltage_v")
+    age = raw.get("voltage_age_ms")
+    if (
+        not isinstance(volts, dict)
+        or set(volts) != {str(axis) for axis in IDS}
+        or any(
+            type(v) not in (int, float) or not _voltage_ok(cfg[int(axis)], 10 * v)
+            for axis, v in volts.items()
+        )
+        or type(summary) not in (int, float)
+        or median(volts.values()) != summary
+        or type(age) not in (int, float)
+        or not 0 <= age <= 3000  # Host voltage cache timeout in milliseconds.
+    ):
+        issues.add("status_voltage_uncertain")
+    rows = match_setup(raw, snap["setup"])["events"]
+    previous_imu = None
+    for row in rows:
+        if any(type(code) is not int for code in row["servo_errors"]):
+            issues.add("setup_servo_status_invalid")
+        if any(
+            type(row[k]) is not int or not 0 <= row[k] < 2**32
+            for k in ("sample_us", "imu_us")
+        ):
+            issues.add("setup_imu_uncertain")
+            continue
+        # Adjacent encoder frames may share one IMU sample. A backward
+        # clock or an extended IMU gap is inconsistent even before expiry.
+        if (
+            previous_imu is not None
+            and (row["imu_us"] - previous_imu) % 2**32 >= 75_000
+        ):
+            issues.add("setup_imu_uncertain")
+        previous_imu = row["imu_us"]
+        age_us = (row["sample_us"] - row["imu_us"]) % 2**32
+        if row is rows[-1]:
+            # The MCU lag and elapsed time after host receipt form a lower
+            # bound only. The actual transport delay was not measured.
+            if type(raw["feedback_age_ms"]) not in (int, float):
+                issues.add("setup_imu_uncertain")
+                continue
+            age_us += 1000 * raw["feedback_age_ms"]
+        if age_us >= 75_000:
+            issues.add("setup_imu_uncertain")
 
 
 def _extract(data, issues):
@@ -56,7 +137,11 @@ def _extract(data, issues):
     session = start["setup"]["session"]
     if type(session) is not str or not session.strip():
         issues.add("session_unknown")
+    cfg = inventory(bytes.fromhex(data["boot"]["packet"]))
+    if any(not _voltage_ok(row, row["decivolts"]) for row in cfg.values()):
+        issues.add("boot_voltage_uncertain")
     for snap in (start, end):
+        _check_setup(snap, cfg, issues)
         raw = snap["raw"]
         runtime = raw["mcu_runtime"]
         if (
@@ -102,9 +187,13 @@ def _extract(data, issues):
             or paired["previous_valid"]
         ):
             issues.add("survey_history_uncertain")
-        if not probe or any(probe.values()):
+        if not probe or any(type(v) is not int or v != 0 for v in probe.values()):
             issues.add("individual_probe_history")
-    cfg = inventory(bytes.fromhex(data["boot"]["packet"]))
+        if any(
+            not _voltage_ok(cfg[m], v)
+            for m, v in zip(IDS, paired["voltage"], strict=True)
+        ):
+            issues.add("paired_voltage_uncertain")
     fixed_boot = tuple(
         tuple(v for k, v in cfg[m].items() if k not in ("temperature_c", "decivolts"))
         for m in IDS
@@ -136,6 +225,8 @@ def _extract(data, issues):
     ):
         issues.add("diagnostic_refresh_inconsistent")
     rows = [{w["address"]: w["byte"] for w in x["windows"]} for x in settings]
+    for snap in (start, end):
+        _check_boot_pd(snap["raw"], rows, issues)
     fixed = tuple(
         tuple(row[a] for a in (16, 17, 28, 29, 33, 38, 21, 22, 46, 47, 48, 49, 50, 51))
         for row in rows
