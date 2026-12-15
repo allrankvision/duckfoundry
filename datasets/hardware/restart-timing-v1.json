@@ -116,5 +116,51 @@
         "stale_imu": 2
       }
     }
+  },
+  "paired_write_delay": {
+    "hardware_clearance": false,
+    "real_acceptance": false,
+    "source": "paired_model_replay",
+    "measured": {
+      "frames": 494036,
+      "starts": 32,
+      "first24": 24,
+      "stress8": 0,
+      "outcomes": {
+        "five_cycles": 24,
+        "off_support": 6,
+        "short_series": 2
+      },
+      "failed_feedback_veto": {
+        "unqualified_recovery": 8
+      },
+      "lowest_fraction": 0.431506570028375,
+      "max_prep_drift_deg": 0.08791208791208792
+    },
+    "overrun": {
+      "frames": 494036,
+      "starts": 32,
+      "first24": 24,
+      "stress8": 0,
+      "outcomes": {
+        "five_cycles": 24,
+        "off_support": 6,
+        "short_series": 2
+      },
+      "failed_feedback_veto": {
+        "unqualified_recovery": 8
+      },
+      "lowest_fraction": 0.4315069790597787,
+      "max_prep_drift_deg": 0.08791208791208792
+    },
+    "series_verdict_changes": 0,
+    "deployment": false,
+    "measured_window_model_us": 570000,
+    "synthetic_overrun_window_us": 710000,
+    "number_of_extra_write_delays": 14,
+    "each_extra_delay_us": 10000,
+    "measured_refers_to_model_schedule_only": true,
+    "repeated_archived_conditions": true,
+    "paired_by_initial_condition": true
   }
 }
