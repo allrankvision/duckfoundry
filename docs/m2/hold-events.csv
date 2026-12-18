@@ -1,0 +1,9 @@
+trial,cycle,late_frames,onset_ms,last_ms,peak_dps,previous_target_ms,next_target_ms
+charge10,1,0,,,,,
+charge10,2,0,,,,,
+charge10,3,4,10600.0,10600.0,2.108,-9569.995,10.004
+charge12,1,0,,,,,
+charge12,2,0,,,,,
+charge12,3,1,6320.0,6320.0,2.429,-9.993,40.022
+charge15,1,0,,,,,
+charge15,2,3,2439.997,2570.003,4.431,-1419.978,10.003
