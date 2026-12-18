@@ -78,7 +78,9 @@ python3 -B -m unittest discover -s experiments -p 'test_m*.py'
 python3 -B experiments/verify_m2_offline.py
 ```
 
-第一条覆盖汇总与[八个关键文件的校验](charge15.sha256)、窗口、并发、传感器处理和移动请求。第二条在临时目录合成几何与静态输入，覆盖双时钟、站立超时、增益恢复、故障、心跳与 9 种总线场景。合成输入不能用作实机标定。
+第一条覆盖汇总、历史清单完整性、窗口、并发、传感器处理和移动请求。第二条在临时目录合成几何与静态输入，覆盖双时钟、站立超时、增益恢复、故障、心跳与 9 种总线场景。合成输入不能用作实机标定。
+
+[八个关键文件的校验清单](charge15.sha256)对应 charge15 实验时的源码。日常回归检查清单本身的完整性，允许控制器代码继续演进。若要核实当时的文件内容，请在[已核验的历史快照](https://github.com/allrankvision/duckfoundry/tree/0a5c73d8bc4524d00b3871e8e5d011df64eca2db)根目录执行 `shasum -a 256 -c docs/m2/charge15.sha256`。新实验应另存校验清单。
 
 完整研究复现实验另需本地模型和记录。`m2_batch.py` 从批次的 `trace.json`、`windows.json`、`live.json` 和 `deployment.json` 汇总。`m2_hold_events.py` 只读各批次的 `trace.json`。`verify_m2_series.py` 还需批次上级目录的 `binding.json` 及匹配的 `posture_head_geometry` 模块。五轮未通过时返回非零。
 

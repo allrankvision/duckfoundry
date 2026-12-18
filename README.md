@@ -24,6 +24,21 @@
 | [microduck_rl](https://github.com/pollen-robotics/microduck_rl) | 机器人动力学模型、强化学习任务、训练、评估与策略导出 |
 | [microduck-simulator](https://huggingface.co/spaces/pollen-robotics/microduck-simulator) | 浏览器内物理仿真、策略推理与交互体验 |
 
+## 基础回归测试
+
+[GitHub Actions](.github/workflows/ci.yml) 在 PR 创建、重新打开、更新提交和推送到 `main` 时运行。它检查 Python 语法、控制指令与会话、姿态控制和移动请求，再用合成输入运行 M2 的 C++17 状态机和总线故障测试。测试使用本机回环地址和模拟服务，无需真机、私有日志、上游仓库或模型文件。
+
+在 Linux 或 macOS 的仓库根目录，用 Python 3.12 虚拟环境和 Clang 复跑。
+
+```sh
+python -m pip install --only-binary=:all: 'numpy>=2,<3'
+python -m compileall -q control experiments
+python -B -m unittest discover -s experiments -p 'test_*.py' -v
+CXX=clang++ python -B experiments/verify_m2_offline.py
+```
+
+涉及实际仿真会话的驾驶、场景和硬件验收仍需单独验证。历史固件校验见 [M2 离线复核](docs/m2/README.md#离线复核)。
+
 ## 启动交互仿真
 
 在本工作区完成[初次环境准备](docs/development.md#第一版实现与复跑2026-11-27)后，运行：

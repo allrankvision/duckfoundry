@@ -13,12 +13,14 @@ DOC = ROOT / "docs/m2"
 
 
 class Evidence(unittest.TestCase):
-    def test_frozen_source(self):
-        for line in (DOC / "charge15.sha256").read_text().splitlines():
-            sha, name = line.split()
-            self.assertEqual(
-                hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), sha, name
-            )
+    def test_charge15_manifest_is_unchanged(self):
+        # Verify the historical record independently of today's firmware.
+        # docs/m2/README.md links the snapshot for checking the recorded files.
+        manifest = (DOC / "charge15.sha256").read_text(encoding="ascii")
+        self.assertEqual(
+            hashlib.sha256(manifest.encode("ascii")).hexdigest(),
+            "16ef06a503fa1e384864a5741cc7db14f7e3e09d8f4560b70aa759ce13891630",
+        )
 
     def test_counts(self):
         with (DOC / "trials.csv").open() as f:

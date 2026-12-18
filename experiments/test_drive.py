@@ -63,5 +63,6 @@ def run(url):
         command("pause")
 
 
-with open(sys.argv[1]) as log:
-    run(next(line for line in log if line.startswith("http://")))
+if __name__ == "__main__":
+    with open(sys.argv[1]) as log:
+        run(next(line for line in log if line.startswith("http://")))
