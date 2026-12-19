@@ -282,16 +282,86 @@ const shared=new Map(ledger.rows.map(r=>[r.note.id,r]));
 const ticketId=n=>n.feedbackId||(/^[0-9a-f]{32}$/.test(n.commentId)?"F-"+n.commentId.slice(0,16):null);
 const freshTicket=()=>"F-"+newId().slice(0,16);
 const receiptStage=r=>r.events.length?r.events[r.events.length-1].action:"";
-const statusLabel=(r,n)=>r?ledger.labels[receiptStage(r)]:storageLabel(n);
+function statusLabel(r,n){
+  if(!r)return storageLabel(n);
+  const stage=receiptStage(r);
+  return stage==="verify"?ledger.labels.reply+" · "+ledger.labels.verify:ledger.labels[stage];
+}
 const inboxEnabled=document.documentElement.dataset.inbox==="local" && location.hostname==="127.0.0.1";
 if(inboxEnabled){
-  $("inbox-mode").textContent="项目台账 · 写意见时选「预览并交接」，确认提交这一条。刷新可查最新回执。";
+  $("inbox-mode").textContent="项目台账 · 写意见时选「预览并交接」。页面打开时自动更新回执。";
   $("draft-help").textContent="「仅存草稿」留在当前浏览器。「预览并交接」可将这一条提交到项目台账。";
   $("handoff-help").textContent="提交后，这一条及署名会写入项目台账，可随项目版本分享。只有 Codex 读完并登记才会显示已读。";
   $("handoff-copy").classList.remove("primary");
 }
 const eventLabels={read:"阅读回执",reply:"答复",verify:"验证计划",close:"关闭说明",reopen:"重新跟进"};
 let feedbackLinks=[];
+// The revision identifies the submitted text. Only an extension of the same
+// event history can supersede it, even if a delayed response arrives last.
+function mergeReceipts(rows,complete){
+  const next=new Map(shared);
+  const seen=new Set();
+  const same=(a,b)=>a && b && Object.keys(a).length===Object.keys(b).length &&
+    Object.entries(a).every(([k,v])=>Object.hasOwn(b,k) && b[k]===v);
+  if(!Array.isArray(rows))throw Error("invalid inbox");
+  for(const row of rows){
+    const id=row.note.id,old=shared.get(id);
+    if(!/^F-[0-9a-f]{16}$/.test(id) || !categories.has(row.note.no) || seen.has(id) ||
+       !row.revision || !row.receivedAt || !Array.isArray(row.events) ||
+       !row.events.every(e=>Object.hasOwn(eventLabels,e.action) && e.revision===row.revision))
+      throw Error("invalid receipt");
+    seen.add(id);
+    if(old){
+      if(old.revision!==row.revision || old.receivedAt!==row.receivedAt || !same(old.note,row.note) ||
+         !old.events.every((event,i)=>same(event,row.events[i])))throw Error("receipt history changed");
+      if(old.events.length===row.events.length)continue;
+    }
+    next.set(id,row);
+  }
+  if(complete && next.size!==seen.size)throw Error("missing receipts");
+  if(Array.from(next).every(([id,r])=>shared.get(id)===r))return false;
+  ledger.rows=Array.from(next.values());
+  for(const [id,r] of next)shared.set(id,r);
+  return true;
+}
+function startReceiptUpdates(){
+  if(!inboxEnabled)return;
+  $("receipt-sync").hidden=false;
+  const refresh=$("receipt-refresh"),alert=$("receipt-alert");
+  const stamp=()=>{
+    $("receipt-time").textContent="上次核对 "+new Date().toLocaleTimeString("zh-CN",{hour12:false});
+  };
+  stamp();
+  async function poll(){
+    if(document.hidden || refresh.disabled)return;
+    refresh.disabled=true;
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6000);
+    const before=ledger.rows;
+    try{
+      const response=await fetch("/feedback/receipts",{mode:"same-origin",redirect:"error",
+        cache:"no-store",signal:controller.signal});
+      if(!response.ok)throw Error("unavailable");
+      const data=await response.json();
+      if(before!==ledger.rows)return; // A handoff completed while this read was in flight.
+      const changed=mergeReceipts(data.rows,true);
+      if(changed)drawFeedback();
+      stamp();
+      alert.classList.remove("warn");
+      alert.textContent=changed?"回执已更新":"";
+    }catch{
+      alert.classList.add("warn");
+      alert.textContent="暂时无法核对，当前显示上次记录。";
+    }finally{
+      clearTimeout(timeout);
+      refresh.disabled=false;
+    }
+  }
+  refresh.onclick=poll;
+  window.addEventListener("focus",poll);
+  window.addEventListener("pageshow",e=>{if(e.persisted)poll()});
+  document.addEventListener("visibilitychange",poll);
+  setInterval(poll,10000);
+}
 function packet(n){
   return {format:"duckfoundry.feedback.v1",id:ticketId(n),no:n.no,itemId:n.itemId,
     author:n.author,kind:n.kind,at:n.at,idea:n.idea,check:n.check,...(n.parentId?{parentId:n.parentId}:{})};
@@ -338,11 +408,10 @@ $("handoff-submit").onclick=async()=>{
     if(!record?.receivedAt || !Array.isArray(record.events) ||
        !Object.entries(note).every(([k,v])=>record.note[k]===v) || note.parentId!==record.note.parentId ||
        !Object.hasOwn(ledger.labels,receiptStage(record)))throw Error("unconfirmed receipt");
-    shared.set(note.id,record);
-    ledger.rows=Array.from(shared.values());
+    mergeReceipts([record],false);
     $("follow-search").value="";
     $("feedback-index").open=true;
-    draw(note.itemId);
+    drawFeedback();
     if($("handoff-preview").value===body){
       $("handoff").close();
       showDestination("#"+note.id);
@@ -666,15 +735,12 @@ function copyExperiment(x){
 }
 
 function draw(focusId=null){
-  feedbackLinks=[];
   const logs=new Map();
   for(const n of experiments){
     if(!logs.has(n.itemId))logs.set(n.itemId,[]);
     logs.get(n.itemId).push(n);
   }
   for(const c of cards){
-    const area=c.querySelector(".notes");
-    area.replaceChildren();
     const list=c.querySelector(".items");
     const closed=new Set();
     for(const el of list.querySelectorAll(".personal")){
@@ -684,6 +750,22 @@ function draw(focusId=null){
     const local=items.filter(n=>n.no===c.dataset.no);
     for(const n of local)list.append(renderItem(c,n,n.id===focusId || !closed.has(n.id)));
     orderItems(list);
+    for(const row of list.querySelectorAll(".item"))renderLog(row,logs.get(row.dataset.id)||[]);
+  }
+  drawFeedback();
+  const total=notes.length+items.length+experiments.length;
+  $("export").disabled=!total && !dirty;
+  $("copy").disabled=!total;
+  $("copy").textContent=total?"复制记录 ("+total+")":"复制记录";
+  drawStorage();
+  applyFilter();
+}
+function drawFeedback(){
+  feedbackLinks=[];
+  for(const c of cards){
+    const area=c.querySelector(".notes");
+    area.replaceChildren();
+    const list=c.querySelector(".items");
     const threads=new Map();
     for(const entry of projectNotes(c)){
       const id=entry.n.itemId;
@@ -696,7 +778,6 @@ function draw(focusId=null){
     }
     for(const row of list.querySelectorAll(".item")){
       const button=row.querySelector(".item-feedback");
-      renderLog(row,logs.get(row.dataset.id)||[]);
       const related=threads.get(row.dataset.id)||[];
       button.textContent="写意见";
       if(related.length)button.append(node("span",String(related.length),"note-count"));
@@ -707,12 +788,6 @@ function draw(focusId=null){
   }
   connectFollowups();
   drawIndex();
-  const total=notes.length+items.length+experiments.length;
-  $("export").disabled=!total && !dirty;
-  $("copy").disabled=!total;
-  $("copy").textContent=total?"复制记录 ("+total+")":"复制记录";
-  drawStorage();
-  applyFilter();
 }
 function copyText(){
   const blocks=["鸭造 DuckFoundry · 项目设计指导"];
@@ -863,6 +938,7 @@ window.addEventListener("storage",event=>{
 });
 restore();
 draw();
+startReceiptUpdates();
 function showDestination(hash){
   const destination=document.getElementById(hash.slice(1));
   if(!destination)return;

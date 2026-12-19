@@ -269,8 +269,29 @@ article{scroll-margin-top:15px}
 #feedback-index input{margin:0;min-width:0;flex:1}
 #feedback-index .ticket{overflow-wrap:anywhere}
 #feedback-index p[hidden]{display:none}
+#receipt-sync:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 14px 10px;font-size:13px;color:var(--muted)}
+#receipt-sync button{padding:3px 10px;color:var(--green)}
+#receipt-sync .warn{color:#87391f;font-weight:600}
 @media(max-width:570px){.follow input{font-size:16px}.follow summary span{display:block;margin:4px 0 0 15px}.follow a span:last-child{flex-basis:100%}}
 @media print{.follow{display:none}}
+.guide-figure{margin:0 0 15px 37px;scroll-margin-top:14px;border-block:1px solid #dae7e2}
+.guide-figure .fig-toggle{display:flex;width:100%;align-items:center;text-align:left;gap:9px;padding:10px 3px;background:none;border:0;color:var(--green);font-size:14px}
+.fig-toggle:hover .fig-title{text-decoration:underline;text-underline-offset:4px}
+.fig-key{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap;font-size:12px;padding:3px 7px;border-radius:5px;background:var(--mild)}
+.fig-toggle:after{content:"＋";font-size:18px;font-weight:400;margin-left:auto}
+.fig-toggle[aria-expanded=true]:after{content:"−"}
+.fig-panel{padding:0 3px 14px}
+.fig-origin{font-size:12px;line-height:1.6;color:#536962;margin-bottom:7px}
+.fig-panel .choices{display:flex;flex-wrap:wrap;gap:5px}
+.fig-panel .choices button{color:#405650;border-radius:16px;padding:4px 11px;font-weight:500}
+.fig-panel .choices button[aria-pressed=true]{background:#146cc7;border-color:#146cc7;color:white}
+.fig-panel .diagram{display:block;width:100%;font-variant-numeric:tabular-nums;margin-top:5px}
+.fig-panel .fig-caption{font-size:13px;line-height:1.65;padding:8px 12px;color:#304b43;border-left:3px solid #679c8c;background:#f3f8f5}
+.filters #show-figures{color:var(--green);border-color:#bbd2ca;white-space:nowrap}
+@media(max-width:920px){.filters .ordering{width:100%;margin-top:5px}.filters .ordering #toggle-all{margin-left:auto}}
+@media(max-width:650px){.guide-figure{margin-left:0}.ordering{gap:4px;flex-wrap:wrap}.fig-toggle{line-height:1.55}.fig-panel{padding-inline:0}}
+@media(max-width:425px){.ordering label{position:absolute;clip-path:inset(100%)}.ordering select{max-width:110px}.filters .ordering button{padding-inline:4px}}
+@media print{.filters #show-figures,.fig-toggle:after,.fig-panel .choices button[aria-pressed=false]{display:none}.guide-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -285,7 +306,7 @@ article{scroll-margin-top:15px}
 <button id="storage-export" hidden>导出本页记录</button><button id="storage-original" hidden>备份原文</button>
 </div>
 <div class="hero">
-<div class="kicker">设计讨论稿 08</div>
+<div class="kicker">设计讨论稿 10</div>
 <h1>鸭造项目设计指导</h1><p><strong>共用设计原则，按设备和场景验证。</strong> 从硬件、仿真和运动控制，到感知与自主行为，每条结论都标明适用范围。</p>
 </div>
 <div class="topics" id="topics" role="navigation" aria-label="按主题跳转"><a href="#q01"><b>01</b>实时控制</a>
@@ -300,7 +321,8 @@ article{scroll-margin-top:15px}
 <a href="#q10"><b>10</b>自主行为</a></div>
 <details class="follow" id="feedback-index" open>
 <summary>反馈跟进<span id="follow-count" role="status"></span></summary>
-<p id="inbox-mode">离线版 · 草稿只留在当前浏览器。点「交给 Codex」可按编号把单条意见交给项目或留在 GitHub。</p>
+<p id="inbox-mode">离线版 · 回执截至本版生成时。查看新答复请打开更新后的文件或本机台账。草稿只保存在浏览器中。</p>
+<div id="receipt-sync" hidden><button type="button" id="receipt-refresh">更新回执</button><span id="receipt-time"></span><span id="receipt-alert" role="status"></span></div>
 <p id="recover-hint">找不到旧意见？请回原浏览器、原页面导出记录，再在这里「导入记录」。也可导入单条反馈文件。</p>
 <label>查找反馈<input id="follow-search" type="search" placeholder="输入反馈编号、条目号或关键词"></label>
 <ol id="follow-list"></ol><p id="follow-empty"></p>
@@ -318,6 +340,7 @@ article{scroll-margin-top:15px}
 <option value="number">按编号排列</option>
 </select>
 <button id="toggle-all">全部展开</button>
+<button id="show-figures" hidden>展开图解</button>
 </div>
 </div>
 <section class="grid" aria-label="项目设计问题"><article id="q01" data-no="01">
@@ -325,20 +348,20 @@ article{scroll-margin-top:15px}
         <button type="button" class="add-item" aria-label="实时控制，新增条目">＋ 新增条目</button></header>
         <h2>谁决定下一拍？</h2>
         <p class="rule">把采样、纠偏和保护放在最坏负载下仍能按时响应的执行端。</p>
-        <div class="items"><details open class="item base" data-id="core-1-1" data-number="1.1" id="item-1.1"
+        <div class="items"><details open class="item base" data-id="core-1-2" data-number="1.2" id="item-1.2"
+        data-state="验证中" data-scope="M2" data-at="2026-12-19T00:00:00+08:00">
+        <summary><span class="item-number">1.2</span><span class="tag open">验证中</span>
+        <span class="scope">M2</span><strong>连续两次读到相同的 IMU 时间戳</strong>
+        <time class="item-date" datetime="2026-12-19" title="所依据的资料日期">资料日期 2026-12-19</time>
+        <button type="button" class="item-feedback" aria-label="给条目 1.2 写意见">写意见</button></summary>
+        <dl><div><dt>问题</dt><dd>状态帧更新时，IMU 快照可能还没更新。早期 4,290 帧有 506 次重复。</dd></div><div><dt>进展</dt><dd>错开任务启动后两批共 20,398 帧未复现。复核新一轮卸力记录，发现相邻主状态仍会复用样本。</dd></div><div><dt>下一步</dt><dd>同拍记录 IMU 读取完成、快照发布与控制任务取样的时刻，核对相位。分别检查样本年龄、主状态缺帧和指令过期。</dd></div></dl><div class="thread"></div>
+        </details><details class="item base" data-id="core-1-1" data-number="1.1" id="item-1.1"
         data-state="验证中" data-scope="M2" data-at="2026-12-18T00:00:00+08:00">
         <summary><span class="item-number">1.1</span><span class="tag open">验证中</span>
         <span class="scope">M2</span><strong>实时闭环下沉与跨板迁移</strong>
         <time class="item-date" datetime="2026-12-18" title="所依据的资料日期">资料日期 2026-12-18</time>
         <button type="button" class="item-feedback" aria-label="给条目 1.1 写意见">写意见</button></summary>
         <dl><div><dt>问题</dt><dd>由板上 Linux 计算关节目标时，三次试算都遇到传感器数据过期。</dd></div><div><dt>进展</dt><dd>UNO Q 起坐实验版由 Linux 发送限时动作意图，MCU 每 10 ms 用本地反馈计算关节目标。</dd></div><div><dt>下一步</dt><dd>RK3566 有下位控制器时优先复用。若直连总线，先验证满载延迟和独立停机。</dd></div></dl><div class="thread"></div>
-        </details><details class="item base" data-id="core-1-2" data-number="1.2" id="item-1.2"
-        data-state="已解决" data-scope="M2" data-at="2026-12-18T00:00:00+08:00">
-        <summary><span class="item-number">1.2</span><span class="tag ok">已解决</span>
-        <span class="scope">M2</span><strong>连续两次读到相同的 IMU 时间戳</strong>
-        <time class="item-date" datetime="2026-12-18" title="所依据的资料日期">资料日期 2026-12-18</time>
-        <button type="button" class="item-feedback" aria-label="给条目 1.2 写意见">写意见</button></summary>
-        <dl><div><dt>问题</dt><dd>一次实测中，4,290 帧里有 506 次相邻 IMU 时间戳重复。</dd></div><div><dt>办法</dt><dd>错开 IMU 采样和控制任务的启动时刻。</dd></div><div><dt>结果</dt><dd>后续两批共 20,398 帧，未再观察到重复时间戳。</dd></div></dl><div class="thread"></div>
         </details></div>
         <footer><span><a href="m2-adaptive-device-2026-12-17.md" target="_blank" rel="noopener">早期主机试算 ↗</a>　<a href="m2/motion.md" target="_blank" rel="noopener">跨板分工 ↗</a>　<a href="m2/README.md" target="_blank" rel="noopener">采样复核 ↗</a></span>
         <button type="button" class="new" aria-label="给第 01 类写意见">给大类写意见</button></footer>
@@ -355,7 +378,7 @@ article{scroll-margin-top:15px}
         <span class="scope">M2</span><strong>主状态偶发缺帧</strong>
         <time class="item-date" datetime="2026-12-19" title="所依据的资料日期">资料日期 2026-12-19</time>
         <button type="button" class="item-feedback" aria-label="给条目 2.2 写意见">写意见</button></summary>
-        <dl><div><dt>问题</dt><dd>原程序的发送记录出现 6 次容量不足，重试只救回 4 次。</dd></div><div><dt>进展</dt><dd>两轮各 30 分钟，主状态缺帧 0、1，辅助拒发 7、0。已逐帧确认一次主状态拒发和缺口对应。</dd></div><div><dt>下一步</dt><dd>在传输锁内同时采样本地排队数、已发送数和对端可用窗口，核对确认到达时刻，复测主状态预留空间。</dd></div></dl><div class="thread"></div>
+        <dl><div><dt>问题</dt><dd>原程序的发送记录出现 6 次容量不足，重试只救回 4 次。</dd></div><div><dt>进展</dt><dd>两轮各 30 分钟，主状态缺帧 0、1，辅助拒发 7、0。第 157155 帧两次发送均无可写空间。尚不能区分本地等待确认与对端窗口耗尽。</dd></div><div><dt>下一步</dt><dd>在传输锁内同时采样本地排队数、已发送数和对端可用窗口，核对确认到达时刻，复测主状态预留空间。</dd></div></dl><div class="thread"></div>
         </details><details class="item base" data-id="core-2-1" data-number="2.1" id="item-2.1"
         data-state="验证中" data-scope="M2" data-at="2026-12-19T00:00:00+08:00">
         <summary><span class="item-number">2.1</span><span class="tag open">验证中</span>
@@ -458,7 +481,7 @@ article{scroll-margin-top:15px}
         <span class="scope">全项目</span><strong>刷新后如何找到意见并核对 Codex 回执？</strong>
         <time class="item-date" datetime="2026-12-19" title="所依据的资料日期">资料日期 2026-12-19</time>
         <button type="button" class="item-feedback" aria-label="给条目 6.3 写意见">写意见</button></summary>
-        <dl><div><dt>问题</dt><dd>有人反馈刷新后意见和状态都找不到。旧页可能折叠意见、覆盖草稿或误报保存成功。该次具体原因待核实。</dd></div><div><dt>办法</dt><dd>写意见时选「预览并交接」，确认后将这一条存入项目台账。离线版可把单条反馈交给项目会话或在 GitHub 提交 Issue。仅存草稿不会通知 Codex。</dd></div><div><dt>下一步</dt><dd>在页首按编号检查收录、署名阅读摘要、答复和后续验证。找不到旧草稿时回原浏览器、原地址导出，再导入新版。</dd></div></dl><div class="thread"></div>
+        <dl><div><dt>问题</dt><dd>旧页可能折叠或覆盖个人草稿。已交接的意见也可能因页面停留在收录时的状态而看不到最新答复。</dd></div><div><dt>办法</dt><dd>写意见时选「预览并交接」，确认后将这一条存入项目台账。离线版可把单条反馈交给项目会话或在 GitHub 提交 Issue。仅存草稿不会通知 Codex。</dd></div><div><dt>进展</dt><dd>本机服务版会自动核对回执，也可点「更新回执」。已答复和待验证同时显示。离线版只显示生成时的记录。</dd></div></dl><div class="thread"></div>
         </details><details class="item base" data-id="core-6-2" data-number="6.2" id="item-6.2"
         data-state="已解决" data-scope="M2" data-at="2026-12-18T00:00:00+08:00">
         <summary><span class="item-number">6.2</span><span class="tag ok">已解决</span>
@@ -546,7 +569,7 @@ article{scroll-margin-top:15px}
         <button type="button" class="new" aria-label="给第 10 类写意见">给大类写意见</button></footer>
         <div class="notes"></div>
         </article></section>
-<div class="guide"><p>同一个问题可以有多轮实验。把观察和判断分开，保留改变结论的证据，再写下一步。</p><p><strong>适用范围</strong>　大类写通用原则，条目标明生效的机型、里程碑或环境。状态只适用于该范围。用固定编号引用，如 2.1。</p><p><strong>排序与日期</strong>　每类先列未解决，再列验证中、已解决。同状态按日期从新到旧。正文用资料日期，个人条目用最近更新时间。</p><p><strong>实验观察</strong>　每轮记实验日期、代码版本和观察。按实验日期倒序，补录不改条目日期。预置版本取当次部署文件或离线脚本的 SHA-256 前 12 位。</p><p><strong>讨论方式</strong>　具体意见跟随条目，跨条目的意见留在大类。可导入旧版记录。</p></div>
+<div class="guide"><p>同一个问题可以有多轮实验。把观察和判断分开，保留改变结论的证据，再写下一步。</p><p><strong>适用范围</strong>　大类写通用原则，条目标明生效的机型、里程碑或环境。状态只适用于该范围。用固定编号引用，如 2.1。</p><p><strong>排序与日期</strong>　每类先列未解决，再列验证中、已解决。同状态按日期从新到旧。正文用资料日期，个人条目用最近更新时间。</p><p><strong>问题图解</strong>　展开条目后点「图解」，或先筛选再点「展开图解」。时间轴标明时钟和单位，流程图只表示先后关系。实测、回放和方案示意分别标注。</p><p><strong>实验观察</strong>　每轮记实验日期、代码版本和观察。按实验日期倒序，补录不改条目日期。预置版本取当次部署文件或离线脚本的 SHA-256 前 12 位。</p><p><strong>讨论方式</strong>　具体意见跟随条目，跨条目的意见留在大类。可导入旧版记录。</p></div>
 <div class="guide-links"><a href="#topics">回到主题目录 ↑</a><a href="design-guide.md">Markdown 源文档</a><a href="m2/design-guide.html#backup">找回旧版 M2 记录</a></div>
 <p class="exp-hint">导入时同一条目或同一次实验保留较新修改，独立实验分别保留。重号条目会自动改号，实验和意见随条目保留。</p>
 <noscript>启用浏览器脚本后可以在本机记下条目、实验和意见。也可以直接在聊天中引用条目编号。</noscript>
@@ -617,8 +640,8 @@ article{scroll-margin-top:15px}
 </dialog>
 <dialog id="manual"><h2>复制以下内容到聊天</h2><textarea readonly id="output" rows="9"></textarea><div class="action"><button id="close">关闭</button></div></dialog>
 <div id="notice" role="status" aria-live="polite"></div>
-<script type="application/json" id="exp-history">{"core-1-1": [{"date": "2026-12-17", "conditions": "MCU 卸力试算，同时回放存档", "version": "MCU 8766ec94054a · 主机 f06bea6c7d3a", "observation": "6,000 帧无超时。计算结束时，IMU 数据最长已过去 7.047 ms。", "analysis": "未测带力写入。Linux 组在计算开始时计时，不能直接换算降幅。", "evidence": "runs/m2-adaptive-20261217/mcu/observe02/review.json"}, {"date": "2026-12-17", "conditions": "MCU 卸力试算", "version": "MCU b74373ca9624 · 主机 82c8e861c3da", "observation": "6,000 帧无超时。计算结束时，IMU 数据最长已过去 5.138 ms。", "evidence": "runs/m2-adaptive-20261217/mcu/observe01/review.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，再绑核、减少抢锁", "version": "MCU 7ad9bd37315a · 主机 75eb05e8b628", "observation": "第 2,827 帧开始计算时，IMU 数据至少已过去 26.42 ms，仍触发保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review03.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，缓存输入", "version": "MCU 7ad9bd37315a · 主机 fae59d62b515", "observation": "第 3,107 帧开始计算时，IMU 数据至少已过去 22.09 ms，仍触发保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review02.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，原版", "version": "MCU 7ad9bd37315a · 主机 20d4ad74b1c5", "observation": "第 3,699 帧开始计算时，IMU 数据至少已过去 45.96 ms，触发 20 ms 保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review01.json"}], "core-2-1": [{"date": "2026-12-19", "conditions": "第二轮卸力 30 分钟，启动前回收、推理换核、调整两类辅助重试", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 控制循环 424f63fde2d5", "observation": "第 3411 拍旧依据来自 3404，板端全程峰值 70.018 ms。若同一指令多留一拍，按固定采样时刻算已达 80.003 ms。最长派发间隔 52.304 ms，重叠 26.904 ms 垃圾回收。", "analysis": "真实窗口无过期。启动前回收仍未消除测量中的长停顿。单组无法分离各项改动的作用。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · event_margin.json、segment.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "离线反例，连续两条同时晚一拍，位置顺序不变", "version": "MCU 6b873fd8fd5c 的计数代码 · 交叉回归 f1b7a3434a6d", "observation": "Skydive 复核 89,998 个内部采纳点。单条晚一拍仅 1496 会新增过期。让 1496、1497 都晚一拍仍无覆盖、无跳号，但旧反馈已至少 80.035 ms，沿用时长仅 59.978 ms。", "analysis": "连续采纳仍可能使用过期反馈，两个判据须独立保留。", "evidence": "runs/m2-skydive-p0-rt-20261219/ · review.json、counter.csv。仓库回归 experiments/test_m2_rt02.py"}, {"date": "2026-12-19", "conditions": "卸力，独立调度 30 分钟，沿用轻量查询", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 控制循环 bfed16982a7e", "observation": "过期从 7 拍降到 0，峰值由 90.117 降至 70.064 ms。第 3577 拍旧来源为 3570，采样年龄下界 70.044 ms，当拍换用引用 3574 的新指令。", "analysis": "缩短了最坏时延。最长派发间隔 54.027 ms，与 33.685 ms 垃圾回收重叠，无法单独归因。", "evidence": "runs/m2-controller-20261219-p0-rt/ · event_margin.json、comparison.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "固定实测反馈，只让第 1496 条指令晚一拍", "version": "MCU 6b873fd8fd5c 的记录 · 边界回放 f41991147644", "observation": "若第 3578 拍仍检查第 1495 条指令，按采样时刻算旧依据已达 80.035 ms。", "analysis": "这是假设回放。当前余量不足以吸收一拍迟到。", "evidence": "runs/m2-controller-20261219-p0-rt/ · boundary.json"}, {"date": "2026-12-19", "conditions": "离线回放，按相邻采样重建两批旧指令的有效期", "version": "回放 04f833b9625d · 读取 b6aad18e25aa · 原诊断 MCU a4469824bdaf", "observation": "完整查询与轻量查询组各 12、7 拍过期，其中 9、4 拍在同拍收到替换回显。轻量组第 3540 拍旧依据已至少 79.905 ms。下一条指令引用 3539 拍的采样，该拍已先取走待处理指令。", "analysis": "保留原采样顺序和所选反馈，即使传输耗时为零也无法赶在这次检查前换掉旧依据。两批各有两个主状态缺口，未插值。逐拍年龄取采样下界，过期总数核对板端计数。", "evidence": "runs/m2-skydive-p0-age-20261219/replay/ · full/risk.csv、light/risk.csv、summary.json"}, {"date": "2026-12-19", "conditions": "离线扰动，每次只将一次采纳推迟一拍", "version": "回放 04f833b9625d · 原检查代码主机测试 73a5b36ab9fd", "observation": "完整、轻量组可比较的连续三条指令窗口各 89,974、89,996 个。固定其他时刻，22、3 个窗口新增过期。轻量组指令 76461 延后一拍，旧依据年龄下界从 70.103 增至 80.098 ms。", "analysis": "这是调度回归用例。窗口重叠且只改变一个时刻，不能据此估算实测故障率。", "evidence": "runs/m2-skydive-p0-age-20261219/ · replay/light/perturbations.csv、observer/cases.csv"}, {"date": "2026-12-19", "conditions": "卸力，每 30 秒轻量查询一次，共 30 分钟", "version": "MCU a4469824bdaf · 主机 ce5f61695860", "observation": "从查询所见帧起算 20 拍，出现派发间隔 ≥30 ms 的窗口从 30/60 降到 6/60。第 3538–3541 和 24321–24323 拍仍过期，均在窗外。第 24321 拍新采纳的指令引用第 24314 帧，首次回显时反馈已过去至少 70.163 ms。再过 9.919 ms，下一拍已达 80.082 ms。", "analysis": "新指令的剩余时间不足一拍。两段都在派发前记到更新的反馈，只有第一段与垃圾回收时间重叠，首因待查。", "evidence": "runs/m2-controller-20261219-p0-watch/ · comparison.json、current_stalls.json、current_events.json"}, {"date": "2026-12-19", "conditions": "离线对照，完整状态与轻量快照", "version": "快照 684dca3f6006 · 基准 c2713b401f25", "observation": "单机单线程 1,200 对测试。持锁时间中位数从 73.708 降至 0.375 微秒，返回数据从 6,518 降至 979 字节。", "analysis": "减少了查询开销。未经过 HTTP、板端调度或实际总线，反馈是否仍会过期需要实测。", "evidence": "runs/m2-controller-20261219-p0-snapshot/timing.json"}, {"date": "2026-12-18", "conditions": "卸力诊断，逐帧记录 30 分钟", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "第 3,590 拍指令生效仅 59.905 ms，引用的反馈已过去 79.924 ms。共 12 拍反馈过期，10 拍紧随查询。", "analysis": "首次过期早于第一次周期查询。查询可能加剧延迟，仍需单独对照。", "evidence": "runs/m2-controller-20261218-link-charged/probe-report.json · events.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力小窗口复测", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "连续收到 3,003 帧，主机仍漏掉 127 个调度时隙，最长接收间隔 135.959 ms。", "analysis": "仅看接收间隔，无法判断每条指令所用的反馈是否过期。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json · repeat"}], "core-2-2": [{"date": "2026-12-19", "conditions": "离线双端，区分可写空间同为零的两种情况", "version": "SerialLink f9938a35bdb5 · 测试 b0bd4f0cb16c · 计数探针 09bf3087d8f0", "observation": "对端允许 4 段、本地 4 段待确认时，可写 0 字节。对端允许 0 段、本地 0 段待确认时也可写 0 字节。预留两段能在第一种场景多接纳一次主状态。", "analysis": "单看可写字节数无法判定哪一端阻塞。计数探针只在本机副本验证。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · credit.csv、link_window.csv"}, {"date": "2026-12-19", "conditions": "第二轮卸力 30 分钟，只扩大配对反馈和启动调查的重试预算", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 控制循环 424f63fde2d5", "observation": "180,001 帧缺第 157155 帧。主状态首发失败 7 次救回 6 次。缺帧对应两次尝试，均余 0 字节，用时 4.099 ms。辅助最终拒发 0 次。", "analysis": "确认了发送端容量不足。这一帧即使缩包也没有空间。辅助改动与缺口的因果关系待查。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · gap_context.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "离线打包，保留二进制消息体，缩短三种通知名", "version": "MsgPack 0.4.2 · 原生用例 f401074797b1", "observation": "主状态、配对反馈和启动调查原包 262、263、266 字节，短名试包 255、256、253 字节，消息体不变。", "analysis": "可放入 256 字节的一段。路由命名、协商和回退兼容性未验证，未更改设备接口。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · packet.csv、packet-note.md"}, {"date": "2026-12-19", "conditions": "恢复原程序后，第二轮复测前，卸力读取两次配对状态", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "第 21354 到 34055 帧之间，第 29822 帧主状态因容量不足未能恢复。原程序同时记录到 1 个缺口。", "analysis": "原程序仍会出现此问题。此段不计入相邻任一轮诊断。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · pair-1797672056020528000.json、pair-1797672183431770000.json、boundary.json"}, {"date": "2026-12-19", "conditions": "卸力，独立调度与同会话有界重试 30 分钟", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 控制循环 bfed16982a7e", "observation": "180,001 帧全部收到。262 字节的主状态首发失败 8 次，其中 7 次只剩 256 字节，1 次为 0。8 次全部重试恢复，配对反馈 5 次、启动调查 2 次仍拒发。", "analysis": "有足够空间后重试可以救回本轮缺帧。没有直接观测对端确认，尚不能认定为线路故障。", "evidence": "runs/m2-controller-20261219-p0-rt/ · probe-report.json、audit.json"}, {"date": "2026-12-19", "conditions": "卸力，轻量查询 30 分钟", "version": "MCU a4469824bdaf · 主机 ce5f61695860", "observation": "应收 180,002 帧，缺第 43,746 和 134,247 帧。两处距最近查询均超过 1,100 拍。两侧主机接收间隔仅 10.426 和 7.458 ms。", "analysis": "单看接收间隔会漏报。主状态拒发数与同窗缺帧数一致，尚不能逐帧配对。", "evidence": "runs/m2-controller-20261219-p0-watch/ · current_gaps.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "切换诊断程序前，原程序卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "两次读取间首发容量不足新增 2 次，重试恢复 1 次，第 4155 帧被拒。与随后 30 分钟的诊断窗口分开计数。", "evidence": "runs/m2-controller-20261219-p0-watch/ · pair-1797666086009802000.json、pair-1797666167597220000.json"}, {"date": "2026-12-18", "conditions": "卸力诊断，辅助消息错峰 30 分钟", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "主状态应收 180,001 帧，缺 2 帧。", "analysis": "错峰后仍有缺帧。两组的主机记录和查询方式也变了，无法单独估算错峰的作用。", "evidence": "runs/m2-controller-20261218-link-charged/probe-report.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力低频查询 30 分钟", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "主状态应收 180,288 帧，缺 2 帧。覆盖本轮的稍长计数窗口内，首发容量不足 6 次，重试恢复 4 次。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力小窗口首测", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "缺少序号 3,242。首次发送容量不足，重试未恢复，采集中止。", "analysis": "现有计数无法还原重试失败的具体原因。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json"}], "core-2-3": [{"date": "2026-12-19", "conditions": "卸力，轻量查询结束后两次读取冻结明细", "version": "MCU a4469824bdaf · 主机 ce5f61695860 · 读取器 7dc31f0fac57", "observation": "31 次均为发送空间不足。主状态 2 次，辅助消息中配对反馈 23 次、启动调查 5 次、原始反馈 1 次。", "analysis": "明细可以区分通道，辅助拒发不能计入主状态缺帧。", "evidence": "runs/m2-controller-20261219-p0-watch/ · probe01/detail.json、comparison.json"}], "core-2-4": [{"date": "2026-12-19", "conditions": "返回后计时的离线候选，复核第二轮接收与派发记录", "version": "回放 28bd8274bda1 · 输入 MCU f34121b183bd、主机 eb1a0b81cd48", "observation": "4,461 次额外等待，最长 4.972 ms。指令 80811 将改用下一帧。84271 的假设发送区间与实测锁内打点冲突。", "analysis": "固定时序假设在第二轮有反例，不能用回放保证实机无新增漏槽。", "evidence": "runs/m2-controller-20261219-p0-rt02/spacing-rt02.json"}, {"date": "2026-12-19", "conditions": "第二轮卸力 30 分钟，记录每次推理漏调度的分段耗时", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 控制循环 424f63fde2d5", "observation": "90,000 次有效回调全部采纳，漏第 1704 槽。派发入口 19 对间隔不足 14 ms。9 个漏调度中 3 次执行跨度达到 20 ms，9 次线程 CPU 用时均不足 6 ms。", "analysis": "只优化计算未必有效。需分辨等待、抢占和库内并行用时。分段计时不能单独证明哪种原因。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · segment.json、slots.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "离线回放，从上次发送返回后再等 14 ms", "version": "回放 28bd8274bda1 · 输入 MCU 6b873fd8fd5c、主机 9046e35b8014", "observation": "固定首轮收包时间和发送耗时，4,142 条需等待，最多 3.931 ms。89,999 条的来源均未改变，没有新增漏槽。最短派发间隔 14.178 ms。", "analysis": "可作为下一版候选。重排只考察主机，未验证实际锁竞争、采纳或反馈余量，未上板。", "evidence": "runs/m2-controller-20261219-p0-rt02/spacing-rt01.json"}, {"date": "2026-12-19", "conditions": "卸力，每两拍取一次锁内最新反馈，保留后台推理", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 控制循环 bfed16982a7e", "observation": "按反馈来源统计，90,000 个时隙只漏第 1786 个。MCU 窗口多采纳一条引用 2998 的指令。决策间距最小 14.002 ms，实际派发打点有 14 对小于 14 ms，最小 12.120 ms。", "analysis": "第 15184、15185 条的调用起点相隔至多 12.320 ms，仍分别被采纳。锁内决定发送与调用时刻要分开记录。", "evidence": "runs/m2-controller-20261219-p0-rt/ · slots.json、chain-rt.json、boundary.json。另见 runs/m2-skydive-p0-rt-20261219/dispatch.csv"}, {"date": "2026-12-19", "conditions": "离线回放，固定两轮主机接收记录，每两拍取一次最新反馈", "version": "时隙回放 d17739a9a153 · 分段复核 32350df65e83 · 历史 MCU a4469824bdaf", "observation": "间隔至少 14 ms 时，即使发送不耗时，完整与轻量组至少各漏 3、2 个时隙。轻量组两处锁内记录间隔为 52.725 和 49.587 ms，MCU 采样仅隔 9.637 和 10.006 ms。", "analysis": "第一处主要耗时在主机收到帧之后，第二处在下一次收包打点之前。稳定发包还需检查接收链路。时隙下界只适用于固定回放。", "evidence": "runs/m2-controller-20261219-p0-rt/ · chain-full.json、chain-light.json、chain.py"}, {"date": "2026-12-19", "conditions": "离线对照，相邻派发间隔小于 10 ms 时分别省去一条指令", "version": "回放 04f833b9625d · 主机测试 73a5b36ab9fd · 原诊断 MCU a4469824bdaf", "observation": "完整查询组指令 48037、48038 的派发只相隔 9.935 ms，分别在相邻两拍被采纳。按原时序回放，两条都保留时未超时，单独省去前一条或后一条时旧依据分别达到至少 79.993、80.002 ms。90017、90018 有同类反例。", "analysis": "仅凭间隔合并可能破坏新鲜度。应在同一输入上比较能否按时采纳，以及旧依据在取代前是否仍有效。", "evidence": "runs/m2-skydive-p0-age-20261219/observer/ · inputs.json、cases.csv"}, {"date": "2026-12-19", "conditions": "离线核对，主状态缺帧与采纳跳号", "version": "读取 b6aad18e25aa · 回放 04f833b9625d · 复核 1c6c333b22da", "observation": "轻量组第 134247 帧缺失，两侧回显为 66902 和 66904。板端共采纳 90,067 条，逐帧可见 90,066 条。29 次顺序异常均已在连续帧处找到。", "analysis": "按每拍最多采纳一条及完整计数，可推断 66903 已被采纳。该拍精确检查时刻未知。仍需独立记录收包、待采纳期间覆盖和最终采纳。", "evidence": "runs/m2-skydive-p0-age-20261219/ · replay/light/holes.csv、audit.json"}, {"date": "2026-12-19", "conditions": "卸力，轻量查询 30 分钟", "version": "MCU a4469824bdaf · 主机 ce5f61695860", "observation": "29 次跳号各跳过一条。28 次相邻派发间隔不足 10 ms，其中是否发生覆盖仍未知。", "evidence": "runs/m2-controller-20261219-p0-watch/ · current_paths.json、command_plan.md"}, {"date": "2026-12-18", "conditions": "卸力，完整查询 30 分钟，次日复核", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "28 次跳号各跳过一条。23 次相邻派发间隔不足 10 ms。", "evidence": "runs/m2-controller-20261219-p0-watch/previous_paths.json"}], "core-6-3": [{"date": "2026-12-19", "conditions": "隔离 Chrome，07 原地址升级至 08，两个标签页与独立浏览器，合成意见", "version": "讨论稿 08 · SHA-256 前缀，guide.js a7c38d0258b9、layout.html a86fed0736a9、serve.py 2245acd78d0c", "observation": "升级后原编号、正文及交接入口仍可见。旧标签页追加保留两条。拒写时可导出，损坏原文未覆盖。单条交接失败后按原编号重试，清除测试浏览器记录再刷新，仍可查台账和独立阅读、答复回执。", "analysis": "回执只适用于明确交接的那一条。测试不能证明此前未交接的个人草稿还在。缺少 Web Locks 的浏览器不能保证两个标签同时写入的原子性。", "evidence": "experiments/verify_guide_browser.cjs、experiments/test_guide_server.py · runs/project-guide-persistence-20261219/ 中的 upgrade.log、after.log、followup08.log、legacy.log"}, {"date": "2026-12-19", "conditions": "隔离浏览器，两标签页分别写入模拟意见，另模拟浏览器拒写", "version": "讨论稿 07 · b42d102", "observation": "正常刷新后 A 仍在存储中，所在条目折叠。旧标签页写 B 后只剩 B。模拟静默拒写时页面提示已保存，刷新后从 1 条变为 0 条。", "analysis": "找不到、未保存、未交接可能表现相同。仅看一条成功提示无法确认意见已进入项目。", "evidence": "runs/project-guide-persistence-20261219/ · before.log、df-persist-before.cjs"}, {"date": "2026-12-19", "conditions": "离线浏览器，手机与桌面宽度，旧版两条模拟意见", "version": "旧页 1a862d1 · 跟进 17c7b43 · 独立追问 a989073", "observation": "只交接一条，另一条留在本机。重复收录保留原回执。已读、答复、待验证、关闭与重新跟进可按编号复核。新追问可跳回原反馈，独立待阅。", "analysis": "页面不会自动通知。阅读摘要和答复是可查的署名记录，仍需核对具体内容与提交历史。", "evidence": "runs/project-guide-feedback-20261219/ · follow.log、accept.cjs、follow.cjs。仓库回归 experiments/test_guide_feedback.py"}], "core-7-2": [{"date": "2026-12-19", "conditions": "再充电后，原程序卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "两次检查 15 路均齐全，分别为 8.0–8.2 V 和 8.0–8.1 V，无报警。恢复原程序后最低 7.9 V。", "analysis": "具备本轮无驱动测量余量。前次低压原因和带载余量仍未知。", "evidence": "runs/m2-controller-20261219-p0-watch/ · ready.json、boundary.json、probe01/post.json"}, {"date": "2026-12-19", "conditions": "上电后卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "序号 9144 与 10654 的两份记录均为 7.2–7.3 V。15 路齐全，无报警，位置写入为零。低电量标志未置位。", "analysis": "低于本项目 7.5 V 的实验门槛，已暂停持续采集。两份读数共用舵机传感器，无法单独判定电池、充电器或测量偏差。", "evidence": "runs/m2-controller-20261219-p0-live/ · start.json、pair-1797660599283729000.json"}]}</script>
-<script type="application/json" id="feedback-history">{"rows": [], "labels": {"": "已收录 · 待 Codex 阅读", "read": "Codex 已读 · 待答复", "reply": "Codex 已答复", "verify": "待验证", "close": "已关闭", "reopen": "重新跟进"}}</script>
+<script type="application/json" id="exp-history">{"core-1-1": [{"date": "2026-12-17", "conditions": "MCU 卸力试算，同时回放存档", "version": "MCU 8766ec94054a · 主机 f06bea6c7d3a", "observation": "6,000 帧无超时。计算结束时，IMU 数据最长已过去 7.047 ms。", "analysis": "未测带力写入。Linux 组在计算开始时计时，不能直接换算降幅。", "evidence": "runs/m2-adaptive-20261217/mcu/observe02/review.json"}, {"date": "2026-12-17", "conditions": "MCU 卸力试算", "version": "MCU b74373ca9624 · 主机 82c8e861c3da", "observation": "6,000 帧无超时。计算结束时，IMU 数据最长已过去 5.138 ms。", "evidence": "runs/m2-adaptive-20261217/mcu/observe01/review.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，再绑核、减少抢锁", "version": "MCU 7ad9bd37315a · 主机 75eb05e8b628", "observation": "第 2,827 帧开始计算时，IMU 数据至少已过去 26.42 ms，仍触发保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review03.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，缓存输入", "version": "MCU 7ad9bd37315a · 主机 fae59d62b515", "observation": "第 3,107 帧开始计算时，IMU 数据至少已过去 22.09 ms，仍触发保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review02.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，原版", "version": "MCU 7ad9bd37315a · 主机 20d4ad74b1c5", "observation": "第 3,699 帧开始计算时，IMU 数据至少已过去 45.96 ms，触发 20 ms 保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review01.json"}], "core-1-2": [{"date": "2026-12-19", "conditions": "第二轮卸力记录离线复核，只比较序号相邻的主状态", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 复核 bf06e374cabf", "observation": "179,998 对中有 8,230 对 IMU 时间戳相同，六个五分钟区间均出现。第 3409、3410 帧共用同一快照，后者采样时已过去 11.050 ms。全窗检查点最大 11.219 ms。", "analysis": "仍低于本地 20 ms 检查门槛。复用同一时间戳不能证明传感器停摆，也不能解释第 157155 帧发送失败。", "evidence": "runs/m2-controller-20261219-timeline/ · review.py、timeline.json。原始数据 runs/m2-controller-20261219-p0-rt02/probe01/tape0.bin"}, {"date": "2026-12-19", "conditions": "首轮卸力记录离线复核，同口径对照", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 复核 bf06e374cabf", "observation": "180,000 对相邻主状态未见 IMU 时间戳重复，检查点最大年龄 3.870 ms。", "analysis": "单轮未复现不足以判定解决。", "evidence": "runs/m2-controller-20261219-timeline/ · review.py、timeline.json。原始数据 runs/m2-controller-20261219-p0-rt/probe01/tape0.bin"}], "core-2-1": [{"date": "2026-12-19", "conditions": "第二轮卸力 30 分钟，启动前回收、推理换核、调整两类辅助重试", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 控制循环 424f63fde2d5", "observation": "第 3411 拍旧依据来自 3404，板端全程峰值 70.018 ms。若同一指令多留一拍，按固定采样时刻算已达 80.003 ms。最长派发间隔 52.304 ms，重叠 26.904 ms 垃圾回收。", "analysis": "真实窗口无过期。启动前回收仍未消除测量中的长停顿。单组无法分离各项改动的作用。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · event_margin.json、segment.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "离线反例，连续两条同时晚一拍，位置顺序不变", "version": "MCU 6b873fd8fd5c 的计数代码 · 交叉回归 f1b7a3434a6d", "observation": "Skydive 复核 89,998 个内部采纳点。单条晚一拍仅 1496 会新增过期。让 1496、1497 都晚一拍仍无覆盖、无跳号，但旧反馈已至少 80.035 ms，沿用时长仅 59.978 ms。", "analysis": "连续采纳仍可能使用过期反馈，两个判据须独立保留。", "evidence": "runs/m2-skydive-p0-rt-20261219/ · review.json、counter.csv。本机控制器工作树回归 experiments/test_m2_rt02.py"}, {"date": "2026-12-19", "conditions": "卸力，独立调度 30 分钟，沿用轻量查询", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 控制循环 bfed16982a7e", "observation": "过期从 7 拍降到 0，峰值由 90.117 降至 70.064 ms。第 3577 拍旧来源为 3570，采样年龄下界 70.044 ms，当拍换用引用 3574 的新指令。", "analysis": "缩短了最坏时延。最长派发间隔 54.027 ms，与 33.685 ms 垃圾回收重叠，无法单独归因。", "evidence": "runs/m2-controller-20261219-p0-rt/ · event_margin.json、comparison.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "固定实测反馈，只让第 1496 条指令晚一拍", "version": "MCU 6b873fd8fd5c 的记录 · 边界回放 f41991147644", "observation": "若第 3578 拍仍检查第 1495 条指令，按采样时刻算旧依据已达 80.035 ms。", "analysis": "这是假设回放。当前余量不足以吸收一拍迟到。", "evidence": "runs/m2-controller-20261219-p0-rt/ · boundary.json"}, {"date": "2026-12-19", "conditions": "离线回放，按相邻采样重建两批旧指令的有效期", "version": "回放 04f833b9625d · 读取 b6aad18e25aa · 原诊断 MCU a4469824bdaf", "observation": "完整查询与轻量查询组各 12、7 拍过期，其中 9、4 拍在同拍收到替换回显。轻量组第 3540 拍旧依据已至少 79.905 ms。下一条指令引用 3539 拍的采样，该拍已先取走待处理指令。", "analysis": "保留原采样顺序和所选反馈，即使传输耗时为零也无法赶在这次检查前换掉旧依据。两批各有两个主状态缺口，未插值。逐拍年龄取采样下界，过期总数核对板端计数。", "evidence": "runs/m2-skydive-p0-age-20261219/replay/ · full/risk.csv、light/risk.csv、summary.json"}, {"date": "2026-12-19", "conditions": "离线扰动，每次只将一次采纳推迟一拍", "version": "回放 04f833b9625d · 原检查代码主机测试 73a5b36ab9fd", "observation": "完整、轻量组可比较的连续三条指令窗口各 89,974、89,996 个。固定其他时刻，22、3 个窗口新增过期。轻量组指令 76461 延后一拍，旧依据年龄下界从 70.103 增至 80.098 ms。", "analysis": "这是调度回归用例。窗口重叠且只改变一个时刻，不能据此估算实测故障率。", "evidence": "runs/m2-skydive-p0-age-20261219/ · replay/light/perturbations.csv、observer/cases.csv"}, {"date": "2026-12-19", "conditions": "卸力，每 30 秒轻量查询一次，共 30 分钟", "version": "MCU a4469824bdaf · 主机 ce5f61695860", "observation": "从查询所见帧起算 20 拍，出现派发间隔 ≥30 ms 的窗口从 30/60 降到 6/60。第 3538–3541 和 24321–24323 拍仍过期，均在窗外。第 24321 拍新采纳的指令引用第 24314 帧，首次回显时反馈已过去至少 70.163 ms。再过 9.919 ms，下一拍已达 80.082 ms。", "analysis": "新指令的剩余时间不足一拍。两段都在派发前记到更新的反馈，只有第一段与垃圾回收时间重叠，首因待查。", "evidence": "runs/m2-controller-20261219-p0-watch/ · comparison.json、current_stalls.json、current_events.json"}, {"date": "2026-12-19", "conditions": "离线对照，完整状态与轻量快照", "version": "快照 684dca3f6006 · 基准 c2713b401f25", "observation": "单机单线程 1,200 对测试。持锁时间中位数从 73.708 降至 0.375 微秒，返回数据从 6,518 降至 979 字节。", "analysis": "减少了查询开销。未经过 HTTP、板端调度或实际总线，反馈是否仍会过期需要实测。", "evidence": "runs/m2-controller-20261219-p0-snapshot/timing.json"}, {"date": "2026-12-18", "conditions": "卸力诊断，逐帧记录 30 分钟", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "第 3,590 拍指令生效仅 59.905 ms，引用的反馈已过去 79.924 ms。共 12 拍反馈过期，10 拍紧随查询。", "analysis": "首次过期早于第一次周期查询。查询可能加剧延迟，仍需单独对照。", "evidence": "runs/m2-controller-20261218-link-charged/probe-report.json · events.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力小窗口复测", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "连续收到 3,003 帧，主机仍漏掉 127 个调度时隙，最长接收间隔 135.959 ms。", "analysis": "仅看接收间隔，无法判断每条指令所用的反馈是否过期。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json · repeat"}], "core-2-2": [{"date": "2026-12-19", "conditions": "离线双端，区分可写空间同为零的两种情况", "version": "SerialLink f9938a35bdb5 · 测试 b0bd4f0cb16c · 计数探针 09bf3087d8f0", "observation": "对端允许 4 段、本地 4 段待确认时，可写 0 字节。对端允许 0 段、本地 0 段待确认时也可写 0 字节。预留两段能在第一种场景多接纳一次主状态。", "analysis": "单看可写字节数无法判定哪一端阻塞。计数探针只在本机副本验证。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · credit.csv、link_window.csv"}, {"date": "2026-12-19", "conditions": "第二轮卸力 30 分钟，只扩大配对反馈和启动调查的重试预算", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 控制循环 424f63fde2d5", "observation": "180,001 帧缺第 157155 帧。主状态首发失败 7 次救回 6 次。缺帧对应两次尝试，均余 0 字节，用时 4.099 ms。辅助最终拒发 0 次。", "analysis": "确认了发送端容量不足。这一帧即使缩包也没有空间。辅助改动与缺口的因果关系待查。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · gap_context.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "离线打包，保留二进制消息体，缩短三种通知名", "version": "MsgPack 0.4.2 · 原生用例 f401074797b1", "observation": "主状态、配对反馈和启动调查原包 262、263、266 字节，短名试包 255、256、253 字节，消息体不变。", "analysis": "可放入 256 字节的一段。路由命名、协商和回退兼容性未验证，未更改设备接口。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · packet.csv、packet-note.md"}, {"date": "2026-12-19", "conditions": "恢复原程序后，第二轮复测前，卸力读取两次配对状态", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "第 21354 到 34055 帧之间，第 29822 帧主状态因容量不足未能恢复。原程序同时记录到 1 个缺口。", "analysis": "原程序仍会出现此问题。此段不计入相邻任一轮诊断。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · pair-1797672056020528000.json、pair-1797672183431770000.json、boundary.json"}, {"date": "2026-12-19", "conditions": "卸力，独立调度与同会话有界重试 30 分钟", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 控制循环 bfed16982a7e", "observation": "180,001 帧全部收到。262 字节的主状态首发失败 8 次，其中 7 次只剩 256 字节，1 次为 0。8 次全部重试恢复，配对反馈 5 次、启动调查 2 次仍拒发。", "analysis": "有足够空间后重试可以救回本轮缺帧。没有直接观测对端确认，尚不能认定为线路故障。", "evidence": "runs/m2-controller-20261219-p0-rt/ · probe-report.json、audit.json"}, {"date": "2026-12-19", "conditions": "卸力，轻量查询 30 分钟", "version": "MCU a4469824bdaf · 主机 ce5f61695860", "observation": "应收 180,002 帧，缺第 43,746 和 134,247 帧。两处距最近查询均超过 1,100 拍。两侧主机接收间隔仅 10.426 和 7.458 ms。", "analysis": "单看接收间隔会漏报。主状态拒发数与同窗缺帧数一致，尚不能逐帧配对。", "evidence": "runs/m2-controller-20261219-p0-watch/ · current_gaps.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "切换诊断程序前，原程序卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "两次读取间首发容量不足新增 2 次，重试恢复 1 次，第 4155 帧被拒。与随后 30 分钟的诊断窗口分开计数。", "evidence": "runs/m2-controller-20261219-p0-watch/ · pair-1797666086009802000.json、pair-1797666167597220000.json"}, {"date": "2026-12-18", "conditions": "卸力诊断，辅助消息错峰 30 分钟", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "主状态应收 180,001 帧，缺 2 帧。", "analysis": "错峰后仍有缺帧。两组的主机记录和查询方式也变了，无法单独估算错峰的作用。", "evidence": "runs/m2-controller-20261218-link-charged/probe-report.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力低频查询 30 分钟", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "主状态应收 180,288 帧，缺 2 帧。覆盖本轮的稍长计数窗口内，首发容量不足 6 次，重试恢复 4 次。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力小窗口首测", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "缺少序号 3,242。首次发送容量不足，重试未恢复，采集中止。", "analysis": "现有计数无法还原重试失败的具体原因。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json"}], "core-2-3": [{"date": "2026-12-19", "conditions": "卸力，轻量查询结束后两次读取冻结明细", "version": "MCU a4469824bdaf · 主机 ce5f61695860 · 读取器 7dc31f0fac57", "observation": "31 次均为发送空间不足。主状态 2 次，辅助消息中配对反馈 23 次、启动调查 5 次、原始反馈 1 次。", "analysis": "明细可以区分通道，辅助拒发不能计入主状态缺帧。", "evidence": "runs/m2-controller-20261219-p0-watch/ · probe01/detail.json、comparison.json"}], "core-2-4": [{"date": "2026-12-19", "conditions": "返回后计时的离线候选，复核第二轮接收与派发记录", "version": "回放 28bd8274bda1 · 输入 MCU f34121b183bd、主机 eb1a0b81cd48", "observation": "4,461 次额外等待，最长 4.972 ms。指令 80811 将改用下一帧。84271 的假设发送区间与实测锁内打点冲突。", "analysis": "固定时序假设在第二轮有反例，不能用回放保证实机无新增漏槽。", "evidence": "runs/m2-controller-20261219-p0-rt02/spacing-rt02.json"}, {"date": "2026-12-19", "conditions": "第二轮卸力 30 分钟，记录每次推理漏调度的分段耗时", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 控制循环 424f63fde2d5", "observation": "90,000 次有效回调全部采纳，漏第 1704 槽。派发入口 19 对间隔不足 14 ms。9 个漏调度中 3 次执行跨度达到 20 ms，9 次线程 CPU 用时均不足 6 ms。", "analysis": "只优化计算未必有效。需分辨等待、抢占和库内并行用时。分段计时不能单独证明哪种原因。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · segment.json、slots.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "离线回放，从上次发送返回后再等 14 ms", "version": "回放 28bd8274bda1 · 输入 MCU 6b873fd8fd5c、主机 9046e35b8014", "observation": "固定首轮收包时间和发送耗时，4,142 条需等待，最多 3.931 ms。89,999 条的来源均未改变，没有新增漏槽。最短派发间隔 14.178 ms。", "analysis": "可作为下一版候选。重排只考察主机，未验证实际锁竞争、采纳或反馈余量，未上板。", "evidence": "runs/m2-controller-20261219-p0-rt02/spacing-rt01.json"}, {"date": "2026-12-19", "conditions": "卸力，每两拍取一次锁内最新反馈，保留后台推理", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 控制循环 bfed16982a7e", "observation": "按反馈来源统计，90,000 个时隙只漏第 1786 个。MCU 窗口多采纳一条引用 2998 的指令。决策间距最小 14.002 ms，实际派发打点有 14 对小于 14 ms，最小 12.120 ms。", "analysis": "第 15184、15185 条的调用起点相隔至多 12.320 ms，仍分别被采纳。锁内决定发送与调用时刻要分开记录。", "evidence": "runs/m2-controller-20261219-p0-rt/ · slots.json、chain-rt.json、boundary.json。另见 runs/m2-skydive-p0-rt-20261219/dispatch.csv"}, {"date": "2026-12-19", "conditions": "离线回放，固定两轮主机接收记录，每两拍取一次最新反馈", "version": "时隙回放 d17739a9a153 · 分段复核 32350df65e83 · 历史 MCU a4469824bdaf", "observation": "间隔至少 14 ms 时，即使发送不耗时，完整与轻量组至少各漏 3、2 个时隙。轻量组两处锁内记录间隔为 52.725 和 49.587 ms，MCU 采样仅隔 9.637 和 10.006 ms。", "analysis": "第一处主要耗时在主机收到帧之后，第二处在下一次收包打点之前。稳定发包还需检查接收链路。时隙下界只适用于固定回放。", "evidence": "runs/m2-controller-20261219-p0-rt/ · chain-full.json、chain-light.json、chain.py"}, {"date": "2026-12-19", "conditions": "离线对照，相邻派发间隔小于 10 ms 时分别省去一条指令", "version": "回放 04f833b9625d · 主机测试 73a5b36ab9fd · 原诊断 MCU a4469824bdaf", "observation": "完整查询组指令 48037、48038 的派发只相隔 9.935 ms，分别在相邻两拍被采纳。按原时序回放，两条都保留时未超时，单独省去前一条或后一条时旧依据分别达到至少 79.993、80.002 ms。90017、90018 有同类反例。", "analysis": "仅凭间隔合并可能破坏新鲜度。应在同一输入上比较能否按时采纳，以及旧依据在取代前是否仍有效。", "evidence": "runs/m2-skydive-p0-age-20261219/observer/ · inputs.json、cases.csv"}, {"date": "2026-12-19", "conditions": "离线核对，主状态缺帧与采纳跳号", "version": "读取 b6aad18e25aa · 回放 04f833b9625d · 复核 1c6c333b22da", "observation": "轻量组第 134247 帧缺失，两侧回显为 66902 和 66904。板端共采纳 90,067 条，逐帧可见 90,066 条。29 次顺序异常均已在连续帧处找到。", "analysis": "按每拍最多采纳一条及完整计数，可推断 66903 已被采纳。该拍精确检查时刻未知。仍需独立记录收包、待采纳期间覆盖和最终采纳。", "evidence": "runs/m2-skydive-p0-age-20261219/ · replay/light/holes.csv、audit.json"}, {"date": "2026-12-19", "conditions": "卸力，轻量查询 30 分钟", "version": "MCU a4469824bdaf · 主机 ce5f61695860", "observation": "29 次跳号各跳过一条。28 次相邻派发间隔不足 10 ms，其中是否发生覆盖仍未知。", "evidence": "runs/m2-controller-20261219-p0-watch/ · current_paths.json、command_plan.md"}, {"date": "2026-12-18", "conditions": "卸力，完整查询 30 分钟，次日复核", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "28 次跳号各跳过一条。23 次相邻派发间隔不足 10 ms。", "evidence": "runs/m2-controller-20261219-p0-watch/previous_paths.json"}], "core-4-1": [{"date": "2026-12-18", "conditions": "真机 diag01 的第 5119–5185 帧，同窗频谱复核", "version": "诊断版 9396837 · 频谱脚本 8444de124200", "observation": "32 号编码器主峰 5.97 Hz，陀螺仪 Z 和加速度计 Y 主峰均为 26.87 Hz。各通道 20 Hz 及以上的功率占比分别为 6.3%、93.1%、94.4%。", "analysis": "此处只比较同一窗口内的频率分布。100 Hz 采样仍可能发生混叠，不能据此确定激振源。", "evidence": "runs/m2-skydive-joint-response-20261218/ · crosscheck/frequency.csv、source/m2_joint_crosscheck.py"}], "core-6-3": [{"date": "2026-12-19", "conditions": "2.2 回执显示异常，隔离 Chrome 保持页面打开复测", "version": "原页 ea37939 · 讨论稿 09 · SHA-256 前缀，guide.js 9c164acfc391、serve.py b8547a3709d1", "observation": "08 版打开后只在提交时取得回执。台账已答复，截图的索引和条目仍显示待阅。09 版模拟交接后无需重载，两处均显示已答复和待验证。保留追问草稿、选区、筛选和已展开的观察。断连和旧回执未覆盖当前记录。", "analysis": "页面显示与项目处理进度要分开核对。自动读取回执不会代签已读，也不代表设计问题已解决。", "evidence": "experiments/verify_guide_browser.cjs、experiments/test_guide_server.py · docs/feedback/F-dd0c70a79465789a.json"}, {"date": "2026-12-19", "conditions": "隔离 Chrome，07 原地址升级至 08，两个标签页与独立浏览器，合成意见", "version": "讨论稿 08 · SHA-256 前缀，guide.js a7c38d0258b9、layout.html a86fed0736a9、serve.py 2245acd78d0c", "observation": "升级后原编号、正文及交接入口仍可见。旧标签页追加保留两条。拒写时可导出，损坏原文未覆盖。单条交接失败后按原编号重试，清除测试浏览器记录再刷新，仍可查台账和独立阅读、答复回执。", "analysis": "回执只适用于明确交接的那一条。测试不能证明此前未交接的个人草稿还在。缺少 Web Locks 的浏览器不能保证两个标签同时写入的原子性。", "evidence": "experiments/verify_guide_browser.cjs、experiments/test_guide_server.py · runs/project-guide-persistence-20261219/ 中的 upgrade.log、after.log、followup08.log、legacy.log"}, {"date": "2026-12-19", "conditions": "隔离浏览器，两标签页分别写入模拟意见，另模拟浏览器拒写", "version": "讨论稿 07 · b42d102", "observation": "正常刷新后 A 仍在存储中，所在条目折叠。旧标签页写 B 后只剩 B。模拟静默拒写时页面提示已保存，刷新后从 1 条变为 0 条。", "analysis": "找不到、未保存、未交接可能表现相同。仅看一条成功提示无法确认意见已进入项目。", "evidence": "runs/project-guide-persistence-20261219/ · before.log、df-persist-before.cjs"}, {"date": "2026-12-19", "conditions": "离线浏览器，手机与桌面宽度，旧版两条模拟意见", "version": "旧页 1a862d1 · 跟进 17c7b43 · 独立追问 a989073", "observation": "只交接一条，另一条留在本机。重复收录保留原回执。已读、答复、待验证、关闭与重新跟进可按编号复核。新追问可跳回原反馈，独立待阅。", "analysis": "页面不会自动通知。阅读摘要和答复是可查的署名记录，仍需核对具体内容与提交历史。", "evidence": "runs/project-guide-feedback-20261219/ · follow.log、accept.cjs、follow.cjs。仓库回归 experiments/test_guide_feedback.py"}], "core-7-2": [{"date": "2026-12-19", "conditions": "再充电后，原程序卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "两次检查 15 路均齐全，分别为 8.0–8.2 V 和 8.0–8.1 V，无报警。恢复原程序后最低 7.9 V。", "analysis": "具备本轮无驱动测量余量。前次低压原因和带载余量仍未知。", "evidence": "runs/m2-controller-20261219-p0-watch/ · ready.json、boundary.json、probe01/post.json"}, {"date": "2026-12-19", "conditions": "上电后卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "序号 9144 与 10654 的两份记录均为 7.2–7.3 V。15 路齐全，无报警，位置写入为零。低电量标志未置位。", "analysis": "低于本项目 7.5 V 的实验门槛，已暂停持续采集。两份读数共用舵机传感器，无法单独判定电池、充电器或测量偏差。", "evidence": "runs/m2-controller-20261219-p0-live/ · start.json、pair-1797660599283729000.json"}]}</script>
+<script type="application/json" id="feedback-history">{"rows": [{"note": {"format": "duckfoundry.feedback.v1", "id": "F-dd0c70a79465789a", "no": "02", "itemId": "core-2-2", "author": "匿名", "kind": "疑问", "at": "2026-12-19T13:13:19.526Z", "idea": "这个的核心问题是什么？ 处理速度的问题？还是通信接口与协议问题？怎么理解？", "check": ""}, "receivedAt": "2026-12-19T13:13:26.030Z", "revision": "685a5635ee6a7218250960da4fea3bab0a4b0ebefb1998fa3f9569b76314c6fa", "events": [{"action": "read", "by": "Codex/控制器", "at": "2026-12-19T13:15:00.630Z", "text": "你想区分主状态缺帧是处理不及时还是接口与协议容量受限，并了解现有数据能判到哪一层。", "revision": "685a5635ee6a7218250960da4fea3bab0a4b0ebefb1998fa3f9569b76314c6fa"}, {"action": "reply", "by": "Codex/控制器", "at": "2026-12-19T13:15:00.668Z", "text": "第 157155 帧没发出去的直接原因是 MCU 两次尝试时都没有可写空间。现有记录还无法判断是 Linux 处理、确认返回，还是通信窗口限制让空间没及时释放。", "revision": "685a5635ee6a7218250960da4fea3bab0a4b0ebefb1998fa3f9569b76314c6fa"}, {"action": "verify", "by": "Codex/控制器", "at": "2026-12-19T13:15:00.702Z", "text": "下一轮卸力诊断同步记录同一次发送的本地待确认段数、对端可用窗口、确认返回与主机处理时间。用同帧序号比对，保留未能归因的样本。", "revision": "685a5635ee6a7218250960da4fea3bab0a4b0ebefb1998fa3f9569b76314c6fa"}]}], "labels": {"": "已收录 · 待 Codex 阅读", "read": "Codex 已读 · 待答复", "reply": "Codex 已答复", "verify": "待验证", "close": "已关闭", "reopen": "重新跟进"}}</script>
 <script>"use strict";
 const $=id=>document.getElementById(id);
 // M2 exports and local drafts retain their stable item and comment identities.
@@ -903,16 +926,86 @@ const shared=new Map(ledger.rows.map(r=>[r.note.id,r]));
 const ticketId=n=>n.feedbackId||(/^[0-9a-f]{32}$/.test(n.commentId)?"F-"+n.commentId.slice(0,16):null);
 const freshTicket=()=>"F-"+newId().slice(0,16);
 const receiptStage=r=>r.events.length?r.events[r.events.length-1].action:"";
-const statusLabel=(r,n)=>r?ledger.labels[receiptStage(r)]:storageLabel(n);
+function statusLabel(r,n){
+  if(!r)return storageLabel(n);
+  const stage=receiptStage(r);
+  return stage==="verify"?ledger.labels.reply+" · "+ledger.labels.verify:ledger.labels[stage];
+}
 const inboxEnabled=document.documentElement.dataset.inbox==="local" && location.hostname==="127.0.0.1";
 if(inboxEnabled){
-  $("inbox-mode").textContent="项目台账 · 写意见时选「预览并交接」，确认提交这一条。刷新可查最新回执。";
+  $("inbox-mode").textContent="项目台账 · 写意见时选「预览并交接」。页面打开时自动更新回执。";
   $("draft-help").textContent="「仅存草稿」留在当前浏览器。「预览并交接」可将这一条提交到项目台账。";
   $("handoff-help").textContent="提交后，这一条及署名会写入项目台账，可随项目版本分享。只有 Codex 读完并登记才会显示已读。";
   $("handoff-copy").classList.remove("primary");
 }
 const eventLabels={read:"阅读回执",reply:"答复",verify:"验证计划",close:"关闭说明",reopen:"重新跟进"};
 let feedbackLinks=[];
+// The revision identifies the submitted text. Only an extension of the same
+// event history can supersede it, even if a delayed response arrives last.
+function mergeReceipts(rows,complete){
+  const next=new Map(shared);
+  const seen=new Set();
+  const same=(a,b)=>a && b && Object.keys(a).length===Object.keys(b).length &&
+    Object.entries(a).every(([k,v])=>Object.hasOwn(b,k) && b[k]===v);
+  if(!Array.isArray(rows))throw Error("invalid inbox");
+  for(const row of rows){
+    const id=row.note.id,old=shared.get(id);
+    if(!/^F-[0-9a-f]{16}$/.test(id) || !categories.has(row.note.no) || seen.has(id) ||
+       !row.revision || !row.receivedAt || !Array.isArray(row.events) ||
+       !row.events.every(e=>Object.hasOwn(eventLabels,e.action) && e.revision===row.revision))
+      throw Error("invalid receipt");
+    seen.add(id);
+    if(old){
+      if(old.revision!==row.revision || old.receivedAt!==row.receivedAt || !same(old.note,row.note) ||
+         !old.events.every((event,i)=>same(event,row.events[i])))throw Error("receipt history changed");
+      if(old.events.length===row.events.length)continue;
+    }
+    next.set(id,row);
+  }
+  if(complete && next.size!==seen.size)throw Error("missing receipts");
+  if(Array.from(next).every(([id,r])=>shared.get(id)===r))return false;
+  ledger.rows=Array.from(next.values());
+  for(const [id,r] of next)shared.set(id,r);
+  return true;
+}
+function startReceiptUpdates(){
+  if(!inboxEnabled)return;
+  $("receipt-sync").hidden=false;
+  const refresh=$("receipt-refresh"),alert=$("receipt-alert");
+  const stamp=()=>{
+    $("receipt-time").textContent="上次核对 "+new Date().toLocaleTimeString("zh-CN",{hour12:false});
+  };
+  stamp();
+  async function poll(){
+    if(document.hidden || refresh.disabled)return;
+    refresh.disabled=true;
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6000);
+    const before=ledger.rows;
+    try{
+      const response=await fetch("/feedback/receipts",{mode:"same-origin",redirect:"error",
+        cache:"no-store",signal:controller.signal});
+      if(!response.ok)throw Error("unavailable");
+      const data=await response.json();
+      if(before!==ledger.rows)return; // A handoff completed while this read was in flight.
+      const changed=mergeReceipts(data.rows,true);
+      if(changed)drawFeedback();
+      stamp();
+      alert.classList.remove("warn");
+      alert.textContent=changed?"回执已更新":"";
+    }catch{
+      alert.classList.add("warn");
+      alert.textContent="暂时无法核对，当前显示上次记录。";
+    }finally{
+      clearTimeout(timeout);
+      refresh.disabled=false;
+    }
+  }
+  refresh.onclick=poll;
+  window.addEventListener("focus",poll);
+  window.addEventListener("pageshow",e=>{if(e.persisted)poll()});
+  document.addEventListener("visibilitychange",poll);
+  setInterval(poll,10000);
+}
 function packet(n){
   return {format:"duckfoundry.feedback.v1",id:ticketId(n),no:n.no,itemId:n.itemId,
     author:n.author,kind:n.kind,at:n.at,idea:n.idea,check:n.check,...(n.parentId?{parentId:n.parentId}:{})};
@@ -959,11 +1052,10 @@ $("handoff-submit").onclick=async()=>{
     if(!record?.receivedAt || !Array.isArray(record.events) ||
        !Object.entries(note).every(([k,v])=>record.note[k]===v) || note.parentId!==record.note.parentId ||
        !Object.hasOwn(ledger.labels,receiptStage(record)))throw Error("unconfirmed receipt");
-    shared.set(note.id,record);
-    ledger.rows=Array.from(shared.values());
+    mergeReceipts([record],false);
     $("follow-search").value="";
     $("feedback-index").open=true;
-    draw(note.itemId);
+    drawFeedback();
     if($("handoff-preview").value===body){
       $("handoff").close();
       showDestination("#"+note.id);
@@ -1287,15 +1379,12 @@ function copyExperiment(x){
 }
 
 function draw(focusId=null){
-  feedbackLinks=[];
   const logs=new Map();
   for(const n of experiments){
     if(!logs.has(n.itemId))logs.set(n.itemId,[]);
     logs.get(n.itemId).push(n);
   }
   for(const c of cards){
-    const area=c.querySelector(".notes");
-    area.replaceChildren();
     const list=c.querySelector(".items");
     const closed=new Set();
     for(const el of list.querySelectorAll(".personal")){
@@ -1305,6 +1394,22 @@ function draw(focusId=null){
     const local=items.filter(n=>n.no===c.dataset.no);
     for(const n of local)list.append(renderItem(c,n,n.id===focusId || !closed.has(n.id)));
     orderItems(list);
+    for(const row of list.querySelectorAll(".item"))renderLog(row,logs.get(row.dataset.id)||[]);
+  }
+  drawFeedback();
+  const total=notes.length+items.length+experiments.length;
+  $("export").disabled=!total && !dirty;
+  $("copy").disabled=!total;
+  $("copy").textContent=total?"复制记录 ("+total+")":"复制记录";
+  drawStorage();
+  applyFilter();
+}
+function drawFeedback(){
+  feedbackLinks=[];
+  for(const c of cards){
+    const area=c.querySelector(".notes");
+    area.replaceChildren();
+    const list=c.querySelector(".items");
     const threads=new Map();
     for(const entry of projectNotes(c)){
       const id=entry.n.itemId;
@@ -1317,7 +1422,6 @@ function draw(focusId=null){
     }
     for(const row of list.querySelectorAll(".item")){
       const button=row.querySelector(".item-feedback");
-      renderLog(row,logs.get(row.dataset.id)||[]);
       const related=threads.get(row.dataset.id)||[];
       button.textContent="写意见";
       if(related.length)button.append(node("span",String(related.length),"note-count"));
@@ -1328,12 +1432,6 @@ function draw(focusId=null){
   }
   connectFollowups();
   drawIndex();
-  const total=notes.length+items.length+experiments.length;
-  $("export").disabled=!total && !dirty;
-  $("copy").disabled=!total;
-  $("copy").textContent=total?"复制记录 ("+total+")":"复制记录";
-  drawStorage();
-  applyFilter();
 }
 function copyText(){
   const blocks=["鸭造 DuckFoundry · 项目设计指导"];
@@ -1484,6 +1582,7 @@ window.addEventListener("storage",event=>{
 });
 restore();
 draw();
+startReceiptUpdates();
 function showDestination(hash){
   const destination=document.getElementById(hash.slice(1));
   if(!destination)return;
@@ -1565,5 +1664,661 @@ $("file").onchange=async()=>{
   }catch{flash("文件格式或版本不匹配，原记录保留。")}
   finally{$("file").value=""}
 };
+</script>
+<script>
+(()=>{
+"use strict";
+// Loaded inside the offline guide. One registration per stable project item.
+const figures=new Map();
+function register(number,title,source,panels){
+  figures.set(number,{title,source,panels});
+}
+
+function diagram(svg){
+  const ink="#17342e",muted="#536962",rule="#d8e4e0",blue="#1965bc",
+        orange="#ad570c",red="#ba3831",green="#087359";
+  const w=Math.floor(svg.clientWidth),small=w<510;
+  const put=(tag,attrs)=>{
+    const element=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [key,value] of Object.entries(attrs))element.setAttribute(key,value);
+    svg.appendChild(element);
+    return element;
+  };
+  const height=h=>{
+    svg.setAttribute("height",h);
+    svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  };
+  const txt=(x,y,str,color=ink,anchor="middle",size=small?12:14,weight=400)=>{
+    const t=put("text",{x,y:y+size*.34,"font-size":size,"font-weight":weight,"text-anchor":anchor,fill:color});
+    t.textContent=str;
+    return t;
+  };
+  const line=(x1,y1,x2,y2,c=rule,width=1,dash="")=>put("line",{x1,y1,x2,y2,stroke:c,
+    "stroke-width":width,"stroke-dasharray":dash||"none","stroke-linecap":"round"});
+  const box=(x,y,width,h,c=blue,rx=6,opacity=.09)=>put("rect",{x,y,width,height:h,rx,fill:c,"fill-opacity":opacity});
+  const dot=(x,y,r,c=blue)=>put("circle",{cx:x,cy:y,r,fill:c});
+  const path=(d,stroke=ink,fill="none",width=1.6,dash="")=>put("path",{d,stroke,fill,
+    "stroke-width":width,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":dash||"none"});
+  function arrow(x1,y1,x2,y2,c=muted,dash=""){
+    const a=Math.atan2(y2-y1,x2-x1),dx=Math.cos(a),dy=Math.sin(a);
+    line(x1,y1,x2,y2,c,1.7,dash);
+    return path("M"+(x2-6*dx+3.5*dy)+" "+(y2-6*dy-3.5*dx)+"L"+x2+" "+y2+"L"+
+                (x2-6*dx-3.5*dy)+" "+(y2-6*dy+3.5*dx),c);
+  }
+  return {w,small,ink,muted,rule,blue,orange,red,green,txt,line,box,dot,path,arrow,height};
+}
+
+// An ordered flow has no metric spacing. Labels stay horizontal on small screens.
+function stages(s,steps,y){
+  const {w,small,txt,dot,arrow,rule}=s;
+  const span=w/steps.length;
+  steps.forEach(([name,detail,c],i)=>{
+    const x=(i+.5)*span;
+    if(i)arrow(x-span+11,y,x-11,y,c);
+    dot(x,y,7,c);
+    txt(x,y-24,name,c,"middle",small?12:14,600);
+    txt(x,y+23,detail,s.muted,"middle",small?11:13);
+  });
+}
+
+function initFigures(){
+  const all=$("show-figures"),entries=[];
+  const visible=()=>entries.filter(o=>!o.row.hidden);
+  function update(){
+    const list=visible();
+    all.hidden=list.length===0;
+    all.textContent=list.every(e=>e.row.open && !e.panel.hidden)?"收起图解":"展开图解";
+  }
+  for(const row of document.querySelectorAll(".base[data-number]")){
+    const number=row.dataset.number,config=figures.get(number);
+    if(!config)continue;
+    const {title,source,panels}=config;
+    const fig=node("figure","","guide-figure"),toggle=node("button","","fig-toggle");
+    const panel=node("div","","fig-panel"),origin=node("p",source,"fig-origin");
+    fig.id="fig-"+number;
+    toggle.type="button";
+    toggle.append(node("span","图解","fig-key"),node("span",title,"fig-title"));
+    panel.id=fig.id+"-body";
+    panel.hidden=true;
+    toggle.setAttribute("aria-controls",panel.id);
+    toggle.setAttribute("aria-expanded","false");
+    const choices=node("div","","choices"),caption=node("figcaption","","fig-caption");
+    choices.setAttribute("role","group");choices.setAttribute("aria-label",title);
+    caption.setAttribute("aria-live","polite");
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("class","diagram");
+    svg.setAttribute("role","img");
+    let current=0,lastWidth=0;
+    function render(){
+      const width=svg.clientWidth;
+      if(panel.hidden || !row.open || !width || lastWidth===width)return;
+      const [label,drawPanel,description]=panels[current];
+      svg.replaceChildren();
+      drawPanel(diagram(svg));
+      const summary=Array.from(svg.querySelectorAll("text"),n=>n.textContent).join(" · ");
+      svg.setAttribute("aria-label",title+" · "+label+"。"+summary);
+      caption.textContent=description;
+      lastWidth=width;
+    }
+    if(panels.length>1)panels.forEach(([label],i)=>{
+      const b=node("button",label);
+      b.type="button";b.setAttribute("aria-pressed",String(i===0));
+      b.onclick=()=>{
+        current=i;
+        for(const sibling of choices.children)sibling.setAttribute("aria-pressed",String(sibling===b));
+        lastWidth=0;render();
+      };
+      choices.append(b);
+    });
+    panel.append(origin,choices,svg,caption);
+    fig.append(toggle,panel);
+    row.querySelector("dl").after(fig);
+    function open(show){
+      if(show)row.open=true;
+      toggle.setAttribute("aria-expanded",String(show));
+      panel.hidden=!show;
+      if(show)render();
+    }
+    toggle.onclick=()=>{open(panel.hidden);update()};
+    row.addEventListener("toggle",()=>{render();update()});
+    if(typeof ResizeObserver==="function")new ResizeObserver(render).observe(panel);
+    else window.addEventListener("resize",render);
+    entries.push({row,fig,panel,open});
+  }
+  all.onclick=()=>{
+    const list=visible(),show=list.some(e=>!e.row.open || e.panel.hidden);
+    for(const e of list)e.open(show);
+    update();
+  };
+  for(const button of filters)button.addEventListener("click",update);
+  function locate(){
+    if(location.hash==="#figures-open"){
+      document.querySelector('[data-filter="未解决"]').click();
+      for(const e of visible())e.open(true);
+      document.querySelector(".filters").scrollIntoView();
+    }else{
+      const entry=entries.find(e=>"#"+e.fig.id===location.hash);
+      if(entry){
+        entry.open(true);
+        entry.fig.scrollIntoView({block:"start"});
+      }
+    }
+    update();
+  }
+  window.addEventListener("hashchange",locate);
+  locate();
+}
+
+// Timing examples use one clock per interval. Diagram positions in event flows
+// convey ordering only. The 75 ms check concerns the feedback used by a command.
+register("1.1","哪一段反馈需要在本机闭环？","UNO Q 起坐实验版 · 数据流示意 · 2026-12-18",[
+  ["控制分工",s=>{
+    const {w,small,ink,muted,blue,green,orange,box,txt,arrow,line,dot}=s;
+    s.height(243);
+    const a=w*.2,b=w*.8;
+    txt(a,20,"板载 Linux",ink,"middle",14,600);
+    txt(b,20,"MCU",green,"middle",14,600);
+    line(w/2,40,w/2,225,s.rule,1,"3 4");
+    txt(a,50,"限时动作意图",blue);
+    arrow(a+14,67,b-14,67,blue);
+    dot(b,67,4,blue);
+    box(w*.54,89,w*.455,120,green,9,.08);
+    txt(b,111,"本地反馈",green);
+    txt(b,181,"关节目标",green);
+    arrow(b+24,130,b+24,159,green);arrow(b-24,159,b-24,130,green);
+    txt(b,145,"10 ms",ink,"middle",11,600);
+    txt(a,125,"任务管理",ink);
+    arrow(w*.53,168,a+4,168,orange);
+    txt(a,192,"状态回传",orange);
+    txt(w/2,227,"控制周期与主机消息独立",muted,"middle",12);
+  },"MCU 每 10 ms 用本地反馈计算关节目标。换到 RK3566 后，仍需验证执行端在满载时的延迟和独立停机能力。"]
+]);
+
+register("1.2","主状态变了，IMU 快照也换了吗？","rt02 真机卸力 · 第 3409–3411 帧 · 2026-12-19",[
+  ["采样时序",s=>{
+    const {w,small,txt,box,arrow,dot,line,blue,orange,muted}=s;
+    s.height(232);
+    const p=w/3,x=i=>(i+.5)*p,f=small?11:13;
+    txt(0,18,"控制拍",muted,"start",12);arrow(55,18,w-6,18,muted);
+    box(2,40,p*2-4,114,orange,8,.075);
+    [[3409,1.052],[3410,11.050],[3411,.973]].forEach(([id,age],i)=>{
+      const c=i===1?orange:blue;
+      txt(x(i),61,"帧 "+id,c,"middle",f,600);
+      dot(x(i),84,4,c);
+      txt(x(i),136,i===1?"复用 A":i===0?"快照 A":"新快照",c,"middle",f,500);
+      txt(x(i),206,age.toFixed(3)+" ms",c,"middle",f,600);
+    });
+    arrow(x(0),92,x(0),115,blue);arrow(x(0)+7,88,x(1)-6,116,orange);
+    arrow(x(2),92,x(2),115,blue);
+    line(0,164,w,164);
+    txt(0,180,"主状态采样时的 IMU 年龄",muted,"start",12);
+  },"相邻两帧都引用 MCU 时间戳 36,443,094 µs。第 3410 帧的 IMU 样本已过去 11.050 ms，单看状态序号无法发现复用。"],
+  ["两轮对照",s=>{
+    s.height(179);
+    s.txt(0,19,"每 30,000 拍内的重复对数",s.muted,"start",12);
+    const values=[1375,1304,1315,1387,1314,1535],p=(s.w-44)/6;
+    ["rt01","rt02"].forEach((name,i)=>{
+      const y=81+i*58;
+      s.txt(0,y,name,s.ink,"start",12,600);
+      values.forEach((v,k)=>{
+        const x=44+p*(k+.5);
+        if(!i)s.txt(x,46,"段 "+(k+1),s.muted,"middle",11);
+        s.box(x-p*.46,y-17,p*.92,34,i?s.orange:s.green,4,i?v/6800:.08);
+        s.txt(x,y,i?v:0,s.ink,"middle",s.small?11:13,500);
+      });
+    });
+  },"只统计帧号连续的相邻对。首轮 0 / 180,000，第二轮 8,230 / 179,998。末段有一次缺帧，剔除了跨缺口的比较。"]
+]);
+
+function agePanel(s,delayed){
+  const {w,small,txt,box,line,dot,blue,green,red,muted}=s;
+  s.height(247);
+  const x=t=>18+(w-36)*t/84,stop=delayed?80.003:70.018;
+  txt(0,16,"MCU 相对时间（ms）",muted,"start",12);
+  for(const t of [0,20,40,60,75,80]){
+    if(t!==80 || !small)txt(x(t),42,t,t===75?red:muted,"middle",11);
+    line(x(t),55,x(t),195,t===75?red:s.rule,t===75?1.6:1,"3 4");
+  }
+  txt(x(0),75,"依据 3404",blue,"start",12,600);
+  box(x(0),91,x(stop)-x(0),13,blue,3,.82);
+  if(delayed)box(x(75),91,x(stop)-x(75),13,red,2,1);
+  dot(x(stop),97,4,delayed?red:blue);
+  txt(x(71),121,delayed?"≥ 80.003 ms":"70.018 ms",delayed?red:blue,"end",13,600);
+  txt(x(20.022),147,"指令 1400 已沿用",green,"start",12,500);
+  box(x(20.022),161,x(stop)-x(20.022),12,green,3,.78);
+  txt(x(71),189,delayed?"≥ 59.981 ms":"49.996 ms",green,"end",13,600);
+  txt(w/2,224,delayed?"第 3412 拍 · 旧依据过期":"第 3411 拍 · 还剩 4.982 ms",delayed?red:green,"middle",small?13:15,600);
+}
+register("2.1","指令仍有效，依据为什么可能先过期？","rt02 · 实测时序重建与假设回放 · 2026-12-19",[
+  ["实测",s=>agePanel(s,false),"实际检查时，旧反馈比指令沿用时间早了约 20 ms。随后登记新指令 1401，实测没有过期。"],
+  ["假设晚一拍",s=>agePanel(s,true),"只在回放中把 1401、1402 同时推迟一拍。即使顺序完整，先检查的旧反馈也会超过 75 ms。"]
+]);
+
+register("2.2","主状态在哪一步没发出去？","rt02 真机卸力 · 以 MCU 帧序对齐 Linux 收包 · 2026-12-19",[
+  ["收发与缺帧",s=>{
+    const {w,small,txt,box,line,dot,arrow,blue,orange,red,muted}=s;
+    const L=small?55:125,p=(w-L)/3,x=i=>L+(i+.5)*p,f=small?11:13;
+    s.height(346);
+    txt(0,19,"MCU 时间",muted,"start",12);arrow(76,19,w-7,19,muted);
+    box(x(1)-p*.49,32,p*.98,187,red,8,.066);
+    for(let i=0;i<3;i++){
+      const X=x(i),lost=i===1,c=lost?red:blue;
+      txt(X,51,157154+i,lost?red:s.ink,"middle",small?13:16,600);
+      txt(X,73,["0 ms","约 10 ms","20 ms"][i],muted,"middle",f);
+      if(lost){
+        dot(X,96,4,blue).setAttribute("fill-opacity",".5");
+        arrow(X,103,X,121,blue);
+        txt(X,137,small?"0 B × 2":"两次均为 0 B",red,"middle",f,600);
+        txt(X,155,"4.099 ms",red,"middle",f);
+        line(X,167,X,175,red,1.5,"3 3");
+        line(X-4,176,X+4,184,red,2);line(X+4,176,X-4,184,red,2);
+      }else{
+        dot(X,96,4,c);arrow(X,104,X,125,c);
+        txt(X,141,"发出",c,"middle",f,500);arrow(X,157,X,184,c);
+      }
+      txt(X,202,lost?"缺帧":"收到",c,"middle",f,600);
+    }
+    [[51,"控制拍","控制拍"],[96,"主状态","IMU＋关节"],[140,"发送","Bridge 发送"],[202,"Linux","Linux 收包"],[270,"发令","Linux 发卸力指令"],[320,"回显","MCU 回显"]]
+      .forEach(([y,short,long])=>txt(0,y,small?short:long,s.ink,"start",f,500));
+    line(x(0),225,x(2),225,muted);for(const i of [0,2])line(x(i),221,x(i),229,muted);
+    txt(x(1),242,"收包相隔 12.445 ms",muted,"middle",f);
+    arrow(x(0)-9,214,x(0)-9,262,orange);
+    dot(x(0),277,4,orange);
+    txt(x(0)+4,264,"引用反馈 157154",s.ink,"start",f);
+    arrow(x(0)+9,278,x(2)-5,314,orange);
+    txt(x(1),317,"指令 78274",orange,"middle",f,600);
+    dot(x(2),319,4,orange);txt(x(2),336,small?"157156":"帧 157156",muted,"middle",f);
+  },"MCU 两次尝试都没有可写空间，主状态 157155 缺失。该帧时刻只按周期估计。指令 78274 在 157156 正常回显。两端分别计时，不能据此计算单向延迟。"],
+  ["为何是 0 B",s=>{
+    const {w,small,txt,box,blue,orange,red,green,muted}=s;
+    s.height(248);
+    txt(0,16,"离线复现 · 4 段窗口，每段 256 B",muted,"start",12);
+    [[blue,"本地 4 段等确认","对端允许 4 段"],[orange,"本地待确认 0 段","对端允许 0 段"]].forEach(([c,a,b],i)=>{
+      const y=49+i*88;
+      txt(0,y,a,c,"start",small?12:14,600);txt(w,y,b,s.ink,"end",small?12:14);
+      const unit=(w-60)/4;
+      for(let j=0;j<4;j++){
+        box(j*unit,y+14,unit-5,32,c,4,i?.1:.16);
+        txt((j+.5)*unit-2,y+30,i?"未开放":"待确认",c,"middle",small?11:13);
+      }
+      txt(w-2,y+30,"0 B",red,"end",15,600);
+    });
+    txt(w/2,220,"主状态 262 B · 至少需要两段",s.ink,"middle",small?12:14,500);
+  },"两条路径都能复现零空间。现场没有同时记录待确认数和对端窗口，尚不能判定是哪一条。"]
+]);
+
+register("2.4","发出、收到和采纳为什么要分开计数？","单槽接收示意 · 对照 rt02 卸力实测 · 2026-12-19",[
+  ["假设同拍抵达",s=>{
+    const {w,small,txt,blue,orange,red,muted}=s;
+    s.height(215);
+    txt(0,18,"事件先后 · 机制示意",muted,"start",12);
+    stages(s,[["发 A","收到 A",blue],["发 B","B 替换 A",orange],["控制拍","只采纳 B",blue]],91);
+    s.line(0,141,w,141);
+    txt(w/2,175,"派发 2　收到 2　采纳 1",red,"middle",small?13:16,600);
+  },"两个回调若在同一拍取指前到达，旧值可能被覆盖。单看采纳跳号无法判断链路丢包。该图只演示机制。"],
+  ["第二轮实测",s=>{
+    s.height(203);
+    s.txt(0,18,"诊断窗口 · 30 分钟",s.muted,"start",12);
+    stages(s,[["有效回调","90,000",s.blue],["覆盖","0",s.green],["采纳","90,000",s.green]],84);
+    s.box(0,137,s.w,48,s.orange);
+    s.txt(s.w/2,161,"时隙漏发 1 次 · 推理漏调度 9 次",s.orange,"middle",s.small?12:14,500);
+  },"采纳序号连续，主机仍漏掉一次调度。未派发的时隙与派发后未采纳的指令要分别统计。"]
+]);
+
+register("3.1","失联后，回坐与任务成功如何区分？","退出策略示意 · 尚未接入带力程序 · 2026-12-18",[
+  ["退出顺序",s=>{
+    s.height(229);
+    s.txt(0,20,"拟验证路径 · 仅在具备支撑与供电条件时",s.muted,"start",s.small?11:13);
+    stages(s,[["失联","旧任务失效",s.red],["下降","核对支撑",s.orange],["坐稳","确认低位",s.orange],["卸力","复核状态",s.orange]],89);
+    s.box(0,141,s.w,61,s.red);
+    s.txt(s.w/2,161,"受控退出 ≠ 原任务成功",s.red,"middle",14,600);
+    s.txt(s.w/2,185,"中途条件不满足时的处理仍待验证",s.muted,"middle",12);
+  },"正常回坐到卸力约需 9 至 10 秒。失联时不能直接假定这段时间内一直具备双脚支撑。"]
+]);
+
+register("6.3","从写下意见到收到答复，中间有哪些回执？","项目台账 · 处理顺序示意 · 2026-12-19",[
+  ["回执顺序",s=>{
+    s.height(207);
+    s.txt(0,21,"浏览器",s.muted,"start",12);
+    s.txt(s.w,21,"项目台账",s.muted,"end",12);
+    s.arrow(61,21,s.w-69,21,s.muted);
+    stages(s,[["草稿","个人保存",s.muted],["收录","确认提交",s.blue],["已读","理解摘要",s.blue],["答复","答复原文",s.green]],85);
+    s.txt(s.w/2,148,"需要复测时，答复后仍标为待验证",s.orange,"middle",s.small?12:14,500);
+    s.txt(s.w/2,177,"关闭时另记结论与依据",s.muted,"middle",12);
+  },"本机服务会自动核对回执。离线文件显示生成时的状态。更新回执不会替任何人签署已读。"]
+]);
+
+// 4.1  diag01 frames 5119–5185. Per-channel normalised power, rounded
+// to 0.01 percentage points. Mean removed, Hann window, 67 samples.
+register("4.1","头部慢摆和机身振动在同一个频段吗？","真机片段 · diag01 第 5119–5185 帧 · 2026-12-18",[
+  ["同窗频谱",s=>{
+    const {w,small,txt,box,line,dot,ink,muted,blue,orange}=s;
+    const chans=[
+      ["32 号编码器",blue,1.492530529,[1.29,.03,1.04,36.61,47.34,4.66,.46,.17,.10,.42,.51,.83,.15,.11,.07,.04,.06,1.39,1.19,.03,.04,.14,.65,.79,.38,.02,.13,.12,.13,.07,.55,.35,.12,.03]],
+      ["陀螺仪 Z",orange,1.492562189,[.01,0,.05,.14,.14,.04,.20,0,.02,.05,1.36,3.42,1.05,.39,.21,.57,1.12,7.14,30.06,15.83,2.47,6.01,3.64,6.23,4.29,3.71,3.08,.32,1.25,2.52,2.68,1.45,.25,.33]]
+    ];
+    s.height(277);
+    const x=f=>39+(w-60)*f/50;
+    txt(0,15,"各频点占本通道总功率的比例",muted,"start",12);
+    [0,10,20,30,40,50].forEach(hz=>{
+      line(x(hz),50,x(hz),228,s.rule,1,"3 4");
+      txt(x(hz),244,hz,muted,"middle",11);
+    });
+    chans.forEach(([name,c,df,data],i)=>{
+      const base=126+102*i,peak=data.indexOf(Math.max(...data)),p=x(peak*df);
+      txt(0,base-84,name,c,"start",small?12:14,600);
+      txt(w,base-84,"主峰 "+(df*peak).toFixed(2)+" Hz",c,"end",small?12:14,600);
+      for(const t of [0,50]){
+        line(x(0),base-1.36*t,x(50),base-1.36*t);
+        txt(32,base-1.36*t,t+"%",muted,"end",11);
+      }
+      const bw=(x(df)-x(0))*.74;
+      data.forEach((v,k)=>box(x(df*k)-bw/2,base-1.36*v,bw,1.36*v,c,.8,k===peak?1:.56));
+      dot(p,base-1.36*data[peak],3.1,c);
+    });
+    txt(w/2,265,"频率（Hz）",ink,"middle",12);
+  },"两组频谱各自归一化，只比较频率分布。两处主峰不同，不能凭这一段把高频信号归因于 32 号关节。"],
+  ["20 Hz 以上",s=>{
+    const {w,txt,box,blue,orange,muted}=s;
+    s.height(210);
+    [["32 号编码器",6.3,blue],["陀螺仪 Z",93.1,orange],["加速度计 Y",94.4,orange]].forEach(([name,v,c],i)=>{
+      const y=24+57*i;
+      txt(1,y,name,s.ink,"start");
+      txt(w-1,y,v.toFixed(1)+"%",c,"end",14,600);
+      box(0,y+12,w,11,muted,3,.13);box(0,y+12,w*v/100,11,c,3,.92);
+    });
+    txt(0,187,"0%",muted,"start",12);txt(w,187,"100%",muted,"end",12);
+  },"20 Hz 是分段统计的界线。100 Hz 采样仍可能发生混叠，需用独立运动与接触观测核对。"]
+]);
+
+// 6.1  Only the five groups with at least one accepted cycle in docs/m2/cycles.csv.
+register("6.1","累计 7 轮通过，为什么连续最好只有 2 轮？","真机验收 · 充电后 13 组中有通过轮的 5 组 · 2026-12-18",[
+  ["逐轮结果",s=>{
+    const {w,small,txt,line,box,green,red,muted}=s;
+    s.height(268);
+    const left=small?72:110,pitch=(w-left)/5;
+    txt(0,19,"试验组",muted,"start",12);
+    for(let j=0;j<5;j++)txt(left+pitch*(j+.5),19,small?(j+1)+"轮":"第 "+(j+1)+" 轮",muted,"middle",12);
+    [["05",1],["10",2],["11",1],["12",2],["15",1]].forEach(([id,n],i)=>{
+      const y=51+i*37;
+      txt(0,y,"charge"+id,s.ink,"start",small?12:13,500);
+      for(let j=0;j<5;j++){
+        const x=left+pitch*(j+.5),c=j<n?green:j===n?red:muted;
+        box(x-pitch*.45,y-14,pitch*.9,28,c,5,j>n?.07:.11);
+        if(j<n)s.path("M"+(x-6)+" "+y+"l4 4 8 -9",green,"none",2);
+        else if(j===n){line(x-5,y-5,x+5,y+5,c,2);line(x-5,y+5,x+5,y-5,c,2)}
+        else line(x-4,y,x+4,y,muted,1.4);
+      }
+    });
+    ["✓ 通过","× 拒收","— 未做"].forEach((label,i)=>txt((i+.5)*w/3,241,label,[green,red,muted][i],"middle",13,500));
+  },"每行从第 1 轮重新计数，不能跨组累计。charge10 和 charge12 各连续通过 2 轮。另一次高位卸力的整组记录已隔离。"],
+  ["单轮条件",s=>{
+    s.height(197);
+    s.txt(0,22,"单轮需逐项核对",s.ink,"start",14,600);
+    stages(s,[["起立","入口合格",s.blue],["站稳","连续 10 秒",s.blue],["回坐","受控下降",s.blue],["卸力","坐稳复核",s.blue]],87);
+    s.box(0,144,s.w,35,s.orange);
+    s.txt(s.w/2,161,"全程核对足底支撑与外部辅助",s.orange,"middle",s.small?12:14,500);
+  },"同一版本连续通过 5 轮才满足目标。板端完成数不能替代逐轮验收。"]
+]);
+
+register("7.1","两套机身都有 15 路，控制指令走哪条路？","部署方案 · 两条路径均待实机核对 · 2026-12-09",[
+  ["部署路径",s=>{
+    const {w,txt,line,blue,orange,muted}=s;
+    s.height(255);
+    txt(0,20,"沿用 XGO 机身",s.ink,"start",14,600);
+    stages(s,[["RK3566","限时请求",blue],["UNO Q","本地控制",blue],["XGO","15 路",orange]],83);
+    line(0,129,w,129);
+    txt(0,151,"完整 Pollen 参考机身",s.ink,"start",14,600);
+    stages(s,[["RK3566","运动服务",blue],["UART","1 Mbps",blue],["XL330","15 路",orange]],212);
+  },"上层任务可共用。机身、驱动和总线不同，接入前需核对编号、方向、零位和独立停机。"],
+  ["关节映射",s=>{
+    const {w,small,txt,box,blue,green,orange,muted}=s;
+    s.height(198);
+    txt(0,22,"Pollen 参考机 · 15 路分工",s.ink,"start",14,600);
+    let start=0;
+    for(const [name,count,c] of [["左腿",5,blue],["头颈",4,green],["右腿",5,blue],["喙",1,orange]]){
+      const p=(w-18)/15,mid=2+(start+count/2)*p;
+      txt(mid,63,name,c,"middle",small?12:14);
+      for(let j=0;j<count;j++)box(3+(start+j)*p,82,p-3,29,c,3,.8);
+      txt(mid,130,count,c,"middle",14,600);start+=count;
+    }
+    txt(w/2,170,"策略输出 14 路 · 喙单独控制",muted,"middle",small?12:14);
+  },"这是功能分组，不代表物理总线编号。XGO 和 Pollen 的关节映射必须分别验证。"]
+]);
+
+register("7.2","充好电后，最低一路离门槛还有多远？","真机卸力 · 每次检查 15 路 · 2026-12-19",[
+  ["电压范围",s=>{
+    const {w,small,txt,line,box,dot,red,blue,muted}=s;
+    const start=small?72:140,axis=v=>start+(w-start-12)*(v-7.1)/1.2;
+    s.height(279);
+    txt(0,16,"检查顺序",muted,"start",12);txt(w,16,"执行端电压（V）",muted,"end",12);
+    box(start,54,axis(7.5)-start,200,red,0,.055);
+    for(const t of [7.2,7.5,7.8,8.0,8.2]){
+      const x=axis(t);
+      txt(x,38,t.toFixed(1),t===7.5?red:muted,"middle",small?11:12,500);
+      line(x,54,x,254,t===7.5?red:s.rule,t===7.5?1.5:1,t===7.5?"4 4":"");
+    }
+    [["首次上电 ①",7.2,7.3],["首次上电 ②",7.2,7.3],["再充电 ①",8.0,8.2],["再充电 ②",8.0,8.1],["恢复后",7.9,8.0]].forEach(([label,lo,hi],i)=>{
+      const y=75+39*i,c=lo<7.5?red:blue;
+      txt(0,y,label,s.ink,"start",small?11:13);
+      line(axis(lo),y,axis(hi),y,c,4);
+      dot(axis(lo),y,4.5,c);dot(axis(hi),y,4.5,c);
+      txt(lo<7.5?axis(7.5)+8:axis(lo)-9,y,lo.toFixed(1)+"–"+hi.toFixed(1),c,lo<7.5?"start":"end",small?11:13,500);
+    });
+    line(0,132,w,132,s.rule,1,"3 4");
+    txt(axis(7.5),269,"7.5 V 门槛",red,"middle",12,500);
+  },"横线连接同一次检查的最低与最高读数。再充电后两次最低均为 8.0 V，比项目门槛高 0.5 V。卸力读数不能预测带载压降。"]
+]);
+
+// Schematic silhouettes only. Contact states are hypotheses, never load estimates.
+{
+  function glyph(s,transform){
+    const place=el=>el.setAttribute("transform",transform);
+    return {
+      outline:(d,c,fill="none",width=1.5,dash="")=>place(s.path(d,c,fill,width,dash)),
+      pin:(x,y,r,c)=>place(s.dot(x,y,r,c))
+    };
+  }
+
+  // The duck faces the top of the page. The right foot is the example swing foot.
+  function feet(s,x,y,scale,phase){
+    for(const side of [-1,1]){
+      const raised=side===1 && phase===1;
+      const offset=side===1 ? 10-phase*15 : 10;
+      const c=raised?s.orange:s.blue;
+      const {outline,pin}=glyph(s,"translate("+x+" "+y+") scale("+scale+") translate("+(side*20)+" "+offset+")");
+      outline("M-12-15 Q-12-24 -4-24 H4 Q12-24 12-15 V16 Q12 23 5 23 H-5 Q-12 23 -12 16Z",
+        c,raised?"none":"#e7f1ff",1.7,raised?"4 3":"");
+      if(raised){
+        outline("M0 12V-13 M-5-7L0-13 5-7",c,"none",2);
+      }else{
+        outline("M-7-16H7 M-8-11H8 M-7 16H7",c,"none",1);
+        pin(0,4,5,c);pin(0,4,2.4,"white");
+      }
+    }
+  }
+
+  register("5.1","迈出一步时，哪只脚在支撑？","动作示意 · 2026-12-18",[
+    ["支撑变化",s=>{
+      const {w,small,ink,muted,blue,orange,txt,arrow,line,height}=s;
+      height(229);
+      txt(1,13,"动作顺序",muted,"start",12);
+      arrow(60,13,w-61,13,muted);
+      txt(w-1,13,"足底俯视",muted,"end",12);
+      const step=w/3,scale=Math.min(1.33,(step-20)/68);
+      for(let i=0;i<3;i++){
+        const x=(i+.5)*step;
+        txt(x,45,["双脚站立","抬起右脚","右脚落地"][i],ink,"middle",small?12:14,600);
+        feet(s,x,116,scale,i);
+        txt(x,181,["移重前","左脚支撑","重新站稳"][i],i===1?orange:muted);
+      }
+      for(const x of [step,step*2])line(x,40,x,188);
+      line(w/2-97,214,w/2-77,214,blue,2);
+      txt(w/2-70,214,"着地",ink,"start",12);
+      line(w/2+25,214,w/2+45,214,orange,2,"4 3");
+      txt(w/2+52,214,"离地",ink,"start",12);
+    },"以右脚迈步为例。图中接触状态仅作示意，真机尚未独立测量足底载荷。"],
+    ["中途停步",s=>{
+      const {w,small,ink,muted,orange,txt,arrow,line,height}=s;
+      height(226);
+      for(let i=0;i<2;i++){
+        const x=w*(i ? .75 : .25);
+        txt(x,17,i?"单脚支撑时叫停":"双脚着地时叫停",ink,"middle",small?12:14,600);
+        feet(s,x,77,Math.min(1.35,w/196),i);
+        txt(x,146,i?"还要确认落脚":"核对双脚支撑",i?orange:muted);
+        line(x,163,x,174,muted);
+        line(x,174,w/2,174,muted);
+      }
+      arrow(w/2,174,w/2,193,muted);
+      txt(w/2,213,"确认双脚站稳后，再接受新动作",ink,"middle",small?12:14,600);
+    },"停步能力待验证。需要分别检查停止距离、滑移和旧指令是否会让鸭子重新起步。"]
+  ]);
+
+  // Local origin is on the floor under the seated hip. Rotate the same joint
+  // sketch onto its back to show why the standing entry cannot be reused.
+  function duck(s,x,floor,k,supine){
+    const {ink,muted}=s, shell="#eef3f7",bill="#ffc44a";
+    const shift=supine ? "translate("+(x+63*k)+" "+(floor-35*k)+") scale("+k+") rotate(-90)"
+                       : "translate("+(x-10*k)+" "+floor+") scale("+k+")";
+    const {outline,pin}=glyph(s,shift);
+    const pivot=(u,v)=>{pin(u,v,5.5,ink);pin(u,v,3.6,"white");pin(u,v,1.6,muted)};
+    // Neck linkage, trunk and folded leg.
+    outline("M-7-52L3-84 16-80 6-48Z",ink,muted);
+    outline("M-35-47Q-35-57-25-57H7Q17-57 17-47V-23Q17-13 6-13H-25Q-35-13-35-23Z",ink,shell);
+    outline("M-27-47H-15 M-27-42H-15 M-27-37H-15",muted);
+    outline("M-6-26L30-39Q40-40 41-33Q42-27 36-23L20-7H7L20-24L-3-14Z",ink,"#dae4ec");
+    outline("M-1-20L34-32 14-8",muted);
+    outline("M0-8Q0-13 6-13H23L30-7H46Q53-7 53-2V0H0Z",ink,bill);
+    pivot(-1,-20);pivot(34,-32);pivot(14,-8);pivot(0,-53);
+    // Domed head with camera and the two halves of the bill.
+    outline("M-15-94Q-15-125 9-125Q33-125 34-99L34-92Q34-79 17-79H1Q-15-79-15-94Z",ink,shell);
+    outline("M10-98H48Q55-98 55-93Q55-85 45-85H19Q10-85 10-91Z",ink,bill);
+    outline("M11-92H54",ink);
+    pin(18,-109,4.7,ink);pin(19,-110,1.5,"white");
+    pin(-6,-91,2.3,muted);
+  }
+
+  register("5.2","为什么仰卧不能直接起立？","姿态示意 · 2026-12-18",[
+    ["起点对照",s=>{
+      const {w,small,ink,muted,blue,red,txt,line,height}=s;
+      const k=Math.min(1.24,(w/2-14)/128),floor=45+125*k;
+      height(Math.ceil(floor+72));
+      line(w/2,8,w/2,floor+57);
+      for(let i=0;i<2;i++){
+        const x=w*(i ? .75 : .25),c=i?red:blue,half=Math.min(w/4-6,110);
+        txt(x,17,i?"仰卧":"自然低坐",ink,"middle",small?13:15,600);
+        duck(s,x,floor,k,i===1);
+        line(x-half,floor+1,x+half,floor+1,muted);
+        line(x+(i?16:-9)*k,floor+1,x+(i?40:42)*k,floor+1,c,3);
+        txt(x,floor+25,i?"起立入口不适用":"可检查起立条件",c,"middle",small?12:14,600);
+        txt(x,floor+48,i?"翻身路径待设计":"移重与平脚检查",muted,"middle",small?12:13);
+      }
+    },"侧视示意。已有起坐记录从合格低坐姿开始。仰卧时接触位置改变，支撑转换和中止条件都待验证。"]
+  ]);
+}
+
+{
+  // 8.1 · docs/project-progress.md, M3 synthetic endpoint pairs.
+  // Side view only. The reported lateral component comes from the ground plane.
+  function projection(s, shifted){
+    const {w,small,ink,muted,rule,blue,green,txt,line,box,dot,path,arrow,height}=s;
+    height(221);
+    const lens=w*.12+18, start=shifted?w*.41:w*.59, end=shifted?w*.72:start;
+    const floor=w*.18+7, ground=142, top=shifted?43:31, base=91;
+    const f=small?11:13;
+    // Rays connect the same camera to markers with different heights.
+    for(const [x,y] of [[start,base],[end,top],[floor,ground]]){
+      line(lens,53,x,y,rule,1.4);
+    }
+    box(lens-34,43,23,20,ink,4,1);
+    path("M"+(lens-11)+" 49l10 -5v18l-10 -5Z",ink,ink);
+    dot(lens-28,49,2,"white");
+    txt(lens-17,26,"固定相机",muted,"middle",f);
+    line(6,ground,w-6,ground,muted,1.4);
+    box(floor-12,ground-3,24,6,ink,1,1);
+    box(floor-5,ground-2,10,4,"white",0,1);
+    txt(floor,162,small?"地面 1 号":"地面标记 1",muted,"middle",f);
+    const marker=(x,y,c)=>{
+      box(x-9,y-9,18,18,c,2,1);
+      box(x-5,y-5,10,10,"white",0,1);
+      box(x-3,y-3,6,6,c,0,1);
+      box(x,y,3,3,"white",0,1);
+    };
+    line(end,(shifted?top:base)+10,end,ground,blue,1.4,"4 4");
+    if(shifted)line(start,base+10,start,ground,muted,1.4,"4 4");
+    marker(start,base,ink);
+    marker(end,top,blue);
+    txt(start,base-23,"起点",ink,"middle",f);
+    txt(end,top-21,"终点",blue,"middle",f);
+    const dim=end+16;
+    arrow(dim,base,dim,top,blue);
+    txt(dim+6,(top+base)/2,shifted?"+4 cm":"+5 cm",blue,"start",f,600);
+    if(shifted){
+      line(start+12,base,dim,base,muted,1,"3 4");
+      dot(start,ground,4,ink);
+      arrow(start+6,ground,end-7,ground,green);
+      txt((start+end)/2,ground-15,"前移 20 cm",green,"middle",f,600);
+    }
+    dot(end,ground,4.5,green);
+    txt((start+end)/2,162,shifted?"另向右 6 cm":"地面投影重合",green,"middle",f,500);
+    box(0,181,w,36,green);
+    txt(w/2,199,shifted?"测得前移 20.05 cm，右移 6.05 cm":"测得前移 0.00 cm，左移 0.00 cm",
+      ink,"middle",small?12:14,600);
+  }
+  register("8.1","躯干标记在地面上移动了多少？","M3 合成图像 · 侧视示意 · 2026-12-09",[
+    ["原地升高",s=>projection(s,false),"躯干 0 号标记在画面中上移。用地面 1 号标记作基准，两次投影落在同一点。"],
+    ["平移并升高",s=>projection(s,true),"侧视图只画前移和升高，右移量在地面上另计。终点标记被遮挡时，程序返回「证据不足」。"]
+  ]);
+
+  // 9.1 · docs/development.md, two input frames from the same simulation test.
+  // Draw a schematic of the view, without embedding the private image files.
+  function views(s){
+    const {w,small,ink,muted,blue,orange,txt,line,box,dot,path,height}=s;
+    height(242);
+    const h=160,d=h*9/16,y=36;
+    for(const hidden of [false,true]){
+      const cx=w*(hidden ? .72 : .28),x=cx-d/2;
+      txt(cx,15,hidden?"球被遮挡":"球可见",ink,"middle",small?12:14,500);
+      box(x,y,d,h,"#54799b",5,1);
+      box(x,y+17,d,125,"#66717a",0,1);
+      box(x,y+142,d,18,"#425b73",4,1);
+      line(x,y+142,x+d,y+142,"#425b73",1.2);
+      if(!hidden){
+        dot(cx,y+104,12,"#8723aa");
+        dot(cx,y+102,10.2,"#b134cf");
+        dot(cx-2,y+98,3.2,"#de8cea");
+      }
+      for(const dx of [-1,1])for(const dy of [-1,1]){
+        const a=cx+dx*(d/2-6),b=y+h/2+dy*(h/2-6);
+        path("M"+(a-dx*8)+" "+b+"H"+a+"v"+(-dy*8),"white","none",1.3);
+      }
+      txt(cx,218,hidden?"「看不清」":"紫色球在中央偏下",hidden?orange:blue,"middle",small?12:14,600);
+    }
+    if(!small)txt(w/2,116,"球在哪边？",muted);
+  }
+  function durations(s){
+    const {w,small,muted,ink,rule,blue,txt,line,box,dot,height}=s;
+    height(209);
+    const start=small?54:92,scale=(w-start-16)/6.4,x=t=>start+t*scale;
+    txt(0,15,"进程总耗时（秒）",muted,"start",12);
+    for(const t of [0,2,4,6]){
+      line(x(t),48,x(t),190,rule,1,"3 4");
+      txt(x(t),34,String(t),muted,"middle",12);
+    }
+    for(const [y,label,t] of [[91,"球可见",2.23],[167,"球被挡",6.03]]){
+      txt(0,y,label,ink,"start");
+      box(start,y-5,x(t)-start,10,blue,4,.22);
+      dot(x(t),y,5,blue);
+      txt(x(t),y-22,"约 "+t+" 秒",ink,t>5?"end":"middle",small?12:14,500);
+    }
+  }
+  register("9.1","提问时的画面能支持什么回答？","电脑仿真 · 两帧示意 · 2026-12-04",[
+    ["画面与回答",views,"同问「球在哪边？」。每次固定提问时的一帧，遮挡时保留不确定性。"],
+    ["两次耗时",durations,"推理在运动控制锁外执行。两次进程计时包含推理以外的开销，不能据此判断遮挡会让回答变慢。"]
+  ]);
+}
+
+initFigures();
+})();
 </script>
 </body></html>

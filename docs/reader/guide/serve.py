@@ -48,6 +48,8 @@ class Guide(BaseHTTPRequestHandler):
         if path == "/":
             return self.send(302, b"", "text/plain", GUIDE)
         try:
+            if path == "/feedback/receipts":
+                return self.send(200, {"rows": feedback.records(feedback.ROOT)})
             ticket = re.fullmatch(r"/docs/feedback/(F-[0-9a-f]{16})\.json", path)
             if ticket:
                 for row in feedback.records(feedback.ROOT):

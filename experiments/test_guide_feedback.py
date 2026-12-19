@@ -26,6 +26,8 @@ class FeedbackTests(unittest.TestCase):
             CLI.with_name("build.py"),
             CLI.with_name("layout.html"),
             CLI.with_name("guide.js"),
+            CLI.with_name("figures.js"),
+            *(file.relative_to(ROOT) for file in (ROOT / CLI.parent).glob("*_figures.js")),
         ):
             (self.root / rel).parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(ROOT / rel, self.root / rel)

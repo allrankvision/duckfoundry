@@ -269,8 +269,29 @@ article{scroll-margin-top:15px}
 #feedback-index input{margin:0;min-width:0;flex:1}
 #feedback-index .ticket{overflow-wrap:anywhere}
 #feedback-index p[hidden]{display:none}
+#receipt-sync:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 14px 10px;font-size:13px;color:var(--muted)}
+#receipt-sync button{padding:3px 10px;color:var(--green)}
+#receipt-sync .warn{color:#87391f;font-weight:600}
 @media(max-width:570px){.follow input{font-size:16px}.follow summary span{display:block;margin:4px 0 0 15px}.follow a span:last-child{flex-basis:100%}}
 @media print{.follow{display:none}}
+.guide-figure{margin:0 0 15px 37px;scroll-margin-top:14px;border-block:1px solid #dae7e2}
+.guide-figure .fig-toggle{display:flex;width:100%;align-items:center;text-align:left;gap:9px;padding:10px 3px;background:none;border:0;color:var(--green);font-size:14px}
+.fig-toggle:hover .fig-title{text-decoration:underline;text-underline-offset:4px}
+.fig-key{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap;font-size:12px;padding:3px 7px;border-radius:5px;background:var(--mild)}
+.fig-toggle:after{content:"＋";font-size:18px;font-weight:400;margin-left:auto}
+.fig-toggle[aria-expanded=true]:after{content:"−"}
+.fig-panel{padding:0 3px 14px}
+.fig-origin{font-size:12px;line-height:1.6;color:#536962;margin-bottom:7px}
+.fig-panel .choices{display:flex;flex-wrap:wrap;gap:5px}
+.fig-panel .choices button{color:#405650;border-radius:16px;padding:4px 11px;font-weight:500}
+.fig-panel .choices button[aria-pressed=true]{background:#146cc7;border-color:#146cc7;color:white}
+.fig-panel .diagram{display:block;width:100%;font-variant-numeric:tabular-nums;margin-top:5px}
+.fig-panel .fig-caption{font-size:13px;line-height:1.65;padding:8px 12px;color:#304b43;border-left:3px solid #679c8c;background:#f3f8f5}
+.filters #show-figures{color:var(--green);border-color:#bbd2ca;white-space:nowrap}
+@media(max-width:920px){.filters .ordering{width:100%;margin-top:5px}.filters .ordering #toggle-all{margin-left:auto}}
+@media(max-width:650px){.guide-figure{margin-left:0}.ordering{gap:4px;flex-wrap:wrap}.fig-toggle{line-height:1.55}.fig-panel{padding-inline:0}}
+@media(max-width:425px){.ordering label{position:absolute;clip-path:inset(100%)}.ordering select{max-width:110px}.filters .ordering button{padding-inline:4px}}
+@media print{.filters #show-figures,.fig-toggle:after,.fig-panel .choices button[aria-pressed=false]{display:none}.guide-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -291,7 +312,8 @@ article{scroll-margin-top:15px}
 <div class="topics" id="topics" role="navigation" aria-label="按主题跳转">$topics</div>
 <details class="follow" id="feedback-index" open>
 <summary>反馈跟进<span id="follow-count" role="status"></span></summary>
-<p id="inbox-mode">离线版 · 草稿只留在当前浏览器。点「交给 Codex」可按编号把单条意见交给项目或留在 GitHub。</p>
+<p id="inbox-mode">离线版 · 回执截至本版生成时。查看新答复请打开更新后的文件或本机台账。草稿只保存在浏览器中。</p>
+<div id="receipt-sync" hidden><button type="button" id="receipt-refresh">更新回执</button><span id="receipt-time"></span><span id="receipt-alert" role="status"></span></div>
 <p id="recover-hint">找不到旧意见？请回原浏览器、原页面导出记录，再在这里「导入记录」。也可导入单条反馈文件。</p>
 <label>查找反馈<input id="follow-search" type="search" placeholder="输入反馈编号、条目号或关键词"></label>
 <ol id="follow-list"></ol><p id="follow-empty"></p>
@@ -309,6 +331,7 @@ article{scroll-margin-top:15px}
 <option value="number">按编号排列</option>
 </select>
 <button id="toggle-all">全部展开</button>
+<button id="show-figures" hidden>展开图解</button>
 </div>
 </div>
 <section class="grid" aria-label="项目设计问题">$cards</section>
@@ -386,4 +409,11 @@ article{scroll-margin-top:15px}
 <script type="application/json" id="exp-history">$history</script>
 <script type="application/json" id="feedback-history">$feedback</script>
 <script>$js</script>
+<script>
+(()=>{
+"use strict";
+$figures
+initFigures();
+})();
+</script>
 </body></html>

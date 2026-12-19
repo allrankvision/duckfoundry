@@ -115,6 +115,16 @@ class GuideServerTests(unittest.TestCase):
         self.assertIn("合成回执", self.request("GET", GUIDE, 200))
         self.assertEqual(len(list(self.inbox.iterdir())), 1)
 
+    def test_live_receipts_are_read_only_and_same_origin(self):
+        path = "/feedback/receipts"
+        self.assertEqual(json.loads(self.request("GET", path, 200)), {"rows": []})
+        record = self.post(self.note)["record"]
+        self.assertEqual(json.loads(self.request("GET", path, 200)), {"rows": [record]})
+        self.request("GET", path, 403, headers={"Origin": "https://other.example"})
+        self.request("GET", path, 403, headers={"Host": "other.example"})
+        self.post(self.note, 404, path=path)
+        self.assertEqual(json.loads(self.request("GET", path, 200))["rows"][0]["events"], [])
+
     def test_reject_foreign_or_malformed_post(self):
         for header in self.headers:
             subset = self.headers.copy()

@@ -52,6 +52,52 @@ async function check() {
       return p;
     }
     const file = pathToFileURL(path.join(docs, "design-guide.html")).href;
+    const illustrated = await open(390,file+"#figures-open");
+    // Compare item numbers, so new diagrams and status changes need no count edits.
+    const registered = fs.readdirSync(tools).filter(name=>name.endsWith("_figures.js")).flatMap(name=>
+      Array.from(fs.readFileSync(path.join(tools,name),"utf8").matchAll(/^\s*register\("(\d+\.\d+)"/gm),m=>m[1])
+    ).sort();
+    const unresolved = await illustrated.locator('.base[data-state="未解决"]').evaluateAll(
+      rows=>rows.map(row=>row.dataset.number));
+    const shown = ()=>illustrated.locator(".guide-figure svg:visible").evaluateAll(
+      list=>list.map(svg=>svg.closest(".base").dataset.number).sort());
+    const unresolvedFigures = registered.filter(number=>unresolved.includes(number));
+    assert.deepEqual(await shown(),unresolvedFigures);
+    if(unresolvedFigures.length)await illustrated.click("#show-figures");
+    assert.deepEqual(await shown(),[]);
+    await illustrated.click('[data-filter=""]');
+    await illustrated.click("#show-figures");
+    assert.deepEqual(await shown(),registered);
+    for(const width of [320,390,736,1280]){
+      await illustrated.setViewportSize({width,height:900});
+      await illustrated.waitForFunction(()=>Array.from(document.querySelectorAll(".guide-figure svg")).every(
+        svg=>svg.clientWidth>0 && svg.clientWidth===svg.viewBox.baseVal.width));
+      const failures = await illustrated.evaluate(()=>{
+        const issues=[];
+        for(const f of document.querySelectorAll(".guide-figure")){
+          const buttons=Array.from(f.querySelectorAll(".choices button"));
+          for(const b of buttons.length?buttons:[null]){
+            if(b)b.click();
+            const svg=f.querySelector("svg"),rect=svg.getBoundingClientRect();
+            if(!svg.childElementCount || !f.querySelector("figcaption").textContent)issues.push(f.id);
+            for(const t of svg.querySelectorAll("text")){
+              const r=t.getBoundingClientRect();
+              if(r.left<rect.left-1 || r.right>rect.right+1 || r.top<rect.top-1 || r.bottom>rect.bottom+1)
+                issues.push(f.id+" "+t.textContent);
+            }
+          }
+        }
+        if(document.documentElement.scrollWidth>innerWidth+2)issues.push("overflow");
+        return issues;
+      });
+      assert.deepEqual(failures,[]);
+    }
+    await illustrated.goto(file+"#fig-2.2");
+    await illustrated.reload();
+    await illustrated.locator('[id="fig-2.2"] svg').waitFor({state:"visible"});
+    assert((await illustrated.innerText('[id="fig-2.2"]')).includes("157155"));
+    await illustrated.close();
+    console.log("PASS: filtered diagrams, individual anchors, all views and responsive labels");
     if(process.env.GUIDE_PREVIOUS) {
       // Swap only the HTML at the same temporary file URL, like an in-place upgrade.
       const target = path.join(docs,"design-guide.html");
@@ -68,6 +114,7 @@ async function check() {
       console.log("PASS: previous file upgraded in place, draft and ticket retained");
     }
     const p = await open(390, file);
+    assert(await p.isHidden("#receipt-sync"));
     await write(p, "core-6-3", "个人对照", false);
     await write(p, "core-2-2", "模拟意见 A", true);
     const draft = await p.inputValue("#handoff-preview");
@@ -132,13 +179,51 @@ async function check() {
     assert.equal(await r.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2), false);
     const cli = (...args)=>execFileSync(python,["-B","feedback.py",...args],{cwd:tools,encoding:"utf8"});
     assert(cli("pending").includes("未读 2"));
+    const id = "#"+packet.id;
+    await r.fill("#follow-search",packet.id);
+    const itemState = await r.getAttribute('[data-id="core-2-2"]',"data-state");
+    const itemFilter = r.locator('[data-filter="'+itemState+'"]');
+    await itemFilter.click();
+    await r.locator("#follow-list a").click();
+    await r.click('[data-id="core-2-2"] .exp-toggle');
+    await r.click(id+" .follow-up");
+    await r.fill("#idea","未交接的追问");
+    await r.locator("#idea").evaluate(el=>el.setSelectionRange(1,4));
+    const version = await r.evaluate(()=>performance.timeOrigin);
+    const original = await r.evaluate(async()=>await (await fetch("/feedback/receipts")).json());
     cli("read", packet.id,"--by","Codex/模拟","-m","模拟阅读回执");
-    await r.reload();
-    assert((await r.innerText("#follow-list")).includes("待答复"));
+    await r.evaluate(()=>window.dispatchEvent(new Event("focus")));
+    await r.waitForFunction(()=>document.querySelector("#follow-list").textContent.includes("待答复"));
+    assert((await r.textContent(id+" .note-status")).includes("已读"));
     cli("reply",packet.id,"--by","Codex/模拟","-m","模拟答复内容");
-    await r.reload();
-    await r.locator('#follow-list a[href="#'+packet.id+'"]').click();
-    assert((await r.innerText("#"+packet.id)).includes("模拟答复内容"));
+    cli("verify",packet.id,"--by","Codex/模拟","-m","模拟验证计划");
+    // Leave the tab alone for a real polling cycle, even with a modal editor open.
+    await r.waitForFunction(()=>document.querySelector("#follow-list").textContent.includes("已答复 · 待验证"),null,{timeout:15500});
+    assert.deepEqual(await r.locator("#idea").evaluate(el=>[el.value,el.selectionStart,el.selectionEnd,el===document.activeElement]),
+      ["未交接的追问",1,4,true]);
+    await r.click("#cancel");
+    assert((await r.innerText(id)).includes("模拟答复内容"));
+    assert((await r.innerText(id+" .note-status")).includes("已答复 · 待验证"));
+    assert.equal(await r.inputValue("#follow-search"),packet.id);
+    assert.equal(await itemFilter.getAttribute("aria-pressed"),"true");
+    assert(await r.isVisible("#observations-core-2-2"));
+    assert.equal(await r.locator(id+" .receipt").count(),3);
+    for(const bad of [route=>route.abort(),route=>route.fulfill({json:original})]){
+      await r.route("**/feedback/receipts",bad,{times:1});
+      await r.click("#receipt-refresh");
+      await r.waitForFunction(()=>document.getElementById("receipt-alert").classList.contains("warn"));
+      assert.equal(await r.locator(id+" .receipt").count(),3);
+      await r.click("#receipt-refresh");
+      await r.waitForFunction(()=>!document.getElementById("receipt-alert").classList.contains("warn"));
+    }
+    cli("close",packet.id,"--by","Codex/模拟","-m","模拟结案");
+    cli("reopen",packet.id,"--by","Codex/模拟","-m","模拟重开");
+    await r.click("#receipt-refresh");
+    await r.waitForFunction(()=>document.querySelector("#follow-list").textContent.includes("重新跟进"));
+    assert.equal(await r.evaluate(()=>performance.timeOrigin),version);
+    assert.equal(await r.locator(id+" .receipt").count(),5);
+    assert.equal(await r.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false);
+    console.log("PASS: live read/reply/verify, preserve draft, reject stale data, recover and reopen without reload");
     assert.deepEqual(errors,[]);
     console.log("PASS: draft reload, single transfer, retry, fresh browser, receipts, 390/1280 px");
   } finally {
