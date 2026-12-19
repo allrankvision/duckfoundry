@@ -106,7 +106,10 @@ summary:focus-visible{outline:2px solid #48a595;outline-offset:2px}
 #item-editor #item-error{color:#993724}
 #item-editor .action{position:sticky;bottom:-1px;background:white;padding:8px 0 0}
 #editor input,#item-editor input,#item-editor select{min-width:0}
-#storage.warn{color:#9f4125;font-weight:600}
+#storage-panel.warn{position:sticky;top:6px;z-index:2;padding:9px 12px;margin-top:6px;border-radius:8px;background:#fff2dd;border:1px solid #eccb95}
+#storage-panel.warn #storage{color:#87391f;font-weight:600;margin-top:0}
+#storage-panel button{margin:6px 6px 0 0;padding:3px 9px}
+@media print{#storage-panel{display:none}}
 @media(max-width:650px){
  .item dl,.personal .by{margin-left:0}
  .filters{gap:2px}
@@ -237,6 +240,37 @@ article{scroll-margin-top:15px}
 }
 @media(max-width:360px){.brand svg{width:30px}.brand{gap:5px}.topics a{padding-left:5px}}
 @media print{.topics,.guide-links{display:none}}
+.follow{border:1px solid var(--line);border-radius:9px;background:white;margin:-4px 0 15px;font-size:14px}
+.follow summary{cursor:pointer;padding:9px 14px;font-weight:600;color:var(--green)}
+.follow summary span{font-size:12px;font-weight:500;color:var(--muted);margin-left:10px}
+.follow p,.follow label{display:block;margin:0 14px 10px;font-size:13px;color:var(--muted)}
+.follow input{font-size:14px;margin-top:6px}
+.follow ol{list-style:none;padding:0 14px;max-height:260px;overflow:auto}
+.follow a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);text-decoration:none}
+.follow a:hover{background:#f4f9f6}
+.follow a span:last-child{flex:1;min-width:130px;overflow-wrap:anywhere}
+.ticket{font:600 12px/1.6 ui-monospace,monospace;color:var(--green)}
+.note:target{outline:2px solid #39947e;scroll-margin:20px}
+.note .receipt{border-top:1px solid #cddfd7;margin-top:10px;padding:8px 0 0 12px}
+.note .receipt p{margin-top:3px}
+.note .note-status{font-weight:600;padding:2px 7px;background:#e7eae9;color:#51605c;border-radius:5px}
+.note .note-status.ok{background:#d2eadf;color:var(--green)}
+.note .note-status.wait{background:#f9edcb;color:#825514}
+.note .parent-link,.note .child-link{display:block;width:fit-content;margin-top:6px;color:var(--green)}
+.note .action .handoff,.note .action .follow-up{background:white;color:var(--green)}
+#handoff-preview{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:38vh}
+#handoff button{white-space:nowrap}
+#handoff-note{font-size:13px;margin-top:7px}
+#handoff .github-help{font-size:13px;margin:12px 0 0}
+#handoff-github{color:var(--green);font-weight:650}
+#feedback-index ol:empty{display:none}
+#feedback-index ol{margin:6px 0 10px}
+#feedback-index label{display:flex;align-items:center;gap:12px;white-space:nowrap}
+#feedback-index input{margin:0;min-width:0;flex:1}
+#feedback-index .ticket{overflow-wrap:anywhere}
+#feedback-index p[hidden]{display:none}
+@media(max-width:570px){.follow input{font-size:16px}.follow summary span{display:block;margin:4px 0 0 15px}.follow a span:last-child{flex-basis:100%}}
+@media print{.follow{display:none}}
 </style>
 </head>
 <body>
@@ -246,8 +280,12 @@ article{scroll-margin-top:15px}
 <div class="action"><button id="import">导入记录</button><button id="export" title="导出个人条目、实验观察和意见" disabled>导出记录</button><button class="primary" id="copy" title="复制个人条目、实验观察和意见" disabled>复制记录</button></div>
 <input hidden type="file" id="file" accept=".json,application/json">
 </nav>
+<div id="storage-panel">
+<p id="storage" role="status"></p>
+<button id="storage-export" hidden>导出本页记录</button><button id="storage-original" hidden>备份原文</button>
+</div>
 <div class="hero">
-<div class="kicker">设计讨论稿 06</div>
+<div class="kicker">设计讨论稿 08</div>
 <h1>鸭造项目设计指导</h1><p><strong>共用设计原则，按设备和场景验证。</strong> 从硬件、仿真和运动控制，到感知与自主行为，每条结论都标明适用范围。</p>
 </div>
 <div class="topics" id="topics" role="navigation" aria-label="按主题跳转"><a href="#q01"><b>01</b>实时控制</a>
@@ -260,6 +298,13 @@ article{scroll-margin-top:15px}
 <a href="#q08"><b>08</b>仿真与实测</a>
 <a href="#q09"><b>09</b>感知与交互</a>
 <a href="#q10"><b>10</b>自主行为</a></div>
+<details class="follow" id="feedback-index" open>
+<summary>反馈跟进<span id="follow-count" role="status"></span></summary>
+<p id="inbox-mode">离线版 · 草稿只留在当前浏览器。点「交给 Codex」可按编号把单条意见交给项目或留在 GitHub。</p>
+<p id="recover-hint">找不到旧意见？请回原浏览器、原页面导出记录，再在这里「导入记录」。也可导入单条反馈文件。</p>
+<label>查找反馈<input id="follow-search" type="search" placeholder="输入反馈编号、条目号或关键词"></label>
+<ol id="follow-list"></ol><p id="follow-empty"></p>
+</details>
 <div class="filters" role="group" aria-label="按条目状态筛选">
 <button data-filter="" aria-pressed="true">全部<span></span></button>
 <button data-filter="未解决" aria-pressed="false">未解决<span></span></button>
@@ -303,30 +348,37 @@ article{scroll-margin-top:15px}
         <header><span class="section"><b>02</b> 通信时效</span>
         <button type="button" class="add-item" aria-label="通信时效，新增条目">＋ 新增条目</button></header>
         <h2>系统仍在通信，数据还有效吗？</h2>
-        <p class="rule">执行前同时检查请求和它引用的数据是否过期。保留采样时刻与接收时刻。</p>
-        <div class="items"><details open class="item base" data-id="core-2-1" data-number="2.1" id="item-2.1"
+        <p class="rule">保留采样、接收和采纳时刻。每拍检查请求及其依据是否过期，核对剩余时间能否覆盖下一次更新。</p>
+        <div class="items"><details open class="item base" data-id="core-2-2" data-number="2.2" id="item-2.2"
         data-state="未解决" data-scope="M2" data-at="2026-12-19T00:00:00+08:00">
-        <summary><span class="item-number">2.1</span><span class="tag bad">未解决</span>
+        <summary><span class="item-number">2.2</span><span class="tag bad">未解决</span>
+        <span class="scope">M2</span><strong>主状态偶发缺帧</strong>
+        <time class="item-date" datetime="2026-12-19" title="所依据的资料日期">资料日期 2026-12-19</time>
+        <button type="button" class="item-feedback" aria-label="给条目 2.2 写意见">写意见</button></summary>
+        <dl><div><dt>问题</dt><dd>原程序的发送记录出现 6 次容量不足，重试只救回 4 次。</dd></div><div><dt>进展</dt><dd>两轮各 30 分钟，主状态缺帧 0、1，辅助拒发 7、0。已逐帧确认一次主状态拒发和缺口对应。</dd></div><div><dt>下一步</dt><dd>在传输锁内同时采样本地排队数、已发送数和对端可用窗口，核对确认到达时刻，复测主状态预留空间。</dd></div></dl><div class="thread"></div>
+        </details><details class="item base" data-id="core-2-1" data-number="2.1" id="item-2.1"
+        data-state="验证中" data-scope="M2" data-at="2026-12-19T00:00:00+08:00">
+        <summary><span class="item-number">2.1</span><span class="tag open">验证中</span>
         <span class="scope">M2</span><strong>指令仍有效，但依据的反馈已过期</strong>
         <time class="item-date" datetime="2026-12-19" title="所依据的资料日期">资料日期 2026-12-19</time>
         <button type="button" class="item-feedback" aria-label="给条目 2.1 写意见">写意见</button></summary>
-        <dl><div><dt>问题</dt><dd>指令已生效 59.9 ms，引用的反馈来自 79.9 ms 前，超过 75 ms 时限。</dd></div><div><dt>进展</dt><dd>卸力诊断中有 12 拍反馈过期，10 拍紧随查询，因果待查。</dd></div><div><dt>下一步</dt><dd>供电复核后，比较静默、轻量快照与完整查询时的过期次数。</dd></div></dl><div class="thread"></div>
-        </details><details class="item base" data-id="core-2-2" data-number="2.2" id="item-2.2"
-        data-state="未解决" data-scope="M2" data-at="2026-12-18T00:00:00+08:00">
-        <summary><span class="item-number">2.2</span><span class="tag bad">未解决</span>
-        <span class="scope">M2</span><strong>主状态偶发缺帧</strong>
-        <time class="item-date" datetime="2026-12-18" title="所依据的资料日期">资料日期 2026-12-18</time>
-        <button type="button" class="item-feedback" aria-label="给条目 2.2 写意见">写意见</button></summary>
-        <dl><div><dt>问题</dt><dd>原程序的发送记录出现 6 次容量不足，重试只救回 4 次。</dd></div><div><dt>进展</dt><dd>两轮 30 分钟无驱动测试各缺 2 帧。错开发送后仍有缺帧。</dd></div><div><dt>下一步</dt><dd>分别记录首次发送和重试的可用空间、包长及失败原因。</dd></div></dl><div class="thread"></div>
+        <dl><div><dt>问题</dt><dd>指令已生效 59.9 ms，引用的反馈来自 79.9 ms 前，超过 75 ms 时限。</dd></div><div><dt>进展</dt><dd>两版独立卸力调度各测 30 分钟，均无反馈过期。但最差仅剩 4.936 和 4.982 ms，均不足一拍。</dd></div><div><dt>下一步</dt><dd>保留旧依据检查。把主机收包、内存回收和推理分开记录，动作仍须引用真正参与计算的输入。</dd></div></dl><div class="thread"></div>
+        </details><details class="item base" data-id="core-2-4" data-number="2.4" id="item-2.4"
+        data-state="验证中" data-scope="M2" data-at="2026-12-19T00:00:00+08:00">
+        <summary><span class="item-number">2.4</span><span class="tag open">验证中</span>
+        <span class="scope">M2</span><strong>主机连续派发，MCU 采纳的指令仍会跳号</strong>
+        <time class="item-date" datetime="2026-12-19" title="所依据的资料日期">资料日期 2026-12-19</time>
+        <button type="button" class="item-feedback" aria-label="给条目 2.4 写意见">写意见</button></summary>
+        <dl><div><dt>问题</dt><dd>主机派发、MCU 收到与控制循环采纳是三个时点，跳号不能直接判为链路丢包。</dd></div><div><dt>进展</dt><dd>两版均无采纳跳号、覆盖，各漏 1 个卸力时隙。推理漏调度 17、9 次。实际派发仍可能短于设定间隔。</dd></div><div><dt>下一步</dt><dd>保留顺序和反馈有效期两种检查。记录实际发送入口，区分等待、调度和计算时间，验证回收停顿对两条线程的影响。</dd></div></dl><div class="thread"></div>
         </details><details class="item base" data-id="core-2-3" data-number="2.3" id="item-2.3"
-        data-state="已解决" data-scope="M2" data-at="2026-12-18T00:00:00+08:00">
+        data-state="已解决" data-scope="M2" data-at="2026-12-19T00:00:00+08:00">
         <summary><span class="item-number">2.3</span><span class="tag ok">已解决</span>
-        <span class="scope">M2</span><strong>读取器误拒通知丢弃明细（离线修复）</strong>
-        <time class="item-date" datetime="2026-12-18" title="所依据的资料日期">资料日期 2026-12-18</time>
+        <span class="scope">M2</span><strong>读取器误拒通知丢弃明细</strong>
+        <time class="item-date" datetime="2026-12-19" title="所依据的资料日期">资料日期 2026-12-19</time>
         <button type="button" class="item-feedback" aria-label="给条目 2.3 写意见">写意见</button></summary>
-        <dl><div><dt>问题</dt><dd>旧读取器要求同时出现无关的板端故障标志，明细导出失败。</dd></div><div><dt>办法</dt><dd>分开校验通知计数与板端故障，保留原有验收限制。</dd></div><div><dt>结果</dt><dd>78 组模拟分类通过离线复核。原始明细无法恢复，新版仍待真机复测。</dd></div></dl><div class="thread"></div>
+        <dl><div><dt>问题</dt><dd>旧读取器要求同时出现无关的板端故障标志，明细导出失败。</dd></div><div><dt>办法</dt><dd>分开校验通知计数与板端故障，保留原有验收限制。</dd></div><div><dt>结果</dt><dd>78 组模拟分类通过复核，真机成功读回并核对全部 31 次拒发。旧批次明细仍无法恢复。</dd></div></dl><div class="thread"></div>
         </details></div>
-        <footer><span><a href="m2/reliability.md" target="_blank" rel="noopener">两轮通信实测 ↗</a></span>
+        <footer><span><a href="m2/reliability.md" target="_blank" rel="noopener">通信实测与验收条件 ↗</a>　<a href="m2/p0-realtime.md" target="_blank" rel="noopener">反馈年龄与实时调度试验 ↗</a></span>
         <button type="button" class="new" aria-label="给第 02 类写意见">给大类写意见</button></footer>
         <div class="notes"></div>
         </article>
@@ -400,6 +452,13 @@ article{scroll-margin-top:15px}
         <time class="item-date" datetime="2026-12-18" title="所依据的资料日期">资料日期 2026-12-18</time>
         <button type="button" class="item-feedback" aria-label="给条目 6.1 写意见">写意见</button></summary>
         <dl><div><dt>问题</dt><dd>一次实验板端计到 4，第五轮高位卸力，数据缺失，整组隔离。</dd></div><div><dt>进展</dt><dd>逐轮复查发现，7 个完整轮次分属 5 组，连续最好 2/5，带力验证暂停。</dd></div><div><dt>下一步</dt><dd>同一版本连续五轮，每轮站稳 10 秒、受控回坐并卸力，独立核对双脚承重与外部支撑。</dd></div></dl><div class="thread"></div>
+        </details><details class="item base" data-id="core-6-3" data-number="6.3" id="item-6.3"
+        data-state="验证中" data-scope="全项目" data-at="2026-12-19T00:00:00+08:00">
+        <summary><span class="item-number">6.3</span><span class="tag open">验证中</span>
+        <span class="scope">全项目</span><strong>刷新后如何找到意见并核对 Codex 回执？</strong>
+        <time class="item-date" datetime="2026-12-19" title="所依据的资料日期">资料日期 2026-12-19</time>
+        <button type="button" class="item-feedback" aria-label="给条目 6.3 写意见">写意见</button></summary>
+        <dl><div><dt>问题</dt><dd>有人反馈刷新后意见和状态都找不到。旧页可能折叠意见、覆盖草稿或误报保存成功。该次具体原因待核实。</dd></div><div><dt>办法</dt><dd>写意见时选「预览并交接」，确认后将这一条存入项目台账。离线版可把单条反馈交给项目会话或在 GitHub 提交 Issue。仅存草稿不会通知 Codex。</dd></div><div><dt>下一步</dt><dd>在页首按编号检查收录、署名阅读摘要、答复和后续验证。找不到旧草稿时回原浏览器、原地址导出，再导入新版。</dd></div></dl><div class="thread"></div>
         </details><details class="item base" data-id="core-6-2" data-number="6.2" id="item-6.2"
         data-state="已解决" data-scope="M2" data-at="2026-12-18T00:00:00+08:00">
         <summary><span class="item-number">6.2</span><span class="tag ok">已解决</span>
@@ -408,7 +467,7 @@ article{scroll-margin-top:15px}
         <button type="button" class="item-feedback" aria-label="给条目 6.2 写意见">写意见</button></summary>
         <dl><div><dt>问题</dt><dd>站立已在截止前达标，退出过渡跨过截止时间，仍被误判超时。</dd></div><div><dt>办法</dt><dd>分别判断站立达标时刻和后续退出过程。</dd></div><div><dt>结果</dt><dd>按时达标后可以完成过渡。退出受扰仍可拒收，保留原轮失败记录。</dd></div></dl><div class="thread"></div>
         </details></div>
-        <footer><span><a href="m2/README.md" target="_blank" rel="noopener">真机逐轮记录 ↗</a>　<a href="m2/reliability.md" target="_blank" rel="noopener">验收标准 ↗</a></span>
+        <footer><span><a href="m2/README.md" target="_blank" rel="noopener">真机逐轮记录 ↗</a>　<a href="m2/reliability.md" target="_blank" rel="noopener">验收标准 ↗</a>　<a href="feedback/README.md" target="_blank" rel="noopener">反馈跟进 ↗</a></span>
         <button type="button" class="new" aria-label="给第 06 类写意见">给大类写意见</button></footer>
         <div class="notes"></div>
         </article>
@@ -423,7 +482,7 @@ article{scroll-margin-top:15px}
         <span class="scope">M2</span><strong>上电后如何确认执行端供电余量？</strong>
         <time class="item-date" datetime="2026-12-19" title="所依据的资料日期">资料日期 2026-12-19</time>
         <button type="button" class="item-feedback" aria-label="给条目 7.2 写意见">写意见</button></summary>
-        <dl><div><dt>问题</dt><dd>充电完成的提示与执行端实测电压可能不一致。原程序的低电量标志也不能代替实验前逐路核对。</dd></div><div><dt>办法</dt><dd>保持卸力，在不同采样时刻核对整机状态和舵机缓存，取最低一路与实验门槛比较。</dd></div><div><dt>下一步</dt><dd>复核电池、充电和供电路径。确认电压余量后再做无驱动对照。</dd></div></dl><div class="thread"></div>
+        <dl><div><dt>问题</dt><dd>充电完成的提示与执行端实测电压可能不一致。原程序的低电量标志也不能代替实验前逐路核对。</dd></div><div><dt>办法</dt><dd>保持卸力，在不同采样时刻核对整机状态和舵机缓存，取最低一路与实验门槛比较。</dd></div><div><dt>下一步</dt><dd>记录电池、充电和供电路径。空载电压恢复后，仍需单独核对带载压降。</dd></div></dl><div class="thread"></div>
         </details><details class="item base" data-id="core-7-1" data-number="7.1" id="item-7.1"
         data-state="未解决" data-scope="跨平台" data-at="2026-12-09T00:00:00+08:00">
         <summary><span class="item-number">7.1</span><span class="tag bad">未解决</span>
@@ -489,7 +548,7 @@ article{scroll-margin-top:15px}
         </article></section>
 <div class="guide"><p>同一个问题可以有多轮实验。把观察和判断分开，保留改变结论的证据，再写下一步。</p><p><strong>适用范围</strong>　大类写通用原则，条目标明生效的机型、里程碑或环境。状态只适用于该范围。用固定编号引用，如 2.1。</p><p><strong>排序与日期</strong>　每类先列未解决，再列验证中、已解决。同状态按日期从新到旧。正文用资料日期，个人条目用最近更新时间。</p><p><strong>实验观察</strong>　每轮记实验日期、代码版本和观察。按实验日期倒序，补录不改条目日期。预置版本取当次部署文件或离线脚本的 SHA-256 前 12 位。</p><p><strong>讨论方式</strong>　具体意见跟随条目，跨条目的意见留在大类。可导入旧版记录。</p></div>
 <div class="guide-links"><a href="#topics">回到主题目录 ↑</a><a href="design-guide.md">Markdown 源文档</a><a href="m2/design-guide.html#backup">找回旧版 M2 记录</a></div>
-<p id="storage"></p>
+<p class="exp-hint">导入时同一条目或同一次实验保留较新修改，独立实验分别保留。重号条目会自动改号，实验和意见随条目保留。</p>
 <noscript>启用浏览器脚本后可以在本机记下条目、实验和意见。也可以直接在聊天中引用条目编号。</noscript>
 </main>
 <dialog id="exp-editor" aria-labelledby="exp-heading">
@@ -534,12 +593,12 @@ article{scroll-margin-top:15px}
 </dialog>
 <dialog id="editor" aria-labelledby="heading"><form id="form">
 <div class="kicker" id="section"></div><h2 id="heading"></h2>
-<p>意见只保存在本机。可以复制到聊天，或导出文件给同伴。</p>
+<p id="draft-help">先保存个人草稿，再点「交给 Codex」分享这一条。只有收到项目回执的反馈才能跨浏览器查看。</p>
 <div class="row"><label>署名（可选）<input id="author" maxlength="36" placeholder="匿名"></label>
 <label>意见类型<select id="kind"><option>猜测</option><option>反例</option><option>建议</option><option>疑问</option></select></label></div>
 <label for="idea">你的想法</label><textarea id="idea" required maxlength="1200" rows="4" placeholder="我注意到……"></textarea>
 <label for="check">怎样验证或推翻它？（可选）</label><textarea id="check" maxlength="500" rows="2" placeholder="如果观察到……我会改变判断。"></textarea>
-<div class="action"><button type="button" id="cancel">取消</button><button class="primary" type="submit">保存意见</button></div>
+<div class="action"><button type="button" id="cancel">取消</button><button type="submit">仅存草稿</button><button class="primary" id="share-new">预览并交接</button></div>
 </form></dialog>
 <dialog id="move" aria-labelledby="move-heading"><form id="move-form">
 <div class="kicker" id="move-category"></div><h2 id="move-heading">调整意见归属</h2>
@@ -547,9 +606,19 @@ article{scroll-margin-top:15px}
 <label for="move-to">归到哪里？</label><select id="move-to"></select>
 <div class="action"><button type="button" id="move-cancel">取消</button><button type="submit" class="primary">确认移动</button></div>
 </form></dialog>
+<dialog id="handoff" aria-labelledby="handoff-title">
+<div class="kicker" id="handoff-id"></div>
+<h2 id="handoff-title">交给 Codex</h2>
+<p id="handoff-help">复制或下载这一条，发给项目会话。也可以复制后在 GitHub 中粘贴并提交。</p>
+<textarea id="handoff-preview" readonly rows="9" aria-label="单条反馈 JSON"></textarea>
+<p id="handoff-note" role="status"></p>
+<div class="action"><button id="handoff-close">关闭</button><button id="handoff-download">下载这一条</button><button class="primary" id="handoff-copy">复制这一条</button><button class="primary" id="handoff-submit" hidden>提交到项目台账</button></div>
+<p class="github-help"><a id="handoff-github" target="_blank" rel="noopener noreferrer">在 GitHub 新建反馈 ↗</a>　只预填编号。请在私有仓库粘贴上方内容并提交 Issue，保留原链接。收录和已读另有回执。</p>
+</dialog>
 <dialog id="manual"><h2>复制以下内容到聊天</h2><textarea readonly id="output" rows="9"></textarea><div class="action"><button id="close">关闭</button></div></dialog>
 <div id="notice" role="status" aria-live="polite"></div>
-<script type="application/json" id="exp-history">{"core-1-1": [{"date": "2026-12-17", "conditions": "MCU 卸力试算，同时回放存档", "version": "MCU 8766ec94054a · 主机 f06bea6c7d3a", "observation": "6,000 帧无超时。计算结束时，IMU 数据最长已过去 7.047 ms。", "analysis": "未测带力写入。Linux 组在计算开始时计时，不能直接换算降幅。", "evidence": "runs/m2-adaptive-20261217/mcu/observe02/review.json"}, {"date": "2026-12-17", "conditions": "MCU 卸力试算", "version": "MCU b74373ca9624 · 主机 82c8e861c3da", "observation": "6,000 帧无超时。计算结束时，IMU 数据最长已过去 5.138 ms。", "evidence": "runs/m2-adaptive-20261217/mcu/observe01/review.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，再绑核、减少抢锁", "version": "MCU 7ad9bd37315a · 主机 75eb05e8b628", "observation": "第 2,827 帧开始计算时，IMU 数据至少已过去 26.42 ms，仍触发保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review03.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，缓存输入", "version": "MCU 7ad9bd37315a · 主机 fae59d62b515", "observation": "第 3,107 帧开始计算时，IMU 数据至少已过去 22.09 ms，仍触发保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review02.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，原版", "version": "MCU 7ad9bd37315a · 主机 20d4ad74b1c5", "observation": "第 3,699 帧开始计算时，IMU 数据至少已过去 45.96 ms，触发 20 ms 保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review01.json"}], "core-2-1": [{"date": "2026-12-19", "conditions": "离线对照，完整状态与轻量快照", "version": "快照 684dca3f6006 · 基准 c2713b401f25", "observation": "单机单线程 1,200 对测试。持锁时间中位数从 73.708 降至 0.375 微秒，返回数据从 6,518 降至 979 字节。", "analysis": "减少了查询开销。未经过 HTTP、板端调度或实际总线，反馈是否仍会过期需要实测。", "evidence": "runs/m2-controller-20261219-p0-snapshot/timing.json"}, {"date": "2026-12-18", "conditions": "卸力诊断，逐帧记录 30 分钟", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "第 3,590 拍指令生效仅 59.905 ms，引用的反馈已过去 79.924 ms。共 12 拍反馈过期，10 拍紧随查询。", "analysis": "首次过期早于第一次周期查询。查询可能加剧延迟，仍需单独对照。", "evidence": "runs/m2-controller-20261218-link-charged/probe-report.json · events.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力小窗口复测", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "连续收到 3,003 帧，主机仍漏掉 127 个调度时隙，最长接收间隔 135.959 ms。", "analysis": "仅看接收间隔，无法判断每条指令所用的反馈是否过期。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json · repeat"}], "core-2-2": [{"date": "2026-12-18", "conditions": "卸力诊断，辅助消息错峰 30 分钟", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "主状态应收 180,001 帧，缺 2 帧。", "analysis": "错峰后仍有缺帧。两组的主机记录和查询方式也变了，无法单独估算错峰的作用。", "evidence": "runs/m2-controller-20261218-link-charged/probe-report.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力低频查询 30 分钟", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "主状态应收 180,288 帧，缺 2 帧。覆盖本轮的稍长计数窗口内，首发容量不足 6 次，重试恢复 4 次。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力小窗口首测", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "缺少序号 3,242。首次发送容量不足，重试未恢复，采集中止。", "analysis": "现有计数无法还原重试失败的具体原因。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json"}], "core-7-2": [{"date": "2026-12-19", "conditions": "上电后卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "序号 9144 与 10654 的两份记录均为 7.2–7.3 V。15 路齐全，无报警，位置写入为零。低电量标志未置位。", "analysis": "低于本项目 7.5 V 的实验门槛，已暂停持续采集。两份读数共用舵机传感器，无法单独判定电池、充电器或测量偏差。", "evidence": "runs/m2-controller-20261219-p0-live/ · start.json、pair-1797660599283729000.json"}]}</script>
+<script type="application/json" id="exp-history">{"core-1-1": [{"date": "2026-12-17", "conditions": "MCU 卸力试算，同时回放存档", "version": "MCU 8766ec94054a · 主机 f06bea6c7d3a", "observation": "6,000 帧无超时。计算结束时，IMU 数据最长已过去 7.047 ms。", "analysis": "未测带力写入。Linux 组在计算开始时计时，不能直接换算降幅。", "evidence": "runs/m2-adaptive-20261217/mcu/observe02/review.json"}, {"date": "2026-12-17", "conditions": "MCU 卸力试算", "version": "MCU b74373ca9624 · 主机 82c8e861c3da", "observation": "6,000 帧无超时。计算结束时，IMU 数据最长已过去 5.138 ms。", "evidence": "runs/m2-adaptive-20261217/mcu/observe01/review.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，再绑核、减少抢锁", "version": "MCU 7ad9bd37315a · 主机 75eb05e8b628", "observation": "第 2,827 帧开始计算时，IMU 数据至少已过去 26.42 ms，仍触发保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review03.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，缓存输入", "version": "MCU 7ad9bd37315a · 主机 fae59d62b515", "observation": "第 3,107 帧开始计算时，IMU 数据至少已过去 22.09 ms，仍触发保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review02.json"}, {"date": "2026-12-17", "conditions": "Linux 卸力试算，原版", "version": "MCU 7ad9bd37315a · 主机 20d4ad74b1c5", "observation": "第 3,699 帧开始计算时，IMU 数据至少已过去 45.96 ms，触发 20 ms 保护。", "evidence": "runs/m2-adaptive-20261217/live-repower/review01.json"}], "core-2-1": [{"date": "2026-12-19", "conditions": "第二轮卸力 30 分钟，启动前回收、推理换核、调整两类辅助重试", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 控制循环 424f63fde2d5", "observation": "第 3411 拍旧依据来自 3404，板端全程峰值 70.018 ms。若同一指令多留一拍，按固定采样时刻算已达 80.003 ms。最长派发间隔 52.304 ms，重叠 26.904 ms 垃圾回收。", "analysis": "真实窗口无过期。启动前回收仍未消除测量中的长停顿。单组无法分离各项改动的作用。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · event_margin.json、segment.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "离线反例，连续两条同时晚一拍，位置顺序不变", "version": "MCU 6b873fd8fd5c 的计数代码 · 交叉回归 f1b7a3434a6d", "observation": "Skydive 复核 89,998 个内部采纳点。单条晚一拍仅 1496 会新增过期。让 1496、1497 都晚一拍仍无覆盖、无跳号，但旧反馈已至少 80.035 ms，沿用时长仅 59.978 ms。", "analysis": "连续采纳仍可能使用过期反馈，两个判据须独立保留。", "evidence": "runs/m2-skydive-p0-rt-20261219/ · review.json、counter.csv。仓库回归 experiments/test_m2_rt02.py"}, {"date": "2026-12-19", "conditions": "卸力，独立调度 30 分钟，沿用轻量查询", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 控制循环 bfed16982a7e", "observation": "过期从 7 拍降到 0，峰值由 90.117 降至 70.064 ms。第 3577 拍旧来源为 3570，采样年龄下界 70.044 ms，当拍换用引用 3574 的新指令。", "analysis": "缩短了最坏时延。最长派发间隔 54.027 ms，与 33.685 ms 垃圾回收重叠，无法单独归因。", "evidence": "runs/m2-controller-20261219-p0-rt/ · event_margin.json、comparison.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "固定实测反馈，只让第 1496 条指令晚一拍", "version": "MCU 6b873fd8fd5c 的记录 · 边界回放 f41991147644", "observation": "若第 3578 拍仍检查第 1495 条指令，按采样时刻算旧依据已达 80.035 ms。", "analysis": "这是假设回放。当前余量不足以吸收一拍迟到。", "evidence": "runs/m2-controller-20261219-p0-rt/ · boundary.json"}, {"date": "2026-12-19", "conditions": "离线回放，按相邻采样重建两批旧指令的有效期", "version": "回放 04f833b9625d · 读取 b6aad18e25aa · 原诊断 MCU a4469824bdaf", "observation": "完整查询与轻量查询组各 12、7 拍过期，其中 9、4 拍在同拍收到替换回显。轻量组第 3540 拍旧依据已至少 79.905 ms。下一条指令引用 3539 拍的采样，该拍已先取走待处理指令。", "analysis": "保留原采样顺序和所选反馈，即使传输耗时为零也无法赶在这次检查前换掉旧依据。两批各有两个主状态缺口，未插值。逐拍年龄取采样下界，过期总数核对板端计数。", "evidence": "runs/m2-skydive-p0-age-20261219/replay/ · full/risk.csv、light/risk.csv、summary.json"}, {"date": "2026-12-19", "conditions": "离线扰动，每次只将一次采纳推迟一拍", "version": "回放 04f833b9625d · 原检查代码主机测试 73a5b36ab9fd", "observation": "完整、轻量组可比较的连续三条指令窗口各 89,974、89,996 个。固定其他时刻，22、3 个窗口新增过期。轻量组指令 76461 延后一拍，旧依据年龄下界从 70.103 增至 80.098 ms。", "analysis": "这是调度回归用例。窗口重叠且只改变一个时刻，不能据此估算实测故障率。", "evidence": "runs/m2-skydive-p0-age-20261219/ · replay/light/perturbations.csv、observer/cases.csv"}, {"date": "2026-12-19", "conditions": "卸力，每 30 秒轻量查询一次，共 30 分钟", "version": "MCU a4469824bdaf · 主机 ce5f61695860", "observation": "从查询所见帧起算 20 拍，出现派发间隔 ≥30 ms 的窗口从 30/60 降到 6/60。第 3538–3541 和 24321–24323 拍仍过期，均在窗外。第 24321 拍新采纳的指令引用第 24314 帧，首次回显时反馈已过去至少 70.163 ms。再过 9.919 ms，下一拍已达 80.082 ms。", "analysis": "新指令的剩余时间不足一拍。两段都在派发前记到更新的反馈，只有第一段与垃圾回收时间重叠，首因待查。", "evidence": "runs/m2-controller-20261219-p0-watch/ · comparison.json、current_stalls.json、current_events.json"}, {"date": "2026-12-19", "conditions": "离线对照，完整状态与轻量快照", "version": "快照 684dca3f6006 · 基准 c2713b401f25", "observation": "单机单线程 1,200 对测试。持锁时间中位数从 73.708 降至 0.375 微秒，返回数据从 6,518 降至 979 字节。", "analysis": "减少了查询开销。未经过 HTTP、板端调度或实际总线，反馈是否仍会过期需要实测。", "evidence": "runs/m2-controller-20261219-p0-snapshot/timing.json"}, {"date": "2026-12-18", "conditions": "卸力诊断，逐帧记录 30 分钟", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "第 3,590 拍指令生效仅 59.905 ms，引用的反馈已过去 79.924 ms。共 12 拍反馈过期，10 拍紧随查询。", "analysis": "首次过期早于第一次周期查询。查询可能加剧延迟，仍需单独对照。", "evidence": "runs/m2-controller-20261218-link-charged/probe-report.json · events.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力小窗口复测", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "连续收到 3,003 帧，主机仍漏掉 127 个调度时隙，最长接收间隔 135.959 ms。", "analysis": "仅看接收间隔，无法判断每条指令所用的反馈是否过期。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json · repeat"}], "core-2-2": [{"date": "2026-12-19", "conditions": "离线双端，区分可写空间同为零的两种情况", "version": "SerialLink f9938a35bdb5 · 测试 b0bd4f0cb16c · 计数探针 09bf3087d8f0", "observation": "对端允许 4 段、本地 4 段待确认时，可写 0 字节。对端允许 0 段、本地 0 段待确认时也可写 0 字节。预留两段能在第一种场景多接纳一次主状态。", "analysis": "单看可写字节数无法判定哪一端阻塞。计数探针只在本机副本验证。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · credit.csv、link_window.csv"}, {"date": "2026-12-19", "conditions": "第二轮卸力 30 分钟，只扩大配对反馈和启动调查的重试预算", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 控制循环 424f63fde2d5", "observation": "180,001 帧缺第 157155 帧。主状态首发失败 7 次救回 6 次。缺帧对应两次尝试，均余 0 字节，用时 4.099 ms。辅助最终拒发 0 次。", "analysis": "确认了发送端容量不足。这一帧即使缩包也没有空间。辅助改动与缺口的因果关系待查。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · gap_context.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "离线打包，保留二进制消息体，缩短三种通知名", "version": "MsgPack 0.4.2 · 原生用例 f401074797b1", "observation": "主状态、配对反馈和启动调查原包 262、263、266 字节，短名试包 255、256、253 字节，消息体不变。", "analysis": "可放入 256 字节的一段。路由命名、协商和回退兼容性未验证，未更改设备接口。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · packet.csv、packet-note.md"}, {"date": "2026-12-19", "conditions": "恢复原程序后，第二轮复测前，卸力读取两次配对状态", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "第 21354 到 34055 帧之间，第 29822 帧主状态因容量不足未能恢复。原程序同时记录到 1 个缺口。", "analysis": "原程序仍会出现此问题。此段不计入相邻任一轮诊断。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · pair-1797672056020528000.json、pair-1797672183431770000.json、boundary.json"}, {"date": "2026-12-19", "conditions": "卸力，独立调度与同会话有界重试 30 分钟", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 控制循环 bfed16982a7e", "observation": "180,001 帧全部收到。262 字节的主状态首发失败 8 次，其中 7 次只剩 256 字节，1 次为 0。8 次全部重试恢复，配对反馈 5 次、启动调查 2 次仍拒发。", "analysis": "有足够空间后重试可以救回本轮缺帧。没有直接观测对端确认，尚不能认定为线路故障。", "evidence": "runs/m2-controller-20261219-p0-rt/ · probe-report.json、audit.json"}, {"date": "2026-12-19", "conditions": "卸力，轻量查询 30 分钟", "version": "MCU a4469824bdaf · 主机 ce5f61695860", "observation": "应收 180,002 帧，缺第 43,746 和 134,247 帧。两处距最近查询均超过 1,100 拍。两侧主机接收间隔仅 10.426 和 7.458 ms。", "analysis": "单看接收间隔会漏报。主状态拒发数与同窗缺帧数一致，尚不能逐帧配对。", "evidence": "runs/m2-controller-20261219-p0-watch/ · current_gaps.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "切换诊断程序前，原程序卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "两次读取间首发容量不足新增 2 次，重试恢复 1 次，第 4155 帧被拒。与随后 30 分钟的诊断窗口分开计数。", "evidence": "runs/m2-controller-20261219-p0-watch/ · pair-1797666086009802000.json、pair-1797666167597220000.json"}, {"date": "2026-12-18", "conditions": "卸力诊断，辅助消息错峰 30 分钟", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "主状态应收 180,001 帧，缺 2 帧。", "analysis": "错峰后仍有缺帧。两组的主机记录和查询方式也变了，无法单独估算错峰的作用。", "evidence": "runs/m2-controller-20261218-link-charged/probe-report.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力低频查询 30 分钟", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "主状态应收 180,288 帧，缺 2 帧。覆盖本轮的稍长计数窗口内，首发容量不足 6 次，重试恢复 4 次。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json"}, {"date": "2026-12-18", "conditions": "原程序，卸力小窗口首测", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "缺少序号 3,242。首次发送容量不足，重试未恢复，采集中止。", "analysis": "现有计数无法还原重试失败的具体原因。", "evidence": "runs/m2-controller-20261218-link-charged/reference-report.json"}], "core-2-3": [{"date": "2026-12-19", "conditions": "卸力，轻量查询结束后两次读取冻结明细", "version": "MCU a4469824bdaf · 主机 ce5f61695860 · 读取器 7dc31f0fac57", "observation": "31 次均为发送空间不足。主状态 2 次，辅助消息中配对反馈 23 次、启动调查 5 次、原始反馈 1 次。", "analysis": "明细可以区分通道，辅助拒发不能计入主状态缺帧。", "evidence": "runs/m2-controller-20261219-p0-watch/ · probe01/detail.json、comparison.json"}], "core-2-4": [{"date": "2026-12-19", "conditions": "返回后计时的离线候选，复核第二轮接收与派发记录", "version": "回放 28bd8274bda1 · 输入 MCU f34121b183bd、主机 eb1a0b81cd48", "observation": "4,461 次额外等待，最长 4.972 ms。指令 80811 将改用下一帧。84271 的假设发送区间与实测锁内打点冲突。", "analysis": "固定时序假设在第二轮有反例，不能用回放保证实机无新增漏槽。", "evidence": "runs/m2-controller-20261219-p0-rt02/spacing-rt02.json"}, {"date": "2026-12-19", "conditions": "第二轮卸力 30 分钟，记录每次推理漏调度的分段耗时", "version": "MCU f34121b183bd · 主机 eb1a0b81cd48 · 控制循环 424f63fde2d5", "observation": "90,000 次有效回调全部采纳，漏第 1704 槽。派发入口 19 对间隔不足 14 ms。9 个漏调度中 3 次执行跨度达到 20 ms，9 次线程 CPU 用时均不足 6 ms。", "analysis": "只优化计算未必有效。需分辨等待、抢占和库内并行用时。分段计时不能单独证明哪种原因。", "evidence": "runs/m2-controller-20261219-p0-rt02/ · segment.json、slots.json、probe-report.json"}, {"date": "2026-12-19", "conditions": "离线回放，从上次发送返回后再等 14 ms", "version": "回放 28bd8274bda1 · 输入 MCU 6b873fd8fd5c、主机 9046e35b8014", "observation": "固定首轮收包时间和发送耗时，4,142 条需等待，最多 3.931 ms。89,999 条的来源均未改变，没有新增漏槽。最短派发间隔 14.178 ms。", "analysis": "可作为下一版候选。重排只考察主机，未验证实际锁竞争、采纳或反馈余量，未上板。", "evidence": "runs/m2-controller-20261219-p0-rt02/spacing-rt01.json"}, {"date": "2026-12-19", "conditions": "卸力，每两拍取一次锁内最新反馈，保留后台推理", "version": "MCU 6b873fd8fd5c · 主机 9046e35b8014 · 控制循环 bfed16982a7e", "observation": "按反馈来源统计，90,000 个时隙只漏第 1786 个。MCU 窗口多采纳一条引用 2998 的指令。决策间距最小 14.002 ms，实际派发打点有 14 对小于 14 ms，最小 12.120 ms。", "analysis": "第 15184、15185 条的调用起点相隔至多 12.320 ms，仍分别被采纳。锁内决定发送与调用时刻要分开记录。", "evidence": "runs/m2-controller-20261219-p0-rt/ · slots.json、chain-rt.json、boundary.json。另见 runs/m2-skydive-p0-rt-20261219/dispatch.csv"}, {"date": "2026-12-19", "conditions": "离线回放，固定两轮主机接收记录，每两拍取一次最新反馈", "version": "时隙回放 d17739a9a153 · 分段复核 32350df65e83 · 历史 MCU a4469824bdaf", "observation": "间隔至少 14 ms 时，即使发送不耗时，完整与轻量组至少各漏 3、2 个时隙。轻量组两处锁内记录间隔为 52.725 和 49.587 ms，MCU 采样仅隔 9.637 和 10.006 ms。", "analysis": "第一处主要耗时在主机收到帧之后，第二处在下一次收包打点之前。稳定发包还需检查接收链路。时隙下界只适用于固定回放。", "evidence": "runs/m2-controller-20261219-p0-rt/ · chain-full.json、chain-light.json、chain.py"}, {"date": "2026-12-19", "conditions": "离线对照，相邻派发间隔小于 10 ms 时分别省去一条指令", "version": "回放 04f833b9625d · 主机测试 73a5b36ab9fd · 原诊断 MCU a4469824bdaf", "observation": "完整查询组指令 48037、48038 的派发只相隔 9.935 ms，分别在相邻两拍被采纳。按原时序回放，两条都保留时未超时，单独省去前一条或后一条时旧依据分别达到至少 79.993、80.002 ms。90017、90018 有同类反例。", "analysis": "仅凭间隔合并可能破坏新鲜度。应在同一输入上比较能否按时采纳，以及旧依据在取代前是否仍有效。", "evidence": "runs/m2-skydive-p0-age-20261219/observer/ · inputs.json、cases.csv"}, {"date": "2026-12-19", "conditions": "离线核对，主状态缺帧与采纳跳号", "version": "读取 b6aad18e25aa · 回放 04f833b9625d · 复核 1c6c333b22da", "observation": "轻量组第 134247 帧缺失，两侧回显为 66902 和 66904。板端共采纳 90,067 条，逐帧可见 90,066 条。29 次顺序异常均已在连续帧处找到。", "analysis": "按每拍最多采纳一条及完整计数，可推断 66903 已被采纳。该拍精确检查时刻未知。仍需独立记录收包、待采纳期间覆盖和最终采纳。", "evidence": "runs/m2-skydive-p0-age-20261219/ · replay/light/holes.csv、audit.json"}, {"date": "2026-12-19", "conditions": "卸力，轻量查询 30 分钟", "version": "MCU a4469824bdaf · 主机 ce5f61695860", "observation": "29 次跳号各跳过一条。28 次相邻派发间隔不足 10 ms，其中是否发生覆盖仍未知。", "evidence": "runs/m2-controller-20261219-p0-watch/ · current_paths.json、command_plan.md"}, {"date": "2026-12-18", "conditions": "卸力，完整查询 30 分钟，次日复核", "version": "MCU a4469824bdaf · 主机 8d19d1065729", "observation": "28 次跳号各跳过一条。23 次相邻派发间隔不足 10 ms。", "evidence": "runs/m2-controller-20261219-p0-watch/previous_paths.json"}], "core-6-3": [{"date": "2026-12-19", "conditions": "隔离 Chrome，07 原地址升级至 08，两个标签页与独立浏览器，合成意见", "version": "讨论稿 08 · SHA-256 前缀，guide.js a7c38d0258b9、layout.html a86fed0736a9、serve.py 2245acd78d0c", "observation": "升级后原编号、正文及交接入口仍可见。旧标签页追加保留两条。拒写时可导出，损坏原文未覆盖。单条交接失败后按原编号重试，清除测试浏览器记录再刷新，仍可查台账和独立阅读、答复回执。", "analysis": "回执只适用于明确交接的那一条。测试不能证明此前未交接的个人草稿还在。缺少 Web Locks 的浏览器不能保证两个标签同时写入的原子性。", "evidence": "experiments/verify_guide_browser.cjs、experiments/test_guide_server.py · runs/project-guide-persistence-20261219/ 中的 upgrade.log、after.log、followup08.log、legacy.log"}, {"date": "2026-12-19", "conditions": "隔离浏览器，两标签页分别写入模拟意见，另模拟浏览器拒写", "version": "讨论稿 07 · b42d102", "observation": "正常刷新后 A 仍在存储中，所在条目折叠。旧标签页写 B 后只剩 B。模拟静默拒写时页面提示已保存，刷新后从 1 条变为 0 条。", "analysis": "找不到、未保存、未交接可能表现相同。仅看一条成功提示无法确认意见已进入项目。", "evidence": "runs/project-guide-persistence-20261219/ · before.log、df-persist-before.cjs"}, {"date": "2026-12-19", "conditions": "离线浏览器，手机与桌面宽度，旧版两条模拟意见", "version": "旧页 1a862d1 · 跟进 17c7b43 · 独立追问 a989073", "observation": "只交接一条，另一条留在本机。重复收录保留原回执。已读、答复、待验证、关闭与重新跟进可按编号复核。新追问可跳回原反馈，独立待阅。", "analysis": "页面不会自动通知。阅读摘要和答复是可查的署名记录，仍需核对具体内容与提交历史。", "evidence": "runs/project-guide-feedback-20261219/ · follow.log、accept.cjs、follow.cjs。仓库回归 experiments/test_guide_feedback.py"}], "core-7-2": [{"date": "2026-12-19", "conditions": "再充电后，原程序卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "两次检查 15 路均齐全，分别为 8.0–8.2 V 和 8.0–8.1 V，无报警。恢复原程序后最低 7.9 V。", "analysis": "具备本轮无驱动测量余量。前次低压原因和带载余量仍未知。", "evidence": "runs/m2-controller-20261219-p0-watch/ · ready.json、boundary.json、probe01/post.json"}, {"date": "2026-12-19", "conditions": "上电后卸力检查", "version": "MCU 7ad9bd37315a · 主机 8208d3074768", "observation": "序号 9144 与 10654 的两份记录均为 7.2–7.3 V。15 路齐全，无报警，位置写入为零。低电量标志未置位。", "analysis": "低于本项目 7.5 V 的实验门槛，已暂停持续采集。两份读数共用舵机传感器，无法单独判定电池、充电器或测量偏差。", "evidence": "runs/m2-controller-20261219-p0-live/ · start.json、pair-1797660599283729000.json"}]}</script>
+<script type="application/json" id="feedback-history">{"rows": [], "labels": {"": "已收录 · 待 Codex 阅读", "read": "Codex 已读 · 待答复", "reply": "Codex 已答复", "verify": "待验证", "close": "已关闭", "reopen": "重新跟进"}}</script>
 <script>"use strict";
 const $=id=>document.getElementById(id);
 // M2 exports and local drafts retain their stable item and comment identities.
@@ -562,7 +631,7 @@ const question=no=>$("q"+no).querySelector("h2").textContent;
 const category=c=>c.querySelector(".section").textContent.trim();
 const filters=Array.from(document.querySelectorAll("[data-filter]"));
 const resultLabel=status=>({"未解决":"下一步","验证中":"验证进展","已解决":"结果与证据"})[status];
-let notes=[],items=[],experiments=[],selected,editing=null,active="",timer,writable=true;
+let notes=[],items=[],experiments=[],selected,editing=null,active="",timer;
 function flash(text){
   $("notice").textContent=text;
   clearTimeout(timer);
@@ -577,7 +646,7 @@ const validTime=v=>typeof v==="string" && v.length<=28 && new Date(v).toISOStrin
 const validNumber=v=>typeof v==="string" && /^[1-9][0-9]*[.][1-9][0-9]{0,8}$/.test(v) && categories.has(parentNo(v));
 const suffix=v=>Number(v.split(".")[1]);
 const parentNo=v=>v.split(".")[0].padStart(2,"0");
-let issued=new Map(),commentTarget=null,moving=null;
+let issued=new Map(),commentTarget=null,followParent=null,moving=null;
 function allocate(entries,registry){
   const assigned=new Map(registry);
   const used=new Set([...builtins.values(),...assigned.values()]);
@@ -603,7 +672,15 @@ function allocate(entries,registry){
   return {issued:assigned,items:entries.map(n=>({...n,number:assigned.get(n.id)}))};
 }
 function decode(raw,local=false){
-  const data=JSON.parse(raw);
+  let data=JSON.parse(raw);
+  // A single handoff is usable as a portable draft, never as proof of receipt.
+  if(!local && data?.format==="duckfoundry.feedback.v1"){
+    const {format,id,...n}=data;
+    if(!/^F-[0-9a-f]{16}$/.test(id) || typeof id!=="string" ||
+        Object.keys(n).some(k=>!["no","itemId","kind","author","at","idea","check","parentId"].includes(k)))
+      throw Error("invalid handoff");
+    data={guide:storageKey,notes:[{...n,feedbackId:id}]};
+  }
   if(!data || ![storageKey,legacyKey].includes(data.guide) || !Array.isArray(data.notes))throw Error();
   if(data.items===undefined)data.items=[];
   if(data.experiments===undefined)data.experiments=[];
@@ -623,14 +700,18 @@ function decode(raw,local=false){
   });
   const comments=data.notes.map(n=>{
     if(!valid(n) || !types.includes(n.kind) || !str(n.idea,1200) || !n.idea.trim() || !str(n.check,500) ||
-       (n.itemId!=null && ids.get(n.itemId)!==n.no) ||
+       (n.parentId!==undefined && (typeof n.parentId!=="string" || !/^F-[0-9a-f]{16}$/.test(n.parentId))) ||
+       (n.itemId!=null && ids.get(n.itemId)!==n.no &&
+         !((n.parentId || n.feedbackId) && validId(n.itemId) && !n.itemId.startsWith("core-") && !ids.has(n.itemId))) ||
+       (n.feedbackId!==undefined && (typeof n.feedbackId!=="string" || !/^F-[0-9a-f]{16}$/.test(n.feedbackId))) ||
        (n.commentId!==undefined && !validId(n.commentId)) ||
        (n.movedAt!==undefined && !validTime(n.movedAt)))throw Error();
     return {no:n.no,author:n.author,kind:n.kind,idea:n.idea,check:n.check,at:n.at,
-      itemId:n.itemId??null,movedAt:n.movedAt,commentId:n.commentId};
+      itemId:n.itemId??null,movedAt:n.movedAt,commentId:n.commentId,feedbackId:n.feedbackId,parentId:n.parentId};
   });
   const registry=new Map(),reserved=new Set(builtins.values());
-  if(local && data.issued){
+  if(local && data.issued!==undefined){
+    if(!Array.isArray(data.issued))throw Error();
     for(const [id,num] of data.issued){
       if(!validId(id) || !validNumber(num) || id.startsWith("core-") || registry.has(id))throw Error();
       if(!reserved.has(num)){registry.set(id,num);reserved.add(num)}
@@ -646,7 +727,7 @@ function pack(comments=notes,entries=items,registry=null,logs=experiments){
     experiments:logs.map(n=>({...n,number:numbers.get(n.itemId)})),
     issued:registry?Array.from(registry):undefined},null,2);
 }
-const noteKey=n=>JSON.stringify([n.no,n.at,n.author,n.kind,n.idea,n.check,n.commentId]);
+const noteKey=n=>JSON.stringify([n.no,n.at,n.author,n.kind,n.idea,n.check,n.commentId,n.parentId]);
 function mergeData(incoming){
   const entries=new Map(items.map(n=>[n.id,n]));
   let updates=0;
@@ -658,6 +739,7 @@ function mergeData(incoming){
   }
   const comments=new Map(notes.map(n=>[noteKey(n),n]));
   for(const n of incoming.notes){
+    if(n.feedbackId && notes.some(x=>matches(x,{note:packet(n)})))continue;
     const key=noteKey(n),local=comments.get(key);
     if(!local)comments.set(key,n);
     else if((n.movedAt||n.at)>(local.movedAt||local.at)){comments.set(key,n);updates++}
@@ -674,7 +756,7 @@ function mergeData(incoming){
   const changes=incoming.items.filter(n=>n.number && !issued.has(n.id) && planned.issued.get(n.id)!==n.number)
     .map(n=>n.number+" → "+planned.issued.get(n.id));
   active="";
-  save([...comments.values()],planned.items,"已合并，新增 "+added+" 条，更新 "+updates+" 条。"+
+  return save([...comments.values()],planned.items,"已合并，新增 "+added+" 条，更新 "+updates+" 条。"+
     (changes.length?"导入条目改号 "+changes.slice(0,4).join("、")+(changes.length>4?"…":""):""),null,[...logs.values()]);
 }
 
@@ -815,36 +897,233 @@ function renderItem(c,n,isOpen){
 const findItem=id=>Array.from(document.querySelectorAll(".item")).find(row=>row.dataset.id===id);
 const rowTitle=row=>row.querySelector("summary strong").textContent;
 const reference=row=>row.dataset.number+"　"+rowTitle(row);
-function renderNote(c,n){
-  const item=node("div","","note"),by=byline(n),buttons=node("div","","action");
-  const move=node("button","调整归属","move-note"),remove=node("button","移除","remove-note");
-  move.onclick=()=>{
-    moving=n;
-    selected=c;
-    $("move-category").textContent=category(c);
-    $("excerpt").textContent=n.idea;
-    $("move-to").replaceChildren(new Option("整个大类",""));
-    for(const row of c.querySelectorAll(".item")){
-      $("move-to").add(new Option(reference(row),row.dataset.id));
+// The build embeds only validated project receipts. Local backups carry no receipt authority.
+const ledger=JSON.parse($("feedback-history").textContent);
+const shared=new Map(ledger.rows.map(r=>[r.note.id,r]));
+const ticketId=n=>n.feedbackId||(/^[0-9a-f]{32}$/.test(n.commentId)?"F-"+n.commentId.slice(0,16):null);
+const freshTicket=()=>"F-"+newId().slice(0,16);
+const receiptStage=r=>r.events.length?r.events[r.events.length-1].action:"";
+const statusLabel=(r,n)=>r?ledger.labels[receiptStage(r)]:storageLabel(n);
+const inboxEnabled=document.documentElement.dataset.inbox==="local" && location.hostname==="127.0.0.1";
+if(inboxEnabled){
+  $("inbox-mode").textContent="项目台账 · 写意见时选「预览并交接」，确认提交这一条。刷新可查最新回执。";
+  $("draft-help").textContent="「仅存草稿」留在当前浏览器。「预览并交接」可将这一条提交到项目台账。";
+  $("handoff-help").textContent="提交后，这一条及署名会写入项目台账，可随项目版本分享。只有 Codex 读完并登记才会显示已读。";
+  $("handoff-copy").classList.remove("primary");
+}
+const eventLabels={read:"阅读回执",reply:"答复",verify:"验证计划",close:"关闭说明",reopen:"重新跟进"};
+let feedbackLinks=[];
+function packet(n){
+  return {format:"duckfoundry.feedback.v1",id:ticketId(n),no:n.no,itemId:n.itemId,
+    author:n.author,kind:n.kind,at:n.at,idea:n.idea,check:n.check,...(n.parentId?{parentId:n.parentId}:{})};
+}
+function matches(n,r){
+  return n.parentId===r.note.parentId && Object.entries(packet(n)).every(([k,v])=>r.note[k]===v);
+}
+async function handoff(n,id){
+  if(!id){
+    // An old comment without an ID or a conflict with another version needs a fresh ID.
+    const replacement={...n,feedbackId:freshTicket()};
+    if(!await save(notes.map(x=>x===n?replacement:x),items,"已分配反馈编号。",n.itemId))return;
+    n=replacement;
+  }
+  $("handoff-id").textContent=ticketId(n)+" · "+(n.itemId && builtins.has(n.itemId)
+    ?"条目 "+builtins.get(n.itemId):"大类 "+n.no);
+  $("handoff-preview").value=JSON.stringify(packet(n),null,2);
+  $("handoff-submit").hidden=!inboxEnabled || shared.has(ticketId(n));
+  // Leave the body out of URLs, navigation history and access logs.
+  $("handoff-github").setAttribute("href","https://github.com/allrankvision/duckfoundry/issues/new?title="+
+    encodeURIComponent("[设计指导] "+ticketId(n)));
+  $("handoff-note").textContent=n.itemId && !builtins.has(n.itemId)
+    ?"个人条目只带标识，不包含标题和其他内容。未导入该条目的协作者会在大类下看到反馈。"
+    :"交接不包含其他意见、个人条目或实验。";
+  $("handoff").showModal();
+}
+$("handoff-close").onclick=()=>$("handoff").close();
+$("handoff-submit").onclick=async()=>{
+  if(!inboxEnabled || $("handoff-submit").disabled)return;
+  const body=$("handoff-preview").value;
+  const note=JSON.parse(body);
+  $("handoff-submit").disabled=true;
+  $("handoff-note").textContent="正在核对项目回执…";
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+  try{
+    const response=await fetch("/feedback",{method:"POST",body,signal:controller.signal,
+      mode:"same-origin",referrerPolicy:"same-origin",redirect:"error",
+      headers:{"Content-Type":"application/json","X-Guide-Feedback":"1"}});
+    const {record,error}=await response.json();
+    if(!response.ok){
+      if($("handoff-preview").value===body)$("handoff-note").textContent=(error||"未确认收录")+"。请保留这一条并核对编号。";
+      return;
     }
-    $("move-to").value=n.itemId||"";
-    $("move").showModal();
-  };
-  remove.onclick=()=>{
-    if(confirm("从本机移除这条意见？已导出的副本将保留。"))save(notes.filter(x=>x!==n),items,"已移除意见");
-  };
-  buttons.append(move,remove);by.append(buttons);
+    if(!record?.receivedAt || !Array.isArray(record.events) ||
+       !Object.entries(note).every(([k,v])=>record.note[k]===v) || note.parentId!==record.note.parentId ||
+       !Object.hasOwn(ledger.labels,receiptStage(record)))throw Error("unconfirmed receipt");
+    shared.set(note.id,record);
+    ledger.rows=Array.from(shared.values());
+    $("follow-search").value="";
+    $("feedback-index").open=true;
+    draw(note.itemId);
+    if($("handoff-preview").value===body){
+      $("handoff").close();
+      showDestination("#"+note.id);
+    }
+    flash(note.id+" · "+statusLabel(record));
+  }catch{
+    if($("handoff-preview").value===body)$("handoff-note").textContent=
+      "未确认项目收录。请下载这一条，服务恢复后按原编号重试。";
+  }finally{
+    clearTimeout(timeout);
+    $("handoff-submit").disabled=false;
+  }
+};
+$("handoff-copy").onclick=async()=>{
+  const box=$("handoff-preview");
+  try{
+    await navigator.clipboard.writeText(box.value);
+    $("handoff-note").textContent="已复制。请粘贴到项目会话，向 Codex 索取同编号回执。";
+  }catch{
+    box.focus();box.select();
+    $("handoff-note").textContent="请手动复制选中的文字，粘贴到项目会话。";
+  }
+};
+$("handoff-download").onclick=()=>{
+  const text=$("handoff-preview").value;
+  download(text,JSON.parse(text).id+".json");
+  $("handoff-note").textContent="请把这份单条文件交给项目协作者或上传到项目会话。";
+};
+function drawIndex(){
+  const term=$("follow-search").value.trim().toLowerCase();
+  const local=feedbackLinks.filter(x=>!x.record).length;
+  const count=(...stages)=>ledger.rows.filter(r=>stages.includes(receiptStage(r))).length;
+  $("follow-count").textContent="个人草稿 "+local+" · 待阅 "+count("")+" · 待答 "+count("read")+
+    " · 跟进中 "+count("reply","verify","reopen")+" · 已关闭 "+count("close");
+  const list=$("follow-list");
+  list.replaceChildren();
+  const latest=x=>x.record?.events.at(-1)?.at||x.record?.receivedAt||x.n.at;
+  for(const {n,id,ref,record,anchor} of feedbackLinks.slice().sort((a,b)=>latest(b).localeCompare(latest(a)))){
+    const state=statusLabel(record,n);
+    if(term && ![id,ref,state,n.author,n.idea,n.check,...(record?.events||[]).map(e=>e.text)]
+        .join(" ").toLowerCase().includes(term))continue;
+    const li=node("li",""),link=node("a","");
+    link.href="#"+anchor;
+    link.append(node("span",id||"本机意见","ticket"),node("span",ref+" · "+state),
+      node("span",n.idea.slice(0,54)+(n.idea.length>54?"…":"")));
+    li.append(link);list.append(li);
+  }
+  $("follow-empty").hidden=!!list.childElementCount;
+  $("follow-empty").textContent=term?"没有匹配的反馈。":"本页暂无草稿或项目回执。打开任一条目即可写意见。";
+}
+$("follow-search").oninput=drawIndex;
+$("follow-list").onclick=event=>{
+  const link=event.target.closest("a");
+  if(link)showDestination(link.hash);
+};
+function projectNotes(c){
+  const no=c.dataset.no;
+  const planned=[],used=new Set(feedbackLinks.map(x=>x.id));
+  for(const n of notes.filter(x=>x.no===no)){
+    const key=ticketId(n),candidate=shared.get(key);
+    const id=used.has(key) || (candidate && !matches(n,candidate))?null:key;
+    if(id)used.add(id);
+    planned.push({n,id,record:id?candidate:null,local:true});
+  }
+  for(const r of ledger.rows){
+    if(r.note.no===no && !used.has(r.note.id)){
+      planned.push({n:r.note,id:r.note.id,record:r,local:false});
+    }
+  }
+  return planned;
+}
+function renderNote(c,{n,id,record,local},row){
+  const item=node("div","","note"),by=byline(n),buttons=node("div","","action");
+  item.id=id||"draft-"+feedbackLinks.length;
+  const ref=row?"条目 "+row.dataset.number:"大类 "+n.no;
+  feedbackLinks.push({n,id,ref,record,anchor:item.id});
+  const stage=record?receiptStage(record):"";
+  const tone=record?(stage==="close" || stage==="reply"?" ok":" wait"):"";
+  by.append(node("span",statusLabel(record,n),"note-status"+tone));
+  if(id){
+    const anchor=node("a",id,"ticket");anchor.href="#"+id;anchor.title="定位这条反馈";
+    by.append(anchor);
+  }
+  if(local){
+    const send=node("button",record?"查看交接":"交给 Codex","handoff");
+    send.onclick=()=>handoff(n,id);
+    buttons.append(send);
+    const move=node("button","调整归属","move-note"),remove=node("button",record?"移除本机副本":"移除","remove-note");
+    move.onclick=()=>{
+      moving=n;
+      selected=c;
+      $("move-category").textContent=category(c);
+      $("excerpt").textContent=n.idea;
+      $("move-to").replaceChildren(new Option("整个大类",""));
+      for(const target of c.querySelectorAll(".item")){
+        $("move-to").add(new Option(reference(target),target.dataset.id));
+      }
+      $("move-to").value=n.itemId||"";
+      $("move").showModal();
+    };
+    remove.onclick=()=>{
+      if(confirm("从本机移除这条意见？已导出的副本和已收录的项目记录将保留。"))
+        save(notes.filter(x=>x!==n),items,"已移除本机意见");
+    };
+    if(!n.parentId)buttons.append(move);
+    buttons.append(remove);
+  }
+  if(record){
+    const ask=node("button","继续追问","follow-up");
+    ask.onclick=()=>showFeedback(c,row,record.note);
+    buttons.append(ask);
+  }
+  by.append(buttons);
   item.append(by,node("p",n.idea));
   if(n.check)item.append(node("p","验证思路　"+n.check,"test"));
+  if(n.itemId && !row)item.append(node("p","原意见关联个人条目，本机未导入该条目。","test"));
+  if(record){
+    const when=at=>new Date(at).toLocaleString("zh-CN",{timeZone:zone,hour12:false});
+    item.append(node("p","项目收录　"+when(record.receivedAt)+"（北京时间）","test"));
+    for(const e of record.events){
+      const response=node("div","","receipt");
+      response.append(node("div",e.by+" · "+eventLabels[e.action]+" · "+when(e.at),"by"),node("p",e.text));
+      item.append(response);
+    }
+    const source=node("a","核对原文与回执 ↗");
+    source.setAttribute("href","feedback/"+id+".json");source.target="_blank";source.rel="noopener";
+    item.append(source);
+  }
   return item;
 }
-function showFeedback(c,row=null){
+function connectFollowups(){
+  for(const {n,id,anchor} of feedbackLinks){
+    if(!n.parentId)continue;
+    const original=shared.get(n.parentId)?.note;
+    if(!original || n.no!==original.no || n.itemId!==original.itemId || n.parentId===id){
+      $(anchor).append(node("p","本页无法核对原反馈，请检查版本与归属。","test"));
+      continue;
+    }
+    const back=node("a","返回原反馈 "+n.parentId,"parent-link");
+    back.href="#"+n.parentId;
+    $(anchor).append(back);
+    const child=node("a","查看追问 "+(id||"（本机）"),"child-link");
+    child.href="#"+anchor;
+    $(n.parentId).append(child);
+  }
+}
+function showFeedback(c,row=null,original=null){
   selected=c;
-  commentTarget=row?row.dataset.id:null;
+  followParent=original;
+  commentTarget=original?original.itemId:(row?row.dataset.id:null);
   $("section").textContent=category(c)+(row?" · 条目意见":" · 大类意见");
   $("heading").textContent=row?reference(row):question(c.dataset.no);
   $("idea").value=$("check").value="";
   $("kind").selectedIndex=0;
+  if(original){
+    $("section").textContent=category(c)+" · 追问 "+original.id;
+    $("heading").textContent="继续追问或补充证据";
+    $("author").value="";
+    $("kind").value="疑问";
+  }
   $("editor").showModal();$("idea").focus();
 }
 function reveal(target){
@@ -857,12 +1136,12 @@ function reveal(target){
   (list.lastElementChild||list).scrollIntoView({block:"nearest"});
 }
 $("move-cancel").onclick=()=>$("move").close();
-$("move-form").onsubmit=e=>{
+$("move-form").onsubmit=async e=>{
   e.preventDefault();
   const target=$("move-to").value||null;
   if(moving.itemId===target){$("move").close();return}
-  const changed={...moving,itemId:target,movedAt:new Date().toISOString()};
-  if(save(notes.map(n=>n===moving?changed:n),items,"意见已移至"+(target?findItem(target).dataset.number:"大类")+"。",target)){
+  const changed={...moving,itemId:target,feedbackId:freshTicket(),movedAt:new Date().toISOString()};
+  if(await save(notes.map(n=>n===moving?changed:n),items,"意见已移至"+(target?findItem(target).dataset.number:"大类")+"。",target)){
     $("move").close();
     reveal(target);
   }
@@ -914,7 +1193,7 @@ function showExperiment(row,record=null){
   $("exp-form").querySelector(".exp-fields").scrollTop=0;
 }
 $("exp-cancel").onclick=()=>$("exp-editor").close();
-$("exp-form").onsubmit=e=>{
+$("exp-form").onsubmit=async e=>{
   e.preventDefault();
   const id=expTarget.dataset.id;
   const now=new Date().toISOString();
@@ -929,7 +1208,7 @@ $("exp-form").onsubmit=e=>{
   if(editExp && expFields.every(k=>entry[k]===editExp[k])){$("exp-editor").close();return}
   const logs=editExp?experiments.map(x=>x===editExp?entry:x):[...experiments,entry];
   expandedLogs.add(id);
-  if(save(notes,items,editExp?"已更新本轮观察。":"已为 "+expTarget.dataset.number+" 添加一条观察。",id,logs)){
+  if(await save(notes,items,editExp?"已更新本轮观察。":"已为 "+expTarget.dataset.number+" 添加一条观察。",id,logs)){
     $("exp-editor").close();
     const row=findItem(id);
     row.open=true;
@@ -1008,6 +1287,7 @@ function copyExperiment(x){
 }
 
 function draw(focusId=null){
+  feedbackLinks=[];
   const logs=new Map();
   for(const n of experiments){
     if(!logs.has(n.itemId))logs.set(n.itemId,[]);
@@ -1026,11 +1306,13 @@ function draw(focusId=null){
     for(const n of local)list.append(renderItem(c,n,n.id===focusId || !closed.has(n.id)));
     orderItems(list);
     const threads=new Map();
-    for(const n of notes.filter(n=>n.no===c.dataset.no)){
-      if(!n.itemId)area.append(renderNote(c,n));
+    for(const entry of projectNotes(c)){
+      const id=entry.n.itemId;
+      const row=id && findItem(id);
+      if(!row || !c.contains(row))area.append(renderNote(c,entry,null));
       else{
-        if(!threads.has(n.itemId))threads.set(n.itemId,[]);
-        threads.get(n.itemId).push(n);
+        if(!threads.has(id))threads.set(id,[]);
+        threads.get(id).push(entry);
       }
     }
     for(const row of list.querySelectorAll(".item")){
@@ -1041,24 +1323,26 @@ function draw(focusId=null){
       if(related.length)button.append(node("span",String(related.length),"note-count"));
       button.setAttribute("aria-label","给条目 "+row.dataset.number+" 写意见，已有 "+related.length+" 条意见");
       button.onclick=e=>{e.preventDefault();e.stopPropagation();showFeedback(c,row)};
-      row.querySelector(".thread").replaceChildren(...related.map(n=>renderNote(c,n)));
+      row.querySelector(".thread").replaceChildren(...related.map(n=>renderNote(c,n,row)));
     }
   }
+  connectFollowups();
+  drawIndex();
   const total=notes.length+items.length+experiments.length;
-  $("export").disabled=$("copy").disabled=!total;
+  $("export").disabled=!total && !dirty;
+  $("copy").disabled=!total;
   $("copy").textContent=total?"复制记录 ("+total+")":"复制记录";
-  $("storage").classList.toggle("warn",!writable);
-  $("storage").textContent=(writable?"个人条目、实验观察和意见仅保存在本机浏览器，可复制或导出。":"浏览器不能保存。请在关闭前导出备份。")+"导入时同一条目或同一次实验保留较新修改，独立实验分别保留。重号条目会自动改号，实验和意见随条目保留。";
+  drawStorage();
   applyFilter();
 }
 function copyText(){
   const blocks=["鸭造 DuckFoundry · 项目设计指导"];
-  const comment=n=>n.author+"（"+n.kind+"）　"+n.idea+(n.check?"\n验证思路　"+n.check:"");
+  const comment=n=>(n.parentId?"追问 "+n.parentId+"　":"")+n.author+"（"+n.kind+"）　"+n.idea+(n.check?"\n验证思路　"+n.check:"");
   for(const c of cards){
     const no=c.dataset.no;
     const localNotes=notes.filter(n=>n.no===no);
     const lines=[];
-    const general=localNotes.filter(n=>!n.itemId);
+    const general=localNotes.filter(n=>!n.itemId || !findItem(n.itemId));
     if(general.length)lines.push("大类意见\n"+general.map(comment).join("\n"));
     for(const row of c.querySelectorAll(".item")){
       const entry=items.find(n=>n.id===row.dataset.id);
@@ -1078,43 +1362,136 @@ function copyText(){
   return blocks.join("\n\n");
 }
 
-function save(comments,entries,message,focusId=null,logs=experiments){
-  const plan=allocate(entries,issued);
-  const raw=pack(comments,plan.items,plan.issued,logs);
-  if(comments.length+entries.length+logs.length>1000 || new Blob([raw]).size>4000000){
-    const error="内容过多，请先导出备份，再分批处理。";
+// undefined means we never obtained a valid snapshot. Even an empty string
+// may contain the user's only copy of damaged data. Never overwrite it.
+let snapshot,damaged=null,warning="",dirty=false,saving=false;
+let confirmed=new Set();
+const noteRevision=n=>JSON.stringify([noteKey(n),n.itemId,n.feedbackId,n.movedAt]);
+function storageLabel(n){
+  return (n?confirmed.has(noteRevision(n)):snapshot!==undefined && !dirty)?"仅本机":"仅本页 · 未保存";
+}
+function drawStorage(){
+  const source=location.protocol==="file:"?"本地文件换路径后可能看不到记录。":"切换站点或端口后可能看不到记录。";
+  $("storage").textContent=warning+(dirty?"本页改动未保存，刷新或关闭前请先导出备份。":"") ||
+    "个人记录只在此浏览器中。"+source+"隐私窗口关闭后可能清空，换环境前请导出。";
+  $("storage-panel").classList.toggle("warn",!!warning || dirty);
+  $("storage-export").hidden=(!dirty && !warning) || $("export").disabled;
+  $("storage-original").hidden=damaged===null;
+}
+$("storage-export").onclick=()=>$("export").click();
+$("storage-original").onclick=()=>download(damaged,"duckfoundry-original.json");
+window.addEventListener("beforeunload",event=>{
+  const composing=$("editor").open && ($("idea").value.trim() || $("check").value.trim());
+  if(!dirty && !saving && !composing)return;
+  event.preventDefault();
+  event.returnValue=true;
+});
+const readStorage=()=>localStorage.getItem(storageKey)??localStorage.getItem(legacyKey);
+const withStorageLock=fn=>navigator.locks?navigator.locks.request(storageKey,fn):fn();
+function writeSnapshot(raw){
+  localStorage.setItem(storageKey,raw);
+  if(localStorage.getItem(storageKey)!==raw)throw Error("unverified write");
+  snapshot=raw;
+}
+function serialize(data){
+  const raw=pack(data.notes,data.items,data.issued,data.experiments);
+  if(new Blob([raw]).size>4000000)throw Error("size");
+  decode(raw,true); // Only accept records that will also pass the reload checks.
+  return raw;
+}
+function remember(data){
+  ({notes,items,issued,experiments}=data);
+  if(!dirty)confirmed=new Set(notes.map(noteRevision));
+}
+async function save(comments,entries,message,focusId=null,logs=experiments){
+  if(saving){flash("正在保存，请稍候。");return false}
+  const next={notes:comments,...allocate(entries,issued),experiments:logs};
+  let raw;
+  try{raw=serialize(next)}
+  catch{
+    const error="记录格式或容量超限，请检查内容或先导出备份。";
     if($("exp-editor").open)$("exp-error").textContent=error;
     else if($("item-editor").open)$("item-error").textContent=error;
     else if($("editor").open)alert(error);
     else flash(error);
     return false;
   }
-  notes=comments;experiments=logs;items=plan.items;issued=plan.issued;
-  try{if(writable)localStorage.setItem(storageKey,raw)}catch{writable=false}
+  // Only a single new opinion can be replayed safely on a newer snapshot.
+  // Edits, imports and removals must never replace another tab's changes.
+  const appendOnly=!dirty && entries===items && logs===experiments &&
+    comments.length===notes.length+1 && notes.every((n,i)=>comments[i]===n);
+  saving=true;
+  dirty=true;
+  try{
+    if(snapshot!==undefined)await withStorageLock(()=>{
+      const current=readStorage();
+      if(current!==snapshot){
+        warning="本机记录已在别处更改，未覆盖。";
+        if(!appendOnly || current===null)return;
+        const latest=decode(current,true);
+        latest.notes.push(comments[comments.length-1]);
+        raw=serialize(latest);
+        Object.assign(next,latest);
+      }
+      writeSnapshot(raw);
+      dirty=false;
+      warning="";
+    });
+  }catch{
+    warning="浏览器无法写入或确认记录。";
+  }finally{saving=false}
+  remember(next);
   draw(focusId);
-  flash(writable?message:"仅本页保存，请立即导出备份。");return true;
+  flash(dirty?"未保存。请导出备份后再刷新。":message);
+  return true; // Accepted into this page, including drafts that can still be exported.
 }
-try{
-  const current=localStorage.getItem(storageKey);
-  const raw=current??localStorage.getItem(legacyKey);
-  if(raw){
-    ({notes,items,issued,experiments}=decode(raw,true));
-    if(current===null){
-      // Copy once. Leaving the original untouched also protects deleted and renumbered items.
-      localStorage.setItem(storageKey,pack(notes,items,issued));
-      flash("已复制旧版条目、观察和意见，旧版备份保留。");
+async function restore(){
+  let raw;
+  try{
+    const current=localStorage.getItem(storageKey);
+    raw=current??localStorage.getItem(legacyKey);
+    if(raw!==null)remember(decode(raw,true));
+    snapshot=raw;
+    if(current===null && raw!==null){
+      // Copy once, keeping the old export intact and checking for racing writes.
+      await withStorageLock(()=>{
+        if(readStorage()!==raw || localStorage.getItem(storageKey)!==null)return;
+        writeSnapshot(serialize({notes,items,issued,experiments}));
+        flash("已复制旧版条目、观察和意见，旧版备份保留。");
+      });
     }
+  }catch{
+    if(snapshot!==undefined)warning="旧版记录已读取，暂时无法复制到新版。";
+    else if(raw!==undefined){
+      damaged=raw;
+      warning="无法解析原记录，已保留原文。请备份后检查。";
+    }else warning="浏览器禁止读取本机记录。";
+    drawStorage();
   }
-}catch{writable=false}
+}
+window.addEventListener("storage",event=>{
+  if(dirty || snapshot===undefined || ![null,storageKey,legacyKey].includes(event.key))return;
+  try{
+    const current=readStorage();
+    if(current===snapshot)return;
+    // Another writer may not use Web Locks. Keep this page exportable if
+    // a previously confirmed opinion is no longer in the stored snapshot.
+    confirmed=new Set(current===null?[]:decode(current,true).notes.map(noteRevision));
+    dirty=notes.some(n=>!confirmed.has(noteRevision(n)));
+    warning="其他页面已更改本机记录。"+(dirty?"":"刷新可查看最新内容。");
+  }catch{warning="无法核对本机记录，请先备份。"}
+  if(dirty)draw();else drawStorage();
+});
+restore();
 draw();
 function showDestination(hash){
   const destination=document.getElementById(hash.slice(1));
   if(!destination)return;
   const card=destination.closest("article");
   if(!card)return;
-  const isItem=destination.matches("details.item");
-  if(card.hidden || (isItem && destination.hidden)){active="";applyFilter()}
-  if(isItem)destination.open=true;
+  const row=destination.closest("details.item");
+  if(card.hidden || row?.hidden){active="";applyFilter()}
+  if(row)row.open=true;
   destination.scrollIntoView({block:"start"});
 }
 window.addEventListener("hashchange",()=>showDestination(location.hash));
@@ -1127,7 +1504,7 @@ cards.forEach(c=>{
   c.querySelector(".add-item").onclick=()=>showItem(c);
   c.querySelector(".new").onclick=()=>showFeedback(c);
 });
-$("item-form").onsubmit=e=>{
+$("item-form").onsubmit=async e=>{
   e.preventDefault();
   const value=key=>$("item-"+key).value.trim();
   const title=value("title");
@@ -1143,22 +1520,26 @@ $("item-form").onsubmit=e=>{
   const next=editing?items.map(x=>x.id===id?entry:x):[...items,entry];
   const reset=active && active!==entry.status;
   if(reset)active="";
-  if(save(notes,next,reset?"状态已更新，已显示全部条目。":"条目已保存在本机。",id)){
+  if(await save(notes,next,reset?"状态已更新，已显示全部条目。":"条目已保存在本机。",id)){
     $("item-editor").close();
     selected.querySelector('[data-id="'+id+'"]').scrollIntoView({block:"nearest"});
   }
 };
 $("cancel").onclick=()=>$("editor").close();
-$("form").onsubmit=e=>{
+$("form").onsubmit=async e=>{
   e.preventDefault();
   const idea=$("idea").value.trim();
   if(!idea){$("idea").value="";$("idea").reportValidity();return}
   const record={no:selected.dataset.no,itemId:commentTarget,commentId:newId(),author:$("author").value.trim()||"匿名",kind:$("kind").value,idea,
     check:$("check").value.trim(),at:new Date().toISOString()};
-  const ref=commentTarget?"条目 "+findItem(commentTarget).dataset.number:"大类";
-  if(save([...notes,record],items,"意见已保存到"+ref+"。",commentTarget)){
+  if(followParent)record.parentId=followParent.id;
+  const row=commentTarget && findItem(commentTarget);
+  const ref=row?"条目 "+row.dataset.number:"大类";
+  if(await save([...notes,record],items,"意见已保存到"+ref+"。",commentTarget)){
     $("editor").close();
-    reveal(commentTarget);
+    reveal(row?commentTarget:null);
+    $(ticketId(record))?.scrollIntoView({block:"nearest"});
+    if(e.submitter?.id==="share-new")handoff(record,ticketId(record));
   }
 };
 $("copy").onclick=async()=>{
@@ -1167,19 +1548,20 @@ $("copy").onclick=async()=>{
   catch{$("output").value=text;$("manual").showModal();$("output").select()}
 };
 $("close").onclick=()=>$("manual").close();
-$("export").onclick=()=>{
-  const blob=new Blob([pack()],{type:"application/json"});
+function download(text,name){
+  const blob=new Blob([text],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download="duckfoundry-design-"+new Date().toISOString().replace(/[:.]/g,"-")+".json";
+  a.download=name;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
+}
+$("export").onclick=()=>download(pack(),"duckfoundry-design-"+new Date().toISOString().replace(/[:.]/g,"-")+".json");
 $("import").onclick=()=>$("file").click();
 $("file").onchange=async()=>{
   const file=$("file").files[0];if(!file)return;
   try{
     if(file.size>4000000)throw Error();
     const incoming=decode(await file.text());
-    mergeData(incoming);
+    await mergeData(incoming);
   }catch{flash("文件格式或版本不匹配，原记录保留。")}
   finally{$("file").value=""}
 };

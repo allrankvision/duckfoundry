@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 from string import Template
 
+import feedback
+
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent.parent
 COLORS = {"未解决": "bad", "验证中": "open", "已解决": "ok"}
@@ -115,6 +117,8 @@ def render():
         title=escape(title.removeprefix("# ")), edition=edition,
         lead=bold(lead), detail=bold(detail), topics="\n".join(topics), cards="\n".join(cards),
         guide="".join(f"<p>{bold(p)}</p>" for p in footer.strip().split("\n\n")), history=json.dumps(history, ensure_ascii=False).replace("<", r"\u003c"),
+        feedback=json.dumps({"rows": feedback.records(DOCS.parent), "labels": feedback.LABELS},
+                            ensure_ascii=False).replace("<", r"\u003c"),
         js=(HERE / "guide.js").read_text(encoding="utf-8"),
     )
 
