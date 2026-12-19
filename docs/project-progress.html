@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>鸭造项目开发进度</title><style>:root{color-scheme:light;--ink:#152f32;--muted:#4e6669;--line:#ccd9d5;--paper:#fafbf7;--teal:#00675c;--sand:#ad5120;--pale:#e8f3ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid #cc721f;outline-offset:3px}
+nav{background:#173c3c;color:white}
+.nav-inner,main{width:min(1100px,100%);margin:auto;padding-inline:clamp(16px,4vw,48px)}
+.nav-inner{min-height:58px;display:flex;gap:1.4rem;align-items:center}
+.brand{font-weight:750;margin-right:auto;white-space:nowrap}
+nav a{color:#f2faf5;text-decoration:none;padding:14px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:#f8bb78}
+main{padding-bottom:5rem}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.045em;line-height:1.2;margin:32px 0 12px}
+h2{font-size:clamp(23px,3vw,31px);line-height:1.3;letter-spacing:-.03em;margin:2rem 0 1rem;border-top:1px solid var(--line);padding-top:1.35rem}
+h3{font-size:20px;line-height:1.4;margin:0}
+p{margin:.7rem 0 1rem}
+.meta{color:var(--muted)}
+.contents{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;padding:8px 0;border-block:1px solid var(--line);margin-top:1rem}
+.contents a{font-size:14px;font-weight:650;padding:.3rem 0}
+.summary-grid,.chart-grid{display:grid;gap:12px}
+.summary-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0}
+.summary-grid article{border-top:4px solid var(--teal);background:var(--pale);padding:16px}
+.summary-grid article:nth-child(2){background:#f9efe3;border-color:var(--sand)}
+.summary-grid article:nth-child(3){background:#edf0f5;border-color:#567492}
+.summary-grid h3{font-size:16px}
+.summary-grid p{margin:.45rem 0 0}
+.chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel,details.item,figure.diagram{background:white;border:1px solid var(--line);border-radius:10px}
+.panel{padding:clamp(14px,2.5vw,26px);min-width:0}
+.panel.wide{grid-column:1/-1;grid-row:1}
+.panel p{font-size:15px;color:var(--muted);margin:.7rem 0}
+.data{margin:.5rem 0 0;color:var(--muted);font-size:14px}
+summary{cursor:pointer}
+.chart{display:block;width:100%;height:auto;max-height:335px;font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:.45rem 0;color:var(--muted);font-size:14px}
+.legend span::before{content:"";border-radius:100%;background:var(--teal);width:10px;height:10px;display:inline-block;margin-right:5px}
+.legend span+span::before{background:var(--sand);border-radius:0}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:4px;margin:.8rem 0;font-size:15px}
+.track{grid-column:1/-1;height:14px;border-radius:3px;background:#eef2ef;overflow:hidden}
+.bar{height:100%;background:var(--teal)}
+.bar-row:nth-child(2) .bar{background:var(--sand)}
+.blocks{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:1rem 0}
+.blocks i{height:17px;background:#e6e9e5;border:1px solid #cbd3cd;border-radius:3px}
+.blocks .pass{background:var(--teal);border-color:var(--teal)}
+figure.diagram{margin:1rem 0;padding:8px;overflow:auto}
+.diagram svg{display:block;width:var(--natural);max-width:100%;height:auto;margin:auto}
+.items{display:grid;gap:8px;margin:1rem 0}
+.item{padding:0 16px}
+.item summary{padding:12px 0;color:var(--ink);font-size:16px}
+.item summary strong{margin-right:8px}
+.item summary small{color:var(--muted);font-size:14px}
+.item[open]{border-color:#88afa4}
+dl{margin:0 0 1rem}
+dt{font-weight:700;color:var(--teal);margin-top:10px}
+dd{margin:2px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);background:#eef2ed}
+footer{margin:2rem 0 0;text-align:right}
+@media(max-width:720px){
+.nav-inner{gap:.9rem}.summary-grid,.chart-grid{grid-template-columns:1fr}.panel.wide{grid-column:1}
+.diagram svg{max-width:none;min-width:0}.diagram{max-height:72vh}
+.item summary small{display:block;margin-left:1.2rem}.scroll table{min-width:420px}.data .scroll table{min-width:0}
+}
+@media(max-width:500px){.nav-inner{flex-wrap:wrap;gap:0 1.4rem;padding-block:10px 0}.brand{width:100%}nav a{padding:6px 0 9px;font-size:14px}}
+@media print{nav,.contents,footer{display:none}main{width:100%;padding:0}.summary-grid{display:block}.panel,figure{break-inside:avoid}.diagram svg{width:auto;max-width:100%;max-height:78vh}.diagram{max-height:none}}
+.flow label{font-size:14px;color:var(--teal);cursor:pointer}
+.flow .zoom{accent-color:var(--teal);margin:0 .4rem 0 0}
+.flow figure{margin-top:5px}
+.flow .zoom:not(:checked)~figure svg{max-width:100%}
+.flow .zoom:checked~figure svg{max-width:none}
+@media(max-width:720px){.flow .zoom:not(:checked)~figure{max-height:none}}
+</style></head><body><nav><div class="nav-inner"><span class="brand">鸭造 DuckFoundry</span><a href="target-architecture.html">目标架构</a><a href="project-progress.html" aria-current="page">开发进度</a><a href="design-guide.html">设计指导</a></div></nav><main><h1>鸭造项目开发进度</h1>
+<p class="meta">2026-12-19 · 本页汇总<a href="design-guide.html">设计指导</a>引用的实测与离线证据。任务分工见<a href="target-architecture.html">目标架构</a>。</p><div class="contents"><a href="#运动与供电">运动与供电</a><a href="#感知与自主行为">感知与自主行为</a><a href="#M3 短步端点测量 · 离线验证">M3 短步端点测量 · 离线验证</a></div>
+<div class="summary-grid"><article><h3>当前结果</h3><p>M2 自然低坐姿起立、站稳、回坐并卸力，连续最好 2/5。</p></article><article><h3>尚未通过</h3><p>两组 30 分钟卸力对照各缺 2 帧。诊断组有 12 拍反馈过期。</p></article><article><h3>下一步</h3><p>先核对供电，再分开验证状态查询开销、反馈时效与发送余量。</p></article></div>
+<h2 id="运动与供电">运动与供电</h2>
+<ul>
+<li><strong>M2 起坐</strong>　充电后的 7 个完整轮次分属 5 组。后续曾在高位发生看门狗卸力，缺失记录的整组隔离，原因尚未确定。见<a href="m2/README.md">逐轮记录</a>和<a href="m2/reliability.md">故障处理</a>。</li>
+<li><strong>上电检查</strong>　12 月 19 日，原程序的 32 份部署文件校验一致。卸力状态两次检查均读到 7.2–7.3 V，低于本项目的实验门槛。已暂停持续采集，未执行动作。充电情况与测量偏差待核对。</li>
+<li><strong>板型迁移</strong>　现有起坐结果仅属于 XGO UNO Q 实验版。RK3566 方案需按机身和下位控制器分别验证。见<a href="m2/motion.md">动作接口</a>。</li>
+</ul>
+<h2 id="感知与自主行为">感知与自主行为</h2>
+<p>电脑仿真已验证提问时取帧、暂停后拒绝迟到语音、重启后拒绝旧会话。两个视觉样例只能检验问答链路，不能估算准确率。详见<a href="development.md">仿真开发记录</a>。</p>
+<h2 id="M3 短步端点测量 · 离线验证">M3 短步端点测量 · 离线验证</h2>
+<p>固定相机拍下静止起点和静止终点，分别估算地面 1 号标记和躯干 0 号标记的空间位置，把躯干标记中心的位移投影到地面。0 号标记解码后的上边从左到右须对准鸭子前方。结果以起始朝向为准，前、左为正。两帧之间是否曾跌倒、是否已使能、停稳时长与停距仍由同轮视频和遥测核对。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>合成图像中的已知位移（前，左）</th>
+<th>程序测量（cm）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 cm，3 cm</td>
+<td>20.14，2.97</td>
+</tr>
+<tr>
+<td>20 cm，−6 cm，终点标记升高 4 cm</td>
+<td>20.05，−6.05</td>
+</tr>
+<tr>
+<td>−10 cm，2 cm</td>
+<td>−10.07，2.04</td>
+</tr>
+<tr>
+<td>水平静止，仅升高 5 cm</td>
+<td>0.00，0.00</td>
+</tr>
+<tr>
+<td>终点遮挡躯干标记</td>
+<td>输出证据不足</td>
+</tr>
+</tbody>
+</table></div>
+<p>测量结果仅适用于这组已知输入的合成图像。实际机位仍需以标定后的相机和已知位移测量重复误差。</p>
+
+<footer><a href="project-progress.md">查看 Markdown 维护源</a></footer></main></body></html>

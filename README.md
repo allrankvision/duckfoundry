@@ -8,6 +8,8 @@
 
 | 想了解什么 | 从哪里读 |
 |---|---|
+| 项目有哪些设计原则、未解决问题和实验观察？ | [项目设计指导](docs/design-guide.md) · [离线交互版](docs/design-guide.html) |
+| 任务如何分工？目前验证到哪一步？ | [目标架构](docs/target-architecture.md) · [开发进度](docs/project-progress.md) |
 | M2 通用姿态控制器真机验证到哪一步？ | [实测报告与离线复核](docs/m2/README.md) · [跨主板与移动指令设计](docs/m2/motion.md) |
 | 从选择房间到看到鸭子的反馈，中间发生了什么？ | [一次完整的仿真操作](docs/development.md#一次完整的仿真操作) |
 | 我们准备怎样改、进展到哪里、实验遇到了什么问题？ | [自主行为开发记录](docs/development.md) |
@@ -15,6 +17,14 @@
 | 身体、主板、传感器和舵机怎样连接？ | [硬件架构与板型差异](docs/baseline/hardware.md) |
 | 从手柄、相机或训练模型到电机，中间经过什么？ | [软件架构与主要功能链路](docs/baseline/software.md) |
 | 去哪里复核规格、设计、模型和演示？ | [资料来源](docs/baseline/references.md) |
+
+## 维护设计指导
+
+每个会话先读[设计指导](docs/design-guide.md)。新发现按条目记录适用范围和证据，具体要求见 [AGENTS.md](AGENTS.md)。交互版在本地浏览器中打开，记录默认只存本机，支持 JSON 导出与合并。
+
+修改 Markdown 后运行 `python3 docs/reader/guide/build.py`，再运行 `python3 docs/reader/guide/build.py --check` 校验同步与本地链接。生成器使用 Python 3.9 或更新版本的标准库。
+
+架构和进度两页由 `node docs/reader/build.cjs` 生成。需要 Python 的 markdown-it-py、Node 的 playwright-core、Chromium 和 Mermaid 浏览器脚本。可分别用 PYTHON、DUCK_PLAYWRIGHT、CHROME_PATH 和 DUCK_MERMAID 指定路径。
 
 ## 仓库导航
 
