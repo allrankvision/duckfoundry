@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>$title · DuckFoundry</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f5f6f2;--ink:#192e2b;--muted:#50645f;--green:#006654;--line:#d8dfd9;--paper:white;--mild:#e3f1eb;--gold:#f7be43}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1010px;margin:auto;padding:0 36px 32px}
+nav,.brand,.row,.action,header,footer,.section,.by{display:flex;align-items:center}
+nav,.row,header,footer,.by{justify-content:space-between;gap:10px}
+nav{border-bottom:1px solid var(--line);min-height:73px;flex-wrap:wrap;padding:12px 0}
+.brand{font-size:18px;gap:9px;font-weight:740;letter-spacing:-.3px}
+.brand span{margin-left:4px;font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.5px}
+.action{flex-wrap:wrap;gap:8px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:white;padding:7px 13px;border:1px solid #cfdbd5;border-radius:8px;font-size:13px;font-weight:600;line-height:1.5}
+button:hover{background:var(--mild);color:var(--green)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #48a595;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--green);border-color:var(--green);color:white}
+button.primary:hover{background:#004f41}
+h1,h2,p,dl,dd{margin:0}
+.kicker{font-size:13px;letter-spacing:.8px;color:var(--muted)}
+h1{font-size:clamp(26px,3vw,35px);letter-spacing:-.9px;font-weight:730;line-height:1.3;margin:5px 0 10px}
+.hero p{color:var(--muted);max-width:600px;line-height:1.75}
+.hero strong{color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+article{display:flex;flex-direction:column;padding:18px 25px 13px;border-radius:12px;border:1px solid var(--line);background:var(--paper);min-width:0}
+article:target{border-color:#18836d}
+.section{font-size:14px;font-weight:650;color:var(--green);gap:10px}
+.section b{font:600 14px ui-monospace,monospace;border-right:1px solid var(--line);padding-right:10px}
+.tag{font-size:12px;border-radius:5px;padding:2px 9px;font-weight:600}
+.ok{background:var(--mild);color:var(--green)}
+.bad{background:#fbe8e2;color:#993724}
+.open{background:#f9f0da;color:#825514}
+h2{font-size:20px;font-weight:690;line-height:1.38;letter-spacing:-.2px;margin:6px 0 5px}
+.rule{font-size:15px;font-weight:550;color:#28534b}
+dl{margin:14px 0 16px;font-size:14px;line-height:1.65;color:#374b47}
+dl>div{display:grid;grid-template-columns:3.45em 1fr;gap:8px}
+dl>div+div{margin-top:7px}
+dt{font-size:13px;color:#63756e;padding-top:1px}
+footer{border-top:1px solid #e5ebe6;padding-top:12px;margin-top:auto;flex-wrap:wrap}
+a{color:#49655e;text-decoration:underline;text-decoration-color:#ced8d3;text-underline-offset:4px;font-size:13px}
+a:hover{color:var(--green)}
+.new{color:var(--green);background:#f3f9f6;padding:5px 10px;border-color:#d2e2da;white-space:nowrap}
+.note{border-left:2px solid #82b1a6;background:#f2f7f5;margin-top:12px;padding:12px 15px;font-size:14px;overflow-wrap:anywhere}
+.by{font-size:12px;color:#48655d;flex-wrap:wrap;gap:6px}
+.by button{padding:1px 6px;background:transparent;font-size:12px}
+.note p{white-space:pre-wrap;margin-top:6px}
+.note .test{color:#4b665e;font-size:13px}
+.guide{max-width:850px;margin-top:22px;color:var(--muted);font-size:14px}
+.guide strong{color:var(--ink)}
+#storage{font-size:13px;color:var(--muted);margin-top:6px}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 18px;background:#193d35;border-radius:8px;color:white;box-shadow:0 6px 24px #112e2928;max-width:94%;width:max-content}
+#notice:empty{display:none}
+dialog{color:inherit;border:1px solid #ccd6ce;padding:22px 26px 26px;border-radius:16px;width:min(515px,94vw);box-shadow:0 14px 60px #192a2833}
+dialog::backdrop{background:#102a2666}
+dialog h2{margin:9px 0 8px}
+dialog label{display:block;font-weight:600;margin-top:13px;font-size:14px;flex:1}
+input,textarea,select{background:white;border:1px solid #c8d4cf;border-radius:7px;display:block;padding:8px 10px;width:100%;font-size:15px;font-weight:400;margin-top:5px}
+textarea{resize:vertical}
+dialog p{color:var(--muted);font-size:13px}
+dialog .action{justify-content:end;margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:930px){main{padding:0 22px 25px}.grid{grid-template-columns:1fr}article{padding:18px 20px}h2{font-size:19px}}
+@media(max-width:570px){main{padding:0 14px 22px}.hero{padding:20px 0 14px}nav{align-items:flex-start;gap:12px}article{padding:16px}.action{gap:6px}nav button{padding:7px 10px}dialog{padding:18px}h1{font-size:25px}.grid{gap:13px}dialog .row{align-items:stretch;flex-wrap:wrap}input,textarea,select{font-size:16px}}
+@media print{body{background:white}main{padding:0}.grid{display:block}article{break-inside:avoid;margin-bottom:12px}.action,button,dialog,#notice,#storage{display:none!important}.hero{display:block}}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.filters button{border-radius:7px;background:transparent;color:var(--muted);border:1px solid transparent;padding:5px 13px}
+.filters button[aria-pressed=true]{background:#143e37;color:white}
+.filters button:hover{border-color:#93b0a7}
+.filters button span{font-weight:500;font-size:12px;font-variant-numeric:tabular-nums;margin-left:6px}
+.filters #toggle-all{margin-left:auto;color:var(--green)}
+.add-item{background:#e9f5ef;border:1px solid #c9e1d7;color:var(--green);padding:6px 12px;font-size:14px}
+.add-item:hover{background:#d9eee4;border-color:#92bfac}
+.rule{margin-bottom:14px}
+.items{margin-bottom:2px}
+.item{border-top:1px solid #e5ebe6;min-width:0;overflow-wrap:anywhere}
+.item summary{display:flex;align-items:center;list-style:none;cursor:pointer;gap:11px;padding:12px 0;color:var(--ink);line-height:1.5}
+summary:focus-visible{outline:2px solid #48a595;outline-offset:2px}
+.item summary::-webkit-details-marker{display:none}
+.item summary:hover{color:var(--green)}
+.item summary::after{content:"";border:solid #647d75;border-width:0 1.6px 1.6px 0;height:6px;width:6px;transform:rotate(45deg);margin:-2px 5px 0 auto;flex:none}
+.item[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.item summary strong{font-weight:640;font-size:15px;min-width:0}
+.item summary .tag{flex:none;white-space:nowrap}
+.item dl{margin:0 0 14px 65px}
+.item dd{white-space:pre-wrap;min-width:0;overflow-wrap:anywhere}
+.item dl>div+div{margin-top:4px}
+.personal .by{margin:0 0 12px 65px}
+.personal .by span{overflow-wrap:anywhere}
+.personal .action{gap:6px}
+.personal button{padding:4px 10px}
+.personal .edit-item{color:var(--green)}
+.personal .remove-item{color:#974d33}
+#item-editor{max-height:92vh;max-height:92dvh;overflow:auto}
+#item-editor h2{font-size:21px;margin:6px 0}
+#item-editor label{margin-top:10px}
+#item-editor textarea{line-height:1.45}
+#item-editor .row{align-items:baseline}
+#item-editor #item-error{color:#993724}
+#item-editor .action{position:sticky;bottom:-1px;background:white;padding:8px 0 0}
+#editor input,#item-editor input,#item-editor select{min-width:0}
+#storage.warn{color:#9f4125;font-weight:600}
+@media(max-width:650px){
+ .item dl,.personal .by{margin-left:0}
+ .filters{gap:2px}
+ .filters button{padding:5px 7px}
+ .filters button span{margin-left:3px}
+ .filters #toggle-all{display:none}
+ .item summary{gap:8px}
+ .tag{padding:2px 6px}
+ .new{padding:5px 8px}
+ header .section{gap:8px}
+ .add-item{font-size:13px;padding:6px 9px}
+ #item-editor .row label{min-width:105px}
+ footer span{flex:1;min-width:135px}
+ footer a{display:inline-block;white-space:nowrap}
+}
+@media(max-width:370px){.filters button{font-size:12px;padding:4px 5px}}
+@media print{.filters,.personal button{display:none}details:not([open])>*{display:block}}
+.item{scroll-margin-block-start:18px}
+.item-number{font:600 14px/1.4 ui-monospace,monospace;color:var(--green);min-width:3ch;white-space:nowrap}
+.item .item-feedback{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:none;font-size:13px;background:transparent;color:var(--green);border:1px solid #cddfd7;line-height:1.4;padding:5px 10px}
+.item .item-feedback:hover{background:var(--mild)}
+.item .item-feedback:before{content:"";width:15px;height:15px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23006654' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M4 3h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z'/%3E%3C/svg%3E")}
+.item .item-feedback .note-count{background:var(--green);color:white;border-radius:10px;font-size:12px;min-width:18px;padding-inline:4px;line-height:18px;text-align:center}
+.item summary::after{margin-left:5px}
+.item .thread:not(:empty){margin:4px 0 14px 37px}
+.item .thread .note{margin:8px 0}
+.item .thread .by{margin:0}
+.item dl,.personal>.by{margin-left:37px}
+.new{background:transparent;border:0;color:#46665d;font-weight:500}
+.note .action button{font-size:12px;padding:3px 7px}
+.note .action .move-note{color:var(--green)}
+#excerpt{white-space:pre-wrap;max-height:8rem;overflow:auto;overflow-wrap:anywhere;background:#f2f7f5;padding:8px 12px}
+#heading,#move-to{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:650px){
+ .item dl,.personal>.by,.item .thread:not(:empty){margin-left:0}
+ .item summary{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:7px 8px;align-items:center}
+ .item summary strong{grid-row:2;grid-column:1/-1}
+ .item summary .item-feedback{grid-column:4;padding:5px 8px}
+ .item summary::after{grid-column:5;grid-row:1}
+}
+@media print{.item .item-feedback{display:none}}
+.ordering{margin-left:auto;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}
+.ordering select{width:auto;margin:0;background:#fff;color:var(--green);padding:5px 7px;font-size:13px;font-weight:550;border-radius:7px;cursor:pointer}
+.item-date{font-size:12.5px;font-weight:400;color:#536962;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none;margin-left:auto}
+.item .item-feedback{margin-left:6px}
+@media(max-width:780px){
+  .ordering{width:100%;margin-top:7px}
+  .ordering select{min-height:32px}
+  .filters .ordering #toggle-all{display:block;margin-left:auto}
+}
+@media(max-width:650px){
+  .item summary{grid-template-columns:auto auto minmax(0,1fr) auto auto}
+  .item-date{grid-column:3;grid-row:1;font-size:12px}
+  .item .item-feedback{margin:0}
+}
+@media(max-width:480px){
+  .item summary{row-gap:6px}
+  .item-date{grid-row:3;grid-column:1/-1;justify-self:start;margin-left:0}
+}
+.exp-log{margin:0 0 14px 37px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.exp-bar,.exp-meta,.exp-buttons{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.exp-bar{border-top:1px dashed var(--line);padding-top:9px;color:var(--muted);font-size:13px}
+.item .add-experiment{margin-left:auto;color:var(--green);padding:4px 10px;border-color:#cddfd7}
+.item .exp-toggle{display:flex;align-items:center;gap:8px;color:var(--green);background:transparent;border:0;padding:5px 3px 5px 0}
+.exp-toggle:not(:disabled):before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px 0 2px}
+.exp-toggle[aria-expanded=true]:before{transform:rotate(45deg);margin-top:-3px}
+.exp-toggle:hover:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+.exp-toggle:disabled{opacity:1;color:var(--muted)}
+.exp-list{list-style:none;margin:6px 0 0;padding:0 0 0 6px}
+.experiment{position:relative;padding:5px 0 12px 18px;color:#374b47;border-left:1px solid #c7dcd3;scroll-margin:15px}
+.experiment:last-child{border-color:transparent;padding-bottom:0}
+.experiment:before{content:"";position:absolute;left:-4px;top:12px;width:7px;height:7px;border-radius:50%;background:#78a095;box-shadow:0 0 0 3px white}
+.experiment:first-child:before{background:var(--green)}
+.exp-meta{font-size:13px;font-weight:600;color:var(--ink)}
+.exp-date{color:var(--green);font-variant-numeric:tabular-nums}
+.exp-author,.exp-source{color:var(--muted);font-weight:400;font-size:12px}
+.exp-version{font:12px/1.65 ui-monospace,monospace;background:#eef4f0;color:#365a51;border-radius:4px;max-width:100%;padding:1px 6px;overflow-wrap:anywhere}
+.experiment p,.exp-plan{white-space:pre-wrap;margin-top:4px}
+.experiment p span,.exp-plan span{color:var(--muted);font-size:13px;margin-right:10px}
+.exp-source{font-family:ui-monospace,monospace}
+.exp-plan{background:#f2f7f5;padding:7px 10px;border-radius:6px;margin-top:7px}
+.exp-plan span{font-weight:600;color:var(--green)}
+.exp-buttons{margin-left:auto}
+.exp-buttons button,.personal .exp-buttons button{font-size:12px;color:var(--green);padding:3px 7px}
+.exp-buttons .remove-exp{color:#933a2d}
+.exp-hint{color:var(--muted);font-size:12px;margin:9px 0 0 24px}
+#exp-editor{width:min(560px,94vw);max-height:92vh;max-height:92dvh;overflow:auto;padding-block:18px}
+#exp-context{overflow-wrap:anywhere}
+#exp-editor label{margin-top:9px;min-width:0}
+#exp-editor input,#exp-editor textarea{min-width:0;padding:6px 9px;line-height:1.45;margin-top:4px}
+#exp-form{display:flex;flex-direction:column;max-height:calc(92vh - 38px);max-height:calc(92dvh - 38px)}
+#exp-form .exp-fields{margin:-5px;padding:5px 5px 8px;overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px}
+#exp-editor .action{background:white;margin-top:9px;border-top:1px solid #e5ebe6;padding-top:10px}
+#exp-error{color:#993724}
+@media(max-width:650px){.exp-log{margin-left:0}.exp-bar{gap:4px}.exp-last{display:none}.exp-meta{gap:5px 9px}.exp-version{flex-basis:100%}.exp-buttons{margin-left:0}.experiment{padding-left:13px}.exp-hint{margin-left:19px}}
+@media(max-width:420px){#exp-editor .row{display:grid;grid-template-columns:minmax(0,1fr);gap:0}}
+@media print{.exp-list[hidden]{display:block!important}.experiment{break-inside:avoid}}
+.exp-list[hidden] + .exp-hint{display:none}
+.brand a{font-weight:500;text-decoration:none;font-size:14px;color:var(--muted)}
+.brand a:first-of-type{padding-left:15px;border-left:1px solid #cdd9d3;margin-left:8px}
+.brand a:hover{color:var(--green);text-decoration:underline}
+.hero{padding:25px 0 16px}
+.hero p{max-width:none;font-size:15px}
+.topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 10px;background:#153934;border-radius:12px;padding:9px 15px;margin-bottom:17px}
+.topics a{font-size:14px;font-weight:550;text-decoration:none;color:#f6fcfa;display:flex;align-items:center;gap:12px;padding:7px 12px;border-radius:7px}
+.topics b{font:550 12px ui-monospace,monospace;color:#a4d7c8}
+.topics a:hover,.topics a:focus-visible{background:#285048;color:white}
+.topics a:hover b{color:#ffd16a}
+article{scroll-margin-top:15px}
+.scope{background:#eff2f1;color:#4b635d;border-radius:4px;font-size:12px;padding:2px 7px;flex:none;max-width:24%;overflow-wrap:anywhere}
+.guide{margin-top:15px}
+.guide p+p{margin-top:5px}
+.guide-links{padding-block:16px 0;display:flex;flex-wrap:wrap;gap:8px 20px}
+@media(max-width:780px){
+ .topics{padding:8px;gap:0 3px}
+ .topics a{gap:6px;padding:6px 5px;font-size:13px}
+}
+@media(max-width:650px){
+ .topics{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 9px}
+ .topics a{padding:5px 8px;gap:9px}
+ .scope{grid-column:3;grid-row:1;justify-self:start;max-width:100%;padding:2px 6px}
+ .item .item-date{grid-row:3;grid-column:1/-1;justify-self:start;margin-left:0}
+ .brand{font-size:16px;gap:7px}
+ .brand a{font-size:13px}
+ .brand a:first-of-type{padding-left:8px;margin-left:1px}
+ .hero{padding:17px 0 15px}
+ .hero p{font-size:14px}
+}
+@media(max-width:360px){.brand svg{width:30px}.brand{gap:5px}.topics a{padding-left:5px}}
+@media print{.topics,.guide-links{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="项目文档和个人记录">
+<div class="brand"><svg viewBox="0 0 44 40" width="43" height="38" aria-hidden="true"><path fill="#143e37" d="M3 17q7 5 14 3a11 11 0 1 1 16 3q4 3 1 9c-5 8-22 7-28 0Q1 25 3 17Z"/><path d="M10 24q6 3 14 0-2 8-10 6" fill="none" stroke="#a7d4bd" stroke-width="2.3" stroke-linecap="round"/><circle cx="29.5" cy="11.5" r="2" fill="white"/><path d="m35 13 8 2q-1 6-9 4Z" fill="#e9a326"/></svg>DuckFoundry<a href="target-architecture.html">目标架构</a><a href="project-progress.html">开发进度</a></div>
+<div class="action"><button id="import">导入记录</button><button id="export" title="导出个人条目、实验观察和意见" disabled>导出记录</button><button class="primary" id="copy" title="复制个人条目、实验观察和意见" disabled>复制记录</button></div>
+<input hidden type="file" id="file" accept=".json,application/json">
+</nav>
+<div class="hero">
+<div class="kicker">设计讨论稿 $edition</div>
+<h1>$title</h1><p>$lead</p>
+</div>
+<div class="topics" id="topics" role="navigation" aria-label="按主题跳转">$topics</div>
+<div class="filters" role="group" aria-label="按条目状态筛选">
+<button data-filter="" aria-pressed="true">全部<span></span></button>
+<button data-filter="未解决" aria-pressed="false">未解决<span></span></button>
+<button data-filter="验证中" aria-pressed="false">验证中<span></span></button>
+<button data-filter="已解决" aria-pressed="false">已解决<span></span></button>
+<div class="ordering">
+<label for="order">类内排序</label>
+<select id="order">
+<option value="priority">未解决优先</option>
+<option value="recent">日期从新到旧</option>
+<option value="number">按编号排列</option>
+</select>
+<button id="toggle-all">全部展开</button>
+</div>
+</div>
+<section class="grid" aria-label="项目设计问题">$cards</section>
+<div class="guide"><p>$detail</p>$guide</div>
+<div class="guide-links"><a href="#topics">回到主题目录 ↑</a><a href="design-guide.md">Markdown 源文档</a><a href="m2/design-guide.html#backup">找回旧版 M2 记录</a></div>
+<p id="storage"></p>
+<noscript>启用浏览器脚本后可以在本机记下条目、实验和意见。也可以直接在聊天中引用条目编号。</noscript>
+</main>
+<dialog id="exp-editor" aria-labelledby="exp-heading">
+<form id="exp-form">
+  <div class="exp-fields">
+  <div class="kicker" id="exp-context"></div>
+  <h2 id="exp-heading">添加实验观察</h2>
+  <p>每次实验单独保存。带 * 的三项必填，判断和下一步可以稍后补充。</p>
+  <div class="row">
+    <label>实验日期 *<input id="exp-date" type="date" min="0001-01-01" max="9999-12-31" required></label>
+    <label>署名<input id="exp-author" maxlength="36" placeholder="匿名"></label>
+  </div>
+  <label>代码版本 *<input id="exp-version" required maxlength="240" placeholder="Git 提交号、版本标签或固件摘要"></label>
+  <label>实验条件<input id="exp-conditions" maxlength="360" placeholder="轮次、工况、参数或本轮改动"></label>
+  <label>观察 *<textarea id="exp-observation" rows="3" required maxlength="1600" placeholder="测到了什么？记录数值、现象或反例。"></textarea></label>
+  <label>判断<textarea id="exp-analysis" rows="2" maxlength="1000" placeholder="结合前几轮，哪些解释得到支持？还有什么不确定？"></textarea></label>
+  <label>下一步<textarea id="exp-next" rows="2" maxlength="1000" placeholder="准备怎样验证？按实验日期显示最近的建议。"></textarea></label>
+  <label>证据位置<input id="exp-evidence" maxlength="500" placeholder="实验批次、日志路径或报告地址"></label>
+  </div>
+  <p id="exp-error" role="alert"></p>
+  <div class="action"><button type="button" id="exp-cancel">取消</button><button type="submit" class="primary">保存观察</button></div>
+</form>
+</dialog>
+<dialog id="item-editor" aria-labelledby="item-heading">
+<form id="item-form">
+  <div class="kicker" id="item-section"></div><h2 id="item-heading">新增条目</h2>
+  <p>只需填写标题。已有结论可以直接补录，后续也能修改状态。</p>
+  <label for="item-title">标题</label><input id="item-title" required maxlength="96" placeholder="一个条目只记录一个问题">
+  <div class="row">
+    <label>状态<select id="item-status"><option>未解决</option><option>验证中</option><option>已解决</option></select></label>
+    <label>署名（可选）<input id="item-author" maxlength="36" placeholder="匿名"></label>
+  </div>
+  <label for="item-scope">适用范围（可选）</label>
+  <input id="item-scope" list="scope-options" maxlength="32" placeholder="项目通用、机型、里程碑或测试环境">
+  <datalist id="scope-options"><option value="项目通用"><option value="电脑仿真"><option value="跨平台"><option value="M2"><option value="M3 离线"></datalist>
+  <label for="item-problem">遇到的问题</label><textarea id="item-problem" rows="2" maxlength="1200" placeholder="什么条件下发生？"></textarea>
+  <label for="item-solution">解决办法</label><textarea id="item-solution" rows="2" maxlength="1200" placeholder="准备怎样验证，或已经做了什么？"></textarea>
+  <label for="item-result" id="result-label">下一步</label><textarea id="item-result" rows="2" maxlength="1200"></textarea>
+  <p id="item-error" role="alert"></p>
+  <div class="action"><button type="button" id="item-cancel">取消</button><button type="submit" class="primary">保存条目</button></div>
+</form>
+</dialog>
+<dialog id="editor" aria-labelledby="heading"><form id="form">
+<div class="kicker" id="section"></div><h2 id="heading"></h2>
+<p>意见只保存在本机。可以复制到聊天，或导出文件给同伴。</p>
+<div class="row"><label>署名（可选）<input id="author" maxlength="36" placeholder="匿名"></label>
+<label>意见类型<select id="kind"><option>猜测</option><option>反例</option><option>建议</option><option>疑问</option></select></label></div>
+<label for="idea">你的想法</label><textarea id="idea" required maxlength="1200" rows="4" placeholder="我注意到……"></textarea>
+<label for="check">怎样验证或推翻它？（可选）</label><textarea id="check" maxlength="500" rows="2" placeholder="如果观察到……我会改变判断。"></textarea>
+<div class="action"><button type="button" id="cancel">取消</button><button class="primary" type="submit">保存意见</button></div>
+</form></dialog>
+<dialog id="move" aria-labelledby="move-heading"><form id="move-form">
+<div class="kicker" id="move-category"></div><h2 id="move-heading">调整意见归属</h2>
+<p id="excerpt"></p>
+<label for="move-to">归到哪里？</label><select id="move-to"></select>
+<div class="action"><button type="button" id="move-cancel">取消</button><button type="submit" class="primary">确认移动</button></div>
+</form></dialog>
+<dialog id="manual"><h2>复制以下内容到聊天</h2><textarea readonly id="output" rows="9"></textarea><div class="action"><button id="close">关闭</button></div></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<script type="application/json" id="exp-history">$history</script>
+<script>$js</script>
+</body></html>

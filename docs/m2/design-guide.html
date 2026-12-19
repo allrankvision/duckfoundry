@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>旧版记录 · 鸭造项目设计指导</title>
+<style>
+body{background:#f5f6f2;color:#192e2b;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:10vh auto;padding:0 18px;max-width:650px}
+main{background:white;padding:clamp(16px,4vw,36px);border:1px solid #d8dfd9;border-radius:14px}
+h1{margin:0;font-size:22px}p{color:#455b54}a,button{display:inline-block;border-radius:8px;border:1px solid #006654;color:#006654;padding:8px 12px;text-decoration:none;background:white;font:inherit;cursor:pointer;margin:6px 6px 0 0}
+a{background:#006654;color:white}button[hidden]{display:none}
+</style>
+</head>
+<body>
+<main><h1>设计指导已移到项目文档</h1>
+<p id="message">原有条目编号保持不变。启用浏览器脚本可导出本机的旧版记录。</p>
+<button type="button" id="backup" hidden>导出旧版记录</button>
+<a id="guide" href="../design-guide.html">打开项目设计指导 →</a>
+</main>
+<script>
+"use strict";
+// Browsers may isolate local storage by file path. Never erase the original draft.
+const link=document.getElementById("guide");
+const statusText=document.getElementById("message");
+const backup=document.getElementById("backup");
+if(/^#(?:item-\d+\.\d+|q\d+)$/.test(location.hash))link.hash=location.hash;
+try{
+  const raw=localStorage.getItem("microduck-m2.guide.draft-01");
+  const updated=localStorage.getItem("duckfoundry.design-guide.v1");
+  if(raw){
+    backup.hidden=false;
+    backup.onclick=()=>{
+      const url=URL.createObjectURL(new Blob([raw],{type:"application/json"}));
+      const anchor=document.createElement("a");
+      anchor.href=url;
+      anchor.download="microduck-m2-design-backup.json";
+      anchor.click();
+      setTimeout(()=>URL.revokeObjectURL(url),5000);
+    };
+    statusText.textContent="此浏览器保留着旧版备份。项目版首次打开时会尝试读取。如果未显示原有记录，可在这里导出 JSON，再到项目版选择“导入记录”。";
+  }else{
+    statusText.textContent="当前浏览器在这个地址没有找到旧记录。如果此前用其他浏览器填写，请用原浏览器打开此页。";
+  }
+  if(location.hash!=="#backup" && (!raw || updated))location.replace(link.href);
+}catch{
+  statusText.textContent="当前浏览器无法读取本地记录。可以使用之前导出的 JSON 文件。";
+}
+</script>
+</body>
+</html>
