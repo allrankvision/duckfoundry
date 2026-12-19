@@ -9,6 +9,7 @@
 | 想了解什么 | 从哪里读 |
 |---|---|
 | 项目有哪些设计原则、未解决问题和实验观察？ | [项目设计指导](docs/design-guide.md) · [离线交互版](docs/design-guide.html) |
+| 怎样提交一条意见，查看 Codex 的阅读回执和答复？ | [本机指导、GitHub 交接与备份恢复](docs/feedback/README.md) |
 | 任务如何分工？目前验证到哪一步？ | [目标架构](docs/target-architecture.md) · [开发进度](docs/project-progress.md) |
 | M2 通用姿态控制器真机验证到哪一步？ | [实测报告与离线复核](docs/m2/README.md) · [跨主板与移动指令设计](docs/m2/motion.md) |
 | 从选择房间到看到鸭子的反馈，中间发生了什么？ | [一次完整的仿真操作](docs/development.md#一次完整的仿真操作) |

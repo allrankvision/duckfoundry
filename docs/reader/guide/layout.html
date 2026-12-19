@@ -106,7 +106,10 @@ summary:focus-visible{outline:2px solid #48a595;outline-offset:2px}
 #item-editor #item-error{color:#993724}
 #item-editor .action{position:sticky;bottom:-1px;background:white;padding:8px 0 0}
 #editor input,#item-editor input,#item-editor select{min-width:0}
-#storage.warn{color:#9f4125;font-weight:600}
+#storage-panel.warn{position:sticky;top:6px;z-index:2;padding:9px 12px;margin-top:6px;border-radius:8px;background:#fff2dd;border:1px solid #eccb95}
+#storage-panel.warn #storage{color:#87391f;font-weight:600;margin-top:0}
+#storage-panel button{margin:6px 6px 0 0;padding:3px 9px}
+@media print{#storage-panel{display:none}}
 @media(max-width:650px){
  .item dl,.personal .by{margin-left:0}
  .filters{gap:2px}
@@ -237,6 +240,58 @@ article{scroll-margin-top:15px}
 }
 @media(max-width:360px){.brand svg{width:30px}.brand{gap:5px}.topics a{padding-left:5px}}
 @media print{.topics,.guide-links{display:none}}
+.follow{border:1px solid var(--line);border-radius:9px;background:white;margin:-4px 0 15px;font-size:14px}
+.follow summary{cursor:pointer;padding:9px 14px;font-weight:600;color:var(--green)}
+.follow summary span{font-size:12px;font-weight:500;color:var(--muted);margin-left:10px}
+.follow p,.follow label{display:block;margin:0 14px 10px;font-size:13px;color:var(--muted)}
+.follow input{font-size:14px;margin-top:6px}
+.follow ol{list-style:none;padding:0 14px;max-height:260px;overflow:auto}
+.follow a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 0;border-top:1px solid var(--line);text-decoration:none}
+.follow a:hover{background:#f4f9f6}
+.follow a span:last-child{flex:1;min-width:130px;overflow-wrap:anywhere}
+.ticket{font:600 12px/1.6 ui-monospace,monospace;color:var(--green)}
+.note:target{outline:2px solid #39947e;scroll-margin:20px}
+.note .receipt{border-top:1px solid #cddfd7;margin-top:10px;padding:8px 0 0 12px}
+.note .receipt p{margin-top:3px}
+.note .note-status{font-weight:600;padding:2px 7px;background:#e7eae9;color:#51605c;border-radius:5px}
+.note .note-status.ok{background:#d2eadf;color:var(--green)}
+.note .note-status.wait{background:#f9edcb;color:#825514}
+.note .parent-link,.note .child-link{display:block;width:fit-content;margin-top:6px;color:var(--green)}
+.note .action .handoff,.note .action .follow-up{background:white;color:var(--green)}
+#handoff-preview{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:38vh}
+#handoff button{white-space:nowrap}
+#handoff-note{font-size:13px;margin-top:7px}
+#handoff .github-help{font-size:13px;margin:12px 0 0}
+#handoff-github{color:var(--green);font-weight:650}
+#feedback-index ol:empty{display:none}
+#feedback-index ol{margin:6px 0 10px}
+#feedback-index label{display:flex;align-items:center;gap:12px;white-space:nowrap}
+#feedback-index input{margin:0;min-width:0;flex:1}
+#feedback-index .ticket{overflow-wrap:anywhere}
+#feedback-index p[hidden]{display:none}
+#receipt-sync:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 14px 10px;font-size:13px;color:var(--muted)}
+#receipt-sync button{padding:3px 10px;color:var(--green)}
+#receipt-sync .warn{color:#87391f;font-weight:600}
+@media(max-width:570px){.follow input{font-size:16px}.follow summary span{display:block;margin:4px 0 0 15px}.follow a span:last-child{flex-basis:100%}}
+@media print{.follow{display:none}}
+.guide-figure{margin:0 0 15px 37px;scroll-margin-top:14px;border-block:1px solid #dae7e2}
+.guide-figure .fig-toggle{display:flex;width:100%;align-items:center;text-align:left;gap:9px;padding:10px 3px;background:none;border:0;color:var(--green);font-size:14px}
+.fig-toggle:hover .fig-title{text-decoration:underline;text-underline-offset:4px}
+.fig-key{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap;font-size:12px;padding:3px 7px;border-radius:5px;background:var(--mild)}
+.fig-toggle:after{content:"＋";font-size:18px;font-weight:400;margin-left:auto}
+.fig-toggle[aria-expanded=true]:after{content:"−"}
+.fig-panel{padding:0 3px 14px}
+.fig-origin{font-size:12px;line-height:1.6;color:#536962;margin-bottom:7px}
+.fig-panel .choices{display:flex;flex-wrap:wrap;gap:5px}
+.fig-panel .choices button{color:#405650;border-radius:16px;padding:4px 11px;font-weight:500}
+.fig-panel .choices button[aria-pressed=true]{background:#146cc7;border-color:#146cc7;color:white}
+.fig-panel .diagram{display:block;width:100%;font-variant-numeric:tabular-nums;margin-top:5px}
+.fig-panel .fig-caption{font-size:13px;line-height:1.65;padding:8px 12px;color:#304b43;border-left:3px solid #679c8c;background:#f3f8f5}
+.filters #show-figures{color:var(--green);border-color:#bbd2ca;white-space:nowrap}
+@media(max-width:920px){.filters .ordering{width:100%;margin-top:5px}.filters .ordering #toggle-all{margin-left:auto}}
+@media(max-width:650px){.guide-figure{margin-left:0}.ordering{gap:4px;flex-wrap:wrap}.fig-toggle{line-height:1.55}.fig-panel{padding-inline:0}}
+@media(max-width:425px){.ordering label{position:absolute;clip-path:inset(100%)}.ordering select{max-width:110px}.filters .ordering button{padding-inline:4px}}
+@media print{.filters #show-figures,.fig-toggle:after,.fig-panel .choices button[aria-pressed=false]{display:none}.guide-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -246,11 +301,23 @@ article{scroll-margin-top:15px}
 <div class="action"><button id="import">导入记录</button><button id="export" title="导出个人条目、实验观察和意见" disabled>导出记录</button><button class="primary" id="copy" title="复制个人条目、实验观察和意见" disabled>复制记录</button></div>
 <input hidden type="file" id="file" accept=".json,application/json">
 </nav>
+<div id="storage-panel">
+<p id="storage" role="status"></p>
+<button id="storage-export" hidden>导出本页记录</button><button id="storage-original" hidden>备份原文</button>
+</div>
 <div class="hero">
 <div class="kicker">设计讨论稿 $edition</div>
 <h1>$title</h1><p>$lead</p>
 </div>
 <div class="topics" id="topics" role="navigation" aria-label="按主题跳转">$topics</div>
+<details class="follow" id="feedback-index" open>
+<summary>反馈跟进<span id="follow-count" role="status"></span></summary>
+<p id="inbox-mode">离线版 · 回执截至本版生成时。查看新答复请打开更新后的文件或本机台账。草稿只保存在浏览器中。</p>
+<div id="receipt-sync" hidden><button type="button" id="receipt-refresh">更新回执</button><span id="receipt-time"></span><span id="receipt-alert" role="status"></span></div>
+<p id="recover-hint">找不到旧意见？请回原浏览器、原页面导出记录，再在这里「导入记录」。也可导入单条反馈文件。</p>
+<label>查找反馈<input id="follow-search" type="search" placeholder="输入反馈编号、条目号或关键词"></label>
+<ol id="follow-list"></ol><p id="follow-empty"></p>
+</details>
 <div class="filters" role="group" aria-label="按条目状态筛选">
 <button data-filter="" aria-pressed="true">全部<span></span></button>
 <button data-filter="未解决" aria-pressed="false">未解决<span></span></button>
@@ -264,12 +331,13 @@ article{scroll-margin-top:15px}
 <option value="number">按编号排列</option>
 </select>
 <button id="toggle-all">全部展开</button>
+<button id="show-figures" hidden>展开图解</button>
 </div>
 </div>
 <section class="grid" aria-label="项目设计问题">$cards</section>
 <div class="guide"><p>$detail</p>$guide</div>
 <div class="guide-links"><a href="#topics">回到主题目录 ↑</a><a href="design-guide.md">Markdown 源文档</a><a href="m2/design-guide.html#backup">找回旧版 M2 记录</a></div>
-<p id="storage"></p>
+<p class="exp-hint">导入时同一条目或同一次实验保留较新修改，独立实验分别保留。重号条目会自动改号，实验和意见随条目保留。</p>
 <noscript>启用浏览器脚本后可以在本机记下条目、实验和意见。也可以直接在聊天中引用条目编号。</noscript>
 </main>
 <dialog id="exp-editor" aria-labelledby="exp-heading">
@@ -314,12 +382,12 @@ article{scroll-margin-top:15px}
 </dialog>
 <dialog id="editor" aria-labelledby="heading"><form id="form">
 <div class="kicker" id="section"></div><h2 id="heading"></h2>
-<p>意见只保存在本机。可以复制到聊天，或导出文件给同伴。</p>
+<p id="draft-help">先保存个人草稿，再点「交给 Codex」分享这一条。只有收到项目回执的反馈才能跨浏览器查看。</p>
 <div class="row"><label>署名（可选）<input id="author" maxlength="36" placeholder="匿名"></label>
 <label>意见类型<select id="kind"><option>猜测</option><option>反例</option><option>建议</option><option>疑问</option></select></label></div>
 <label for="idea">你的想法</label><textarea id="idea" required maxlength="1200" rows="4" placeholder="我注意到……"></textarea>
 <label for="check">怎样验证或推翻它？（可选）</label><textarea id="check" maxlength="500" rows="2" placeholder="如果观察到……我会改变判断。"></textarea>
-<div class="action"><button type="button" id="cancel">取消</button><button class="primary" type="submit">保存意见</button></div>
+<div class="action"><button type="button" id="cancel">取消</button><button type="submit">仅存草稿</button><button class="primary" id="share-new">预览并交接</button></div>
 </form></dialog>
 <dialog id="move" aria-labelledby="move-heading"><form id="move-form">
 <div class="kicker" id="move-category"></div><h2 id="move-heading">调整意见归属</h2>
@@ -327,8 +395,25 @@ article{scroll-margin-top:15px}
 <label for="move-to">归到哪里？</label><select id="move-to"></select>
 <div class="action"><button type="button" id="move-cancel">取消</button><button type="submit" class="primary">确认移动</button></div>
 </form></dialog>
+<dialog id="handoff" aria-labelledby="handoff-title">
+<div class="kicker" id="handoff-id"></div>
+<h2 id="handoff-title">交给 Codex</h2>
+<p id="handoff-help">复制或下载这一条，发给项目会话。也可以复制后在 GitHub 中粘贴并提交。</p>
+<textarea id="handoff-preview" readonly rows="9" aria-label="单条反馈 JSON"></textarea>
+<p id="handoff-note" role="status"></p>
+<div class="action"><button id="handoff-close">关闭</button><button id="handoff-download">下载这一条</button><button class="primary" id="handoff-copy">复制这一条</button><button class="primary" id="handoff-submit" hidden>提交到项目台账</button></div>
+<p class="github-help"><a id="handoff-github" target="_blank" rel="noopener noreferrer">在 GitHub 新建反馈 ↗</a>　只预填编号。请在私有仓库粘贴上方内容并提交 Issue，保留原链接。收录和已读另有回执。</p>
+</dialog>
 <dialog id="manual"><h2>复制以下内容到聊天</h2><textarea readonly id="output" rows="9"></textarea><div class="action"><button id="close">关闭</button></div></dialog>
 <div id="notice" role="status" aria-live="polite"></div>
 <script type="application/json" id="exp-history">$history</script>
+<script type="application/json" id="feedback-history">$feedback</script>
 <script>$js</script>
+<script>
+(()=>{
+"use strict";
+$figures
+initFigures();
+})();
+</script>
 </body></html>

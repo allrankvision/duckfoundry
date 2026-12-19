@@ -7,8 +7,12 @@ from pathlib import Path
 import re
 from string import Template
 
+import feedback
+
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent.parent
+FIGURES = ("figures.js", "communication_figures.js", "platform_figures.js",
+           "motion_figures.js", "sensing_figures.js")
 COLORS = {"未解决": "bad", "验证中": "open", "已解决": "ok"}
 
 
@@ -111,11 +115,19 @@ def render():
         <div class="notes"></div>
         </article>""")
     template = Template((HERE / "layout.html").read_text(encoding="utf-8"))
+    figures = "\n".join((HERE / name).read_text(encoding="utf-8") for name in FIGURES)
+    numbers = re.findall(r'^[ \t]*register\("([0-9]+\.[0-9]+)"', figures, re.MULTILINE)
+    targets = set(re.findall(r'^### (\d+\.\d+) · ', body, re.MULTILINE))
+    if len(numbers) != len(set(numbers)) or set(numbers) - targets:
+        raise ValueError("Duplicate or unknown guide figure")
     return template.substitute(
         title=escape(title.removeprefix("# ")), edition=edition,
         lead=bold(lead), detail=bold(detail), topics="\n".join(topics), cards="\n".join(cards),
         guide="".join(f"<p>{bold(p)}</p>" for p in footer.strip().split("\n\n")), history=json.dumps(history, ensure_ascii=False).replace("<", r"\u003c"),
+        feedback=json.dumps({"rows": feedback.records(DOCS.parent), "labels": feedback.LABELS},
+                            ensure_ascii=False).replace("<", r"\u003c"),
         js=(HERE / "guide.js").read_text(encoding="utf-8"),
+        figures=figures,
     )
 
 

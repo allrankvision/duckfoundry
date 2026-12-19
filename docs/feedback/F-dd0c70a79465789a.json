@@ -1,0 +1,38 @@
+{
+  "note": {
+    "format": "duckfoundry.feedback.v1",
+    "id": "F-dd0c70a79465789a",
+    "no": "02",
+    "itemId": "core-2-2",
+    "author": "匿名",
+    "kind": "疑问",
+    "at": "2026-12-19T13:13:19.526Z",
+    "idea": "这个的核心问题是什么？ 处理速度的问题？还是通信接口与协议问题？怎么理解？",
+    "check": ""
+  },
+  "receivedAt": "2026-12-19T13:13:26.030Z",
+  "revision": "685a5635ee6a7218250960da4fea3bab0a4b0ebefb1998fa3f9569b76314c6fa",
+  "events": [
+    {
+      "action": "read",
+      "by": "Codex/控制器",
+      "at": "2026-12-19T13:15:00.630Z",
+      "text": "你想区分主状态缺帧是处理不及时还是接口与协议容量受限，并了解现有数据能判到哪一层。",
+      "revision": "685a5635ee6a7218250960da4fea3bab0a4b0ebefb1998fa3f9569b76314c6fa"
+    },
+    {
+      "action": "reply",
+      "by": "Codex/控制器",
+      "at": "2026-12-19T13:15:00.668Z",
+      "text": "第 157155 帧没发出去的直接原因是 MCU 两次尝试时都没有可写空间。现有记录还无法判断是 Linux 处理、确认返回，还是通信窗口限制让空间没及时释放。",
+      "revision": "685a5635ee6a7218250960da4fea3bab0a4b0ebefb1998fa3f9569b76314c6fa"
+    },
+    {
+      "action": "verify",
+      "by": "Codex/控制器",
+      "at": "2026-12-19T13:15:00.702Z",
+      "text": "下一轮卸力诊断同步记录同一次发送的本地待确认段数、对端可用窗口、确认返回与主机处理时间。用同帧序号比对，保留未能归因的样本。",
+      "revision": "685a5635ee6a7218250960da4fea3bab0a4b0ebefb1998fa3f9569b76314c6fa"
+    }
+  ]
+}
