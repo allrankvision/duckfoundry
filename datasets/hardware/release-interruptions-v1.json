@@ -1,0 +1,347 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "scope": "Synthetic seat evidence, volatile encoder mock. Each case initialized separately. Timing in ms. Final in-flight loss is included as an actual short release with rejected credit. Other faults stop without normal release.",
+  "pairs": [
+    {
+      "case": "steady",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 3010,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "between",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 190,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "visible",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 3020,
+      "current": "restoring",
+      "current_tail_ms": 3020,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "drop_negative",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 190,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "last",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 10,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "last_drop",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 10,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "final_flight",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 0,
+      "current": "restoring",
+      "current_tail_ms": 0,
+      "fresh_exit_pulse": true,
+      "host_credit": false
+    },
+    {
+      "case": "early",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 3010,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "hidden_z",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 180,
+      "current": "restoring",
+      "current_tail_ms": 3020,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "reported_z",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 3020,
+      "current": "restoring",
+      "current_tail_ms": 3020,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "gyro",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 190,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "short_pause",
+      "jitter": false,
+      "prior": "restoring",
+      "prior_tail_ms": 3010,
+      "current": "restoring",
+      "current_tail_ms": 5830,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "gap",
+      "jitter": false,
+      "prior": "source_age",
+      "prior_tail_ms": null,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "steady",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 3030,
+      "current": "restoring",
+      "current_tail_ms": 3030,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "between",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 210,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "visible",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 3020,
+      "current": "restoring",
+      "current_tail_ms": 3020,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "drop_negative",
+      "jitter": true,
+      "prior": "fault",
+      "prior_tail_ms": null,
+      "current": "fault",
+      "current_tail_ms": null,
+      "fresh_exit_pulse": null,
+      "host_credit": null
+    },
+    {
+      "case": "last",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 3030,
+      "current": "restoring",
+      "current_tail_ms": 3030,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "last_drop",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 10,
+      "current": "fault",
+      "current_tail_ms": null,
+      "fresh_exit_pulse": null,
+      "host_credit": null
+    },
+    {
+      "case": "final_flight",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 0,
+      "current": "restoring",
+      "current_tail_ms": 0,
+      "fresh_exit_pulse": true,
+      "host_credit": false
+    },
+    {
+      "case": "early",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 3030,
+      "current": "restoring",
+      "current_tail_ms": 3030,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "hidden_z",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 200,
+      "current": "restoring",
+      "current_tail_ms": 3020,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "reported_z",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 3020,
+      "current": "restoring",
+      "current_tail_ms": 3020,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "gyro",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 210,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "short_pause",
+      "jitter": true,
+      "prior": "restoring",
+      "prior_tail_ms": 3030,
+      "current": "restoring",
+      "current_tail_ms": 3030,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    },
+    {
+      "case": "gap",
+      "jitter": true,
+      "prior": "fault",
+      "prior_tail_ms": null,
+      "current": "restoring",
+      "current_tail_ms": 3010,
+      "fresh_exit_pulse": true,
+      "host_credit": true
+    }
+  ],
+  "totals": {
+    "prior_short": 12,
+    "current_short": 2,
+    "credited": 22,
+    "fault": 2
+  },
+  "protocol_preparation": [
+    {
+      "revision": "previous",
+      "marker": 0,
+      "preparing": true,
+      "enabled": false
+    },
+    {
+      "revision": "previous",
+      "marker": 1,
+      "preparing": false,
+      "enabled": false
+    },
+    {
+      "revision": "previous",
+      "marker": 2,
+      "preparing": false,
+      "enabled": false
+    },
+    {
+      "revision": "previous",
+      "marker": 3,
+      "preparing": false,
+      "enabled": false
+    },
+    {
+      "revision": "previous",
+      "marker": -1,
+      "preparing": false,
+      "enabled": false
+    },
+    {
+      "revision": "previous",
+      "marker": 1.25,
+      "preparing": false,
+      "enabled": false
+    },
+    {
+      "revision": "revision",
+      "marker": 0,
+      "preparing": false,
+      "enabled": false
+    },
+    {
+      "revision": "revision",
+      "marker": 1,
+      "preparing": true,
+      "enabled": false
+    },
+    {
+      "revision": "revision",
+      "marker": 2,
+      "preparing": false,
+      "enabled": false
+    },
+    {
+      "revision": "revision",
+      "marker": 3,
+      "preparing": false,
+      "enabled": false
+    },
+    {
+      "revision": "revision",
+      "marker": -1,
+      "preparing": false,
+      "enabled": false
+    },
+    {
+      "revision": "revision",
+      "marker": 1.25,
+      "preparing": false,
+      "enabled": false
+    }
+  ]
+}

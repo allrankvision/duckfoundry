@@ -1,0 +1,187 @@
+{
+  "schema": "duckfoundry.preparation-contact-check/v1",
+  "source": "host simulation and a separate unloaded Linux read-only preview",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "physical_weight_measured": false,
+  "controller_deployed": false,
+  "assumptions": {
+    "cpp_session": "candidate8 with host-only window shim and synthetic register replies",
+    "first_pose": "one additional simulated anchor only",
+    "sampled_translational_acceleration": true,
+    "gravity_limit_deg": 0.75,
+    "encoder_limit_ticks": 11,
+    "preparation_steps": 178,
+    "modeled_prep_ms": [
+      1780,
+      1920
+    ],
+    "unpowered_settle_s": 3,
+    "virtual_orientation": "orientation reference taken from the settled simulation, not transferred to the physical robot",
+    "roll_hypothesis_deg": 1.164,
+    "paired_cases": true,
+    "independent_real_trials": 0
+  },
+  "matrix": {
+    "direct": {
+      "counts": {
+        "cases": 13,
+        "imu_veto": 13
+      }
+    },
+    "settled": {
+      "counts": {
+        "cases": 13,
+        "Outside seated encoder range": 2,
+        "Unseen trunk orientation": 11
+      },
+      "max_gravity_error_by_case_deg_range": [
+        1.7912277089179593,
+        4.995496711812745
+      ]
+    },
+    "settled_roll": {
+      "counts": {
+        "cases": 13,
+        "Outside seated encoder range": 1,
+        "Unseen trunk orientation": 12
+      },
+      "max_gravity_error_by_case_deg_range": [
+        1.3714342761571854,
+        4.248143403647936
+      ]
+    },
+    "virtual_orientation": {
+      "counts": {
+        "cases": 13,
+        "Outside seated encoder range": 2,
+        "entry_recheck": 2,
+        "five_cycle_model_only": 9
+      },
+      "max_gravity_error_by_case_deg_range": [
+        1.7912277089179593,
+        4.995496711812745
+      ],
+      "min_stand_s": 10.57,
+      "min_off_s": 3.04,
+      "peak_down_speed_m_s": 0.02292657108554086,
+      "descent_s": 6,
+      "single_replay_point_audit": {
+        "identical_original_score": true,
+        "frames": 19975,
+        "subthreshold_only_frames": 0,
+        "other_force_frames": 0
+      }
+    },
+    "virtual_orientation_delay": {
+      "counts": {
+        "cases": 13,
+        "Outside seated encoder range": 2,
+        "entry_recheck": 2,
+        "five_cycle_model_only": 9
+      },
+      "max_gravity_error_by_case_deg_range": [
+        1.7912277089179593,
+        4.995496711812745
+      ],
+      "min_stand_s": 10.57,
+      "min_off_s": 3.04,
+      "peak_down_speed_m_s": 0.02292639694363441,
+      "descent_s": 6,
+      "single_replay_point_audit": {
+        "identical_original_score": true,
+        "frames": 19975,
+        "subthreshold_only_frames": 0,
+        "other_force_frames": 0
+      }
+    },
+    "virtual_orientation_roll": {
+      "counts": {
+        "cases": 13,
+        "Outside seated encoder range": 1,
+        "five_cycle_model_only": 12
+      },
+      "max_gravity_error_by_case_deg_range": [
+        1.3714342761571854,
+        4.248143403647936
+      ],
+      "min_stand_s": 10.57,
+      "min_off_s": 3.04,
+      "peak_down_speed_m_s": 0.022926571130747753,
+      "descent_s": 6,
+      "single_replay_point_audit": {
+        "identical_original_score": true,
+        "frames": 19975,
+        "subthreshold_only_frames": 0,
+        "other_force_frames": 0
+      }
+    }
+  },
+  "boot_cache_comparison": {
+    "pre_cycle_differences": [
+      {
+        "axis": 14,
+        "address": 44,
+        "observed": 0,
+        "reference": 52
+      },
+      {
+        "axis": 14,
+        "address": 45,
+        "observed": 0,
+        "reference": 1
+      },
+      {
+        "axis": 24,
+        "address": 44,
+        "observed": 0,
+        "reference": 52
+      },
+      {
+        "axis": 24,
+        "address": 45,
+        "observed": 0,
+        "reference": 1
+      }
+    ],
+    "after_and_repeat_match": true,
+    "separate_power_cycles": 1
+  },
+  "board_preview": {
+    "profile": {
+      "scope": "archived_DQJ1_only",
+      "matches_reference": true,
+      "differences": [],
+      "atomic_words": false,
+      "current_state_known": false,
+      "alarm_root_cause": null,
+      "hardware_clearance": false,
+      "real_acceptance": false
+    },
+    "same_decisions": true,
+    "read_only": true,
+    "hardware_clearance": false,
+    "real_acceptance": false,
+    "windows": [
+      {
+        "nearest": [
+          78,
+          78
+        ],
+        "slots": [
+          null,
+          null
+        ],
+        "blocker": "Outside seated encoder range",
+        "elapsed_us": 3915.041
+      }
+    ],
+    "counters_delta": [
+      141,
+      0,
+      0,
+      0,
+      2
+    ]
+  }
+}

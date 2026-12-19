@@ -1,0 +1,68 @@
+{
+  "scope": "Exploratory model perturbations after selecting a single repeat policy. Three shared starts including development except one separate zero-offset control.",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "unmodified_scoring": true,
+  "conditions": {
+    "untuned_model_original_pass_start": {
+      "paired_samples": 3999,
+      "series": 1,
+      "five_cycles_scored": 0,
+      "five_cycles_body_truth": 0,
+      "independent_blockers": {
+        "short_series": 1
+      },
+      "first_cycle_restart_faults": {
+        "Outside seated encoder range": 1
+      }
+    },
+    "leg_friction_peak_12": {
+      "paired_samples": 12000,
+      "series": 3,
+      "five_cycles_scored": 0,
+      "five_cycles_body_truth": 0,
+      "independent_blockers": {
+        "short_series": 3
+      },
+      "first_cycle_restart_faults": {
+        "release_geometry": 3
+      }
+    },
+    "neck_limit_1_tick_shift": {
+      "paired_samples": 61805,
+      "series": 3,
+      "five_cycles_scored": 3,
+      "five_cycles_body_truth": 3,
+      "independent_blockers": {},
+      "first_cycle_restart_faults": {}
+    },
+    "friction_and_neck_shift": {
+      "paired_samples": 12000,
+      "series": 3,
+      "five_cycles_scored": 0,
+      "five_cycles_body_truth": 0,
+      "independent_blockers": {
+        "short_series": 3
+      },
+      "first_cycle_restart_faults": {
+        "release_geometry": 3
+      }
+    },
+    "gain_write_overrun": {
+      "paired_samples": 61777,
+      "series": 3,
+      "five_cycles_scored": 3,
+      "five_cycles_body_truth": 3,
+      "independent_blockers": {},
+      "first_cycle_restart_faults": {}
+    },
+    "imu_noise": {
+      "paired_samples": 61791,
+      "series": 3,
+      "five_cycles_scored": 3,
+      "five_cycles_body_truth": 3,
+      "independent_blockers": {},
+      "first_cycle_restart_faults": {}
+    }
+  }
+}

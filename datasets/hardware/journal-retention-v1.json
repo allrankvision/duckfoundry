@@ -1,0 +1,173 @@
+{
+  "hardware_clearance": false,
+  "historical": {
+    "all_archive_missing": 39,
+    "all_archive_seq_gaps": 18,
+    "archives": 6,
+    "feedback": 24613,
+    "feedback_timestamp_reversals": 0,
+    "five_copies_capacity_projections": [
+      {
+        "complete_copies": 1,
+        "discarded_events": 19055,
+        "discarded_feedback": 17787,
+        "events": 25055,
+        "feedback": 23110
+      },
+      {
+        "complete_copies": 1,
+        "discarded_events": 17095,
+        "discarded_feedback": 16238,
+        "events": 23095,
+        "feedback": 21675
+      }
+    ],
+    "measured_transport_frames": 0,
+    "mixed_events": 36000,
+    "mixed_max_backward_ns": 8853334,
+    "mixed_timestamp_reversals": 51,
+    "original_capacity": 6000,
+    "original_overflow_count_known": false,
+    "posture_support_events": 0,
+    "request_to_export_append_gaps_ge_75ms": 5,
+    "request_to_export_missing": 0,
+    "sampled_phase_frames": 11982,
+    "start_markers_remaining": 6,
+    "supervised_starts": 6
+  },
+  "host_pressure": {
+    "board_benchmark": false,
+    "capacity": 65536,
+    "legacy_encode_median_us": 46558.041,
+    "legacy_json_bytes": 5399466,
+    "machine": "arm64",
+    "network_included": false,
+    "object_graph_not_process_rss": true,
+    "page_limit": 128,
+    "projected_encode_median_us": 184437.125,
+    "projected_feedback_bytes": 20880531,
+    "projected_feedback_frames": 19300,
+    "projected_hz": {
+      "feedback": 100,
+      "support": 100,
+      "transmit": 50
+    },
+    "python": "3.12.16",
+    "series": {
+      "five_long_archived_durations": {
+        "all_positions_contiguous": true,
+        "append_p99_ns": 250,
+        "combined_unique_heap_bytes": 89906641,
+        "encode_page_p99_us": 676.0,
+        "encode_total_us": 268196.323,
+        "evicted_prefix_refused": true,
+        "extra_heap_over_legacy_bytes": 79503132,
+        "legacy_shared_records": 6000,
+        "page_snapshot_p99_us": 8.792,
+        "pages": 454,
+        "peak_page_bytes": 84047,
+        "records": 58068,
+        "serialized_page_bytes": 36711821,
+        "span_s": 232.2472,
+        "spare": 7468
+      },
+      "measured": {
+        "all_positions_contiguous": true,
+        "append_p99_ns": 291,
+        "combined_unique_heap_bytes": 75082230,
+        "encode_page_p99_us": 806.375,
+        "encode_total_us": 228758.827,
+        "evicted_prefix_refused": true,
+        "extra_heap_over_legacy_bytes": 64668973,
+        "legacy_shared_records": 6000,
+        "page_snapshot_p99_us": 14.458,
+        "pages": 379,
+        "peak_page_bytes": 84157,
+        "records": 48430,
+        "serialized_page_bytes": 30603259,
+        "span_s": 193.69,
+        "spare": 17106
+      },
+      "overrun": {
+        "all_positions_contiguous": true,
+        "append_p99_ns": 291,
+        "combined_unique_heap_bytes": 75353020,
+        "encode_page_p99_us": 673.542,
+        "encode_total_us": 223951.842,
+        "evicted_prefix_refused": true,
+        "extra_heap_over_legacy_bytes": 64937275,
+        "legacy_shared_records": 6000,
+        "page_snapshot_p99_us": 10.458,
+        "pages": 380,
+        "peak_page_bytes": 84157,
+        "records": 48605,
+        "serialized_page_bytes": 30712717,
+        "span_s": 194.39,
+        "spare": 16931
+      }
+    },
+    "source": "host_cpython_only",
+    "synthetic_imu_for_projection": true,
+    "synthetic_traffic": true
+  },
+  "paired_simulation_feedback_only": {
+    "measured": {
+      "discarded_min": [
+        13298,
+        13300
+      ],
+      "early_stops": 8,
+      "frames": [
+        19298,
+        19300
+      ],
+      "partial_prefix_frames": [
+        2142,
+        2142
+      ],
+      "retained_complete_cycles_max": [
+        1,
+        1
+      ],
+      "retained_ms": [
+        60130,
+        60130
+      ],
+      "series": 24,
+      "span_s": [
+        193.67,
+        193.69
+      ]
+    },
+    "overrun": {
+      "discarded_min": [
+        13298,
+        13300
+      ],
+      "early_stops": 8,
+      "frames": [
+        19298,
+        19300
+      ],
+      "partial_prefix_frames": [
+        2142,
+        2142
+      ],
+      "retained_complete_cycles_max": [
+        1,
+        1
+      ],
+      "retained_ms": [
+        60270,
+        60270
+      ],
+      "series": 24,
+      "span_s": [
+        194.37,
+        194.39
+      ]
+    }
+  },
+  "real_acceptance": false,
+  "schema": "duckfoundry.trace-retention-summary/v1"
+}

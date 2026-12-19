@@ -1,0 +1,127 @@
+{
+  "schema": "duckfoundry.seated-entry-audit/v1",
+  "source": "archived_unpowered_feedback_and_offline_simulation",
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "physical_load": null,
+  "physical_recovery": null,
+  "hardware_series_verified": 0,
+  "entry_rules_changed": false,
+  "feedback": {
+    "distinct_poses": 1,
+    "samples": 71,
+    "duration_us": 699925,
+    "max_interval_us": 10459,
+    "max_imu_age_us": 11046,
+    "all_torque_off": true,
+    "axis_count": 15,
+    "maximum_encoder_drift_ticks": 0,
+    "snapshots_with_gravity": 2,
+    "sole_center_absolute_difference_mm": 0.509
+  },
+  "entry": {
+    "registered_entries": 10,
+    "closest_max_axis_error_ticks": 78,
+    "limit_ticks": 11,
+    "axes_outside_expanded_envelope": 4,
+    "host_eligible": false,
+    "cpp_eligible": false,
+    "reason": "outside_seated_encoder_range"
+  },
+  "model": {
+    "distinct_parameter_sets": 16,
+    "same_initial_pose": true,
+    "free_settle_duration_ms": 3000,
+    "free_settle_eligible": 0,
+    "free_settle_without_left_contact_at_end": 2,
+    "initial_lowest_mesh_left_minus_right_mm": 1.66,
+    "roll_sensitivity_lowest_mesh_left_minus_right_mm": -0.097,
+    "hypothetical_additional_reference": true,
+    "cpp_python_reference_match": true,
+    "control_input_age_ms": 20,
+    "direct": {
+      "conditions": 16,
+      "paired_frames": 704,
+      "preparation_ms": 570,
+      "fault_1067": 16,
+      "powered": 0,
+      "rolled_back": 16,
+      "first_bilateral_sample_ms_range": [
+        40,
+        40
+      ],
+      "worst_axis_drift_ticks_range": [
+        12,
+        220
+      ],
+      "median_worst_axis_drift_ticks": 192.5,
+      "worst_axis_count": {
+        "12": 14,
+        "31": 2
+      },
+      "axis31_drift_ticks_range": [
+        12,
+        13
+      ],
+      "axis31_outside_entry_limit": 16
+    },
+    "longer_preparation": {
+      "conditions": 16,
+      "paired_frames": 704,
+      "preparation_ms": 710,
+      "fault_1067": 16,
+      "powered": 0,
+      "rolled_back": 16,
+      "first_bilateral_sample_ms_range": [
+        40,
+        40
+      ],
+      "worst_axis_drift_ticks_range": [
+        12,
+        220
+      ],
+      "median_worst_axis_drift_ticks": 192.5,
+      "worst_axis_count": {
+        "12": 14,
+        "31": 2
+      },
+      "axis31_drift_ticks_range": [
+        12,
+        13
+      ],
+      "axis31_outside_entry_limit": 16
+    },
+    "roll_sensitivity": {
+      "historical_rotation_deg": 1.164,
+      "conditions": 16,
+      "paired_frames": 704,
+      "preparation_ms": 570,
+      "fault_1067": 16,
+      "powered": 0,
+      "rolled_back": 16,
+      "first_bilateral_sample_ms_range": [
+        20,
+        20
+      ],
+      "worst_axis_drift_ticks_range": [
+        13,
+        166
+      ],
+      "median_worst_axis_drift_ticks": 144.5,
+      "worst_axis_count": {
+        "12": 12,
+        "31": 4
+      },
+      "axis31_drift_ticks_range": [
+        12,
+        13
+      ],
+      "axis31_outside_entry_limit": 16,
+      "smaller_worst_drift": 14,
+      "larger_worst_drift": 2
+    },
+    "repeated_input_audit_identical_runs": 48,
+    "observed_stationarity_reproduced": false,
+    "servo_fault_inferred": false
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "scope": "offline ARM ELF32 relocatable link and static compiler information only",
+  "device_access": false,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "runtime_stack_proven": false,
+  "limits_bytes": {
+    "text": 786432,
+    "data": 262144
+  },
+  "original_relinked_and_recompiled_byte_equal": true,
+  "normal_entry": {
+    "object_bytes": 3908,
+    "storage": "B",
+    "standalone_object_only": true,
+    "compiled_methods": [
+      "feed",
+      "take"
+    ],
+    "linked_into_applications": false
+  },
+  "applications": {
+    "generic": {
+      "text": {
+        "prior_bytes": 422208,
+        "candidate_bytes": 422928,
+        "increase_bytes": 720,
+        "remaining_bytes": 363504
+      },
+      "data": {
+        "prior_bytes": 104884,
+        "candidate_bytes": 105400,
+        "increase_bytes": 516,
+        "remaining_bytes": 156744
+      },
+      "imports": 191,
+      "new_imports_against_reference": 0,
+      "tasks": {
+        "controlTask": {
+          "max_frame": 2016,
+          "known_call_chain_bytes": 3312,
+          "allocation": 4096,
+          "remaining_before_unknowns": 784
+        },
+        "reportTask": {
+          "max_frame": 336,
+          "known_call_chain_bytes": 520,
+          "allocation": 4096,
+          "remaining_before_unknowns": 3576
+        },
+        "imuTask": {
+          "max_frame": 160,
+          "known_call_chain_bytes": 184,
+          "allocation": 4096,
+          "remaining_before_unknowns": 3912
+        },
+        "bridgeTask": {
+          "max_frame": 208,
+          "known_call_chain_bytes": 784,
+          "allocation": 4096,
+          "remaining_before_unknowns": 3312
+        }
+      },
+      "unknown_or_recursive_callees": 68,
+      "prior_control_chain_bytes": 3304,
+      "nonstatic_rows": 0
+    },
+    "generic_with_boot_and_status": {
+      "text": {
+        "prior_bytes": 424428,
+        "candidate_bytes": 425148,
+        "increase_bytes": 720,
+        "remaining_bytes": 361284
+      },
+      "data": {
+        "prior_bytes": 106716,
+        "candidate_bytes": 107200,
+        "increase_bytes": 484,
+        "remaining_bytes": 154944
+      },
+      "imports": 191,
+      "new_imports_against_reference": 0,
+      "tasks": {
+        "controlTask": {
+          "max_frame": 2032,
+          "known_call_chain_bytes": 3328,
+          "allocation": 4096,
+          "remaining_before_unknowns": 768
+        },
+        "reportTask": {
+          "max_frame": 520,
+          "known_call_chain_bytes": 704,
+          "allocation": 4096,
+          "remaining_before_unknowns": 3392
+        },
+        "imuTask": {
+          "max_frame": 160,
+          "known_call_chain_bytes": 184,
+          "allocation": 4096,
+          "remaining_before_unknowns": 3912
+        },
+        "bridgeTask": {
+          "max_frame": 208,
+          "known_call_chain_bytes": 784,
+          "allocation": 4096,
+          "remaining_before_unknowns": 3312
+        }
+      },
+      "unknown_or_recursive_callees": 68,
+      "prior_control_chain_bytes": 3328,
+      "nonstatic_rows": 0
+    },
+    "c12_with_alarm_latch": {
+      "text": {
+        "prior_bytes": 431060,
+        "candidate_bytes": 432164,
+        "increase_bytes": 1104,
+        "remaining_bytes": 354268
+      },
+      "data": {
+        "prior_bytes": 114104,
+        "candidate_bytes": 114852,
+        "increase_bytes": 748,
+        "remaining_bytes": 147292
+      },
+      "imports": 191,
+      "new_imports_against_reference": 0,
+      "tasks": {
+        "controlTask": {
+          "max_frame": 2392,
+          "known_call_chain_bytes": 3392,
+          "allocation": 4096,
+          "remaining_before_unknowns": 704
+        },
+        "reportTask": {
+          "max_frame": 768,
+          "known_call_chain_bytes": 944,
+          "allocation": 4096,
+          "remaining_before_unknowns": 3152
+        },
+        "imuTask": {
+          "max_frame": 160,
+          "known_call_chain_bytes": 184,
+          "allocation": 4096,
+          "remaining_before_unknowns": 3912
+        },
+        "bridgeTask": {
+          "max_frame": 208,
+          "known_call_chain_bytes": 784,
+          "allocation": 4096,
+          "remaining_before_unknowns": 3312
+        }
+      },
+      "unknown_or_recursive_callees": 70,
+      "prior_control_chain_bytes": 3384,
+      "nonstatic_rows": 0
+    }
+  }
+}

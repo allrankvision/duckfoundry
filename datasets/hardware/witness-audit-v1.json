@@ -1,0 +1,76 @@
+{
+  "schema": "duckfoundry.witness-audit/v1",
+  "source_authenticated": false,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "historical": {
+    "recordings": 6,
+    "all_packet_pts_reproduce_sidecar": true,
+    "source_median_gap_ms_minmax": [
+      33.3,
+      33.3335
+    ],
+    "source_max_gap_ms": 42.333,
+    "largest_hold_by_phase_tag": {
+      "feedback": 1357,
+      "max_arrivals_in_interval": 408,
+      "duration_ms": 13571.467
+    },
+    "all_probes_pre_power": true,
+    "delivery_bounds_assume_constant_host_offset": true,
+    "counts": {
+      "packets": 11837,
+      "packet_alignment_count": 432,
+      "starts": 6,
+      "supervised_starts": 6,
+      "visual_confirmations": 5,
+      "independent_support_events": 0,
+      "with_transport": 0,
+      "with_sampled_phase": 11982,
+      "with_paired_load": 0,
+      "probes_after_last_powered": 0,
+      "all_feedback": {
+        "feedback": 24613,
+        "max_arrivals_in_interval": 7047
+      },
+      "powered_feedback": {
+        "feedback": 15196,
+        "max_arrivals_in_interval": 4565
+      }
+    },
+    "exposure_delay_established": false,
+    "calibrated_pose_established": false,
+    "calibrated_bilateral_load_established": false,
+    "foot_load_or_pose_inferred_from_packets": false
+  },
+  "synthetic_checks": {
+    "scorer_before_sha256": "ad4b0064b298600497df64df296ec82db5d5214b5e829ce0231ee79516334c63",
+    "scorer_after_sha256": "b1be15293492a4731342574f45e0ba3e042fb00fe5399b56274c643a00918410",
+    "invalid_before_numeric": 21,
+    "invalid_after_rejected": 21,
+    "complete_claim_after_numeric": true,
+    "series_challenge": {
+      "count": 32,
+      "changes": {
+        "model_claiming_device": {
+          "before": {
+            "numeric": true,
+            "blockers": [],
+            "frames": 7040,
+            "failed_frame": null
+          },
+          "after": {
+            "numeric": false,
+            "blockers": [
+              "unverified_observation"
+            ],
+            "frames": 1,
+            "failed_frame": 0
+          }
+        }
+      }
+    },
+    "model_archives_identical_full_report": 32,
+    "model_archives_meeting_numeric_criteria": 24
+  }
+}

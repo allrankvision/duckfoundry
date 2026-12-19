@@ -1,0 +1,54 @@
+{
+  "additional_probes_each": 153,
+  "alarm_root_cause": null,
+  "calibration_currently_validated": false,
+  "cancellation_example": {
+    "assumed_static_tilt_deg": 15,
+    "opposing_acceleration_m_s2": 2.558313,
+    "same_quantized_signal_as_upright": true
+  },
+  "candidate4_probes": {
+    "angular_rate_stops": 14,
+    "archived_still_snapshots": 9,
+    "direction_stops": 28,
+    "magnitude_stops": 14,
+    "masked_tilt_not_detected": 7,
+    "normal_preparation": 42,
+    "post_enable_controls_identical": 32,
+    "stale_stopped_before_target": 7
+  },
+  "hardware_clearance": false,
+  "host_cpp_simulation_only": true,
+  "non_tilt_cases_unchanged": 618,
+  "original_cases_each": 654,
+  "raw_acceleration_proves_tilt": false,
+  "real_acceptance": false,
+  "schema": "duckfoundry.preparation-imu/v1",
+  "tilt_in_final_preparation_frames": {
+    "delayed_host_tilt_prevented_target": [
+      0,
+      8
+    ],
+    "on_time_host_tilt_prevented_target": [
+      8,
+      8
+    ],
+    "simulated_host_delay_us": 20000,
+    "test_cases_each": 24,
+    "undelivered_host_tilt_prevented_target": [
+      0,
+      8
+    ]
+  },
+  "tilt_visible_at_first_target_tick": {
+    "prevented_target": [
+      0,
+      12
+    ],
+    "test_cases_each": 12
+  },
+  "versions": [
+    "candidate3",
+    "candidate4"
+  ]
+}

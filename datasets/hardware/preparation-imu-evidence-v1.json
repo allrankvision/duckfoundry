@@ -1,0 +1,177 @@
+{
+  "schema": "duckfoundry.preparation-imu-evidence/v1",
+  "offline_only": true,
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "measured_prep_acceleration": false,
+  "independent_true_tilt": false,
+  "accel_is_vertical_reference": false,
+  "injected_delay_us": 20000,
+  "delay_measured_on_board": false,
+  "calibration_static_samples": 150,
+  "preparation": [
+    {
+      "trial": 13,
+      "frames": 43,
+      "simultaneous_acc_status": 0,
+      "span_us": 558228,
+      "reused_imu": 0,
+      "terminal_source_steps_us": [
+        9987,
+        10107
+      ],
+      "fused_tilt_range_deg": [
+        0.252434,
+        0.28128
+      ],
+      "max_rate_dps": 0.633748,
+      "paired_frames": 41,
+      "max_delay_delta_deg": 0.009427,
+      "terminal_max_delay_delta_deg": 0.00436,
+      "terminal_max_rate_dps": 0.31813,
+      "terminal_max_gyro_extrapolation_delta_deg": 0.006057
+    },
+    {
+      "trial": 14,
+      "frames": 43,
+      "simultaneous_acc_status": 0,
+      "span_us": 557941,
+      "reused_imu": 0,
+      "terminal_source_steps_us": [
+        10003,
+        10003
+      ],
+      "fused_tilt_range_deg": [
+        1.8446,
+        1.864824
+      ],
+      "max_rate_dps": 1.08265,
+      "paired_frames": 42,
+      "max_delay_delta_deg": 0.014315,
+      "terminal_max_delay_delta_deg": 0.007075,
+      "terminal_max_rate_dps": 0.900779,
+      "terminal_max_gyro_extrapolation_delta_deg": 0.014889
+    },
+    {
+      "trial": 15,
+      "frames": 43,
+      "simultaneous_acc_status": 0,
+      "span_us": 557851,
+      "reused_imu": 2,
+      "terminal_source_steps_us": [
+        0,
+        20260
+      ],
+      "fused_tilt_range_deg": [
+        2.086944,
+        2.109368
+      ],
+      "max_rate_dps": 0.861115,
+      "paired_frames": 42,
+      "max_delay_delta_deg": 0.007277,
+      "terminal_max_delay_delta_deg": 0.007277,
+      "terminal_max_rate_dps": 0.524003,
+      "terminal_max_gyro_extrapolation_delta_deg": 0.005069
+    }
+  ],
+  "snapshots": {
+    "archive_off": {
+      "snapshots": 4807,
+      "diagnostic_only": {
+        "compatible": 4634,
+        "rate": 168,
+        "norm": 5
+      },
+      "max_uncorrected_abs_delta_deg": 12.44041,
+      "max_corrected_abs_delta_deg": 10.583395,
+      "quiet_max_corrected_abs_delta_deg": 2.119395,
+      "max_corrected_rate_dps": 106.878318
+    },
+    "archive_enabled": {
+      "snapshots": 405,
+      "diagnostic_only": {
+        "norm": 13,
+        "rate": 69,
+        "compatible": 323
+      },
+      "max_uncorrected_abs_delta_deg": 64.000104,
+      "max_corrected_abs_delta_deg": 69.292213,
+      "quiet_max_corrected_abs_delta_deg": 2.702909,
+      "max_corrected_rate_dps": 578.598257
+    },
+    "later_off": {
+      "snapshots": 201,
+      "diagnostic_only": {
+        "compatible": 201
+      },
+      "max_uncorrected_abs_delta_deg": 2.379193,
+      "max_corrected_abs_delta_deg": 0.175509,
+      "quiet_max_corrected_abs_delta_deg": 0.175509,
+      "max_corrected_rate_dps": 1.084825
+    },
+    "preflight": {
+      "snapshots": 3,
+      "diagnostic_only": {
+        "compatible": 3
+      },
+      "max_uncorrected_abs_delta_deg": 2.526023,
+      "max_corrected_abs_delta_deg": 0.065986,
+      "quiet_max_corrected_abs_delta_deg": 0.065986,
+      "max_corrected_rate_dps": 0.890149
+    },
+    "after": {
+      "snapshots": 3,
+      "diagnostic_only": {
+        "compatible": 2,
+        "tilt": 1
+      },
+      "max_uncorrected_abs_delta_deg": 3.348804,
+      "max_corrected_abs_delta_deg": 0.168167,
+      "quiet_max_corrected_abs_delta_deg": 0.168167,
+      "max_corrected_rate_dps": 1.017424
+    }
+  },
+  "max_disagreement_unpowered": {
+    "corrected": 11.493957,
+    "host": 0.910562,
+    "spin": 27.459103,
+    "magnitude": 9.964053
+  },
+  "post_alarm_unpowered_delay_example": {
+    "from_alarm_us": 298887,
+    "delayed_crossing_lag_us": 29865,
+    "state": {
+      "sample_age_us": 33515,
+      "effective_imu_age_us": 40458,
+      "host_tilt_difference": 1.684515,
+      "host_vector_difference": 1.684823,
+      "gyro_tilt_difference": 0.16331,
+      "gyro_vector_difference": 0.212941,
+      "host_old_tilt": 9.499683,
+      "current_tilt": 11.184199,
+      "spin": 56.007585
+    }
+  },
+  "synthetic_direction_change": [
+    {
+      "input_deg": 0.0,
+      "host_deg": 0.0,
+      "acc_norm": 9.8
+    },
+    {
+      "input_deg": 0.0,
+      "host_deg": 0.0,
+      "acc_norm": 9.8
+    },
+    {
+      "input_deg": 12.0,
+      "host_deg": 0.390811,
+      "acc_norm": 9.8
+    },
+    {
+      "input_deg": 12.0,
+      "host_deg": 0.769055,
+      "acc_norm": 9.8
+    }
+  ]
+}

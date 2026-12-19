@@ -1,0 +1,494 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "source": "model",
+  "totals": {
+    "frames": 213435,
+    "enabled_frames": 188526,
+    "alarm_frames": 0,
+    "bit1_frames": 0,
+    "disarm_packets": 47,
+    "reply_mask_checks": 213435,
+    "verified_pre_sequences": 47,
+    "verified_restore_sequences": 47,
+    "power_on": 47,
+    "power_off": 47,
+    "restore_complete": 47,
+    "release_ack": 47,
+    "torque_reads_after_first_off_marker": 1830,
+    "restore_writes": 658,
+    "goal_writes": 188526,
+    "torque_reads": 2115,
+    "goal_reads": 2115,
+    "corrections": 47336
+  },
+  "series": 19,
+  "distinct_starts": 7,
+  "independent_and_registered_five": 7,
+  "groups": [
+    {
+      "cap_deg": 0.5,
+      "counts": {
+        "paired_samples": 12575,
+        "releases": 3,
+        "series": 3,
+        "frozen_five": 0,
+        "all_original_checks_and_frozen": 0,
+        "legacy_m2_pass": 0,
+        "pre_rise_flat_19": 3,
+        "pre_rise_contact_19": 3,
+        "pre_rise_min_below_90": 0,
+        "transfer_rejected": 0,
+        "both_inertial_streams_and_registered_checks": 0
+      },
+      "truth_five": 0,
+      "legacy_cycle_reasons": {
+        "Outside seated encoder range": 3
+      },
+      "registered_cycle_reasons": {
+        "Outside seated encoder range": 3
+      },
+      "vetoes": {
+        "short_series": 3
+      },
+      "entry_observer": {
+        "Outside seated encoder range": 3
+      },
+      "pre_rise_minimum": 0.999351,
+      "passed_minima": null,
+      "truth_vetoes": {
+        "short_series": 3
+      },
+      "distinct_neighborhoods": 2,
+      "starts_outside_development_neighborhood": 1,
+      "bus_without_flagged_issues": true,
+      "bus": {
+        "counts": {
+          "frames": 12575,
+          "enabled_frames": 10994,
+          "alarm_frames": 0,
+          "bit1_frames": 0,
+          "disarm_packets": 3,
+          "reply_mask_checks": 12575,
+          "verified_pre_sequences": 3,
+          "verified_restore_sequences": 3,
+          "power_on": 3,
+          "power_off": 3,
+          "restore_complete": 3,
+          "release_ack": 3,
+          "torque_reads_after_first_off_marker": 90,
+          "restore_writes": 42,
+          "goal_writes": 10994,
+          "torque_reads": 135,
+          "goal_reads": 135,
+          "corrections": 3016
+        },
+        "phase_frames": {
+          "prepare": 678,
+          "rise": 4002,
+          "hold": 3540,
+          "descend": 1800,
+          "seat": 1652,
+          "restore": 132,
+          "released": 12,
+          "idle": 759
+        },
+        "edges": {
+          "idle_to_prepare": 3,
+          "prepare_to_rise": 3,
+          "rise_to_hold": 3,
+          "hold_to_descend": 3,
+          "descend_to_seat": 3,
+          "seat_to_restore": 3,
+          "restore_to_released": 3,
+          "released_to_idle": 3
+        },
+        "work_us": {
+          "command_age_us": 40000,
+          "prepare": 8940,
+          "cumulative_peak": 9020,
+          "rise": 3160,
+          "hold": 3160,
+          "descend": 3160,
+          "seat": 3160,
+          "restore": 9020,
+          "released": 8980,
+          "idle": 2790
+        },
+        "traffic": {
+          "prepare_torque_reads": 45,
+          "prepare_goal_reads": 135,
+          "prepare_goal_writes": 3,
+          "rise_goal_writes": 3999,
+          "hold_goal_writes": 3540,
+          "descend_goal_writes": 1800,
+          "seat_goal_writes": 1652,
+          "restore_torque_reads": 90,
+          "restore_restore_writes": 39,
+          "released_restore_writes": 3
+        },
+        "issues": {}
+      },
+      "full_five_mechanical": 0,
+      "off": {
+        "below_90_releases": 0,
+        "below_90_frames": 0,
+        "missing_contact_frames": 0,
+        "first_below_us": null,
+        "min_pair": 0.975568,
+        "min_single": 0.391817,
+        "max_trunk": 0.0
+      }
+    },
+    {
+      "cap_deg": 1.0,
+      "counts": {
+        "paired_samples": 16260,
+        "releases": 4,
+        "series": 4,
+        "frozen_five": 0,
+        "all_original_checks_and_frozen": 0,
+        "legacy_m2_pass": 0,
+        "pre_rise_flat_19": 4,
+        "pre_rise_contact_19": 4,
+        "pre_rise_min_below_90": 0,
+        "transfer_rejected": 0,
+        "both_inertial_streams_and_registered_checks": 0
+      },
+      "truth_five": 0,
+      "legacy_cycle_reasons": {
+        "pass": 4
+      },
+      "registered_cycle_reasons": {
+        "Outside seated encoder range": 4
+      },
+      "vetoes": {
+        "off_support": 4
+      },
+      "entry_observer": {
+        "unqualified_recovery": 4
+      },
+      "pre_rise_minimum": 0.997522,
+      "passed_minima": null,
+      "truth_vetoes": {
+        "off_support": 4
+      },
+      "distinct_neighborhoods": 3,
+      "starts_outside_development_neighborhood": 2,
+      "bus_without_flagged_issues": true,
+      "bus": {
+        "counts": {
+          "frames": 16260,
+          "enabled_frames": 14152,
+          "alarm_frames": 0,
+          "bit1_frames": 0,
+          "disarm_packets": 4,
+          "reply_mask_checks": 16260,
+          "verified_pre_sequences": 4,
+          "verified_restore_sequences": 4,
+          "power_on": 4,
+          "power_off": 4,
+          "restore_complete": 4,
+          "release_ack": 4,
+          "torque_reads_after_first_off_marker": 120,
+          "restore_writes": 56,
+          "goal_writes": 14152,
+          "torque_reads": 180,
+          "goal_reads": 180,
+          "corrections": 3624
+        },
+        "phase_frames": {
+          "prepare": 904,
+          "rise": 5336,
+          "hold": 4736,
+          "descend": 2400,
+          "seat": 1680,
+          "restore": 176,
+          "released": 16,
+          "idle": 1012
+        },
+        "edges": {
+          "idle_to_prepare": 4,
+          "prepare_to_rise": 4,
+          "rise_to_hold": 4,
+          "hold_to_descend": 4,
+          "descend_to_seat": 4,
+          "seat_to_restore": 4,
+          "restore_to_released": 4,
+          "released_to_idle": 4
+        },
+        "work_us": {
+          "command_age_us": 40000,
+          "prepare": 8940,
+          "cumulative_peak": 9020,
+          "rise": 3160,
+          "hold": 3160,
+          "descend": 3160,
+          "seat": 3160,
+          "restore": 9020,
+          "released": 8980,
+          "idle": 2790
+        },
+        "traffic": {
+          "prepare_torque_reads": 60,
+          "prepare_goal_reads": 180,
+          "prepare_goal_writes": 4,
+          "rise_goal_writes": 5332,
+          "hold_goal_writes": 4736,
+          "descend_goal_writes": 2400,
+          "seat_goal_writes": 1680,
+          "restore_torque_reads": 120,
+          "restore_restore_writes": 52,
+          "released_restore_writes": 4
+        },
+        "issues": {}
+      },
+      "full_five_mechanical": 0,
+      "off": {
+        "below_90_releases": 4,
+        "below_90_frames": 1108,
+        "missing_contact_frames": 0,
+        "first_below_us": [
+          240000,
+          240000
+        ],
+        "min_pair": 0.669178,
+        "min_single": 0.279765,
+        "max_trunk": 0.348061
+      }
+    },
+    {
+      "cap_deg": 1.5,
+      "counts": {
+        "paired_samples": 20305,
+        "releases": 5,
+        "series": 5,
+        "frozen_five": 0,
+        "all_original_checks_and_frozen": 0,
+        "legacy_m2_pass": 0,
+        "pre_rise_flat_19": 5,
+        "pre_rise_contact_19": 5,
+        "pre_rise_min_below_90": 0,
+        "transfer_rejected": 0,
+        "both_inertial_streams_and_registered_checks": 0
+      },
+      "truth_five": 0,
+      "legacy_cycle_reasons": {
+        "Outside seated encoder range": 5
+      },
+      "registered_cycle_reasons": {
+        "Outside seated encoder range": 5
+      },
+      "vetoes": {
+        "off_support": 5
+      },
+      "entry_observer": {
+        "unqualified_recovery": 3,
+        "Outside seated encoder range": 2
+      },
+      "pre_rise_minimum": 0.999315,
+      "passed_minima": null,
+      "truth_vetoes": {
+        "off_support": 5
+      },
+      "distinct_neighborhoods": 4,
+      "starts_outside_development_neighborhood": 3,
+      "bus_without_flagged_issues": true,
+      "bus": {
+        "counts": {
+          "frames": 20305,
+          "enabled_frames": 17670,
+          "alarm_frames": 0,
+          "bit1_frames": 0,
+          "disarm_packets": 5,
+          "reply_mask_checks": 20305,
+          "verified_pre_sequences": 5,
+          "verified_restore_sequences": 5,
+          "power_on": 5,
+          "power_off": 5,
+          "restore_complete": 5,
+          "release_ack": 5,
+          "torque_reads_after_first_off_marker": 150,
+          "restore_writes": 70,
+          "goal_writes": 17670,
+          "torque_reads": 225,
+          "goal_reads": 225,
+          "corrections": 5102
+        },
+        "phase_frames": {
+          "prepare": 1130,
+          "rise": 6670,
+          "hold": 5900,
+          "descend": 3000,
+          "seat": 2100,
+          "restore": 220,
+          "released": 20,
+          "idle": 1265
+        },
+        "edges": {
+          "idle_to_prepare": 5,
+          "prepare_to_rise": 5,
+          "rise_to_hold": 5,
+          "hold_to_descend": 5,
+          "descend_to_seat": 5,
+          "seat_to_restore": 5,
+          "restore_to_released": 5,
+          "released_to_idle": 5
+        },
+        "work_us": {
+          "command_age_us": 40000,
+          "prepare": 8940,
+          "cumulative_peak": 9020,
+          "rise": 3160,
+          "hold": 3160,
+          "descend": 3160,
+          "seat": 3160,
+          "restore": 9020,
+          "released": 8980,
+          "idle": 2790
+        },
+        "traffic": {
+          "prepare_torque_reads": 75,
+          "prepare_goal_reads": 225,
+          "prepare_goal_writes": 5,
+          "rise_goal_writes": 6665,
+          "hold_goal_writes": 5900,
+          "descend_goal_writes": 3000,
+          "seat_goal_writes": 2100,
+          "restore_torque_reads": 150,
+          "restore_restore_writes": 65,
+          "released_restore_writes": 5
+        },
+        "issues": {}
+      },
+      "full_five_mechanical": 0,
+      "off": {
+        "below_90_releases": 5,
+        "below_90_frames": 1380,
+        "missing_contact_frames": 0,
+        "first_below_us": [
+          220000,
+          280000
+        ],
+        "min_pair": 0.652593,
+        "min_single": 0.282551,
+        "max_trunk": 0.372736
+      }
+    },
+    {
+      "cap_deg": 2.0,
+      "counts": {
+        "paired_samples": 164295,
+        "releases": 35,
+        "series": 7,
+        "frozen_five": 7,
+        "all_original_checks_and_frozen": 0,
+        "legacy_m2_pass": 0,
+        "pre_rise_flat_19": 35,
+        "pre_rise_contact_19": 35,
+        "pre_rise_min_below_90": 0,
+        "transfer_rejected": 0,
+        "both_inertial_streams_and_registered_checks": 7
+      },
+      "truth_five": 7,
+      "legacy_cycle_reasons": {
+        "Outside seated encoder range": 35
+      },
+      "registered_cycle_reasons": {
+        "pass": 35
+      },
+      "vetoes": {},
+      "entry_observer": {
+        "none": 35
+      },
+      "pre_rise_minimum": 0.999298,
+      "passed_minima": {
+        "stand_us": 10760000,
+        "descent_us": 6000000,
+        "off_us": 3040000,
+        "min_off_tread_fraction": 0.9287627826079126
+      },
+      "truth_vetoes": {},
+      "distinct_neighborhoods": 6,
+      "starts_outside_development_neighborhood": 5,
+      "bus_without_flagged_issues": true,
+      "bus": {
+        "counts": {
+          "frames": 164295,
+          "enabled_frames": 145710,
+          "alarm_frames": 0,
+          "bit1_frames": 0,
+          "disarm_packets": 35,
+          "reply_mask_checks": 164295,
+          "verified_pre_sequences": 35,
+          "verified_restore_sequences": 35,
+          "power_on": 35,
+          "power_off": 35,
+          "restore_complete": 35,
+          "release_ack": 35,
+          "torque_reads_after_first_off_marker": 1470,
+          "restore_writes": 490,
+          "goal_writes": 145710,
+          "torque_reads": 1575,
+          "goal_reads": 1575,
+          "corrections": 35594
+        },
+        "phase_frames": {
+          "prepare": 7910,
+          "rise": 46690,
+          "hold": 63320,
+          "descend": 21000,
+          "seat": 14700,
+          "restore": 1540,
+          "released": 140,
+          "idle": 8995
+        },
+        "edges": {
+          "idle_to_prepare": 35,
+          "prepare_to_rise": 35,
+          "rise_to_hold": 35,
+          "hold_to_descend": 35,
+          "descend_to_seat": 35,
+          "seat_to_restore": 35,
+          "restore_to_released": 35,
+          "released_to_idle": 35
+        },
+        "work_us": {
+          "command_age_us": 40000,
+          "prepare": 8940,
+          "cumulative_peak": 9020,
+          "rise": 3160,
+          "hold": 3160,
+          "descend": 3160,
+          "seat": 3160,
+          "restore": 9020,
+          "released": 8980,
+          "idle": 2790
+        },
+        "traffic": {
+          "prepare_torque_reads": 525,
+          "prepare_goal_reads": 1575,
+          "prepare_goal_writes": 35,
+          "rise_goal_writes": 46655,
+          "hold_goal_writes": 63320,
+          "descend_goal_writes": 21000,
+          "seat_goal_writes": 14700,
+          "restore_torque_reads": 1050,
+          "restore_restore_writes": 455,
+          "released_restore_writes": 35
+        },
+        "issues": {}
+      },
+      "full_five_mechanical": 7,
+      "off": {
+        "below_90_releases": 0,
+        "below_90_frames": 0,
+        "missing_contact_frames": 0,
+        "first_below_us": null,
+        "min_pair": 0.928763,
+        "min_single": 0.408934,
+        "max_trunk": 0.071237
+      }
+    }
+  ]
+}

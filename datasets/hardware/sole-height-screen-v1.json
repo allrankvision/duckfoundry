@@ -1,0 +1,733 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "source": "retrospective free-model windows",
+  "measured_support_established": false,
+  "exploratory_drop_mm": 1.0,
+  "label_free_observer": true,
+  "families": [
+    {
+      "source": "parts",
+      "all": {
+        "windows": 19,
+        "source_starts": 7,
+        "neighborhoods": 6,
+        "adequate": 0,
+        "geometry": {
+          "kept_good": 0,
+          "missed_loss": 3,
+          "rejected_good": 0,
+          "detected_loss": 16
+        },
+        "proposed": {
+          "kept_good": 0,
+          "missed_loss": 3,
+          "rejected_good": 0,
+          "detected_loss": 16
+        },
+        "previous_entry": {
+          "kept_good": 0,
+          "missed_loss": 0,
+          "rejected_good": 0,
+          "detected_loss": 19
+        },
+        "entry_and_proposed": {
+          "kept_good": 0,
+          "missed_loss": 0,
+          "rejected_good": 0,
+          "detected_loss": 19
+        },
+        "relative_vs_first_low": {
+          "earlier": 0,
+          "same": 0,
+          "later": 0
+        },
+        "delivery_vs_first_low": {
+          "earlier": 0,
+          "same": 0,
+          "later": 0
+        },
+        "peak_mm_good": null,
+        "peak_mm_loss": [
+          0.1885006,
+          0.9090419
+        ],
+        "sensitivity_mm": {
+          "0.5": {
+            "kept_good": 0,
+            "missed_loss": 0,
+            "rejected_good": 0,
+            "detected_loss": 19
+          },
+          "0.75": {
+            "kept_good": 0,
+            "missed_loss": 0,
+            "rejected_good": 0,
+            "detected_loss": 19
+          },
+          "0.9": {
+            "kept_good": 0,
+            "missed_loss": 0,
+            "rejected_good": 0,
+            "detected_loss": 19
+          },
+          "1.0": {
+            "kept_good": 0,
+            "missed_loss": 3,
+            "rejected_good": 0,
+            "detected_loss": 16
+          },
+          "1.1": {
+            "kept_good": 0,
+            "missed_loss": 3,
+            "rejected_good": 0,
+            "detected_loss": 16
+          },
+          "1.25": {
+            "kept_good": 0,
+            "missed_loss": 3,
+            "rejected_good": 0,
+            "detected_loss": 16
+          },
+          "1.5": {
+            "kept_good": 0,
+            "missed_loss": 3,
+            "rejected_good": 0,
+            "detected_loss": 16
+          }
+        },
+        "mismatched_flat_sample_counts": 8
+      },
+      "outside_development_group": {
+        "windows": 11,
+        "source_starts": 5,
+        "neighborhoods": 5,
+        "adequate": 0,
+        "geometry": {
+          "kept_good": 0,
+          "missed_loss": 1,
+          "rejected_good": 0,
+          "detected_loss": 10
+        },
+        "proposed": {
+          "kept_good": 0,
+          "missed_loss": 1,
+          "rejected_good": 0,
+          "detected_loss": 10
+        },
+        "previous_entry": {
+          "kept_good": 0,
+          "missed_loss": 0,
+          "rejected_good": 0,
+          "detected_loss": 11
+        },
+        "entry_and_proposed": {
+          "kept_good": 0,
+          "missed_loss": 0,
+          "rejected_good": 0,
+          "detected_loss": 11
+        }
+      }
+    },
+    {
+      "source": "lowerarc",
+      "all": {
+        "windows": 19,
+        "source_starts": 7,
+        "neighborhoods": 6,
+        "adequate": 17,
+        "geometry": {
+          "kept_good": 3,
+          "missed_loss": 0,
+          "rejected_good": 14,
+          "detected_loss": 2
+        },
+        "proposed": {
+          "kept_good": 3,
+          "missed_loss": 0,
+          "rejected_good": 14,
+          "detected_loss": 2
+        },
+        "previous_entry": {
+          "kept_good": 0,
+          "missed_loss": 0,
+          "rejected_good": 17,
+          "detected_loss": 2
+        },
+        "entry_and_proposed": {
+          "kept_good": 0,
+          "missed_loss": 0,
+          "rejected_good": 17,
+          "detected_loss": 2
+        },
+        "relative_vs_first_low": {
+          "earlier": 1,
+          "same": 0,
+          "later": 1
+        },
+        "delivery_vs_first_low": {
+          "earlier": 1,
+          "same": 0,
+          "later": 1
+        },
+        "peak_mm_good": [
+          0.511381,
+          1.1635742
+        ],
+        "peak_mm_loss": [
+          1.0384934,
+          1.2807141
+        ],
+        "sensitivity_mm": {
+          "0.5": {
+            "kept_good": 0,
+            "missed_loss": 0,
+            "rejected_good": 17,
+            "detected_loss": 2
+          },
+          "0.75": {
+            "kept_good": 3,
+            "missed_loss": 0,
+            "rejected_good": 14,
+            "detected_loss": 2
+          },
+          "0.9": {
+            "kept_good": 3,
+            "missed_loss": 0,
+            "rejected_good": 14,
+            "detected_loss": 2
+          },
+          "1.0": {
+            "kept_good": 3,
+            "missed_loss": 0,
+            "rejected_good": 14,
+            "detected_loss": 2
+          },
+          "1.1": {
+            "kept_good": 3,
+            "missed_loss": 0,
+            "rejected_good": 14,
+            "detected_loss": 2
+          },
+          "1.25": {
+            "kept_good": 3,
+            "missed_loss": 0,
+            "rejected_good": 14,
+            "detected_loss": 2
+          },
+          "1.5": {
+            "kept_good": 3,
+            "missed_loss": 0,
+            "rejected_good": 14,
+            "detected_loss": 2
+          }
+        },
+        "mismatched_flat_sample_counts": 9
+      },
+      "outside_development_group": {
+        "windows": 11,
+        "source_starts": 5,
+        "neighborhoods": 5,
+        "adequate": 9,
+        "geometry": {
+          "kept_good": 1,
+          "missed_loss": 0,
+          "rejected_good": 8,
+          "detected_loss": 2
+        },
+        "proposed": {
+          "kept_good": 1,
+          "missed_loss": 0,
+          "rejected_good": 8,
+          "detected_loss": 2
+        },
+        "previous_entry": {
+          "kept_good": 0,
+          "missed_loss": 0,
+          "rejected_good": 9,
+          "detected_loss": 2
+        },
+        "entry_and_proposed": {
+          "kept_good": 0,
+          "missed_loss": 0,
+          "rejected_good": 9,
+          "detected_loss": 2
+        }
+      }
+    },
+    {
+      "source": "registerboth12",
+      "all": {
+        "windows": 46,
+        "source_starts": 7,
+        "neighborhoods": 6,
+        "adequate": 37,
+        "geometry": {
+          "kept_good": 35,
+          "missed_loss": 9,
+          "rejected_good": 2,
+          "detected_loss": 0
+        },
+        "proposed": {
+          "kept_good": 35,
+          "missed_loss": 0,
+          "rejected_good": 2,
+          "detected_loss": 9
+        },
+        "previous_entry": {
+          "kept_good": 32,
+          "missed_loss": 0,
+          "rejected_good": 5,
+          "detected_loss": 9
+        },
+        "entry_and_proposed": {
+          "kept_good": 32,
+          "missed_loss": 0,
+          "rejected_good": 5,
+          "detected_loss": 9
+        },
+        "relative_vs_first_low": {
+          "earlier": 4,
+          "same": 5,
+          "later": 0
+        },
+        "delivery_vs_first_low": {
+          "earlier": 4,
+          "same": 0,
+          "later": 5
+        },
+        "peak_mm_good": [
+          0.5313865,
+          0.9331589
+        ],
+        "peak_mm_loss": [
+          1.1600929,
+          1.5969975
+        ],
+        "sensitivity_mm": {
+          "0.5": {
+            "kept_good": 0,
+            "missed_loss": 0,
+            "rejected_good": 37,
+            "detected_loss": 9
+          },
+          "0.75": {
+            "kept_good": 32,
+            "missed_loss": 0,
+            "rejected_good": 5,
+            "detected_loss": 9
+          },
+          "0.9": {
+            "kept_good": 34,
+            "missed_loss": 0,
+            "rejected_good": 3,
+            "detected_loss": 9
+          },
+          "1.0": {
+            "kept_good": 35,
+            "missed_loss": 0,
+            "rejected_good": 2,
+            "detected_loss": 9
+          },
+          "1.1": {
+            "kept_good": 35,
+            "missed_loss": 0,
+            "rejected_good": 2,
+            "detected_loss": 9
+          },
+          "1.25": {
+            "kept_good": 35,
+            "missed_loss": 5,
+            "rejected_good": 2,
+            "detected_loss": 4
+          },
+          "1.5": {
+            "kept_good": 35,
+            "missed_loss": 5,
+            "rejected_good": 2,
+            "detected_loss": 4
+          }
+        },
+        "mismatched_flat_sample_counts": 2
+      },
+      "outside_development_group": {
+        "windows": 30,
+        "source_starts": 5,
+        "neighborhoods": 5,
+        "adequate": 25,
+        "geometry": {
+          "kept_good": 23,
+          "missed_loss": 5,
+          "rejected_good": 2,
+          "detected_loss": 0
+        },
+        "proposed": {
+          "kept_good": 23,
+          "missed_loss": 0,
+          "rejected_good": 2,
+          "detected_loss": 5
+        },
+        "previous_entry": {
+          "kept_good": 22,
+          "missed_loss": 0,
+          "rejected_good": 3,
+          "detected_loss": 5
+        },
+        "entry_and_proposed": {
+          "kept_good": 22,
+          "missed_loss": 0,
+          "rejected_good": 3,
+          "detected_loss": 5
+        }
+      }
+    },
+    {
+      "source": "final-w",
+      "all": {
+        "windows": 47,
+        "source_starts": 7,
+        "neighborhoods": 6,
+        "adequate": 38,
+        "geometry": {
+          "kept_good": 38,
+          "missed_loss": 9,
+          "rejected_good": 0,
+          "detected_loss": 0
+        },
+        "proposed": {
+          "kept_good": 38,
+          "missed_loss": 0,
+          "rejected_good": 0,
+          "detected_loss": 9
+        },
+        "previous_entry": {
+          "kept_good": 35,
+          "missed_loss": 0,
+          "rejected_good": 3,
+          "detected_loss": 9
+        },
+        "entry_and_proposed": {
+          "kept_good": 35,
+          "missed_loss": 0,
+          "rejected_good": 3,
+          "detected_loss": 9
+        },
+        "relative_vs_first_low": {
+          "earlier": 4,
+          "same": 5,
+          "later": 0
+        },
+        "delivery_vs_first_low": {
+          "earlier": 4,
+          "same": 0,
+          "later": 5
+        },
+        "peak_mm_good": [
+          0.5310645,
+          0.9581551
+        ],
+        "peak_mm_loss": [
+          1.1547383,
+          1.6133155
+        ],
+        "sensitivity_mm": {
+          "0.5": {
+            "kept_good": 0,
+            "missed_loss": 0,
+            "rejected_good": 38,
+            "detected_loss": 9
+          },
+          "0.75": {
+            "kept_good": 30,
+            "missed_loss": 0,
+            "rejected_good": 8,
+            "detected_loss": 9
+          },
+          "0.9": {
+            "kept_good": 37,
+            "missed_loss": 0,
+            "rejected_good": 1,
+            "detected_loss": 9
+          },
+          "1.0": {
+            "kept_good": 38,
+            "missed_loss": 0,
+            "rejected_good": 0,
+            "detected_loss": 9
+          },
+          "1.1": {
+            "kept_good": 38,
+            "missed_loss": 0,
+            "rejected_good": 0,
+            "detected_loss": 9
+          },
+          "1.25": {
+            "kept_good": 38,
+            "missed_loss": 5,
+            "rejected_good": 0,
+            "detected_loss": 4
+          },
+          "1.5": {
+            "kept_good": 38,
+            "missed_loss": 5,
+            "rejected_good": 0,
+            "detected_loss": 4
+          }
+        },
+        "mismatched_flat_sample_counts": 0
+      },
+      "outside_development_group": {
+        "windows": 31,
+        "source_starts": 5,
+        "neighborhoods": 5,
+        "adequate": 26,
+        "geometry": {
+          "kept_good": 26,
+          "missed_loss": 5,
+          "rejected_good": 0,
+          "detected_loss": 0
+        },
+        "proposed": {
+          "kept_good": 26,
+          "missed_loss": 0,
+          "rejected_good": 0,
+          "detected_loss": 5
+        },
+        "previous_entry": {
+          "kept_good": 25,
+          "missed_loss": 0,
+          "rejected_good": 1,
+          "detected_loss": 5
+        },
+        "entry_and_proposed": {
+          "kept_good": 25,
+          "missed_loss": 0,
+          "rejected_good": 1,
+          "detected_loss": 5
+        }
+      }
+    }
+  ],
+  "first_release_final": {
+    "windows": 19,
+    "source_starts": 7,
+    "neighborhoods": 6,
+    "adequate": 10,
+    "geometry": {
+      "kept_good": 10,
+      "missed_loss": 9,
+      "rejected_good": 0,
+      "detected_loss": 0
+    },
+    "proposed": {
+      "kept_good": 10,
+      "missed_loss": 0,
+      "rejected_good": 0,
+      "detected_loss": 9
+    },
+    "previous_entry": {
+      "kept_good": 7,
+      "missed_loss": 0,
+      "rejected_good": 3,
+      "detected_loss": 9
+    },
+    "entry_and_proposed": {
+      "kept_good": 7,
+      "missed_loss": 0,
+      "rejected_good": 3,
+      "detected_loss": 9
+    },
+    "relative_vs_first_low": {
+      "earlier": 4,
+      "same": 5,
+      "later": 0
+    },
+    "delivery_vs_first_low": {
+      "earlier": 4,
+      "same": 0,
+      "later": 5
+    },
+    "peak_mm_good": [
+      0.5344483,
+      0.9581551
+    ],
+    "peak_mm_loss": [
+      1.1547383,
+      1.6133155
+    ],
+    "sensitivity_mm": {
+      "0.5": {
+        "kept_good": 0,
+        "missed_loss": 0,
+        "rejected_good": 10,
+        "detected_loss": 9
+      },
+      "0.75": {
+        "kept_good": 6,
+        "missed_loss": 0,
+        "rejected_good": 4,
+        "detected_loss": 9
+      },
+      "0.9": {
+        "kept_good": 9,
+        "missed_loss": 0,
+        "rejected_good": 1,
+        "detected_loss": 9
+      },
+      "1.0": {
+        "kept_good": 10,
+        "missed_loss": 0,
+        "rejected_good": 0,
+        "detected_loss": 9
+      },
+      "1.1": {
+        "kept_good": 10,
+        "missed_loss": 0,
+        "rejected_good": 0,
+        "detected_loss": 9
+      },
+      "1.25": {
+        "kept_good": 10,
+        "missed_loss": 5,
+        "rejected_good": 0,
+        "detected_loss": 4
+      },
+      "1.5": {
+        "kept_good": 10,
+        "missed_loss": 5,
+        "rejected_good": 0,
+        "detected_loss": 4
+      }
+    },
+    "mismatched_flat_sample_counts": 0
+  },
+  "first_release_outside_development_group": {
+    "windows": 11,
+    "source_starts": 5,
+    "neighborhoods": 5,
+    "adequate": 6,
+    "geometry": {
+      "kept_good": 6,
+      "missed_loss": 5,
+      "rejected_good": 0,
+      "detected_loss": 0
+    },
+    "proposed": {
+      "kept_good": 6,
+      "missed_loss": 0,
+      "rejected_good": 0,
+      "detected_loss": 5
+    },
+    "previous_entry": {
+      "kept_good": 5,
+      "missed_loss": 0,
+      "rejected_good": 1,
+      "detected_loss": 5
+    },
+    "entry_and_proposed": {
+      "kept_good": 5,
+      "missed_loss": 0,
+      "rejected_good": 1,
+      "detected_loss": 5
+    }
+  },
+  "pooled_descriptive": {
+    "windows": 131,
+    "source_starts": 7,
+    "neighborhoods": 6,
+    "adequate": 92,
+    "geometry": {
+      "kept_good": 76,
+      "missed_loss": 21,
+      "rejected_good": 16,
+      "detected_loss": 18
+    },
+    "proposed": {
+      "kept_good": 76,
+      "missed_loss": 3,
+      "rejected_good": 16,
+      "detected_loss": 36
+    },
+    "previous_entry": {
+      "kept_good": 67,
+      "missed_loss": 0,
+      "rejected_good": 25,
+      "detected_loss": 39
+    },
+    "entry_and_proposed": {
+      "kept_good": 67,
+      "missed_loss": 0,
+      "rejected_good": 25,
+      "detected_loss": 39
+    },
+    "relative_vs_first_low": {
+      "earlier": 9,
+      "same": 10,
+      "later": 1
+    },
+    "delivery_vs_first_low": {
+      "earlier": 9,
+      "same": 0,
+      "later": 11
+    },
+    "peak_mm_good": [
+      0.511381,
+      1.1635742
+    ],
+    "peak_mm_loss": [
+      0.1885006,
+      1.6133155
+    ],
+    "sensitivity_mm": {
+      "0.5": {
+        "kept_good": 0,
+        "missed_loss": 0,
+        "rejected_good": 92,
+        "detected_loss": 39
+      },
+      "0.75": {
+        "kept_good": 65,
+        "missed_loss": 0,
+        "rejected_good": 27,
+        "detected_loss": 39
+      },
+      "0.9": {
+        "kept_good": 74,
+        "missed_loss": 0,
+        "rejected_good": 18,
+        "detected_loss": 39
+      },
+      "1.0": {
+        "kept_good": 76,
+        "missed_loss": 3,
+        "rejected_good": 16,
+        "detected_loss": 36
+      },
+      "1.1": {
+        "kept_good": 76,
+        "missed_loss": 3,
+        "rejected_good": 16,
+        "detected_loss": 36
+      },
+      "1.25": {
+        "kept_good": 76,
+        "missed_loss": 13,
+        "rejected_good": 16,
+        "detected_loss": 26
+      },
+      "1.5": {
+        "kept_good": 76,
+        "missed_loss": 13,
+        "rejected_good": 16,
+        "detected_loss": 26
+      }
+    },
+    "mismatched_flat_sample_counts": 19
+  },
+  "opposite_labels_with_similar_initial_geometry": {
+    "height_mm": 0.0176913757870949,
+    "tilt_deg": 0.10647234705746866,
+    "loss_case_minimum": 0.7253359007653883,
+    "good_case_minimum": 0.974895215322297
+  }
+}

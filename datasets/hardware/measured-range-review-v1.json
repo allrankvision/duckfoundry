@@ -1,0 +1,72 @@
+{
+  "schema": "duckfoundry.measured-range-review/v1",
+  "real_acceptance": false,
+  "boot_diagnostic": {
+    "axes": 15,
+    "synthetic_read_windows": 132,
+    "previous_packet_equal": true,
+    "compiled_offline_only": true
+  },
+  "measured_history": {
+    "complete_coded_frames": 66535,
+    "enabled_and_disabled": true,
+    "axis": 22,
+    "seated_bound_ticks": 3148,
+    "sustained_ticks": 3218,
+    "sustained_s": 4.57,
+    "most_extreme_ticks": 3219
+  },
+  "simulation": {
+    "controllers": 2,
+    "considered_starts": 12,
+    "eligible_starts": 8,
+    "seated_only": {
+      "all": 24,
+      "unavailable": 8,
+      "finished_five": 16,
+      "lost_support_on_release": 0
+    },
+    "with_recorded_excursions": {
+      "all": 24,
+      "unavailable": 8,
+      "finished_five": 0,
+      "lost_support_on_release": 16
+    },
+    "all_including_timing_and_range_checks": {
+      "seated_only": {
+        "all": 40,
+        "unavailable": 8,
+        "finished_five": 28,
+        "lost_support_on_release": 4
+      },
+      "with_recorded_excursions": {
+        "all": 40,
+        "unavailable": 8,
+        "finished_five": 0,
+        "lost_support_on_release": 32
+      }
+    },
+    "only_change_axis22_sustained": {
+      "all": 4,
+      "unavailable": 0,
+      "finished_five": 0,
+      "lost_support_on_release": 4
+    },
+    "only_change_axis22_extreme": {
+      "all": 4,
+      "unavailable": 0,
+      "finished_five": 0,
+      "lost_support_on_release": 4
+    },
+    "current_seat_support_samples": [
+      18,
+      20
+    ],
+    "release_sample_count": 301,
+    "exploratory_screen": {
+      "attempts": 1728,
+      "unique": 1728,
+      "passed": 0
+    }
+  }
+}

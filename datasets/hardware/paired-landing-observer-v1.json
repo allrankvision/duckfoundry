@@ -1,0 +1,264 @@
+{
+  "scope": "paired offline simulation",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "original": {
+    "traces": 19,
+    "independent_first_veto": {
+      "off_support": 19
+    },
+    "complete_single_cycle": 0,
+    "passed_full_series": 0,
+    "entry_veto": {
+      "unqualified_recovery": 3,
+      "release_geometry": 16
+    },
+    "low_load_samples": 4088,
+    "first_half_matched": 19,
+    "off_trunk_unloaded": 0,
+    "off_minimum_tread_fraction_range": [
+      0.717524,
+      0.825462
+    ],
+    "off_peak_trunk_fraction_range": [
+      0.186516,
+      0.295048
+    ],
+    "successful_minimum_tread_fraction": null
+  },
+  "modified": {
+    "traces": 19,
+    "independent_first_veto": {
+      "short_series": 17,
+      "off_support": 2
+    },
+    "complete_single_cycle": 17,
+    "passed_full_series": 0,
+    "entry_veto": {
+      "unqualified_recovery": 3,
+      "release_geometry": 16
+    },
+    "low_load_samples": 278,
+    "first_half_matched": 19,
+    "off_trunk_unloaded": 16,
+    "off_minimum_tread_fraction_range": [
+      0.796109,
+      0.992842
+    ],
+    "off_peak_trunk_fraction_range": [
+      0.0,
+      0.220992
+    ],
+    "successful_minimum_tread_fraction": 0.9541592441119439
+  },
+  "by_model_limit": [
+    {
+      "offset_limit_deg": 0.5,
+      "original": {
+        "traces": 3,
+        "independent_first_veto": {
+          "off_support": 3
+        },
+        "complete_single_cycle": 0,
+        "passed_full_series": 0,
+        "entry_veto": {
+          "unqualified_recovery": 3
+        },
+        "low_load_samples": 806,
+        "first_half_matched": 3,
+        "off_trunk_unloaded": 0,
+        "off_minimum_tread_fraction_range": [
+          0.80044,
+          0.825462
+        ],
+        "off_peak_trunk_fraction_range": [
+          0.186516,
+          0.206816
+        ],
+        "successful_minimum_tread_fraction": null
+      },
+      "modified": {
+        "traces": 3,
+        "independent_first_veto": {
+          "short_series": 3
+        },
+        "complete_single_cycle": 3,
+        "passed_full_series": 0,
+        "entry_veto": {
+          "unqualified_recovery": 3
+        },
+        "low_load_samples": 0,
+        "first_half_matched": 3,
+        "off_trunk_unloaded": 3,
+        "off_minimum_tread_fraction_range": [
+          0.98473,
+          0.992842
+        ],
+        "off_peak_trunk_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "successful_minimum_tread_fraction": 0.9847301109912161
+      }
+    },
+    {
+      "offset_limit_deg": 1.0,
+      "original": {
+        "traces": 4,
+        "independent_first_veto": {
+          "off_support": 4
+        },
+        "complete_single_cycle": 0,
+        "passed_full_series": 0,
+        "entry_veto": {
+          "release_geometry": 4
+        },
+        "low_load_samples": 67,
+        "first_half_matched": 4,
+        "off_trunk_unloaded": 0,
+        "off_minimum_tread_fraction_range": [
+          0.745818,
+          0.747392
+        ],
+        "off_peak_trunk_fraction_range": [
+          0.275452,
+          0.277186
+        ],
+        "successful_minimum_tread_fraction": null
+      },
+      "modified": {
+        "traces": 4,
+        "independent_first_veto": {
+          "short_series": 3,
+          "off_support": 1
+        },
+        "complete_single_cycle": 3,
+        "passed_full_series": 0,
+        "entry_veto": {
+          "release_geometry": 4
+        },
+        "low_load_samples": 1,
+        "first_half_matched": 4,
+        "off_trunk_unloaded": 3,
+        "off_minimum_tread_fraction_range": [
+          0.893959,
+          0.974068
+        ],
+        "off_peak_trunk_fraction_range": [
+          0.0,
+          0.112259
+        ],
+        "successful_minimum_tread_fraction": 0.9740638644897863
+      }
+    },
+    {
+      "offset_limit_deg": 1.5,
+      "original": {
+        "traces": 5,
+        "independent_first_veto": {
+          "off_support": 5
+        },
+        "complete_single_cycle": 0,
+        "passed_full_series": 0,
+        "entry_veto": {
+          "release_geometry": 5
+        },
+        "low_load_samples": 1115,
+        "first_half_matched": 5,
+        "off_trunk_unloaded": 0,
+        "off_minimum_tread_fraction_range": [
+          0.771508,
+          0.798422
+        ],
+        "off_peak_trunk_fraction_range": [
+          0.211815,
+          0.239416
+        ],
+        "successful_minimum_tread_fraction": null
+      },
+      "modified": {
+        "traces": 5,
+        "independent_first_veto": {
+          "short_series": 4,
+          "off_support": 1
+        },
+        "complete_single_cycle": 4,
+        "passed_full_series": 0,
+        "entry_veto": {
+          "release_geometry": 5
+        },
+        "low_load_samples": 277,
+        "first_half_matched": 5,
+        "off_trunk_unloaded": 4,
+        "off_minimum_tread_fraction_range": [
+          0.796109,
+          0.985536
+        ],
+        "off_peak_trunk_fraction_range": [
+          0.0,
+          0.220992
+        ],
+        "successful_minimum_tread_fraction": 0.9854563635526052
+      }
+    },
+    {
+      "offset_limit_deg": 2.0,
+      "original": {
+        "traces": 7,
+        "independent_first_veto": {
+          "off_support": 7
+        },
+        "complete_single_cycle": 0,
+        "passed_full_series": 0,
+        "entry_veto": {
+          "release_geometry": 7
+        },
+        "low_load_samples": 2100,
+        "first_half_matched": 7,
+        "off_trunk_unloaded": 0,
+        "off_minimum_tread_fraction_range": [
+          0.717524,
+          0.751843
+        ],
+        "off_peak_trunk_fraction_range": [
+          0.257559,
+          0.295048
+        ],
+        "successful_minimum_tread_fraction": null
+      },
+      "modified": {
+        "traces": 7,
+        "independent_first_veto": {
+          "short_series": 7
+        },
+        "complete_single_cycle": 7,
+        "passed_full_series": 0,
+        "entry_veto": {
+          "release_geometry": 7
+        },
+        "low_load_samples": 0,
+        "first_half_matched": 7,
+        "off_trunk_unloaded": 6,
+        "off_minimum_tread_fraction_range": [
+          0.954159,
+          0.985901
+        ],
+        "off_peak_trunk_fraction_range": [
+          0.0,
+          0.045841
+        ],
+        "successful_minimum_tread_fraction": 0.9541592441119439
+      }
+    }
+  ],
+  "common_single_cycle_starts": 2,
+  "common_neighborhoods": 1,
+  "modified_geometric_veto_left_angle_deg": [
+    6.380886,
+    6.566586
+  ],
+  "all_pairs_identical_through_half_descent": true,
+  "independent_body_observer_agrees": true,
+  "all_unloaded_tails_have_bilateral_contact": true,
+  "all_non_tread_load_is_trunk_during_release": true
+}

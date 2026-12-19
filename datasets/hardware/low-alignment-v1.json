@@ -1,0 +1,297 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "scope": "Continuous dynamics, synthetic time grid, development cases included. Additional stress reuses origins. Each new policy uses the same new idle posture in four model fits. No hardware trajectories, pressure, power transients or failure rates.",
+  "inputs": {
+    "nominal": 60,
+    "matched_stress": 21,
+    "additional_stress": 15,
+    "new_base": 4,
+    "new_low": 4
+  },
+  "groups": {
+    "nominal": {
+      "completed": 58,
+      "cycles": 290,
+      "ticks": 1314496,
+      "confirmed": 290,
+      "minima_ms": {
+        "stand_ms": 10780,
+        "seat_ms": 6030,
+        "off_ms": 3040,
+        "first_lower_source_hold_ms": 10750,
+        "stand_flag_tail_to_transition_ms": 10000,
+        "seat_flag_tail_to_transition_ms": 3000,
+        "middle_descent_ms": 2230
+      },
+      "vertical_peak_mm_s": 21.8076,
+      "min_required_qualified_load": 0.9339728,
+      "pretransfer": {
+        "least_foot": 0.0,
+        "minimum_sum": 0.397685,
+        "minimum_raw": 0.397685,
+        "single_or_none": 4,
+        "below_90": 14626,
+        "other_floor": 18010
+      }
+    },
+    "matched_stress": {
+      "completed": 21,
+      "cycles": 105,
+      "ticks": 479489,
+      "confirmed": 105,
+      "minima_ms": {
+        "stand_ms": 10780,
+        "seat_ms": 6030,
+        "off_ms": 3040,
+        "first_lower_source_hold_ms": 10750,
+        "stand_flag_tail_to_transition_ms": 10000,
+        "seat_flag_tail_to_transition_ms": 3000,
+        "middle_descent_ms": 2230
+      },
+      "vertical_peak_mm_s": 21.8063,
+      "min_required_qualified_load": 0.9339819,
+      "pretransfer": {
+        "least_foot": 0.0,
+        "minimum_sum": 0.3976791,
+        "minimum_raw": 0.3976791,
+        "single_or_none": 6,
+        "below_90": 5499,
+        "other_floor": 6431
+      }
+    },
+    "additional_stress": {
+      "completed": 14,
+      "cycles": 70,
+      "ticks": 321990,
+      "confirmed": 70,
+      "minima_ms": {
+        "stand_ms": 10780,
+        "seat_ms": 6030,
+        "off_ms": 3040,
+        "first_lower_source_hold_ms": 10750,
+        "stand_flag_tail_to_transition_ms": 10000,
+        "seat_flag_tail_to_transition_ms": 3000,
+        "middle_descent_ms": 2230
+      },
+      "vertical_peak_mm_s": 21.803551,
+      "min_required_qualified_load": 0.9498323,
+      "pretransfer": {
+        "least_foot": 0.0542017,
+        "minimum_sum": 0.4734801,
+        "minimum_raw": 0.4734801,
+        "single_or_none": 0,
+        "below_90": 4967,
+        "other_floor": 5462
+      }
+    },
+    "new_base": {
+      "completed": 4,
+      "cycles": 20,
+      "ticks": 89818,
+      "confirmed": 20,
+      "minima_ms": {
+        "stand_ms": 10780,
+        "seat_ms": 6030,
+        "off_ms": 3040,
+        "first_lower_source_hold_ms": 10750,
+        "stand_flag_tail_to_transition_ms": 10000,
+        "seat_flag_tail_to_transition_ms": 3000,
+        "middle_descent_ms": 2230
+      },
+      "vertical_peak_mm_s": 21.78711,
+      "min_required_qualified_load": 0.933701,
+      "pretransfer": {
+        "least_foot": 0.0887082,
+        "minimum_sum": 0.4725146,
+        "minimum_raw": 0.4725146,
+        "single_or_none": 0,
+        "below_90": 119,
+        "other_floor": 195
+      }
+    },
+    "new_low": {
+      "completed": 4,
+      "cycles": 20,
+      "ticks": 89806,
+      "confirmed": 20,
+      "minima_ms": {
+        "stand_ms": 10780,
+        "seat_ms": 6030,
+        "off_ms": 3040,
+        "first_lower_source_hold_ms": 10750,
+        "stand_flag_tail_to_transition_ms": 10000,
+        "seat_flag_tail_to_transition_ms": 3000,
+        "middle_descent_ms": 2230
+      },
+      "vertical_peak_mm_s": 21.787137,
+      "min_required_qualified_load": 0.933701,
+      "pretransfer": {
+        "least_foot": 0.3222374,
+        "minimum_sum": 0.9529682,
+        "minimum_raw": 0.9570527,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      }
+    }
+  },
+  "not_started": {
+    "nominal: low trunk guard": 1,
+    "nominal: low geometry envelope": 1,
+    "additional_stress: unstable first window": 1
+  },
+  "matching_uncompressed_streams": {
+    "extended_pilot": 90,
+    "reference": 384
+  },
+  "primary": {
+    "ticks": 2115975,
+    "cycles": 465,
+    "confirmed": 465,
+    "minimum_ms": {
+      "stand_ms": 10780,
+      "seat_ms": 6030,
+      "off_ms": 3040,
+      "first_lower_source_hold_ms": 10750,
+      "stand_flag_tail_to_transition_ms": 10000,
+      "seat_flag_tail_to_transition_ms": 3000,
+      "middle_descent_ms": 2230
+    },
+    "vertical_peak_mm_s": 21.8076,
+    "pressure": {
+      "pre_transfer_only": {
+        "least_foot": 0.0,
+        "minimum_sum": 0.3976791,
+        "minimum_raw": 0.3976791,
+        "single_or_none": 10,
+        "below_90": 25092,
+        "other_floor": 29903
+      },
+      "required": {
+        "least_foot": 0.1070198,
+        "minimum_sum": 0.9339728,
+        "minimum_raw": 0.9339728,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      },
+      "hold": {
+        "least_foot": 0.1070198,
+        "minimum_sum": 0.9339728,
+        "minimum_raw": 0.9339728,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      },
+      "down": {
+        "least_foot": 0.3471199,
+        "minimum_sum": 0.971324,
+        "minimum_raw": 0.971324,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      },
+      "seat": {
+        "least_foot": 0.3885109,
+        "minimum_sum": 0.9799909,
+        "minimum_raw": 0.9799909,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      },
+      "off": {
+        "least_foot": 0.4073921,
+        "minimum_sum": 0.9861077,
+        "minimum_raw": 0.9906606,
+        "single_or_none": 0,
+        "below_90": 0,
+        "other_floor": 0
+      }
+    },
+    "additional_unpowered_wait_seconds_for_started": {
+      "2": 5
+    }
+  },
+  "first_alignment_check": {
+    "series": 26,
+    "window_ms": 200,
+    "delivery_lag_ms": 40,
+    "lowest_independent_load": 0.9765959653125031,
+    "max_body_height_mm": 71.2533138059152
+  },
+  "new_comparison": [
+    {
+      "base": {
+        "minimum_prefix_load": 0.9300680264287171,
+        "minimum_gate_load": 0.9992198786701725,
+        "tilt_max": 3.1610645184742276,
+        "angular_rate_max": 7.943267172772401,
+        "absent": 0,
+        "max_extra": 0.0
+      },
+      "low": {
+        "minimum_prefix_load": 0.9651604355341832,
+        "minimum_gate_load": 0.9992273537392184,
+        "tilt_max": 4.492632553330962,
+        "angular_rate_max": 11.795886701524623,
+        "absent": 0,
+        "max_extra": 0.0
+      }
+    },
+    {
+      "base": {
+        "minimum_prefix_load": 0.9307882904261946,
+        "minimum_gate_load": 0.9953901573979779,
+        "tilt_max": 3.349384152692745,
+        "angular_rate_max": 8.942148705057077,
+        "absent": 0,
+        "max_extra": 0.0
+      },
+      "low": {
+        "minimum_prefix_load": 0.9630209539472472,
+        "minimum_gate_load": 0.9970023039718312,
+        "tilt_max": 4.672250394981287,
+        "angular_rate_max": 11.065750208161644,
+        "absent": 0,
+        "max_extra": 0.0
+      }
+    },
+    {
+      "base": {
+        "minimum_prefix_load": 0.5423691396224739,
+        "minimum_gate_load": 0.999117902551384,
+        "tilt_max": 4.691341002228625,
+        "angular_rate_max": 16.148525199543368,
+        "absent": 0,
+        "max_extra": 0.6109081310947462
+      },
+      "low": {
+        "minimum_prefix_load": 0.9621668909419745,
+        "minimum_gate_load": 0.9989616493229581,
+        "tilt_max": 4.396236426888387,
+        "angular_rate_max": 10.962608323408814,
+        "absent": 0,
+        "max_extra": 0.0
+      }
+    },
+    {
+      "base": {
+        "minimum_prefix_load": 0.47251464041215563,
+        "minimum_gate_load": 0.9991071057893564,
+        "tilt_max": 4.546957791647565,
+        "angular_rate_max": 35.37648733727559,
+        "absent": 0,
+        "max_extra": 0.568097211638894
+      },
+      "low": {
+        "minimum_prefix_load": 0.9618703015771111,
+        "minimum_gate_load": 0.9989546910754843,
+        "tilt_max": 4.178285249630853,
+        "angular_rate_max": 10.926012252724195,
+        "absent": 0,
+        "max_extra": 0.0
+      }
+    }
+  ]
+}

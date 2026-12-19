@@ -1,0 +1,758 @@
+{
+  "schema": "duckfoundry.static-height-sensitivity/v1",
+  "source": "retrospective_model",
+  "measured_foot_load": false,
+  "verified_ground_contact": false,
+  "imu_bias_identified": false,
+  "mounting_error_identified": false,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "signed_gap": "left_minus_right_mm",
+  "error_order": [
+    "hip_pitch_and_knee_rmse_ticks",
+    "gravity_rmse_deg"
+  ],
+  "dynamic_replays": 744,
+  "normal_release_records": 2,
+  "idle_records": 13,
+  "different_leg_records": 11,
+  "external_idle_frames": 3734,
+  "paired_prior_records": 2,
+  "unchanged_leg_and_head_records": 13,
+  "frames_independent": false,
+  "displayed_dynamics": {
+    "peak": 2,
+    "width": 40,
+    "neck": 1297
+  },
+  "models": [
+    {
+      "geometry": "mesh",
+      "condition_roll_vs_mount": {
+        "two_release": 3533.00318224,
+        "external": 10.26845494
+      },
+      "variants": [
+        {
+          "variant": "none",
+          "parameter": {},
+          "fitted_to_grid_edge": false,
+          "initial_gap_mm": [
+            1.46805544,
+            1.2398471
+          ],
+          "prior_gap_mm": [
+            3.75600707,
+            -0.79449938
+          ],
+          "hold_median_mm": [
+            0.75579703,
+            0.4638017
+          ],
+          "seat_median_mm": [
+            1.44962842,
+            1.23724642
+          ],
+          "height_external": {
+            "mean_abs_mm": 2.13098413,
+            "rms_mm": 2.38128276,
+            "worst_abs_mm": 3.83945857,
+            "improved": 0
+          },
+          "height_distant": {
+            "mean_abs_mm": 2.24708257,
+            "rms_mm": 2.5075156,
+            "worst_abs_mm": 3.83945857,
+            "improved": 0
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                31.7013275,
+                1.246004
+              ],
+              [
+                31.16897111,
+                1.20561604
+              ]
+            ],
+            "external_mean": [
+              37.30638034,
+              2.32966105
+            ],
+            "external_both_improved": 0,
+            "distant_mean": [
+              38.54707428,
+              2.52739106
+            ],
+            "distant_both_improved": 0
+          }
+        },
+        {
+          "variant": "both-roll",
+          "parameter": {
+            "roll": 1.16406816
+          },
+          "fitted_to_grid_edge": false,
+          "initial_gap_mm": [
+            0.11552928,
+            -0.11507107
+          ],
+          "prior_gap_mm": [
+            1.91933502,
+            -2.0633955
+          ],
+          "hold_median_mm": [
+            -0.4787499,
+            -0.66234299
+          ],
+          "seat_median_mm": [
+            0.09679139,
+            -0.11767563
+          ],
+          "held_out_gap_mm": [
+            0.23014366,
+            -0.2308076
+          ],
+          "held_out_parameters": [
+            1.06543122,
+            1.26327599
+          ],
+          "held_out_errors_1297_peak2": [
+            [
+              31.53569314,
+              1.24996001
+            ],
+            [
+              30.71879592,
+              1.42805569
+            ]
+          ],
+          "height_external": {
+            "mean_abs_mm": 0.70135899,
+            "rms_mm": 1.00467942,
+            "worst_abs_mm": 1.94804136,
+            "improved": 13
+          },
+          "height_distant": {
+            "mean_abs_mm": 0.7884961,
+            "rms_mm": 1.08649014,
+            "worst_abs_mm": 1.94804136,
+            "improved": 11
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                31.30747025,
+                1.29623602
+              ],
+              [
+                30.48816336,
+                1.36104771
+              ]
+            ],
+            "external_mean": [
+              36.68415718,
+              1.63250096
+            ],
+            "external_both_improved": 9,
+            "distant_mean": [
+              37.90583957,
+              1.71184631
+            ],
+            "distant_both_improved": 8
+          }
+        },
+        {
+          "variant": "both-pitch",
+          "parameter": {
+            "pitch": 3.0
+          },
+          "fitted_to_grid_edge": true,
+          "initial_gap_mm": [
+            0.32934563,
+            -0.0286745
+          ],
+          "prior_gap_mm": [
+            4.34493218,
+            -3.50743882
+          ],
+          "hold_median_mm": [
+            0.93509912,
+            0.60833379
+          ],
+          "seat_median_mm": [
+            0.20574472,
+            -0.03496486
+          ],
+          "held_out_gap_mm": [
+            0.35791521,
+            -0.0286745
+          ],
+          "held_out_parameters": [
+            2.95866922,
+            3.0
+          ],
+          "held_out_errors_1297_peak2": [
+            [
+              34.10309229,
+              3.62146497
+            ],
+            [
+              53.1737106,
+              4.60044221
+            ]
+          ],
+          "height_external": {
+            "mean_abs_mm": 2.14255854,
+            "rms_mm": 2.77541159,
+            "worst_abs_mm": 6.69579436,
+            "improved": 5
+          },
+          "height_distant": {
+            "mean_abs_mm": 2.47488076,
+            "rms_mm": 3.01218579,
+            "worst_abs_mm": 6.69579436,
+            "improved": 3
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                37.9799204,
+                3.88386721
+              ],
+              [
+                53.1737106,
+                4.60044221
+              ]
+            ],
+            "external_mean": [
+              52.68306219,
+              4.4271397
+            ],
+            "external_both_improved": 0,
+            "distant_mean": [
+              54.30823923,
+              4.50706372
+            ],
+            "distant_both_improved": 0
+          }
+        },
+        {
+          "variant": "both-offset",
+          "parameter": {
+            "offset": 1.36015783
+          },
+          "fitted_to_grid_edge": false,
+          "initial_gap_mm": [
+            0.11434717,
+            -0.11430941
+          ],
+          "prior_gap_mm": [
+            2.44232431,
+            -2.14848593
+          ],
+          "hold_median_mm": [
+            -0.60201639,
+            -0.89407056
+          ],
+          "seat_median_mm": [
+            0.09563615,
+            -0.11690835
+          ],
+          "held_out_gap_mm": [
+            0.22861874,
+            -0.22869443
+          ],
+          "held_out_parameters": [
+            1.24534183,
+            1.47504978
+          ],
+          "held_out_errors_1297_peak2": [
+            [
+              32.34637047,
+              1.25240056
+            ],
+            [
+              30.7531257,
+              1.50597946
+            ]
+          ],
+          "height_external": {
+            "mean_abs_mm": 0.96975042,
+            "rms_mm": 1.32388031,
+            "worst_abs_mm": 2.49455845,
+            "improved": 13
+          },
+          "height_distant": {
+            "mean_abs_mm": 1.10575495,
+            "rms_mm": 1.43488441,
+            "worst_abs_mm": 2.49455845,
+            "improved": 11
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                31.95924013,
+                1.28374161
+              ],
+              [
+                30.9814735,
+                1.41985455
+              ]
+            ],
+            "external_mean": [
+              39.99480721,
+              1.86369288
+            ],
+            "external_both_improved": 4,
+            "distant_mean": [
+              41.67344714,
+              1.98012665
+            ],
+            "distant_both_improved": 4
+          }
+        },
+        {
+          "variant": "both-toe",
+          "parameter": {
+            "toe": 3.0
+          },
+          "fitted_to_grid_edge": true,
+          "initial_gap_mm": [
+            0.30543338,
+            0.07748614
+          ],
+          "prior_gap_mm": [
+            2.59946033,
+            -1.49271585
+          ],
+          "hold_median_mm": [
+            1.92010896,
+            1.6272827
+          ],
+          "seat_median_mm": [
+            0.28715325,
+            0.07488392
+          ],
+          "held_out_gap_mm": [
+            0.30543338,
+            0.07748614
+          ],
+          "held_out_parameters": [
+            3.0,
+            3.0
+          ],
+          "held_out_errors_1297_peak2": [
+            [
+              30.74960975,
+              1.1415148
+            ],
+            [
+              30.31798255,
+              1.15121501
+            ]
+          ],
+          "height_external": {
+            "mean_abs_mm": 1.86527371,
+            "rms_mm": 2.29380029,
+            "worst_abs_mm": 3.89036345,
+            "improved": 8
+          },
+          "height_distant": {
+            "mean_abs_mm": 2.14442359,
+            "rms_mm": 2.48786859,
+            "worst_abs_mm": 3.89036345,
+            "improved": 6
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                30.74960975,
+                1.1415148
+              ],
+              [
+                30.31798255,
+                1.15121501
+              ]
+            ],
+            "external_mean": [
+              37.55775144,
+              2.11664547
+            ],
+            "external_both_improved": 5,
+            "distant_mean": [
+              39.04378565,
+              2.302429
+            ],
+            "distant_both_improved": 3
+          }
+        }
+      ]
+    },
+    {
+      "geometry": "plate",
+      "condition_roll_vs_mount": {
+        "two_release": 3409.3136401,
+        "external": 9.28441958
+      },
+      "variants": [
+        {
+          "variant": "none",
+          "parameter": {},
+          "fitted_to_grid_edge": false,
+          "initial_gap_mm": [
+            1.53232527,
+            1.32303334
+          ],
+          "prior_gap_mm": [
+            3.7154724,
+            -0.64683542
+          ],
+          "hold_median_mm": [
+            0.64995372,
+            0.35579696
+          ],
+          "seat_median_mm": [
+            1.5214417,
+            1.32056112
+          ],
+          "height_external": {
+            "mean_abs_mm": 2.14882871,
+            "rms_mm": 2.40888434,
+            "worst_abs_mm": 3.9672561,
+            "improved": 0
+          },
+          "height_distant": {
+            "mean_abs_mm": 2.25538855,
+            "rms_mm": 2.53101742,
+            "worst_abs_mm": 3.9672561,
+            "improved": 0
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                39.48911705,
+                1.55430092
+              ],
+              [
+                38.80429209,
+                1.60637237
+              ]
+            ],
+            "external_mean": [
+              36.9558206,
+              2.41678971
+            ],
+            "external_both_improved": 0,
+            "distant_mean": [
+              36.75430615,
+              2.58127621
+            ],
+            "distant_both_improved": 0
+          }
+        },
+        {
+          "variant": "both-roll",
+          "parameter": {
+            "roll": 1.31023371
+          },
+          "fitted_to_grid_edge": false,
+          "initial_gap_mm": [
+            0.10576587,
+            -0.10561543
+          ],
+          "prior_gap_mm": [
+            1.62439641,
+            -2.04697531
+          ],
+          "hold_median_mm": [
+            -0.67282572,
+            -0.84247104
+          ],
+          "seat_median_mm": [
+            0.09498124,
+            -0.10808832
+          ],
+          "held_out_gap_mm": [
+            0.21123082,
+            -0.21153155
+          ],
+          "held_out_parameters": [
+            1.21337688,
+            1.40736691
+          ],
+          "held_out_errors_1297_peak2": [
+            [
+              39.85672667,
+              1.82719536
+            ],
+            [
+              39.06760985,
+              2.07460268
+            ]
+          ],
+          "height_external": {
+            "mean_abs_mm": 0.65812533,
+            "rms_mm": 0.89915235,
+            "worst_abs_mm": 1.84404069,
+            "improved": 13
+          },
+          "height_distant": {
+            "mean_abs_mm": 0.74029057,
+            "rms_mm": 0.97181655,
+            "worst_abs_mm": 1.84404069,
+            "improved": 11
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                39.57003912,
+                1.88483675
+              ],
+              [
+                39.12512285,
+                2.00182715
+              ]
+            ],
+            "external_mean": [
+              38.55231255,
+              1.7270676
+            ],
+            "external_both_improved": 7,
+            "distant_mean": [
+              38.59671658,
+              1.72341756
+            ],
+            "distant_both_improved": 7
+          }
+        },
+        {
+          "variant": "both-pitch",
+          "parameter": {
+            "pitch": 3.0
+          },
+          "fitted_to_grid_edge": true,
+          "initial_gap_mm": [
+            0.3403519,
+            -0.01386922
+          ],
+          "prior_gap_mm": [
+            4.44474389,
+            -3.60076617
+          ],
+          "hold_median_mm": [
+            0.75589758,
+            0.41606737
+          ],
+          "seat_median_mm": [
+            0.21172261,
+            -0.02017459
+          ],
+          "held_out_gap_mm": [
+            0.35417494,
+            -0.01386922
+          ],
+          "held_out_parameters": [
+            2.9814894,
+            3.0
+          ],
+          "held_out_errors_1297_peak2": [
+            [
+              40.58371793,
+              4.21062114
+            ],
+            [
+              49.1154734,
+              4.70461162
+            ]
+          ],
+          "height_external": {
+            "mean_abs_mm": 2.14948546,
+            "rms_mm": 2.81031603,
+            "worst_abs_mm": 6.87007763,
+            "improved": 5
+          },
+          "height_distant": {
+            "mean_abs_mm": 2.48325536,
+            "rms_mm": 3.05016896,
+            "worst_abs_mm": 6.87007763,
+            "improved": 3
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                42.19367327,
+                4.30337913
+              ],
+              [
+                49.1154734,
+                4.70461162
+              ]
+            ],
+            "external_mean": [
+              48.4228879,
+              4.53323982
+            ],
+            "external_both_improved": 0,
+            "distant_mean": [
+              49.21707248,
+              4.57238874
+            ],
+            "distant_both_improved": 0
+          }
+        },
+        {
+          "variant": "both-offset",
+          "parameter": {
+            "offset": 1.43422643
+          },
+          "fitted_to_grid_edge": false,
+          "initial_gap_mm": [
+            0.10489962,
+            -0.10486496
+          ],
+          "prior_gap_mm": [
+            2.33025189,
+            -2.0745545
+          ],
+          "hold_median_mm": [
+            -0.78185424,
+            -1.0760396
+          ],
+          "seat_median_mm": [
+            0.09371658,
+            -0.1073377
+          ],
+          "held_out_gap_mm": [
+            0.20972987,
+            -0.20979933
+          ],
+          "held_out_parameters": [
+            1.32889673,
+            1.53962583
+          ],
+          "held_out_errors_1297_peak2": [
+            [
+              41.49046538,
+              2.02497362
+            ],
+            [
+              39.33334607,
+              2.34160116
+            ]
+          ],
+          "height_external": {
+            "mean_abs_mm": 0.98761196,
+            "rms_mm": 1.31362808,
+            "worst_abs_mm": 2.54911826,
+            "improved": 13
+          },
+          "height_distant": {
+            "mean_abs_mm": 1.12970341,
+            "rms_mm": 1.42419149,
+            "worst_abs_mm": 2.54911826,
+            "improved": 11
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                41.15318719,
+                2.08543993
+              ],
+              [
+                39.78968446,
+                2.27423361
+              ]
+            ],
+            "external_mean": [
+              41.19719512,
+              2.08812319
+            ],
+            "external_both_improved": 4,
+            "distant_mean": [
+              41.45438116,
+              2.10249903
+            ],
+            "distant_both_improved": 4
+          }
+        },
+        {
+          "variant": "both-toe",
+          "parameter": {
+            "toe": 3.0
+          },
+          "fitted_to_grid_edge": true,
+          "initial_gap_mm": [
+            0.29636799,
+            0.08580452
+          ],
+          "prior_gap_mm": [
+            2.54454139,
+            -1.41344306
+          ],
+          "hold_median_mm": [
+            1.89447559,
+            1.60103964
+          ],
+          "seat_median_mm": [
+            0.28463521,
+            0.08333333
+          ],
+          "held_out_gap_mm": [
+            0.29636799,
+            0.08580452
+          ],
+          "held_out_parameters": [
+            3.0,
+            3.0
+          ],
+          "held_out_errors_1297_peak2": [
+            [
+              35.5499087,
+              1.43071376
+            ],
+            [
+              35.20707646,
+              1.47974703
+            ]
+          ],
+          "height_external": {
+            "mean_abs_mm": 1.87880882,
+            "rms_mm": 2.32603146,
+            "worst_abs_mm": 3.89538592,
+            "improved": 8
+          },
+          "height_distant": {
+            "mean_abs_mm": 2.16111068,
+            "rms_mm": 2.52329513,
+            "worst_abs_mm": 3.89538592,
+            "improved": 6
+          },
+          "original_friction": {
+            "normal_release": [
+              [
+                35.5499087,
+                1.43071376
+              ],
+              [
+                35.20707646,
+                1.47974703
+              ]
+            ],
+            "external_mean": [
+              36.60929508,
+              2.16208579
+            ],
+            "external_both_improved": 6,
+            "distant_mean": [
+              37.02984334,
+              2.30800945
+            ],
+            "distant_both_improved": 4
+          }
+        }
+      ]
+    }
+  ]
+}

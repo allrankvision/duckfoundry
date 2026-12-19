@@ -1,0 +1,596 @@
+{
+  "physical_starts_this_review": 0,
+  "stand_authorized": false,
+  "historical_supervised_trials": [
+    {
+      "trial": 10,
+      "external_support_records": 0,
+      "supervised_starts": 1,
+      "independent_head_body_s": 14.940091,
+      "max_post_release_receipt_gap_ms": 177.517,
+      "after_release_motor31_range": [
+        923,
+        923
+      ],
+      "checks_failed": [
+        "release_window"
+      ],
+      "release_vetoes": [
+        "host_discontinuity"
+      ],
+      "supervised_motion_observed": true,
+      "realtime_continuous": false,
+      "full_cycle_checks_passed": false,
+      "independent_load": "unverified"
+    },
+    {
+      "trial": 11,
+      "external_support_records": 0,
+      "supervised_starts": 1,
+      "independent_head_body_s": 10.5101,
+      "max_post_release_receipt_gap_ms": 187.442,
+      "after_release_motor31_range": [
+        923,
+        923
+      ],
+      "checks_failed": [
+        "confirmed",
+        "feedback",
+        "release",
+        "no_board_fault",
+        "visual_stability",
+        "release_window"
+      ],
+      "release_vetoes": [
+        "host_discontinuity",
+        "invalid_feedback"
+      ],
+      "supervised_motion_observed": false,
+      "realtime_continuous": false,
+      "full_cycle_checks_passed": false,
+      "independent_load": "unverified"
+    },
+    {
+      "trial": 12,
+      "external_support_records": 0,
+      "supervised_starts": 1,
+      "independent_head_body_s": 0.0,
+      "max_post_release_receipt_gap_ms": 23.56,
+      "after_release_motor31_range": [
+        910,
+        1464
+      ],
+      "checks_failed": [
+        "ordered_cycle",
+        "confirmed",
+        "hold",
+        "feedback",
+        "release",
+        "visual_stability",
+        "release_window"
+      ],
+      "release_vetoes": [
+        "host_discontinuity",
+        "invalid_feedback",
+        "outside_seat_height",
+        "soles_not_level"
+      ],
+      "supervised_motion_observed": false,
+      "realtime_continuous": false,
+      "full_cycle_checks_passed": false,
+      "independent_load": "unverified"
+    },
+    {
+      "trial": 13,
+      "external_support_records": 0,
+      "supervised_starts": 1,
+      "independent_head_body_s": 13.390074,
+      "max_post_release_receipt_gap_ms": 165.797,
+      "after_release_motor31_range": [
+        923,
+        923
+      ],
+      "checks_failed": [
+        "release_window"
+      ],
+      "release_vetoes": [
+        "host_discontinuity"
+      ],
+      "supervised_motion_observed": true,
+      "realtime_continuous": false,
+      "full_cycle_checks_passed": false,
+      "independent_load": "unverified"
+    },
+    {
+      "trial": 14,
+      "external_support_records": 0,
+      "supervised_starts": 1,
+      "independent_head_body_s": 0.0,
+      "max_post_release_receipt_gap_ms": 72.666,
+      "after_release_motor31_range": [
+        920,
+        980
+      ],
+      "checks_failed": [
+        "ordered_cycle",
+        "confirmed",
+        "hold",
+        "feedback",
+        "release",
+        "no_board_fault",
+        "visual_stability",
+        "release_window"
+      ],
+      "release_vetoes": [
+        "invalid_feedback",
+        "soles_not_level"
+      ],
+      "supervised_motion_observed": false,
+      "realtime_continuous": true,
+      "full_cycle_checks_passed": false,
+      "independent_load": "unverified"
+    },
+    {
+      "trial": 15,
+      "external_support_records": 0,
+      "supervised_starts": 1,
+      "independent_head_body_s": 6.930001,
+      "max_post_release_receipt_gap_ms": 88.269,
+      "after_release_motor31_range": [
+        1645,
+        1819
+      ],
+      "checks_failed": [
+        "ordered_cycle",
+        "confirmed",
+        "hold",
+        "feedback",
+        "release",
+        "no_board_fault",
+        "visual_stability",
+        "release_window"
+      ],
+      "release_vetoes": [
+        "host_discontinuity",
+        "invalid_feedback",
+        "outside_seat_height",
+        "soles_not_level"
+      ],
+      "supervised_motion_observed": false,
+      "realtime_continuous": false,
+      "full_cycle_checks_passed": false,
+      "independent_load": "unverified"
+    }
+  ],
+  "packaged_session_replay": {
+    "scope": "offline_host_and_mcu_session",
+    "hardware_clearance": false,
+    "assumptions": [
+      "perfect encoder tracking",
+      "synthetic support",
+      "10 ms ticks",
+      "no robot dynamics",
+      "no post-release stability measurement"
+    ],
+    "routes": [
+      {
+        "route": 1,
+        "checks": {
+          "normal_return": true,
+          "early_return_not_accepted": true,
+          "no_stance_credit": true,
+          "restart_streak": true,
+          "restart_seat": true,
+          "no_unverified_release": true,
+          "protections": true
+        },
+        "trials": [
+          {
+            "case": "reference",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 23800000,
+              "seated": 29800000,
+              "restoring": 32810000,
+              "released": 32950000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "small_tilt",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 23800000,
+              "seated": 29800000,
+              "restoring": 32810000,
+              "released": 32950000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "early_crouch",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 14290000,
+              "seated": 20290000,
+              "restoring": 23300000,
+              "released": 23440000
+            },
+            "max_streak_us": 500000,
+            "streak_before_descent_us": 500000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": false
+          },
+          {
+            "case": "absent_stance",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000
+            },
+            "max_streak_us": 0,
+            "streak_before_descent_us": null,
+            "final_mock_power": true,
+            "ten_seconds_before_descent": false
+          },
+          {
+            "case": "stale_stance",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000
+            },
+            "max_streak_us": 0,
+            "streak_before_descent_us": null,
+            "final_mock_power": true,
+            "ten_seconds_before_descent": false
+          },
+          {
+            "case": "stance_gap",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 33800000,
+              "seated": 39800000,
+              "restoring": 42810000,
+              "released": 42950000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "absent_seat",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 23800000,
+              "seated": 29800000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": true,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "seat_gap",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 23800000,
+              "seated": 29800000,
+              "restoring": 35810000,
+              "released": 35950000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "alarm",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "disarm": 15780000
+            },
+            "max_streak_us": 1990000,
+            "streak_before_descent_us": null,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": false
+          },
+          {
+            "case": "excess_tilt",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "disarm": 15780000
+            },
+            "max_streak_us": 2000000,
+            "streak_before_descent_us": null,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": false
+          }
+        ],
+        "tilt_test_frames": 50,
+        "max_target_delta_ticks": 0
+      },
+      {
+        "route": 2,
+        "checks": {
+          "normal_return": true,
+          "early_return_not_accepted": true,
+          "no_stance_credit": true,
+          "restart_streak": true,
+          "restart_seat": true,
+          "no_unverified_release": true,
+          "protections": true
+        },
+        "trials": [
+          {
+            "case": "reference",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 23800000,
+              "seated": 29800000,
+              "restoring": 32810000,
+              "released": 32950000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "small_tilt",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 23800000,
+              "seated": 29800000,
+              "restoring": 32810000,
+              "released": 32950000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "early_crouch",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 14290000,
+              "seated": 20290000,
+              "restoring": 23300000,
+              "released": 23440000
+            },
+            "max_streak_us": 500000,
+            "streak_before_descent_us": 500000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": false
+          },
+          {
+            "case": "absent_stance",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000
+            },
+            "max_streak_us": 0,
+            "streak_before_descent_us": null,
+            "final_mock_power": true,
+            "ten_seconds_before_descent": false
+          },
+          {
+            "case": "stale_stance",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000
+            },
+            "max_streak_us": 0,
+            "streak_before_descent_us": null,
+            "final_mock_power": true,
+            "ten_seconds_before_descent": false
+          },
+          {
+            "case": "stance_gap",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 33800000,
+              "seated": 39800000,
+              "restoring": 42810000,
+              "released": 42950000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "absent_seat",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 23800000,
+              "seated": 29800000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": true,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "seat_gap",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "descending": 23800000,
+              "seated": 29800000,
+              "restoring": 35810000,
+              "released": 35950000
+            },
+            "max_streak_us": 10010000,
+            "streak_before_descent_us": 10010000,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": true
+          },
+          {
+            "case": "alarm",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "disarm": 15780000
+            },
+            "max_streak_us": 1990000,
+            "streak_before_descent_us": null,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": false
+          },
+          {
+            "case": "excess_tilt",
+            "phases_us": {
+              "idle": 0,
+              "preparing": 10000,
+              "rising": 440000,
+              "holding": 13780000,
+              "disarm": 15780000
+            },
+            "max_streak_us": 2000000,
+            "streak_before_descent_us": null,
+            "final_mock_power": false,
+            "ten_seconds_before_descent": false
+          }
+        ],
+        "tilt_test_frames": 50,
+        "max_target_delta_ticks": 0
+      }
+    ]
+  },
+  "simulation_only_dynamic_entry": [
+    {
+      "head_contact_tau_s": 0.12,
+      "initial_head_friction_scale": 4,
+      "command_ms": [
+        6,
+        20,
+        30
+      ],
+      "encoder_age_ms": [
+        0,
+        10,
+        20
+      ],
+      "runs": 9,
+      "five_cycles": 9,
+      "no_second_entry": 0,
+      "joint31_after_cycle_one_ticks": [
+        917
+      ]
+    },
+    {
+      "head_contact_tau_s": 0.16,
+      "initial_head_friction_scale": 4,
+      "command_ms": [
+        6,
+        20,
+        30
+      ],
+      "encoder_age_ms": [
+        0,
+        10,
+        20
+      ],
+      "runs": 9,
+      "five_cycles": 0,
+      "no_second_entry": 9,
+      "joint31_after_cycle_one_ticks": [
+        901
+      ]
+    },
+    {
+      "head_contact_tau_s": 0.06,
+      "initial_head_friction_scale": 4,
+      "command_ms": [
+        6,
+        20,
+        30
+      ],
+      "encoder_age_ms": [
+        20
+      ],
+      "runs": 3,
+      "five_cycles": 3,
+      "no_second_entry": 0,
+      "joint31_after_cycle_one_ticks": [
+        921
+      ]
+    },
+    {
+      "head_contact_tau_s": 0.16,
+      "initial_head_friction_scale": 16,
+      "command_ms": [
+        6,
+        20,
+        30
+      ],
+      "encoder_age_ms": [
+        20
+      ],
+      "runs": 3,
+      "five_cycles": 0,
+      "no_second_entry": 3,
+      "joint31_after_cycle_one_ticks": [
+        901
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "schema": "duckfoundry.fixed-calibration/v1",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "verified_hardware_cycles": 0,
+  "physical_foot_load": "unknown",
+  "alarm_root_cause": null,
+  "neck_history": {
+    "frames": 66535,
+    "single_extreme_count": 1,
+    "comparison": "retrospective",
+    "transient_model": {
+      "1297": {
+        "trials": 36,
+        "predicted_low_code": [
+          1280.469109,
+          1286.588651
+        ],
+        "rmse_tick": [
+          6.778028,
+          9.209518
+        ]
+      },
+      "1296": {
+        "trials": 36,
+        "predicted_low_code": [
+          1280.248903,
+          1285.557518
+        ],
+        "rmse_tick": [
+          7.05197,
+          9.46311
+        ]
+      },
+      "1277": {
+        "trials": 36,
+        "predicted_low_code": [
+          1261.064398,
+          1265.916116
+        ],
+        "rmse_tick": [
+          18.830099,
+          22.503109
+        ]
+      }
+    }
+  },
+  "previous_model": {
+    "cycles": 80,
+    "low_cycles": 20,
+    "second_low_episode": 14,
+    "matched_release_states": 16,
+    "first_cycle_low_by_model": {
+      "record": 4,
+      "neck": 0,
+      "sole": 3,
+      "knee": 4,
+      "lower": 0,
+      "upper": 9,
+      "observed": 16,
+      "tau040": 0
+    }
+  },
+  "fixed_model": {
+    "source": "simulation",
+    "starts_reused_across_conditions": true,
+    "inline_load_type_errors": 62,
+    "canonical_paired_frames": 1010460,
+    "total": {
+      "series": 62,
+      "five_cycles_pass": 48,
+      "rejections": {
+        "off_support": 8,
+        "short_series": 6
+      }
+    },
+    "conditions": {
+      "historical_starts": {
+        "series": 16,
+        "five_cycles_pass": 16,
+        "rejections": {}
+      },
+      "lag_age": {
+        "series": 8,
+        "five_cycles_pass": 8,
+        "rejections": {}
+      },
+      "head_compliance": {
+        "series": 4,
+        "five_cycles_pass": 4,
+        "rejections": {}
+      },
+      "passive_friction": {
+        "series": 16,
+        "five_cycles_pass": 4,
+        "rejections": {
+          "off_support": 6,
+          "short_series": 6
+        }
+      },
+      "perturbed_starts": {
+        "series": 16,
+        "five_cycles_pass": 16,
+        "rejections": {}
+      },
+      "extreme_neck_control": {
+        "series": 2,
+        "five_cycles_pass": 0,
+        "rejections": {
+          "off_support": 2
+        }
+      }
+    },
+    "off_observations": {
+      "off_intervals": 262,
+      "off_frames": 79230,
+      "geometrically_flat": 79230,
+      "other_contact_or_missing_feet": 4930,
+      "invalid_intervals": 16,
+      "reference_invalid": 4431,
+      "flat_but_invalid": 4431,
+      "both_feet_touch_but_invalid": 4431
+    },
+    "original_false_candidates": 2,
+    "minimum_first_cycle_foot_fractions": [
+      0.431677,
+      0.441583
+    ]
+  },
+  "veto_replay": {
+    "reference_fit_cases": 1,
+    "retained": 48,
+    "blocked": {
+      "unqualified_recovery": 2,
+      "Outside seated encoder range": 12
+    },
+    "model_only": true
+  },
+  "veto_closed_loop": {
+    "controls": {
+      "series": 4,
+      "five_cycles_pass": 2,
+      "rejections": {
+        "off_support": 2
+      }
+    },
+    "near_friction": {
+      "series": 16,
+      "five_cycles_pass": 5,
+      "rejections": {
+        "short_series": 11
+      }
+    },
+    "min_first_cycle_feet": 0.928629
+  },
+  "delivery": {
+    "perturbation_us": 2000,
+    "jitter_model_cycles": 80,
+    "model_descent_us": 6000000,
+    "host_receipt_descent_us": [
+      5996598,
+      6003805
+    ],
+    "off_to_decision_us": [
+      3020000,
+      3040000
+    ],
+    "late_fault_stops": 2,
+    "command_delay_changed": false
+  },
+  "linux_replay": {
+    "cpu_only": true,
+    "host_matches": 4,
+    "model_only": true,
+    "firmware_modified": false
+  },
+  "wire_parser_synthetic": {
+    "windows": 730,
+    "latches": 1364,
+    "comparison": {
+      "agree": 1304,
+      "unknown": 60
+    },
+    "all_retained_fields_agree": true,
+    "physical_captures": 0
+  },
+  "paired_model": {
+    "fixed_common_veto": true,
+    "withheld": {
+      "original": {
+        "series": 16,
+        "five_cycles_pass": 8,
+        "rejections": {
+          "short_series": 8
+        }
+      },
+      "alternative": {
+        "series": 16,
+        "five_cycles_pass": 10,
+        "rejections": {
+          "off_support": 2,
+          "short_series": 4
+        }
+      },
+      "passes": {
+        "neither": 6,
+        "both": 8,
+        "second_only": 2
+      }
+    },
+    "screened": {
+      "original": {
+        "series": 16,
+        "five_cycles_pass": 5,
+        "rejections": {
+          "short_series": 11
+        }
+      },
+      "alternative": {
+        "series": 16,
+        "five_cycles_pass": 8,
+        "rejections": {
+          "off_support": 2,
+          "short_series": 6
+        }
+      },
+      "passes": {
+        "neither": 7,
+        "both": 4,
+        "second_only": 4,
+        "first_only": 1
+      }
+    },
+    "alternative_on_initial_suite": {
+      "series": 62,
+      "five_cycles_pass": 48,
+      "rejections": {
+        "off_support": 10,
+        "short_series": 4
+      }
+    },
+    "remaining_false_candidates": 0,
+    "adopted": false
+  }
+}

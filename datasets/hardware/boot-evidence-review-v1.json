@@ -1,0 +1,104 @@
+{
+  "complete_archive_consistency": {
+    "adjacent_imu_reuses": 38,
+    "cached_boot_voltage_v": [
+      7.6,
+      7.7
+    ],
+    "comparisons_unchanged": 15,
+    "complete_archive_pairs": 15,
+    "endpoints_with_complete_voltage_and_matching_median": 12,
+    "loaded_voltage_measured": false,
+    "max_imu_sample_lag_us": 11138,
+    "max_latest_imu_age_lower_bound_us": 12937.519,
+    "paired_voltage_v": [
+      7.5,
+      7.7
+    ],
+    "servo_limit_v": [
+      4.0,
+      10.0
+    ],
+    "setup_endpoints": 12,
+    "setup_feedback_samples": 534,
+    "simultaneous": false,
+    "status_channels": 180,
+    "status_voltage_age_ms": [
+      107.674,
+      945.615
+    ],
+    "status_voltage_v": [
+      7.5,
+      7.7
+    ],
+    "witnessed_power_cycle_pairs": 0
+  },
+  "earlier_archives": {
+    "changed_comparison_results_against_reference": 0,
+    "complete_settings_and_consistent_gain_cache": 6,
+    "distinct_complete_cached_payloads": 1,
+    "distinct_complete_sessions": 1,
+    "surveys_checked": 9,
+    "without_settings_review": 3,
+    "witnessed_power_cycle_pairs": 0
+  },
+  "hardware_clearance": false,
+  "later_offline_status": {
+    "counter_deltas": {
+      "imu_errors": 1,
+      "imu_init_attempts": 1,
+      "mcu_seq": 127,
+      "servo_reads": 130
+    },
+    "samples_with_gain_cache": 0,
+    "samples_with_imu": 0,
+    "samples_with_servo_feedback": 0,
+    "samples_with_voltage": 0,
+    "servo_writes_counter": 0,
+    "status_samples": 4
+  },
+  "pr4_baseline": "c88bf55ad122ddcb24cd5d01ec4475349ad1a78f",
+  "real_acceptance": false,
+  "root_cause": null,
+  "schema": "duckfoundry.boot-evidence-review/v1",
+  "servo_power_interrupted": null,
+  "synthetic_additional_validation": {
+    "comparable_after": 0,
+    "comparable_before_additional_checks": 20,
+    "groups": {
+      "boot_or_configured_voltage": 3,
+      "invalid_zero_status": 3,
+      "setup_imu": 4,
+      "status_voltage": 10
+    },
+    "negative_cases": 20,
+    "newly_admitted": 0,
+    "reasons_nonexclusive": {
+      "after_boot_voltage_uncertain": 3,
+      "after_individual_probe_history": 1,
+      "after_paired_voltage_uncertain": 1,
+      "after_setup_imu_uncertain": 4,
+      "after_setup_servo_status_invalid": 2,
+      "after_status_voltage_uncertain": 11,
+      "before_boot_voltage_uncertain": 1,
+      "before_paired_voltage_uncertain": 1,
+      "before_status_voltage_uncertain": 1
+    },
+    "synthetic_witness": true
+  },
+  "synthetic_uart": {
+    "cases_including_reference": 15,
+    "comparable_after": 3,
+    "comparable_before": 7,
+    "comparable_without_witness": 0,
+    "dqj1_payload_unchanged_across_two_report_cycles": 15,
+    "identical_archive_despite_different_reply_sequences": 3,
+    "newly_admitted": 0,
+    "newly_rejected": {
+      "after_boot_pd_incomplete": 3,
+      "after_boot_pd_mismatch": 1
+    },
+    "pairs_with_synthetic_witness": 14
+  },
+  "usb_power_order": null
+}

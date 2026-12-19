@@ -1,0 +1,102 @@
+[
+  {
+    "motor": 21,
+    "seq": 5135,
+    "before": {
+      "sample_ms": 10.063,
+      "receipt_ms": 10.568,
+      "powered": [
+        true,
+        true
+      ]
+    },
+    "after": {
+      "sample_ms": 101.225,
+      "receipt_ms": 174.216,
+      "powered": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "motor": 31,
+    "seq": 17796,
+    "before": {
+      "sample_ms": 9.793,
+      "receipt_ms": 8.772,
+      "powered": [
+        true,
+        true
+      ]
+    },
+    "after": {
+      "sample_ms": 8.775,
+      "receipt_ms": 187.442,
+      "powered": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "motor": 11,
+    "seq": 13768,
+    "before": {
+      "sample_ms": 9.552,
+      "receipt_ms": 9.479,
+      "powered": [
+        true,
+        true
+      ]
+    },
+    "after": {
+      "sample_ms": 8.78,
+      "receipt_ms": 72.666,
+      "powered": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "motor": 24,
+    "seq": 5222,
+    "before": {
+      "sample_ms": 10.014,
+      "receipt_ms": 10.942,
+      "powered": [
+        true,
+        true
+      ]
+    },
+    "after": {
+      "sample_ms": 9.269,
+      "receipt_ms": 88.269,
+      "powered": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "motor": 13,
+    "seq": 31607,
+    "before": {
+      "sample_ms": 10.06,
+      "receipt_ms": 12.587,
+      "powered": [
+        true,
+        true
+      ]
+    },
+    "after": {
+      "sample_ms": 100.951,
+      "receipt_ms": 99.946,
+      "powered": [
+        true,
+        false
+      ]
+    }
+  }
+]

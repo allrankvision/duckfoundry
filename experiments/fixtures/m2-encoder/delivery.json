@@ -1,0 +1,130 @@
+{
+  "v3": {
+    "missing_ranges": [
+      [
+        19108,
+        19108
+      ],
+      [
+        19110,
+        19110
+      ],
+      [
+        31810,
+        31810
+      ]
+    ],
+    "delivery": {
+      "skipped": 0,
+      "offline": 7,
+      "rejected": 3,
+      "last_rejected": 31810
+    }
+  },
+  "v4": {
+    "surveys": 25,
+    "delta": {
+      "complete": 7300,
+      "incomplete": 0,
+      "alarms": 0,
+      "mismatch": 0
+    },
+    "delivery": [
+      {
+        "skipped": 0,
+        "offline": 7,
+        "rejected": 0,
+        "last_rejected": 0,
+        "write_lock": 0,
+        "link_lock": 0,
+        "capacity": 1,
+        "session": 0,
+        "short_write": 0,
+        "attempted": 1,
+        "recovered": 1
+      },
+      {
+        "skipped": 0,
+        "offline": 7,
+        "rejected": 0,
+        "last_rejected": 0,
+        "write_lock": 0,
+        "link_lock": 0,
+        "capacity": 1,
+        "session": 0,
+        "short_write": 0,
+        "attempted": 1,
+        "recovered": 1
+      }
+    ],
+    "host_delta": {
+      "sequence_gaps": 0,
+      "bad_frames": 0,
+      "loop_missed": 26,
+      "mcu_overruns": 0,
+      "mcu_report_drops": 0
+    },
+    "notify_delta": 4
+  },
+  "v4_later": {
+    "missing": 19879,
+    "delivery": {
+      "skipped": 0,
+      "offline": 7,
+      "rejected": 1,
+      "last_rejected": 19879,
+      "write_lock": 0,
+      "link_lock": 0,
+      "capacity": 2,
+      "session": 0,
+      "short_write": 0,
+      "attempted": 2,
+      "recovered": 1
+    }
+  },
+  "v4_yield": {
+    "surveys": 25,
+    "delta": {
+      "complete": 7300,
+      "incomplete": 0,
+      "alarms": 0,
+      "mismatch": 0
+    },
+    "delivery": [
+      {
+        "skipped": 0,
+        "offline": 7,
+        "rejected": 0,
+        "last_rejected": 0,
+        "write_lock": 0,
+        "link_lock": 0,
+        "capacity": 0,
+        "session": 0,
+        "short_write": 0,
+        "attempted": 0,
+        "recovered": 0
+      },
+      {
+        "skipped": 0,
+        "offline": 7,
+        "rejected": 0,
+        "last_rejected": 0,
+        "write_lock": 0,
+        "link_lock": 0,
+        "capacity": 0,
+        "session": 0,
+        "short_write": 0,
+        "attempted": 0,
+        "recovered": 0
+      }
+    ],
+    "host_delta": {
+      "sequence_gaps": 0,
+      "bad_frames": 0,
+      "loop_missed": 48,
+      "mcu_overruns": 0,
+      "mcu_report_drops": 0
+    },
+    "notify_delta": 6
+  }
+}

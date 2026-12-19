@@ -1,0 +1,122 @@
+{
+  "schema": "duckfoundry.supply-and-posture/v1",
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "archive": {
+    "coded_s": 177.537819,
+    "coded_sources": 15,
+    "eligible_s": 176.129495,
+    "eligible_sources": 14,
+    "eligible_events": 4,
+    "observed_history_duration_s": [
+      0.09934,
+      0.100656
+    ]
+  },
+  "precursor_above_held_out_threshold_or_stationary": {
+    "travel_speed": {
+      "unit": "axis_s",
+      "exposed_s": 518.280366,
+      "remaining_s": 2123.662059,
+      "exposed_events": 1
+    },
+    "target_speed": {
+      "unit": "axis_s",
+      "exposed_s": 605.452196,
+      "remaining_s": 2036.490229,
+      "exposed_events": 0
+    },
+    "tracking_error": {
+      "unit": "axis_s",
+      "exposed_s": 605.220925,
+      "remaining_s": 2036.7215,
+      "exposed_events": 0
+    },
+    "maximum_knee_duty": {
+      "unit": "robot_s",
+      "exposed_s": 43.380911,
+      "remaining_s": 132.748584,
+      "exposed_events": 1
+    },
+    "body_gyro_norm": {
+      "unit": "robot_s",
+      "exposed_s": 47.839945,
+      "remaining_s": 128.28955,
+      "exposed_events": 1
+    },
+    "no_measured_travel": {
+      "unit": "axis_s",
+      "exposed_s": 1697.518346,
+      "remaining_s": 944.424079,
+      "exposed_events": 3
+    }
+  },
+  "supply": {
+    "bit1_observations": 5,
+    "same_frame_bus_voltage": 4,
+    "independent_traces": 0,
+    "feedback_gap_us": [
+      9552,
+      10063
+    ],
+    "supply_normal": null,
+    "hardware_damage": null,
+    "root_cause": null
+  },
+  "host_simulation": {
+    "scope": "isolated_cycles_only",
+    "holding_and_seat_external_flags_absent_end_phase": "holding",
+    "seat_only_missing_end_phase": "seated",
+    "end_s": 63.99,
+    "missing_setup": 3,
+    "rejected_geometry": 1,
+    "eligible_historical_starts": {
+      "runs": 8,
+      "simulated_stand_s": [
+        10.69,
+        10.71
+      ],
+      "max_down_mm_s": [
+        21.93,
+        24.75
+      ],
+      "supported_frames_out_of_301": [
+        17,
+        19
+      ],
+      "first_failure_ms": [
+        170,
+        190
+      ],
+      "fully_qualified": 0
+    },
+    "one_new_start_across_three_delay_settings": {
+      "runs": 3,
+      "simulated_stand_s": [
+        10.6,
+        10.7
+      ],
+      "max_down_mm_s": [
+        23.12,
+        23.2
+      ],
+      "supported_frames_out_of_301": [
+        18,
+        18
+      ],
+      "first_failure_ms": [
+        180,
+        180
+      ],
+      "fully_qualified": 0
+    },
+    "assisted_negative_controls": {
+      "upward_weight_fractions": [
+        0.05,
+        0.15
+      ],
+      "trials": 4,
+      "misclassified_by_proprioception": 4
+    }
+  }
+}

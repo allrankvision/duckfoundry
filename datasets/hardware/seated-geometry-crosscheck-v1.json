@@ -1,0 +1,444 @@
+{
+  "schema": "duckfoundry.seated-geometry-crosscheck/v1",
+  "source": "archived_model_with_separate_witness",
+  "retrospective": true,
+  "independent_trials": false,
+  "weight_measurement_on_hardware": false,
+  "real_acceptance": false,
+  "hardware_clearance": false,
+  "additional_restart_decisions_changed": 0,
+  "first_release_per_series": true,
+  "series": 32,
+  "typical": 24,
+  "stress": 8,
+  "first_underload_ms": [
+    180,
+    180,
+    300,
+    300,
+    350,
+    350
+  ],
+  "first_nominal_bound_veto_minus_first_underload_ms": [
+    0,
+    0,
+    0,
+    0,
+    10,
+    10
+  ],
+  "combined_fraction_floor": 0.9,
+  "positive_load_required_per_foot": true,
+  "interval_ms": 10,
+  "windows": {
+    "prep": {
+      "frames": {
+        "samples": 1376,
+        "supported": 731,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 0.696389,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            645,
+            0
+          ],
+          "nominal_both_clear": [
+            645,
+            0
+          ],
+          "nominal_bound": [
+            51,
+            112
+          ],
+          "roll_flat": [
+            645,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            212
+          ],
+          "mount_flat": [
+            645,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            516
+          ]
+        }
+      },
+      "whole_windows": {
+        "samples": 32,
+        "supported": 17,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 0.696389,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            15,
+            0
+          ],
+          "nominal_both_clear": [
+            15,
+            0
+          ],
+          "nominal_bound": [
+            0,
+            5
+          ],
+          "roll_flat": [
+            15,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            6
+          ],
+          "mount_flat": [
+            15,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            12
+          ]
+        }
+      }
+    },
+    "powered": {
+      "frames": {
+        "samples": 2272,
+        "supported": 2272,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 1.0,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            0,
+            0
+          ],
+          "nominal_both_clear": [
+            0,
+            0
+          ],
+          "nominal_bound": [
+            0,
+            0
+          ],
+          "roll_flat": [
+            0,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            0
+          ],
+          "mount_flat": [
+            0,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            0
+          ]
+        }
+      },
+      "whole_windows": {
+        "samples": 32,
+        "supported": 32,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 1.0,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            0,
+            0
+          ],
+          "nominal_both_clear": [
+            0,
+            0
+          ],
+          "nominal_bound": [
+            0,
+            0
+          ],
+          "roll_flat": [
+            0,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            0
+          ],
+          "mount_flat": [
+            0,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "off": {
+      "frames": {
+        "samples": 9632,
+        "supported": 7992,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 0.431506,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            1640,
+            0
+          ],
+          "nominal_both_clear": [
+            1075,
+            0
+          ],
+          "nominal_bound": [
+            2,
+            483
+          ],
+          "roll_flat": [
+            1640,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            498
+          ],
+          "mount_flat": [
+            1640,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            556
+          ]
+        }
+      },
+      "whole_windows": {
+        "samples": 32,
+        "supported": 26,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 0.431506,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            6,
+            0
+          ],
+          "nominal_both_clear": [
+            2,
+            0
+          ],
+          "nominal_bound": [
+            0,
+            2
+          ],
+          "roll_flat": [
+            6,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            2
+          ],
+          "mount_flat": [
+            6,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            2
+          ]
+        }
+      },
+      "typical": {
+        "samples": 24,
+        "supported": 24,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 0.992616,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            0,
+            0
+          ],
+          "nominal_both_clear": [
+            0,
+            0
+          ],
+          "nominal_bound": [
+            0,
+            0
+          ],
+          "roll_flat": [
+            0,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            0
+          ],
+          "mount_flat": [
+            0,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            0
+          ]
+        }
+      },
+      "stress": {
+        "samples": 8,
+        "supported": 2,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 0.431506,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            6,
+            0
+          ],
+          "nominal_both_clear": [
+            2,
+            0
+          ],
+          "nominal_bound": [
+            0,
+            2
+          ],
+          "roll_flat": [
+            6,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            2
+          ],
+          "mount_flat": [
+            6,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            2
+          ]
+        }
+      }
+    },
+    "off_tail": {
+      "frames": {
+        "samples": 2272,
+        "supported": 1846,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 0.597521,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            426,
+            0
+          ],
+          "nominal_both_clear": [
+            284,
+            0
+          ],
+          "nominal_bound": [
+            0,
+            127
+          ],
+          "roll_flat": [
+            426,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            142
+          ],
+          "mount_flat": [
+            426,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            142
+          ]
+        }
+      },
+      "whole_windows": {
+        "samples": 32,
+        "supported": 26,
+        "without_positive_load_on_both_feet": 0,
+        "min_combined_fraction": 0.597521,
+        "false_positives_then_false_negatives": {
+          "nominal_flat": [
+            6,
+            0
+          ],
+          "nominal_both_clear": [
+            4,
+            0
+          ],
+          "nominal_bound": [
+            0,
+            2
+          ],
+          "roll_flat": [
+            6,
+            0
+          ],
+          "roll_both_clear": [
+            0,
+            2
+          ],
+          "mount_flat": [
+            6,
+            0
+          ],
+          "mount_both_clear": [
+            0,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "hardware_unlabelled_windows": {
+    "release": {
+      "windows": 2,
+      "frames": 591,
+      "compatible_windows": {
+        "nominal_flat": 2,
+        "roll_flat": 2,
+        "mount_flat": 2,
+        "nominal_both_clear": 2,
+        "nominal_bound": 2,
+        "roll_both_clear": 2,
+        "mount_both_clear": 2
+      }
+    },
+    "other_stationary": {
+      "windows": 13,
+      "frames": 3734,
+      "compatible_windows": {
+        "nominal_flat": 7,
+        "roll_flat": 8,
+        "mount_flat": 7,
+        "nominal_both_clear": 5,
+        "nominal_bound": 4,
+        "roll_both_clear": 8,
+        "mount_both_clear": 7
+      }
+    },
+    "same_trial_prior": {
+      "windows": 2,
+      "frames": 573,
+      "compatible_windows": {
+        "nominal_flat": 0,
+        "roll_flat": 0,
+        "mount_flat": 0,
+        "nominal_both_clear": 0,
+        "nominal_bound": 0,
+        "roll_both_clear": 0,
+        "mount_both_clear": 0
+      }
+    }
+  }
+}

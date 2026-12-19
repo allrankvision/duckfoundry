@@ -1,0 +1,82 @@
+{
+  "schema": "duckfoundry.causal-time-bounds/v1",
+  "conditional_only": true,
+  "provenance_authenticated": false,
+  "measured_transport_available": false,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "archived_manifests_checked": 6,
+  "history": {
+    "all": {
+      "frames": 24613,
+      "sample_under_75ms_if_bound": 8745,
+      "imu_and_sample_under_75ms_if_bound": 8696,
+      "both_plus_imu_lag_under_75ms_if_bound": 8667,
+      "paired_upper_us_p50_p99_max": [
+        34408,
+        60524,
+        74806
+      ]
+    },
+    "cuts": {
+      "stream_start_or_gap": 36,
+      "submit": 4393,
+      "tick_or_source_missing": 3,
+      "new_ack": 4329
+    },
+    "segments": {
+      "before": {
+        "frames": 7570,
+        "sample_under_75ms_if_bound": 7039,
+        "imu_and_sample_under_75ms_if_bound": 6997,
+        "both_plus_imu_lag_under_75ms_if_bound": 6968,
+        "paired_upper_us_p50_p99_max": [
+          34885,
+          62384,
+          74806
+        ]
+      },
+      "powered": {
+        "frames": 15196,
+        "sample_under_75ms_if_bound": 0,
+        "imu_and_sample_under_75ms_if_bound": 0,
+        "both_plus_imu_lag_under_75ms_if_bound": 0,
+        "paired_upper_us_p50_p99_max": [
+          null,
+          null,
+          null
+        ]
+      },
+      "after": {
+        "frames": 1847,
+        "sample_under_75ms_if_bound": 1706,
+        "imu_and_sample_under_75ms_if_bound": 1699,
+        "both_plus_imu_lag_under_75ms_if_bound": 1699,
+        "paired_upper_us_p50_p99_max": [
+          32809,
+          49955,
+          62942
+        ]
+      }
+    }
+  },
+  "counterexamples": {
+    "identical_idle_trace_possible_delays_us": [
+      3000,
+      110000
+    ],
+    "late_notify_return": {
+      "actual_synthetic_us": 16000,
+      "invalid_return_subtraction_us": 2000,
+      "causal_upper_us": 19000
+    },
+    "command_identity_reuse": {
+      "false_appearance_us": 11000,
+      "actual_synthetic_us": 121000
+    }
+  },
+  "synthetic": {
+    "frames": 18000,
+    "both_with_fresh_bounds": 17111
+  }
+}

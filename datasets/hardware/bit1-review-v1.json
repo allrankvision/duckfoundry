@@ -1,0 +1,332 @@
+{
+  "schema": "duckfoundry.bit1-control-summary/v1",
+  "groups": 31,
+  "frames": 76667,
+  "event_history_excluded": 24,
+  "axes": [
+    {
+      "id": 10,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 11,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 1,
+      "per_100s": 0.56326,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 12,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 13,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 1,
+      "per_100s": 0.56326,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 14,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 20,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 21,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 1,
+      "per_100s": 0.56326,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 22,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 23,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 24,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 1,
+      "per_100s": 0.56326,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 30,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 31,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 1,
+      "per_100s": 0.56326,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 32,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 33,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    },
+    {
+      "id": 34,
+      "coded_s": 177.537819,
+      "at_risk_s": 177.537819,
+      "onsets": 0,
+      "per_100s": 0.0,
+      "codes_missing_s": 64.090001,
+      "mask_missing_s": 0.0,
+      "unlinked_frames": 25,
+      "unresolved_high_frames": 0,
+      "at_risk_s_by_phase": {
+        "rise": 32.009541,
+        "hold": 20.619533,
+        "descent": 5.990102,
+        "seated": 6.899949,
+        "transition": 0.040364,
+        "unknown": 111.97833
+      }
+    }
+  ],
+  "cross_group_controls_per_onset": [
+    {
+      "id": 21,
+      "phase": "unknown",
+      "clean_frames": 10,
+      "clean_groups": 1,
+      "same_known_phase_frames": null
+    },
+    {
+      "id": 31,
+      "phase": "unknown",
+      "clean_frames": 1915,
+      "clean_groups": 4,
+      "same_known_phase_frames": null
+    },
+    {
+      "id": 11,
+      "phase": "rise",
+      "clean_frames": 100,
+      "clean_groups": 2,
+      "same_known_phase_frames": 50
+    },
+    {
+      "id": 24,
+      "phase": "hold",
+      "clean_frames": 2497,
+      "clean_groups": 3,
+      "same_known_phase_frames": 1356
+    },
+    {
+      "id": 13,
+      "phase": "unknown",
+      "clean_frames": 15,
+      "clean_groups": 2,
+      "same_known_phase_frames": null
+    }
+  ],
+  "root_cause": null,
+  "follows_physical_unit": null
+}

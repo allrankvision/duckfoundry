@@ -1,0 +1,95 @@
+{
+  "schema": "duckfoundry.preparation-replies/v1",
+  "synthetic_bus": true,
+  "authenticated_hardware_trials": 0,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "alarm_root_cause": null,
+  "firmware_order": [
+    "base",
+    "candidate1",
+    "candidate2",
+    "candidate3"
+  ],
+  "historical_timing_only": {
+    "archives": 3,
+    "preparation_frames_each": 43,
+    "first_prep_to_first_enabled_us": [
+      569156,
+      569092,
+      569066
+    ],
+    "first_14_intervals_us_range": [
+      19680,
+      20444
+    ]
+  },
+  "branch": {
+    "cases_each": 300,
+    "good_controls_each": 12,
+    "good_controls_enabled_each": 12,
+    "abnormal_gain_cases_each": 48,
+    "blocked_abnormal_gain_before_target": [
+      4,
+      40,
+      48,
+      48
+    ],
+    "pre_enable_health_cases_each": 152,
+    "pre_enable_health_stopped_each": 152,
+    "post_enable_health_cases_each": 48,
+    "post_enable_health_stopped_after_one_write_each": 48,
+    "tilt_in_last_two_preparation_frames_each": 24,
+    "fresh_host_tilt_blocked_each": 8,
+    "undelivered_host_tilt_unblocked_each": 8,
+    "delayed_host_tilt_unblocked_each": 8,
+    "writes_before_delayed_tilt_stop_per_version": {
+      "one": 2,
+      "two": 6
+    },
+    "simulated_host_delay_us": 20000,
+    "post_enable_tilt_cases_each": 12,
+    "stale_command_blocked_each": 4
+  },
+  "asynchronous_uart": {
+    "cases_each": 310,
+    "late_or_malformed_cases_each": 284,
+    "blocked_before_target": [
+      193,
+      233,
+      251,
+      284
+    ],
+    "clean_delay_cases_each": 26,
+    "false_stops_in_clean_delay_sweep_each": 0,
+    "extra_state_reply_delay_us": [
+      0,
+      2500,
+      100
+    ],
+    "base_first_target_us": 580000,
+    "guarded_first_target_us_at_or_below_1100": 580000,
+    "guarded_first_target_us_at_or_above_1200": 720000,
+    "guarded_period_overruns_low_high": [
+      15,
+      29
+    ],
+    "longest_gain_write_tick_at_zero_added_delay_us": [
+      2810,
+      8810,
+      8810,
+      8810
+    ]
+  },
+  "received_before_next_transmit": {
+    "cases_each": 44,
+    "synthetic_processing_gap_us": 200,
+    "blocked_before_target": [
+      0,
+      0,
+      6,
+      44
+    ],
+    "write_delays_relative_to_optional_window": true
+  }
+}

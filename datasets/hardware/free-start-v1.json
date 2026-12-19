@@ -1,0 +1,122 @@
+{
+  "schema": "duckfoundry.free-start/v1",
+  "source": "simulation",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "physical_load": null,
+  "hardware_series_verified": 0,
+  "prior_replay": {
+    "archived": 212,
+    "previous_numeric_pass": 147,
+    "current_numeric_pass": 141,
+    "previous_primary": 48,
+    "current_primary": 46,
+    "unresolved_contact_fields": 6,
+    "free_start_confirmed": 0
+  },
+  "challenge": {
+    "examples": 32,
+    "previous_numeric": 18,
+    "current_numeric": 5
+  },
+  "direct_free_start": {
+    "nominal": 16,
+    "initial_enable": 0,
+    "additional_conditions": 12,
+    "additional_enabled": 4,
+    "five_cycles": 0
+  },
+  "after_settling": {
+    "seconds": 3,
+    "earlier_reference": {
+      "conditions": 20,
+      "eligible": 20,
+      "before_start": {},
+      "five_free_cycles": 6,
+      "numeric_rejections": {
+        "short_series": 14
+      }
+    },
+    "second_reference": {
+      "conditions": 20,
+      "eligible": 20,
+      "before_start": {},
+      "five_free_cycles": 20,
+      "numeric_rejections": {}
+    },
+    "incremental_starts": {
+      "conditions": 18,
+      "eligible": 18,
+      "before_start": {},
+      "five_free_cycles": 18,
+      "numeric_rejections": {}
+    },
+    "additional_start_references": 5,
+    "original_and_expanded": {
+      "conditions": 64,
+      "eligible": 38,
+      "before_start": {
+        "Unseen trunk orientation": 16,
+        "drift": 2,
+        "Outside seated encoder range": 8
+      },
+      "five_free_cycles": 38,
+      "numeric_rejections": {}
+    },
+    "qualified": {
+      "series": 38,
+      "cycles": 190,
+      "shortest_stand_us": 10570000,
+      "shortest_unsupported_by_motors_us": 3020000,
+      "peak_descent_m_s": 0.023641,
+      "first_reference": 8,
+      "second_reference": 30
+    }
+  },
+  "new_conditions": {
+    "first_two_sources": {
+      "conditions": 24,
+      "eligible": 24,
+      "before_start": {},
+      "five_free_cycles": 24,
+      "numeric_rejections": {}
+    },
+    "stress": {
+      "conditions": 8,
+      "eligible": 8,
+      "before_start": {},
+      "five_free_cycles": 0,
+      "numeric_rejections": {
+        "off_support": 6,
+        "short_series": 2
+      }
+    },
+    "other_six_sources": {
+      "conditions": 48,
+      "eligible": 22,
+      "before_start": {
+        "Unseen trunk orientation": 16,
+        "drift": 2,
+        "Outside seated encoder range": 8
+      },
+      "five_free_cycles": 22,
+      "numeric_rejections": {}
+    },
+    "other_six_originally_eligible": 4,
+    "qualified_new": {
+      "series": 46,
+      "cycles": 230,
+      "shortest_stand_us": 10570000,
+      "shortest_unsupported_by_motors_us": 3020000,
+      "peak_descent_m_s": 0.023641,
+      "first_reference": 8,
+      "second_reference": 38
+    }
+  },
+  "verification": {
+    "agreement_first_entry": 144,
+    "paired_archives": 156,
+    "paired_frames": 1960884,
+    "includes_repeated_conditions": true
+  }
+}

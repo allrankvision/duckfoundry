@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "hardware_clearance": false,
+  "real_m2_pass": false,
+  "credited_hardware_cycles": 0,
+  "root_cause": null,
+  "off_only": {
+    "hardware_clearance": false,
+    "loaded_test": false,
+    "root_cause": null,
+    "download": {
+      "unavailable_polls": 12,
+      "first_valid_delay_s": 13.2699
+    },
+    "watch": {
+      "valid_polls": 49,
+      "visible_poll_span_s": 53.1366,
+      "all_shadow_disabled": true,
+      "alarm_polls": 0,
+      "incomplete_polls": 0,
+      "watchdog_polls": 0,
+      "max_sampled_feedback_age_ms": 20.812,
+      "counters_delta": {
+        "bad_frames": 0,
+        "sequence_gaps": 0,
+        "mcu_overruns": 0,
+        "mcu_report_drops": 0,
+        "mcu_invalid_commands": 0,
+        "received": 5307,
+        "inferred": 2627,
+        "loop_missed": 30
+      },
+      "inferred_per_s": 49.439,
+      "host_50hz_missed_pct": 1.129
+    },
+    "diagnostics": {
+      "slots": {
+        "first_anomaly": {
+          "polls": 47,
+          "distinct_reports": 11,
+          "delay_from_first_valid_poll_s": 2.218,
+          "visible_poll_span_s": 50.9186,
+          "latched_reports": 0,
+          "last_counts": {
+            "anomaly_windows": 0,
+            "full_bit1_windows": 0,
+            "nonfull_bit1_windows": 0
+          }
+        },
+        "first_full_bit1": {
+          "polls": 47,
+          "distinct_reports": 11,
+          "delay_from_first_valid_poll_s": 2.218,
+          "visible_poll_span_s": 50.9186,
+          "latched_reports": 0,
+          "last_counts": {
+            "anomaly_windows": 0,
+            "full_bit1_windows": 0,
+            "nonfull_bit1_windows": 0
+          }
+        },
+        "first_nonfull_bit1": {
+          "polls": 46,
+          "distinct_reports": 11,
+          "delay_from_first_valid_poll_s": 3.3258,
+          "visible_poll_span_s": 49.8109,
+          "latched_reports": 0,
+          "last_counts": {
+            "anomaly_windows": 0,
+            "full_bit1_windows": 0,
+            "nonfull_bit1_windows": 0
+          }
+        },
+        "boot": {
+          "polls": 46,
+          "distinct_reports": 11,
+          "delay_from_first_valid_poll_s": 3.3258,
+          "visible_poll_span_s": 49.8109,
+          "distinct_boot_payloads": 1,
+          "attempted": 210,
+          "returned": 210,
+          "errors": 0,
+          "shorts": 0,
+          "duplicate_axes": 0,
+          "status_nonzero_axes": 0
+        }
+      },
+      "simultaneous": false,
+      "all_three_visible_polls": 46,
+      "report_spread_feedback_frames": {
+        "70": 40,
+        "442": 5,
+        "488": 1
+      },
+      "survey": {
+        "distinct_reports": 49,
+        "last_counts": {
+          "complete": 6162,
+          "incomplete": 0,
+          "alarms": 0,
+          "mismatch": 0
+        },
+        "delta": {
+          "complete": 5400,
+          "incomplete": 0,
+          "alarms": 0,
+          "mismatch": 0
+        },
+        "delivery_initial": {
+          "skipped": 0,
+          "offline": 7,
+          "rejected": 1,
+          "write_lock": 0,
+          "link_lock": 0,
+          "capacity": 1,
+          "session": 0,
+          "short_write": 0,
+          "attempted": 1,
+          "recovered": 0
+        },
+        "delivery_unchanged": true,
+        "header_or_status_alarm_polls": 0
+      }
+    },
+    "between_poll_segments_s": 15.788,
+    "setup": {
+      "valid_polls": 201,
+      "visible_poll_span_s": 62.0099,
+      "all_shadow_disabled": true,
+      "alarm_polls": 0,
+      "incomplete_polls": 0,
+      "watchdog_polls": 0,
+      "max_sampled_feedback_age_ms": 19.017,
+      "counters_delta": {
+        "bad_frames": 0,
+        "sequence_gaps": 0,
+        "mcu_overruns": 0,
+        "mcu_report_drops": 0,
+        "mcu_invalid_commands": 0,
+        "received": 6193,
+        "inferred": 2959,
+        "loop_missed": 141
+      },
+      "inferred_per_s": 47.724,
+      "host_50hz_missed_pct": 4.548
+    },
+    "feedback": {
+      "copies": 8948,
+      "unique_feedback": 6238,
+      "overlapping_copies": 2710,
+      "observed_span_s": 62.37009,
+      "feedback_missing": 0,
+      "period_us_range": [
+        9368,
+        10598
+      ],
+      "incomplete": 0,
+      "enabled": 0,
+      "watchdog": 0,
+      "alarm_frames": 0,
+      "bit1_frames": 0,
+      "imu_bad": 0,
+      "imu_adjacent_pairs": 6237,
+      "imu_reused": 731,
+      "imu_reuse_pct": 11.72,
+      "imu_distinct": 5507,
+      "max_feedback_per_imu": 2,
+      "max_imu_age_us": 10670
+    }
+  },
+  "archive": {
+    "frames": 24613,
+    "attempts": 6,
+    "reentry_candidates": 0,
+    "from_preparation_attempts": 3,
+    "from_preparation_candidates": 0,
+    "bit1_events": 3,
+    "reused_imu_fault_checks": {
+      "servo_alarm": 86,
+      "watchdog": 86,
+      "missing_servo_status": 86,
+      "feedback": 86,
+      "encoder": 86,
+      "stale_imu": 86,
+      "sequence_gap": 86,
+      "host_gap": 86,
+      "imu_payload_changed": 86,
+      "third_same_imu": 86
+    }
+  },
+  "simulation": {
+    "real_hardware": false,
+    "calibrated_passive_friction": false,
+    "control_sessions_per_case": 1,
+    "feedback_only_reentry": true,
+    "force_used_for_independent_score": true,
+    "weight_support_measured": false,
+    "grid": {
+      "additional_seated_starts": {
+        "cases": 14,
+        "five_cycles_with_trunk_sharing": 13,
+        "five_cycles_with_feet_only": 0,
+        "failed_reentry": {
+          "Unseen trunk orientation": 1
+        }
+      },
+      "constant_friction": {
+        "cases": 2,
+        "five_cycles_with_trunk_sharing": 0,
+        "five_cycles_with_feet_only": 0,
+        "failed_reentry": {
+          "Outside seated encoder range": 2
+        }
+      },
+      "selected_sensitivity": {
+        "cases": 16,
+        "five_cycles_with_trunk_sharing": 12,
+        "five_cycles_with_feet_only": 0,
+        "failed_reentry": {
+          "Unseen trunk orientation": 3,
+          "Outside seated encoder range": 1
+        }
+      }
+    },
+    "total": {
+      "cases": 32,
+      "five_cycles_with_trunk_sharing": 25,
+      "five_cycles_with_feet_only": 0,
+      "failed_reentry": {
+        "Outside seated encoder range": 3,
+        "Unseen trunk orientation": 4
+      }
+    },
+    "completed_case_cycles": 125,
+    "feedback_frames": 512275,
+    "in_completed_cases": {
+      "stand_s": [
+        10.58,
+        15.8
+      ],
+      "descent_peak_mm_s": [
+        21.922,
+        24.995
+      ],
+      "passive_support_samples_per_cycle": 301,
+      "pre_rise_transfer_samples": 161,
+      "late_correction_counts_over_3": [
+        148,
+        203
+      ]
+    },
+    "separate_imu_reuse_replay": {
+      "cases": 6,
+      "five_cycles": 6,
+      "extra_observation_ms": [
+        0,
+        10
+      ],
+      "scope": "restart observer only"
+    },
+    "simulated_veto_injections": 10,
+    "second_cycle_after_veto": 0,
+    "contact_sensitivity": {
+      "physical_calibration": false,
+      "cycle_index_one_based": 3,
+      "profiles": [
+        {
+          "profile": 0,
+          "mesh": {
+            "correction_changes_after_1940ms": 203,
+            "response_changes": 17,
+            "peak_speed_dps": 8.795,
+            "rms_speed_dps": 2.178,
+            "feet_only_samples": 223
+          },
+          "planar_approximation": [
+            {
+              "bottom_slice_mm": 0.15,
+              "correction_changes_after_1940ms": 3,
+              "response_changes": 12,
+              "peak_speed_dps": 0.054,
+              "rms_speed_dps": 0.027,
+              "feet_only_samples": 295
+            },
+            {
+              "bottom_slice_mm": 0.05,
+              "correction_changes_after_1940ms": 2,
+              "response_changes": 13,
+              "peak_speed_dps": 0.054,
+              "rms_speed_dps": 0.027,
+              "feet_only_samples": 298
+            },
+            {
+              "bottom_slice_mm": 0.3,
+              "correction_changes_after_1940ms": 3,
+              "response_changes": 10,
+              "peak_speed_dps": 0.053,
+              "rms_speed_dps": 0.027,
+              "feet_only_samples": 294
+            }
+          ]
+        },
+        {
+          "profile": 1,
+          "mesh": {
+            "correction_changes_after_1940ms": 148,
+            "response_changes": 17,
+            "peak_speed_dps": 8.464,
+            "rms_speed_dps": 1.791,
+            "feet_only_samples": 31
+          },
+          "planar_approximation": [
+            {
+              "bottom_slice_mm": 0.15,
+              "correction_changes_after_1940ms": 3,
+              "response_changes": 12,
+              "peak_speed_dps": 0.054,
+              "rms_speed_dps": 0.027,
+              "feet_only_samples": 32
+            },
+            {
+              "bottom_slice_mm": 0.05,
+              "correction_changes_after_1940ms": 2,
+              "response_changes": 13,
+              "peak_speed_dps": 0.054,
+              "rms_speed_dps": 0.027,
+              "feet_only_samples": 34
+            },
+            {
+              "bottom_slice_mm": 0.3,
+              "correction_changes_after_1940ms": 3,
+              "response_changes": 10,
+              "peak_speed_dps": 0.053,
+              "rms_speed_dps": 0.027,
+              "feet_only_samples": 31
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

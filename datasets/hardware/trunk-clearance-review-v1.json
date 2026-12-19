@@ -1,0 +1,454 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "model_only": true,
+  "physical_geometry_calibrated": false,
+  "range_order": [
+    "min",
+    "median",
+    "max"
+  ],
+  "head_sample_ms": [
+    0,
+    240,
+    3000
+  ],
+  "passive_hardware_encoder_kinematics": {
+    "windows": 17,
+    "distinct_head_encodings": 15,
+    "trunk_over_lower_sole_spread_across_fits_mm": [
+      0.613654,
+      0.905712,
+      2.630008
+    ],
+    "head_half_tick_vertex_displacement_bound_mm": [
+      0.250879,
+      0.251386,
+      0.251734
+    ],
+    "convex_overlap_above_bound": 10,
+    "head_trunk_signed_convex_gap_mm": [
+      -1.043161,
+      -0.297254,
+      0.199829
+    ],
+    "negative": 12,
+    "strict_surface_crossings": 12,
+    "all_half_tick_corners_negative": 12,
+    "sign_switch_at_corners": 2,
+    "max_sampled_gap_change_mm": 0.06631
+  },
+  "zero_offset_validation": {
+    "real_static_records": 22,
+    "neighborhoods": 20,
+    "balance_residual_mm": [
+      0.343632,
+      1.06299,
+      3.517138
+    ],
+    "attitude_error_deg": [
+      0.521882,
+      1.808148,
+      8.89051
+    ],
+    "max_joint_excursion_ticks": [
+      0.301329,
+      0.447744,
+      25.603767
+    ]
+  },
+  "groups": [
+    {
+      "cap_deg": 0.5,
+      "loaded_trunk_releases": 0,
+      "first_releases": 3,
+      "frames": 903,
+      "loaded_trunk_first_ms": null,
+      "loaded_trunk_frames": 0,
+      "below90_frames": 0,
+      "below90_without_trunk": 0,
+      "other_nonsole_load_frames": 0,
+      "below90_both_contact": 0,
+      "trunk_load_peak": 0.0,
+      "trunk_gap_initial_mm": [
+        1.807289,
+        1.838207,
+        1.838207
+      ],
+      "trunk_gap_min_mm": [
+        1.206821,
+        1.483077,
+        1.483078
+      ],
+      "trunk_gap_end_mm": [
+        1.206821,
+        1.532952,
+        1.532955
+      ],
+      "trunk_gap_sign_disagreements": 0,
+      "root_drop_to_min_mm": [
+        0.691865,
+        0.691866,
+        0.994711
+      ],
+      "rotation_contribution_to_closing_mm": [
+        -0.394243,
+        -0.336736,
+        -0.336736
+      ],
+      "end_trunk_over_lower_sole_mm": [
+        1.502399,
+        1.832058,
+        1.832061
+      ],
+      "end_sole_height_change_from_offsets_mm": [
+        0.278231,
+        0.278234,
+        0.294295
+      ],
+      "head_gap_mm": [
+        [
+          -0.857514,
+          -0.857514,
+          -0.856548
+        ],
+        [
+          -0.433826,
+          -0.433826,
+          -0.433826
+        ],
+        [
+          -0.358091,
+          -0.348356,
+          -0.348356
+        ]
+      ],
+      "head_mesh_crossings": [
+        3,
+        3,
+        3
+      ],
+      "head_pitch_change_deg": [
+        -0.527473,
+        -0.527473,
+        -0.527473
+      ],
+      "validation": {
+        "real_static_records": 22,
+        "neighborhoods": 20,
+        "balance_residual_mm": [
+          0.055592,
+          0.738128,
+          2.526379
+        ],
+        "attitude_error_deg": [
+          0.084284,
+          1.429932,
+          10.0413
+        ],
+        "max_joint_excursion_ticks": [
+          0.316923,
+          0.454571,
+          25.589557
+        ]
+      }
+    },
+    {
+      "cap_deg": 1,
+      "loaded_trunk_releases": 4,
+      "first_releases": 4,
+      "frames": 1204,
+      "loaded_trunk_first_ms": [
+        240.0,
+        240.0,
+        240.0
+      ],
+      "loaded_trunk_frames": 1108,
+      "below90_frames": 1108,
+      "below90_without_trunk": 0,
+      "other_nonsole_load_frames": 0,
+      "below90_both_contact": 1108,
+      "trunk_load_peak": 0.348069,
+      "trunk_gap_initial_mm": [
+        1.704974,
+        1.705342,
+        1.706536
+      ],
+      "trunk_gap_min_mm": [
+        -0.141062,
+        -0.13178,
+        -0.130058
+      ],
+      "trunk_gap_end_mm": [
+        -0.102222,
+        -0.096978,
+        -0.096821
+      ],
+      "trunk_gap_sign_disagreements": 0,
+      "root_drop_to_min_mm": [
+        1.726252,
+        1.728967,
+        1.732244
+      ],
+      "rotation_contribution_to_closing_mm": [
+        0.107787,
+        0.108652,
+        0.115354
+      ],
+      "end_trunk_over_lower_sole_mm": [
+        0.13686,
+        0.147182,
+        0.147656
+      ],
+      "end_sole_height_change_from_offsets_mm": [
+        0.787154,
+        0.788909,
+        0.802669
+      ],
+      "head_gap_mm": [
+        [
+          -0.856548,
+          -0.856548,
+          -0.856548
+        ],
+        [
+          -0.433826,
+          -0.433826,
+          -0.433826
+        ],
+        [
+          -0.358091,
+          -0.358091,
+          -0.358091
+        ]
+      ],
+      "head_mesh_crossings": [
+        4,
+        4,
+        4
+      ],
+      "head_pitch_change_deg": [
+        -0.527473,
+        -0.527473,
+        -0.527473
+      ],
+      "validation": {
+        "real_static_records": 22,
+        "neighborhoods": 20,
+        "balance_residual_mm": [
+          0.054467,
+          0.572239,
+          1.489381
+        ],
+        "attitude_error_deg": [
+          0.118638,
+          1.319928,
+          4.357482
+        ],
+        "max_joint_excursion_ticks": [
+          0.28892,
+          0.491024,
+          25.659791
+        ]
+      }
+    },
+    {
+      "cap_deg": 1.5,
+      "loaded_trunk_releases": 5,
+      "first_releases": 5,
+      "frames": 1505,
+      "loaded_trunk_first_ms": [
+        220.0,
+        250.0,
+        280.0
+      ],
+      "loaded_trunk_frames": 1380,
+      "below90_frames": 1380,
+      "below90_without_trunk": 0,
+      "other_nonsole_load_frames": 0,
+      "below90_both_contact": 1380,
+      "trunk_load_peak": 0.372739,
+      "trunk_gap_initial_mm": [
+        1.325337,
+        1.326585,
+        1.373215
+      ],
+      "trunk_gap_min_mm": [
+        -0.139016,
+        -0.112469,
+        -0.091242
+      ],
+      "trunk_gap_end_mm": [
+        -0.094446,
+        -0.083751,
+        -0.071868
+      ],
+      "trunk_gap_sign_disagreements": 0,
+      "root_drop_to_min_mm": [
+        1.241268,
+        1.255395,
+        1.308087
+      ],
+      "rotation_contribution_to_closing_mm": [
+        0.176558,
+        0.182412,
+        0.204144
+      ],
+      "end_trunk_over_lower_sole_mm": [
+        0.146724,
+        0.154366,
+        0.19483
+      ],
+      "end_sole_height_change_from_offsets_mm": [
+        1.299385,
+        1.328332,
+        1.362628
+      ],
+      "head_gap_mm": [
+        [
+          -0.856548,
+          -0.856548,
+          -0.856548
+        ],
+        [
+          -0.433826,
+          -0.433826,
+          -0.433826
+        ],
+        [
+          -0.358091,
+          -0.358091,
+          -0.358091
+        ]
+      ],
+      "head_mesh_crossings": [
+        5,
+        5,
+        5
+      ],
+      "head_pitch_change_deg": [
+        -0.527473,
+        -0.527473,
+        -0.527473
+      ],
+      "validation": {
+        "real_static_records": 22,
+        "neighborhoods": 20,
+        "balance_residual_mm": [
+          0.082246,
+          0.448894,
+          1.550939
+        ],
+        "attitude_error_deg": [
+          0.116648,
+          1.062988,
+          3.597665
+        ],
+        "max_joint_excursion_ticks": [
+          0.293488,
+          0.438303,
+          25.625613
+        ]
+      }
+    },
+    {
+      "cap_deg": 2,
+      "loaded_trunk_releases": 1,
+      "first_releases": 7,
+      "frames": 2107,
+      "loaded_trunk_first_ms": [
+        360.0,
+        360.0,
+        360.0
+      ],
+      "loaded_trunk_frames": 265,
+      "below90_frames": 0,
+      "below90_without_trunk": 0,
+      "other_nonsole_load_frames": 0,
+      "below90_both_contact": 0,
+      "trunk_load_peak": 0.070896,
+      "trunk_gap_initial_mm": [
+        0.80271,
+        0.90952,
+        0.917693
+      ],
+      "trunk_gap_min_mm": [
+        -0.037864,
+        0.19301,
+        0.389059
+      ],
+      "trunk_gap_end_mm": [
+        -0.037864,
+        0.19301,
+        0.389059
+      ],
+      "trunk_gap_sign_disagreements": 0,
+      "root_drop_to_min_mm": [
+        0.541696,
+        0.72145,
+        0.857315
+      ],
+      "rotation_contribution_to_closing_mm": [
+        -0.128045,
+        -0.004939,
+        0.091118
+      ],
+      "end_trunk_over_lower_sole_mm": [
+        0.2161,
+        0.477406,
+        0.69074
+      ],
+      "end_sole_height_change_from_offsets_mm": [
+        1.615249,
+        1.658903,
+        1.71269
+      ],
+      "head_gap_mm": [
+        [
+          -0.855563,
+          -0.855563,
+          -0.855563
+        ],
+        [
+          -0.433826,
+          -0.433826,
+          -0.433826
+        ],
+        [
+          -0.358091,
+          -0.358091,
+          -0.358091
+        ]
+      ],
+      "head_mesh_crossings": [
+        7,
+        7,
+        7
+      ],
+      "head_pitch_change_deg": [
+        -0.527473,
+        -0.527473,
+        -0.527473
+      ],
+      "validation": {
+        "real_static_records": 22,
+        "neighborhoods": 20,
+        "balance_residual_mm": [
+          0.082013,
+          0.339096,
+          1.372582
+        ],
+        "attitude_error_deg": [
+          0.178305,
+          0.815108,
+          3.126596
+        ],
+        "max_joint_excursion_ticks": [
+          0.283697,
+          0.418062,
+          25.618749
+        ]
+      }
+    }
+  ]
+}

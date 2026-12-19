@@ -1,0 +1,163 @@
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":386936,"mode":"servo_debug","torque_enabled":false,"online":1,"alarm_codes":{"24":2},"time":"redacted","replies":{"24":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":386937,"mode":"servo_debug","torque_enabled":false,"online":0,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":30055,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"31":8},"time":"redacted","replies":{"31":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":30164,"mode":"calibrate","torque_enabled":false,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":47248,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"32":2},"time":"redacted","replies":{"32":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":47249,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":64826,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"10":2},"time":"redacted","replies":{"10":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":64827,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":3280,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"22":8},"time":"redacted","replies":{"22":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":4369,"mode":"off","torque_enabled":false,"online":14,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":6587,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"30":8},"time":"redacted","replies":{"30":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":6593,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"20":8,"30":8},"time":"redacted","replies":{"20":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"30":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":6594,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"20":8,"21":8,"30":8},"time":"redacted","replies":{"20":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"21":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"30":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":6640,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"20":8,"30":8},"time":"redacted","replies":{"20":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"30":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":6656,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"20":8},"time":"redacted","replies":{"20":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":6682,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":12235,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"33":2},"time":"redacted","replies":{"33":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":12236,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":25931,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"32":2},"time":"redacted","replies":{"32":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":25932,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":27273,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"21":2},"time":"redacted","replies":{"21":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":27274,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":45263,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"34":2},"time":"redacted","replies":{"34":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":45264,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":70909,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"30":8},"time":"redacted","replies":{"30":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":71122,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":4407,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"33":2},"time":"redacted","replies":{"33":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":4408,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":46997,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"31":8},"time":"redacted","replies":{"31":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":53077,"mode":"calibrate","torque_enabled":false,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":55965,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"31":8},"time":"redacted","replies":{"31":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":63360,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"31":8,"33":2},"time":"redacted","replies":{"31":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"33":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":63361,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"31":8},"time":"redacted","replies":{"31":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":9915,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"12":2},"time":"redacted","replies":{"12":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":9916,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":10481,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"12":2},"time":"redacted","replies":{"12":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":10482,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":17725,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"30":2},"time":"redacted","replies":{"30":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":17726,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":37360,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"21":2},"time":"redacted","replies":{"21":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":37361,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":53830,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"13":2},"time":"redacted","replies":{"13":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":53831,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":61540,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"20":8},"time":"redacted","replies":{"20":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":61745,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":175476,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"30":2},"time":"redacted","replies":{"30":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":175477,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":190109,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"12":2},"time":"redacted","replies":{"12":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":190110,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":103477,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"33":8},"time":"redacted","replies":{"33":{"kind":"ok_with_alarm","raw_error":8,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":103698,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":270104,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"33":2},"time":"redacted","replies":{"33":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":270105,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event":"servo_alarm_changed","seq":283054,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{"33":2},"time":"redacted","replies":{"33":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":283055,"mode":"policy","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":3424,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"22":2},"time":"redacted","replies":{"22":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":3425,"mode":"off","torque_enabled":true,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":156827,"mode":"shadow","torque_enabled":false,"online":15,"alarm_codes":{"10":1,"11":1,"12":1,"13":1,"14":1,"20":1,"21":1,"22":1,"23":1,"24":1,"30":1,"31":1,"32":1,"33":1,"34":1},"time":"redacted","replies":{"10":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"11":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"12":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"13":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"14":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"20":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"21":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"22":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"23":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"24":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"30":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"31":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"32":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"33":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false},"34":{"kind":"ok_with_alarm","raw_error":1,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":166508,"mode":"shadow","torque_enabled":false,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":3864,"mode":"hold","torque_enabled":true,"online":15,"alarm_codes":{"12":2},"time":"redacted","replies":{"12":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":3865,"mode":"off","torque_enabled":false,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":31607,"mode":"posture_v1","torque_enabled":true,"online":15,"alarm_codes":{"13":2},"time":"redacted","replies":{"13":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":31608,"mode":"off","torque_enabled":false,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":5135,"mode":"posture_v1","torque_enabled":true,"online":15,"alarm_codes":{"21":2},"time":"redacted","replies":{"21":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":5136,"mode":"off","torque_enabled":false,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":17796,"mode":"posture_v1","torque_enabled":true,"online":15,"alarm_codes":{"31":2},"time":"redacted","replies":{"31":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":17797,"mode":"off","torque_enabled":false,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}
+{"event": "monitor_started"}
+{"event": "monitor_started"}
+{"event":"servo_alarm_changed","seq":13768,"mode":"posture_v1","torque_enabled":true,"online":15,"alarm_codes":{"11":2},"time":"redacted","replies":{"11":{"kind":"ok_with_alarm","raw_error":2,"bad_checksum":false,"unexpected_length":false,"invalid_position":false}}}
+{"event":"servo_alarm_changed","seq":13769,"mode":"off","torque_enabled":false,"online":15,"alarm_codes":{},"time":"redacted","replies":{}}

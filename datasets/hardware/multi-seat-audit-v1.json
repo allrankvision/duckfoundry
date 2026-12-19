@@ -1,0 +1,635 @@
+{
+  "source": "model",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "scope": "One trajectory. Two fixed disjoint recovery references from simulated feedback of development start zero. First orientation estimated on a separate preceding model window; old-direction disagreements retained. All raw bus feedback, reference selection and dynamics remain simulated. External measurement and real admission unavailable.",
+  "first_window_ms": 700,
+  "verification_window_ms": 700,
+  "min_source_to_command_us": 40000,
+  "profiles": 2,
+  "maximum_axis_separation_ticks": 25,
+  "threshold_ticks": 11,
+  "threshold_direction_deg": 0.75,
+  "distinct_default_inputs": 15,
+  "nominal": {
+    "totals": {
+      "started": 43,
+      "cycles": 215,
+      "frames": 980771,
+      "verified_neutral_pulses": 215,
+      "checked_preparation": 215,
+      "checked_restoration": 215,
+      "checked_disarm": 215,
+      "legacy_five": 0,
+      "restarts": 172,
+      "five": 43,
+      "five_outside_development_cluster": 35,
+      "attempted": 60
+    },
+    "same_starts_passing_all_four": 10,
+    "by_cap": [
+      {
+        "cap_deg": 0.5,
+        "counts": {
+          "started": 10,
+          "cycles": 50,
+          "frames": 222702,
+          "verified_neutral_pulses": 50,
+          "checked_preparation": 50,
+          "checked_restoration": 50,
+          "checked_disarm": 50,
+          "legacy_five": 0,
+          "restarts": 40,
+          "five": 10,
+          "five_outside_development_cluster": 8,
+          "attempted": 15
+        },
+        "passed_minima": {
+          "stand_us": 10780000,
+          "descent_us": 6000000,
+          "off_us": 3040000,
+          "min_off_tread_fraction": 0.9915225836584799
+        },
+        "pre_entry_exclusions": {
+          "archived_foot_geometry": 4,
+          "Unseen trunk orientation": 1
+        },
+        "original_orientation_among_started": {
+          "pass": 3,
+          "Unseen trunk orientation": 7
+        },
+        "legacy_per_cycle": {
+          "Outside seated encoder range": 50
+        },
+        "blockers": {},
+        "clusters_started": 8,
+        "clusters_passed": 8
+      },
+      {
+        "cap_deg": 1.0,
+        "counts": {
+          "started": 11,
+          "cycles": 55,
+          "frames": 247249,
+          "verified_neutral_pulses": 55,
+          "checked_preparation": 55,
+          "checked_restoration": 55,
+          "checked_disarm": 55,
+          "legacy_five": 0,
+          "restarts": 44,
+          "five": 11,
+          "five_outside_development_cluster": 9,
+          "attempted": 15
+        },
+        "passed_minima": {
+          "stand_us": 10780000,
+          "descent_us": 6000000,
+          "off_us": 3040000,
+          "min_off_tread_fraction": 0.9907908421903127
+        },
+        "pre_entry_exclusions": {
+          "archived_foot_geometry": 4
+        },
+        "original_orientation_among_started": {
+          "pass": 4,
+          "Unseen trunk orientation": 7
+        },
+        "legacy_per_cycle": {
+          "Outside seated encoder range": 55
+        },
+        "blockers": {},
+        "clusters_started": 9,
+        "clusters_passed": 9
+      },
+      {
+        "cap_deg": 1.5,
+        "counts": {
+          "started": 11,
+          "cycles": 55,
+          "frames": 255247,
+          "verified_neutral_pulses": 55,
+          "checked_preparation": 55,
+          "checked_restoration": 55,
+          "checked_disarm": 55,
+          "legacy_five": 0,
+          "restarts": 44,
+          "five": 11,
+          "five_outside_development_cluster": 9,
+          "attempted": 15
+        },
+        "passed_minima": {
+          "stand_us": 10780000,
+          "descent_us": 6000000,
+          "off_us": 3040000,
+          "min_off_tread_fraction": 0.9936645105964805
+        },
+        "pre_entry_exclusions": {
+          "archived_foot_geometry": 4
+        },
+        "original_orientation_among_started": {
+          "pass": 5,
+          "Unseen trunk orientation": 6
+        },
+        "legacy_per_cycle": {
+          "Outside seated encoder range": 55
+        },
+        "blockers": {},
+        "clusters_started": 9,
+        "clusters_passed": 9
+      },
+      {
+        "cap_deg": 2.0,
+        "counts": {
+          "started": 11,
+          "cycles": 55,
+          "frames": 255573,
+          "verified_neutral_pulses": 55,
+          "checked_preparation": 55,
+          "checked_restoration": 55,
+          "checked_disarm": 55,
+          "legacy_five": 0,
+          "restarts": 44,
+          "five": 11,
+          "five_outside_development_cluster": 9,
+          "attempted": 15
+        },
+        "passed_minima": {
+          "stand_us": 10780000,
+          "descent_us": 6000000,
+          "off_us": 3040000,
+          "min_off_tread_fraction": 0.9939565430012123
+        },
+        "pre_entry_exclusions": {
+          "archived_foot_geometry": 4
+        },
+        "original_orientation_among_started": {
+          "pass": 7,
+          "Unseen trunk orientation": 4
+        },
+        "legacy_per_cycle": {
+          "Outside seated encoder range": 55
+        },
+        "blockers": {},
+        "clusters_started": 9,
+        "clusters_passed": 9
+      }
+    ]
+  },
+  "stress_reuses_inputs": true,
+  "stress": {
+    "drag": {
+      "totals": {
+        "started": 7,
+        "cycles": 35,
+        "frames": 160593,
+        "verified_neutral_pulses": 35,
+        "checked_preparation": 35,
+        "checked_restoration": 35,
+        "checked_disarm": 35,
+        "legacy_five": 0,
+        "restarts": 28,
+        "five": 7,
+        "five_outside_development_cluster": 6,
+        "attempted": 7
+      },
+      "same_starts_passing_all_four": 1,
+      "by_cap": [
+        {
+          "cap_deg": 0.5,
+          "counts": {
+            "started": 1,
+            "cycles": 5,
+            "frames": 22277,
+            "verified_neutral_pulses": 5,
+            "checked_preparation": 5,
+            "checked_restoration": 5,
+            "checked_disarm": 5,
+            "legacy_five": 0,
+            "restarts": 4,
+            "five": 1,
+            "five_outside_development_cluster": 1,
+            "attempted": 1
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9954055383036837
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "pass": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 5
+          },
+          "blockers": {},
+          "clusters_started": 1,
+          "clusters_passed": 1
+        },
+        {
+          "cap_deg": 1.0,
+          "counts": {
+            "started": 1,
+            "cycles": 5,
+            "frames": 22325,
+            "verified_neutral_pulses": 5,
+            "checked_preparation": 5,
+            "checked_restoration": 5,
+            "checked_disarm": 5,
+            "legacy_five": 0,
+            "restarts": 4,
+            "five": 1,
+            "five_outside_development_cluster": 1,
+            "attempted": 1
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9950349490916706
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "pass": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 5
+          },
+          "blockers": {},
+          "clusters_started": 1,
+          "clusters_passed": 1
+        },
+        {
+          "cap_deg": 1.5,
+          "counts": {
+            "started": 1,
+            "cycles": 5,
+            "frames": 23279,
+            "verified_neutral_pulses": 5,
+            "checked_preparation": 5,
+            "checked_restoration": 5,
+            "checked_disarm": 5,
+            "legacy_five": 0,
+            "restarts": 4,
+            "five": 1,
+            "five_outside_development_cluster": 1,
+            "attempted": 1
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9951972161310074
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "pass": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 5
+          },
+          "blockers": {},
+          "clusters_started": 1,
+          "clusters_passed": 1
+        },
+        {
+          "cap_deg": 2.0,
+          "counts": {
+            "started": 4,
+            "cycles": 20,
+            "frames": 92712,
+            "verified_neutral_pulses": 20,
+            "checked_preparation": 20,
+            "checked_restoration": 20,
+            "checked_disarm": 20,
+            "legacy_five": 0,
+            "restarts": 16,
+            "five": 4,
+            "five_outside_development_cluster": 3,
+            "attempted": 4
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9950311115936405
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "pass": 4
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 20
+          },
+          "blockers": {},
+          "clusters_started": 4,
+          "clusters_passed": 4
+        }
+      ]
+    },
+    "tilted": {
+      "totals": {
+        "started": 7,
+        "cycles": 35,
+        "frames": 160597,
+        "verified_neutral_pulses": 35,
+        "checked_preparation": 35,
+        "checked_restoration": 35,
+        "checked_disarm": 35,
+        "legacy_five": 0,
+        "restarts": 28,
+        "five": 7,
+        "five_outside_development_cluster": 6,
+        "attempted": 7
+      },
+      "same_starts_passing_all_four": 1,
+      "by_cap": [
+        {
+          "cap_deg": 0.5,
+          "counts": {
+            "started": 1,
+            "cycles": 5,
+            "frames": 22279,
+            "verified_neutral_pulses": 5,
+            "checked_preparation": 5,
+            "checked_restoration": 5,
+            "checked_disarm": 5,
+            "legacy_five": 0,
+            "restarts": 4,
+            "five": 1,
+            "five_outside_development_cluster": 1,
+            "attempted": 1
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9916176347456542
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "pass": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 5
+          },
+          "blockers": {},
+          "clusters_started": 1,
+          "clusters_passed": 1
+        },
+        {
+          "cap_deg": 1.0,
+          "counts": {
+            "started": 1,
+            "cycles": 5,
+            "frames": 22325,
+            "verified_neutral_pulses": 5,
+            "checked_preparation": 5,
+            "checked_restoration": 5,
+            "checked_disarm": 5,
+            "legacy_five": 0,
+            "restarts": 4,
+            "five": 1,
+            "five_outside_development_cluster": 1,
+            "attempted": 1
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9907917303393856
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "Unseen trunk orientation": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 5
+          },
+          "blockers": {},
+          "clusters_started": 1,
+          "clusters_passed": 1
+        },
+        {
+          "cap_deg": 1.5,
+          "counts": {
+            "started": 1,
+            "cycles": 5,
+            "frames": 23279,
+            "verified_neutral_pulses": 5,
+            "checked_preparation": 5,
+            "checked_restoration": 5,
+            "checked_disarm": 5,
+            "legacy_five": 0,
+            "restarts": 4,
+            "five": 1,
+            "five_outside_development_cluster": 1,
+            "attempted": 1
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9939090783815825
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "Unseen trunk orientation": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 5
+          },
+          "blockers": {},
+          "clusters_started": 1,
+          "clusters_passed": 1
+        },
+        {
+          "cap_deg": 2.0,
+          "counts": {
+            "started": 4,
+            "cycles": 20,
+            "frames": 92714,
+            "verified_neutral_pulses": 20,
+            "checked_preparation": 20,
+            "checked_restoration": 20,
+            "checked_disarm": 20,
+            "legacy_five": 0,
+            "restarts": 16,
+            "five": 4,
+            "five_outside_development_cluster": 3,
+            "attempted": 4
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9941696689413675
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "Unseen trunk orientation": 3,
+            "pass": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 20
+          },
+          "blockers": {},
+          "clusters_started": 4,
+          "clusters_passed": 4
+        }
+      ]
+    },
+    "noisy": {
+      "totals": {
+        "started": 7,
+        "cycles": 35,
+        "frames": 160109,
+        "verified_neutral_pulses": 35,
+        "checked_preparation": 35,
+        "checked_restoration": 35,
+        "checked_disarm": 35,
+        "legacy_five": 0,
+        "restarts": 28,
+        "five": 7,
+        "five_outside_development_cluster": 6,
+        "attempted": 7
+      },
+      "same_starts_passing_all_four": 1,
+      "by_cap": [
+        {
+          "cap_deg": 0.5,
+          "counts": {
+            "started": 1,
+            "cycles": 5,
+            "frames": 22263,
+            "verified_neutral_pulses": 5,
+            "checked_preparation": 5,
+            "checked_restoration": 5,
+            "checked_disarm": 5,
+            "legacy_five": 0,
+            "restarts": 4,
+            "five": 1,
+            "five_outside_development_cluster": 1,
+            "attempted": 1
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9916177289683652
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "pass": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 5
+          },
+          "blockers": {},
+          "clusters_started": 1,
+          "clusters_passed": 1
+        },
+        {
+          "cap_deg": 1.0,
+          "counts": {
+            "started": 1,
+            "cycles": 5,
+            "frames": 22307,
+            "verified_neutral_pulses": 5,
+            "checked_preparation": 5,
+            "checked_restoration": 5,
+            "checked_disarm": 5,
+            "legacy_five": 0,
+            "restarts": 4,
+            "five": 1,
+            "five_outside_development_cluster": 1,
+            "attempted": 1
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9907917279544827
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "pass": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 5
+          },
+          "blockers": {},
+          "clusters_started": 1,
+          "clusters_passed": 1
+        },
+        {
+          "cap_deg": 1.5,
+          "counts": {
+            "started": 1,
+            "cycles": 5,
+            "frames": 23287,
+            "verified_neutral_pulses": 5,
+            "checked_preparation": 5,
+            "checked_restoration": 5,
+            "checked_disarm": 5,
+            "legacy_five": 0,
+            "restarts": 4,
+            "five": 1,
+            "five_outside_development_cluster": 1,
+            "attempted": 1
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9939090787134951
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "pass": 1
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 5
+          },
+          "blockers": {},
+          "clusters_started": 1,
+          "clusters_passed": 1
+        },
+        {
+          "cap_deg": 2.0,
+          "counts": {
+            "started": 4,
+            "cycles": 20,
+            "frames": 92252,
+            "verified_neutral_pulses": 20,
+            "checked_preparation": 20,
+            "checked_restoration": 20,
+            "checked_disarm": 20,
+            "legacy_five": 0,
+            "restarts": 16,
+            "five": 4,
+            "five_outside_development_cluster": 3,
+            "attempted": 4
+          },
+          "passed_minima": {
+            "stand_us": 10780000,
+            "descent_us": 6000000,
+            "off_us": 3040000,
+            "min_off_tread_fraction": 0.9941689905662586
+          },
+          "pre_entry_exclusions": {},
+          "original_orientation_among_started": {
+            "pass": 4
+          },
+          "legacy_per_cycle": {
+            "Outside seated encoder range": 20
+          },
+          "blockers": {},
+          "clusters_started": 4,
+          "clusters_passed": 4
+        }
+      ]
+    }
+  }
+}

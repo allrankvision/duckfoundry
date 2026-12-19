@@ -1,0 +1,392 @@
+{
+  "schema": "duckfoundry.async-hold-replay.v1",
+  "source": "recorded physical feedback with offline numerical shadow",
+  "simulated_commands_applied": false,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "loaded_closed_loop_validated": false,
+  "interpretation": {
+    "limit_ns": 20000000,
+    "complete_segments": 3,
+    "segment_frames": 3586,
+    "snapshot": "Ideal computation immediately at packet assembly, assuming locally available fused measurements.",
+    "next_snapshot": "Compute from the prior completed packet on the next assembly tick. Current faults still veto. Last packet not extrapolated.",
+    "receipt": "Prefix-only lower bound on host receipt age assuming equal clock rates. Excludes computation and return transport.",
+    "joint_age": "Each joint acquisition time is missing. The packet stamp assumes zero joint age at assembly.",
+    "fresh_read_envelope": "Conditional upper bound if all replies are fresh acquisitions after the preceding assembled packet.",
+    "strict_missing_joint_timestamps": "All three holds remain unverified without a measured joint read start or a validated bound.",
+    "post_stop": "Full segment summaries retain later alarms and timing defects. The shadow latches its first failure.",
+    "no_quiet_window": "The three-axis quiet requirement was never satisfied. A fixed target alone cannot establish the hold phase."
+  },
+  "segments": [
+    {
+      "trial": 10,
+      "phase_evidence": "fixed_target_proxy",
+      "complete_segment": {
+        "frames": 1522,
+        "maximum_quiet_us": 10016,
+        "packet_sequence_gaps": 0,
+        "repeated_imu": 0,
+        "known_alarm_codes": [],
+        "sample_interval": {
+          "n": 1521,
+          "max_ns": 10510000,
+          "min_ns": 9494000,
+          "over_20ms": 0
+        },
+        "imu_interval": {
+          "n": 1521,
+          "max_ns": 11020000,
+          "min_ns": 8993000,
+          "over_20ms": 0
+        },
+        "packet_imu_age": {
+          "n": 1522,
+          "max_ns": 9237000,
+          "min_ns": 7683000,
+          "over_20ms": 0
+        },
+        "previous_packet_imu_age": {
+          "n": 1521,
+          "max_ns": 19316000,
+          "min_ns": 17670000,
+          "over_20ms": 0
+        },
+        "receipt_optimistic_age": {
+          "n": 1522,
+          "max_ns": 34706483,
+          "min_ns": 8733000,
+          "over_20ms": 676
+        },
+        "receipt_interval": {
+          "n": 1521,
+          "max_ns": 25721385,
+          "min_ns": 1566209,
+          "over_20ms": 5
+        },
+        "previous_packet_joint_envelope": {
+          "at_assembly_max_us": 10510,
+          "following_snapshot_max_us": 20506,
+          "unproven_over_20ms": 729,
+          "intervals": 1521
+        }
+      },
+      "clock_replays": {
+        "snapshot": {
+          "packet_stamp_assumption": {
+            "stop": "no_quiet_window",
+            "rejection_index_1based": null,
+            "updates": 0,
+            "active_updates": 0,
+            "nonzero": 0,
+            "peak_ticks": 0,
+            "max_imu_age_ns_before_or_at_stop": 9237000,
+            "max_update_gap_ns_before_or_at_stop": 10510000
+          },
+          "zero_hysteresis_sensitivity": {
+            "nonzero": 0,
+            "peak_ticks": 0
+          },
+          "fresh_read_envelope": {
+            "stop": "no_quiet_window",
+            "rejection_index_1based": null,
+            "active_updates": 0
+          }
+        },
+        "receipt": {
+          "packet_stamp_assumption": {
+            "stop": "stale",
+            "rejection_index_1based": 136,
+            "updates": 0,
+            "active_updates": 0,
+            "nonzero": 0,
+            "peak_ticks": 0,
+            "max_imu_age_ns_before_or_at_stop": 23040782,
+            "max_update_gap_ns_before_or_at_stop": 18481384
+          },
+          "zero_hysteresis_sensitivity": {
+            "nonzero": 0,
+            "peak_ticks": 0
+          },
+          "fresh_read_envelope": {
+            "stop": "stale",
+            "rejection_index_1based": 136,
+            "active_updates": 0
+          }
+        },
+        "next_snapshot": {
+          "packet_stamp_assumption": {
+            "stop": "no_quiet_window",
+            "rejection_index_1based": null,
+            "updates": 0,
+            "active_updates": 0,
+            "nonzero": 0,
+            "peak_ticks": 0,
+            "max_imu_age_ns_before_or_at_stop": 19316000,
+            "max_update_gap_ns_before_or_at_stop": 10510000
+          },
+          "zero_hysteresis_sensitivity": {
+            "nonzero": 0,
+            "peak_ticks": 0
+          },
+          "fresh_read_envelope": {
+            "stop": "stale_joint",
+            "rejection_index_1based": 2,
+            "active_updates": 0
+          }
+        }
+      }
+    },
+    {
+      "trial": 13,
+      "phase_evidence": "recorded_hold",
+      "complete_segment": {
+        "frames": 1357,
+        "maximum_quiet_us": 300012,
+        "packet_sequence_gaps": 0,
+        "repeated_imu": 0,
+        "known_alarm_codes": [],
+        "sample_interval": {
+          "n": 1356,
+          "max_ns": 10600000,
+          "min_ns": 9448000,
+          "over_20ms": 0
+        },
+        "imu_interval": {
+          "n": 1356,
+          "max_ns": 10948000,
+          "min_ns": 9057000,
+          "over_20ms": 0
+        },
+        "packet_imu_age": {
+          "n": 1357,
+          "max_ns": 9420000,
+          "min_ns": 7881000,
+          "over_20ms": 0
+        },
+        "previous_packet_imu_age": {
+          "n": 1356,
+          "max_ns": 19429000,
+          "min_ns": 17864000,
+          "over_20ms": 0
+        },
+        "receipt_optimistic_age": {
+          "n": 1357,
+          "max_ns": 36209971,
+          "min_ns": 8941000,
+          "over_20ms": 542
+        },
+        "receipt_interval": {
+          "n": 1356,
+          "max_ns": 27300618,
+          "min_ns": 1295935,
+          "over_20ms": 3
+        },
+        "previous_packet_joint_envelope": {
+          "at_assembly_max_us": 10600,
+          "following_snapshot_max_us": 20586,
+          "unproven_over_20ms": 633,
+          "intervals": 1356
+        }
+      },
+      "clock_replays": {
+        "snapshot": {
+          "packet_stamp_assumption": {
+            "stop": null,
+            "rejection_index_1based": null,
+            "updates": 1313,
+            "active_updates": 1282,
+            "nonzero": 0,
+            "peak_ticks": 0,
+            "max_imu_age_ns_before_or_at_stop": 9420000,
+            "max_update_gap_ns_before_or_at_stop": 10600000
+          },
+          "zero_hysteresis_sensitivity": {
+            "nonzero": 91,
+            "peak_ticks": 1
+          },
+          "fresh_read_envelope": {
+            "stop": null,
+            "rejection_index_1based": null,
+            "active_updates": 1282
+          }
+        },
+        "receipt": {
+          "packet_stamp_assumption": {
+            "stop": "stale",
+            "rejection_index_1based": 12,
+            "updates": 0,
+            "active_updates": 0,
+            "nonzero": 0,
+            "peak_ticks": 0,
+            "max_imu_age_ns_before_or_at_stop": 22397587,
+            "max_update_gap_ns_before_or_at_stop": 11434869
+          },
+          "zero_hysteresis_sensitivity": {
+            "nonzero": 0,
+            "peak_ticks": 0
+          },
+          "fresh_read_envelope": {
+            "stop": "stale",
+            "rejection_index_1based": 12,
+            "active_updates": 0
+          }
+        },
+        "next_snapshot": {
+          "packet_stamp_assumption": {
+            "stop": null,
+            "rejection_index_1based": null,
+            "updates": 1312,
+            "active_updates": 1281,
+            "nonzero": 0,
+            "peak_ticks": 0,
+            "max_imu_age_ns_before_or_at_stop": 19429000,
+            "max_update_gap_ns_before_or_at_stop": 10600000
+          },
+          "zero_hysteresis_sensitivity": {
+            "nonzero": 91,
+            "peak_ticks": 1
+          },
+          "fresh_read_envelope": {
+            "stop": "stale_joint",
+            "rejection_index_1based": 2,
+            "active_updates": 0
+          }
+        }
+      }
+    },
+    {
+      "trial": 15,
+      "phase_evidence": "recorded_hold",
+      "complete_segment": {
+        "frames": 707,
+        "maximum_quiet_us": 0,
+        "packet_sequence_gaps": 0,
+        "repeated_imu": 28,
+        "known_alarm_codes": [
+          2
+        ],
+        "sample_interval": {
+          "n": 706,
+          "max_ns": 10495000,
+          "min_ns": 9505000,
+          "over_20ms": 0
+        },
+        "imu_interval": {
+          "n": 706,
+          "max_ns": 20222000,
+          "min_ns": 0,
+          "over_20ms": 11
+        },
+        "packet_imu_age": {
+          "n": 707,
+          "max_ns": 11500000,
+          "min_ns": 105000,
+          "over_20ms": 0
+        },
+        "previous_packet_imu_age": {
+          "n": 706,
+          "max_ns": 21576000,
+          "min_ns": 10119000,
+          "over_20ms": 28
+        },
+        "receipt_optimistic_age": {
+          "n": 707,
+          "max_ns": 27504748,
+          "min_ns": 1282000,
+          "over_20ms": 18
+        },
+        "receipt_interval": {
+          "n": 706,
+          "max_ns": 23689254,
+          "min_ns": 957607,
+          "over_20ms": 2
+        },
+        "previous_packet_joint_envelope": {
+          "at_assembly_max_us": 10495,
+          "following_snapshot_max_us": 20496,
+          "unproven_over_20ms": 290,
+          "intervals": 706
+        }
+      },
+      "clock_replays": {
+        "snapshot": {
+          "packet_stamp_assumption": {
+            "stop": "source_or_update_gap",
+            "rejection_index_1based": 92,
+            "updates": 0,
+            "active_updates": 0,
+            "nonzero": 0,
+            "peak_ticks": 0,
+            "max_imu_age_ns_before_or_at_stop": 11500000,
+            "max_update_gap_ns_before_or_at_stop": 20084000
+          },
+          "zero_hysteresis_sensitivity": {
+            "nonzero": 0,
+            "peak_ticks": 0
+          },
+          "fresh_read_envelope": {
+            "stop": "source_or_update_gap",
+            "rejection_index_1based": 92,
+            "active_updates": 0
+          }
+        },
+        "receipt": {
+          "packet_stamp_assumption": {
+            "stop": "source_or_update_gap",
+            "rejection_index_1based": 92,
+            "updates": 0,
+            "active_updates": 0,
+            "nonzero": 0,
+            "peak_ticks": 0,
+            "max_imu_age_ns_before_or_at_stop": 14780767,
+            "max_update_gap_ns_before_or_at_stop": 25653116
+          },
+          "zero_hysteresis_sensitivity": {
+            "nonzero": 0,
+            "peak_ticks": 0
+          },
+          "fresh_read_envelope": {
+            "stop": "stale_joint",
+            "rejection_index_1based": 92,
+            "active_updates": 0
+          }
+        },
+        "next_snapshot": {
+          "packet_stamp_assumption": {
+            "stop": "stale",
+            "rejection_index_1based": 92,
+            "updates": 0,
+            "active_updates": 0,
+            "nonzero": 0,
+            "peak_ticks": 0,
+            "max_imu_age_ns_before_or_at_stop": 21576000,
+            "max_update_gap_ns_before_or_at_stop": 10148000
+          },
+          "zero_hysteresis_sensitivity": {
+            "nonzero": 0,
+            "peak_ticks": 0
+          },
+          "fresh_read_envelope": {
+            "stop": "stale_joint",
+            "rejection_index_1based": 3,
+            "active_updates": 0
+          }
+        }
+      }
+    }
+  ],
+  "tests": {
+    "negative_cases": 33,
+    "causality_checks": 108,
+    "wrapped_clocks": [
+      "sequence",
+      "sample",
+      "imu"
+    ],
+    "fixed_grid_equal_frames": 168,
+    "limit_verified_to_ns": true,
+    "late_recorded_alarm_rejected_in_isolation": true
+  },
+  "constraints": "No applied offsets, no measured one-way latency, no evidence of improved physical balance or fault recovery."
+}

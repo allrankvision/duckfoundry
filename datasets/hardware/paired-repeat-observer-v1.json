@@ -1,0 +1,534 @@
+{
+  "scope": "offline model counterfactual",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "checks": {
+    "single_cold_start_each": true,
+    "aligned_no_reset": true,
+    "first_cycle_streams_identical": true,
+    "body_truth_verdict_agrees": true,
+    "no_controller_power_at_cycle_end": true
+  },
+  "all_pairs": {
+    "evaluated": {
+      "runs": 19,
+      "source_starts": 7,
+      "neighborhoods": 6
+    },
+    "before": {
+      "released_cycles": 46,
+      "mechanical_five": 6,
+      "independent_five": {
+        "runs": 0,
+        "source_starts": 0,
+        "neighborhoods": 0
+      },
+      "mechanical_five_rejected": 6,
+      "frozen_veto": {
+        "short_series": 3,
+        "off_support": 9,
+        "rise_support": 7
+      },
+      "final_entry_flags": {
+        "Outside seated encoder range": 8,
+        "unqualified_recovery": 4,
+        "none": 5,
+        "release_geometry": 2
+      },
+      "legacy_numeric_true": 0,
+      "legacy_failure": {
+        "before_rise": 46
+      }
+    },
+    "after": {
+      "released_cycles": 47,
+      "mechanical_five": 7,
+      "independent_five": {
+        "runs": 7,
+        "source_starts": 7,
+        "neighborhoods": 6
+      },
+      "mechanical_five_rejected": 0,
+      "frozen_veto": {
+        "short_series": 3,
+        "off_support": 9
+      },
+      "final_entry_flags": {
+        "Outside seated encoder range": 8,
+        "unqualified_recovery": 4,
+        "none": 7
+      },
+      "legacy_numeric_true": 0,
+      "legacy_failure": {
+        "before_rise": 47
+      }
+    }
+  },
+  "excluding_development_neighborhood": {
+    "evaluated": {
+      "runs": 11,
+      "source_starts": 5,
+      "neighborhoods": 5
+    },
+    "before": {
+      "released_cycles": 30,
+      "mechanical_five": 4,
+      "independent_five": {
+        "runs": 0,
+        "source_starts": 0,
+        "neighborhoods": 0
+      },
+      "mechanical_five_rejected": 4,
+      "frozen_veto": {
+        "short_series": 1,
+        "off_support": 5,
+        "rise_support": 5
+      },
+      "final_entry_flags": {
+        "Outside seated encoder range": 4,
+        "unqualified_recovery": 2,
+        "release_geometry": 2,
+        "none": 3
+      },
+      "legacy_numeric_true": 0,
+      "legacy_failure": {
+        "before_rise": 30
+      }
+    },
+    "after": {
+      "released_cycles": 31,
+      "mechanical_five": 5,
+      "independent_five": {
+        "runs": 5,
+        "source_starts": 5,
+        "neighborhoods": 5
+      },
+      "mechanical_five_rejected": 0,
+      "frozen_veto": {
+        "short_series": 1,
+        "off_support": 5
+      },
+      "final_entry_flags": {
+        "Outside seated encoder range": 4,
+        "unqualified_recovery": 2,
+        "none": 5
+      },
+      "legacy_numeric_true": 0,
+      "legacy_failure": {
+        "before_rise": 31
+      }
+    }
+  },
+  "per_cap": [
+    {
+      "leg_offset_cap_deg": 0.5,
+      "all_pairs": {
+        "evaluated": {
+          "runs": 3,
+          "source_starts": 3,
+          "neighborhoods": 2
+        },
+        "before": {
+          "released_cycles": 3,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "short_series": 3
+          },
+          "final_entry_flags": {
+            "Outside seated encoder range": 3
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 3
+          }
+        },
+        "after": {
+          "released_cycles": 3,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "short_series": 3
+          },
+          "final_entry_flags": {
+            "Outside seated encoder range": 3
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 3
+          }
+        }
+      },
+      "excluding_development_neighborhood": {
+        "evaluated": {
+          "runs": 1,
+          "source_starts": 1,
+          "neighborhoods": 1
+        },
+        "before": {
+          "released_cycles": 1,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "short_series": 1
+          },
+          "final_entry_flags": {
+            "Outside seated encoder range": 1
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 1
+          }
+        },
+        "after": {
+          "released_cycles": 1,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "short_series": 1
+          },
+          "final_entry_flags": {
+            "Outside seated encoder range": 1
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 1
+          }
+        }
+      }
+    },
+    {
+      "leg_offset_cap_deg": 1.0,
+      "all_pairs": {
+        "evaluated": {
+          "runs": 4,
+          "source_starts": 4,
+          "neighborhoods": 3
+        },
+        "before": {
+          "released_cycles": 4,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "off_support": 4
+          },
+          "final_entry_flags": {
+            "unqualified_recovery": 4
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 4
+          }
+        },
+        "after": {
+          "released_cycles": 4,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "off_support": 4
+          },
+          "final_entry_flags": {
+            "unqualified_recovery": 4
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 4
+          }
+        }
+      },
+      "excluding_development_neighborhood": {
+        "evaluated": {
+          "runs": 2,
+          "source_starts": 2,
+          "neighborhoods": 2
+        },
+        "before": {
+          "released_cycles": 2,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "off_support": 2
+          },
+          "final_entry_flags": {
+            "unqualified_recovery": 2
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 2
+          }
+        },
+        "after": {
+          "released_cycles": 2,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "off_support": 2
+          },
+          "final_entry_flags": {
+            "unqualified_recovery": 2
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 2
+          }
+        }
+      }
+    },
+    {
+      "leg_offset_cap_deg": 1.5,
+      "all_pairs": {
+        "evaluated": {
+          "runs": 5,
+          "source_starts": 5,
+          "neighborhoods": 4
+        },
+        "before": {
+          "released_cycles": 5,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "off_support": 5
+          },
+          "final_entry_flags": {
+            "Outside seated encoder range": 5
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 5
+          }
+        },
+        "after": {
+          "released_cycles": 5,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "off_support": 5
+          },
+          "final_entry_flags": {
+            "Outside seated encoder range": 5
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 5
+          }
+        }
+      },
+      "excluding_development_neighborhood": {
+        "evaluated": {
+          "runs": 3,
+          "source_starts": 3,
+          "neighborhoods": 3
+        },
+        "before": {
+          "released_cycles": 3,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "off_support": 3
+          },
+          "final_entry_flags": {
+            "Outside seated encoder range": 3
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 3
+          }
+        },
+        "after": {
+          "released_cycles": 3,
+          "mechanical_five": 0,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {
+            "off_support": 3
+          },
+          "final_entry_flags": {
+            "Outside seated encoder range": 3
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 3
+          }
+        }
+      }
+    },
+    {
+      "leg_offset_cap_deg": 2.0,
+      "all_pairs": {
+        "evaluated": {
+          "runs": 7,
+          "source_starts": 7,
+          "neighborhoods": 6
+        },
+        "before": {
+          "released_cycles": 34,
+          "mechanical_five": 6,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 6,
+          "frozen_veto": {
+            "rise_support": 7
+          },
+          "final_entry_flags": {
+            "none": 5,
+            "release_geometry": 2
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 34
+          }
+        },
+        "after": {
+          "released_cycles": 35,
+          "mechanical_five": 7,
+          "independent_five": {
+            "runs": 7,
+            "source_starts": 7,
+            "neighborhoods": 6
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {},
+          "final_entry_flags": {
+            "none": 7
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 35
+          }
+        }
+      },
+      "excluding_development_neighborhood": {
+        "evaluated": {
+          "runs": 5,
+          "source_starts": 5,
+          "neighborhoods": 5
+        },
+        "before": {
+          "released_cycles": 24,
+          "mechanical_five": 4,
+          "independent_five": {
+            "runs": 0,
+            "source_starts": 0,
+            "neighborhoods": 0
+          },
+          "mechanical_five_rejected": 4,
+          "frozen_veto": {
+            "rise_support": 5
+          },
+          "final_entry_flags": {
+            "release_geometry": 2,
+            "none": 3
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 24
+          }
+        },
+        "after": {
+          "released_cycles": 25,
+          "mechanical_five": 5,
+          "independent_five": {
+            "runs": 5,
+            "source_starts": 5,
+            "neighborhoods": 5
+          },
+          "mechanical_five_rejected": 0,
+          "frozen_veto": {},
+          "final_entry_flags": {
+            "none": 5
+          },
+          "legacy_numeric_true": 0,
+          "legacy_failure": {
+            "before_rise": 25
+          }
+        }
+      }
+    }
+  ],
+  "no_success_shared_across_different_caps": true,
+  "matched_improvements": {
+    "original_veto_in_second_rise": {
+      "tread_weight_fraction": [
+        0.7775536,
+        0.8913456
+      ],
+      "trunk_weight_fraction": [
+        0.1032306,
+        0.2481739
+      ]
+    },
+    "modified_at_same_second_rise_offset": {
+      "tread_weight_fraction": [
+        0.9545843,
+        1.0000351
+      ],
+      "trunk_weight_fraction": [
+        0.0,
+        0.0463325
+      ]
+    },
+    "minimum_off_tread_weight_fraction": 0.9770397
+  }
+}

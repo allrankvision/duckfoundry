@@ -1,0 +1,88 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "measured_support_established": false,
+  "earlier": {
+    "windows": 131,
+    "loss": 39,
+    "geometry": {
+      "loss_missed": 21,
+      "adequate_rejected": 16
+    },
+    "base_1mm": {
+      "loss_missed": 3,
+      "adequate_rejected": 16
+    },
+    "anchored_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 17
+    },
+    "midpoint_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 16
+    }
+  },
+  "additional": {
+    "windows": 60,
+    "loss": 6,
+    "geometry": {
+      "loss_missed": 6,
+      "adequate_rejected": 6
+    },
+    "base_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 8
+    },
+    "anchored_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 18
+    },
+    "midpoint_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 17
+    }
+  },
+  "reserve": {
+    "windows": 34,
+    "loss": 0,
+    "geometry": {
+      "loss_missed": 0,
+      "adequate_rejected": 0
+    },
+    "base_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 0
+    },
+    "anchored_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 10
+    },
+    "midpoint_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 8
+    }
+  },
+  "excluded_incomplete": 0,
+  "exact_duplicates_across_sources": 11,
+  "new_reference_overlap": 0,
+  "outside_development_group_prior": {
+    "windows": 83,
+    "loss": 23,
+    "geometry": {
+      "loss_missed": 11,
+      "adequate_rejected": 10
+    },
+    "base_1mm": {
+      "loss_missed": 1,
+      "adequate_rejected": 10
+    },
+    "anchored_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 11
+    },
+    "midpoint_1mm": {
+      "loss_missed": 0,
+      "adequate_rejected": 10
+    }
+  }
+}

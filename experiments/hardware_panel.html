@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuckFoundry · 硬件健康档案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#182a36;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112b39;color:white}main,header div{max-width:1110px;margin:auto;padding:22px}
+header div,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{letter-spacing:1px}h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:18px}small,.muted{color:#526671}
+section,article{background:white;border:1px solid #dfe5e8;border-radius:14px;padding:20px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}strong{display:block;font-size:26px}
+.warn{color:#913b17;background:#ffecd9;padding:4px 10px;border-radius:7px;font-weight:650}
+button,select{color:inherit;background:white;border:1px solid #bbc9d1;border-radius:8px;padding:7px 11px;font:inherit;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#14394b;color:white}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}
+td,th{text-align:right;padding:8px 10px;border-bottom:1px solid #e8edf0}th{font-weight:500;color:#526671}td:first-child,th:first-child{text-align:left}
+td button{padding:0 9px}tr.active{background:#e4f4f2}i{display:inline-block;vertical-align:middle;width:74px;background:#e8eff2;margin-right:10px;border-radius:8px}i b{display:block;background:#20837a;height:7px;border-radius:8px}
+#detail{background:#eff7f7;border-left:4px solid #20837a;padding:12px 16px;margin:14px 0}
+#events{display:grid;gap:8px;margin:12px 0}#events button{text-align:left;overflow-wrap:anywhere}
+footer{margin:18px 0;color:#526671}.tag{color:#973e1a}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr;gap:8px}main,header div,article,section{padding:13px}strong{font-size:22px}h1{font-size:24px}body{font-size:14px}select{width:100%}td:first-child,th:first-child{position:sticky;left:0;background:white;box-shadow:3px 0 4px #102b3910}.active td:first-child{background:#e4f4f2}td,th{padding:7px 6px}}
+</style>
+<header><div><b>DUCKFOUNDRY　/　M1.5</b><span id="device"></span></div></header>
+<main><div class="line"><h1>硬件健康档案</h1><span class="warn">仅离线复核 · 未授权起立</span></div>
+<p class="muted">历史快照，非实时状态。未观测到报警的关节仍需验证。</p>
+<div class="stats" id="stats"></div>
+<section><div class="line"><h2>舵机档案</h2><div><button id="all" aria-pressed="true">全部</button> <button id="sus" aria-pressed="false">待排查</button></div></div>
+<div id="detail" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>编号</th><th>状态</th><th>历史 BIT1</th><th>带载 BIT1</th><th>有效带载时间</th><th>跟踪误差 P95</th><th>第 13 轮对照</th></tr></thead><tbody id="motors"></tbody></table></div>
+<p class="muted">选择编号查看详情，窄屏可横向滑动。历史列来自事件日志，带载列只计有相邻有效反馈的上升沿，两列存在重叠，不能相加。误差受动作阶段影响，仅供比较。</p></section>
+<section><h2>轨迹报警窗口</h2><div id="events"></div><p class="muted">同帧双字段均来自同一舵机，不能单独证明器件损坏。最多回看 50 帧。卸力反馈间隔按板端采样计时，不是指令延迟。点击事件查看对应关节和采集质量。</p></section>
+<section><div class="line"><h2>采集质量</h2><select id="runs" aria-label="选择轨迹"></select></div><p id="quality"></p></section>
+<footer>数据仅覆盖已归档窗口。间隔达到 75 毫秒、丢序、跨启动或上卸力切换时不累计时长。未标定足底压力。</footer></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const d=JSON.parse(document.querySelector('#data').textContent), el=id=>document.getElementById(id)
+const ref=d.runs.find(r=>r.source===d.reference), fmt=x=>x==null?'—':x.toFixed(2)+'°'
+let selected=24,filter=false
+el('device').textContent=d.device+'　/　离线档案'
+function node(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n}
+for(const [label,value] of [['去重反馈帧',d.runs.reduce((s,r)=>s+r.frames,0).toLocaleString('en-US')],['累计观测上力', (d.runs.reduce((s,r)=>s+(r.powered_us||0),0)/1e6).toFixed(2)+' s'],['历史 BIT1 上升沿',d.history.count+' 次'],['待排查舵机',d.motors.filter(m=>m.state==='SUSPECT').length+' / '+d.motors.length]]){
+const a=node(el('stats'),'article','');node(a,'small',label);node(a,'strong',value)}
+function draw(){
+el('motors').replaceChildren()
+const max=Math.max(.01,...d.motors.map(m=>m.tracking_p95_deg))
+d.motors.forEach((m,i)=>{
+if(filter&&m.state!=='SUSPECT')return
+const row=node(el('motors'),'tr',''),b=node(node(row,'td',''),'button',m.id)
+b.onclick=()=>{selected=m.id;draw()};b.setAttribute('aria-pressed',selected===m.id)
+if(selected===m.id){
+row.className='active'
+el('detail').textContent='ID '+m.id+'　固件 '+(m.boot.fw_major??'?')+'.'+(m.boot.fw_minor??'?')+'　启动温度 '+(m.boot.temperature_c??'—')+' °C　启动电压 '+(m.boot.decivolts==null?'—':m.boot.decivolts/10)+' V　轨迹报警 '+m.alarm_frames+' 帧　离线 '+m.offline_frames+' 帧　有效带载 '+m.coded_s.toFixed(2)+' s　跟踪 P95 '+fmt(m.tracking_p95_deg)
+}
+node(row,'td',m.state==='SUSPECT'?'待排查':'未知').className=m.state==='SUSPECT'?'tag':'muted'
+for(const v of [m.historical_bit1,m.powered_bit1,m.coded_s.toFixed(2)+' s'])node(row,'td',v)
+const c=node(row,'td','');node(node(c,'i',''),'b','').style.width=(100*m.tracking_p95_deg/max)+'%';c.append(fmt(m.tracking_p95_deg))
+node(row,'td',fmt(ref.tracking_p95_deg[i]))
+})}
+function setFilter(v){filter=v;el('all').setAttribute('aria-pressed',!v);el('sus').setAttribute('aria-pressed',v);if(v&&d.motors.find(m=>m.id===selected).state!=='SUSPECT')selected=d.motors.find(m=>m.state==='SUSPECT')?.id;draw()}
+el('all').onclick=()=>setFilter(false);el('sus').onclick=()=>setFilter(true)
+for(const r of d.runs)node(el('runs'),'option',d.names[r.source]).value=r.source
+function quality(){const r=d.runs.find(r=>r.source===el('runs').value)
+el('quality').textContent=r.frames+' 帧　缺报警码 '+r.missing_codes+' 帧　序号或时钟不连续 '+(r.breaks||0)+' 处　在线掩码异常 '+r.bad_mask+' 帧　IMU 未验证 '+r.imu_unverified+' 帧'}
+el('runs').onchange=quality
+for(const e of [...d.events].sort((a,b)=>Number(b.evidence==='paired')-Number(a.evidence==='paired'))){
+const b=node(el('events'),'button',d.names[e.source]+'　ID '+e.motor+'　#'+e.seq+'　0x'+e.code.toString(16).padStart(2,'0')+(e.evidence==='paired'?'　寄存器 65 同报　'+e.voltage_v+' V　'+e.temp_c+' °C':'')+(e.history_match?'　与历史记录匹配':''))
+const c=e.context
+node(b,'div','同状态窗口 '+c.window_frames+' 帧 · '+c.positions+' 个位置读数 · 跟踪偏差 '+fmt(c.tracking_deg)+' · 下一帧报警码 '+(c.next_code??'未知')+' · 卸力反馈间隔 '+(c.next_off_ms??'未知')+' ms').className='muted'
+b.onclick=()=>{selected=e.motor;el('runs').value=e.source;quality();draw();el('detail').scrollIntoView({block:'center'})}}
+el('runs').value=d.events.find(e=>e.evidence==='paired')?.source||d.reference;quality();draw()
+</script></html>

@@ -1,0 +1,249 @@
+{
+  "schema": "duckfoundry.mode-guard/v1",
+  "offline_only": true,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "cross_compile": {
+    "target": "arduino:zephyr:unoq",
+    "program_bytes": 427532,
+    "global_bytes": 111576
+  },
+  "input": "two archived unloaded startup byte sets, synthetic feedback, in-memory UART",
+  "deployment": false,
+  "external_write_after_sample_remains_possible": true,
+  "current_effect_unknown": true,
+  "alarm_root_cause": null,
+  "candidate7": {
+    "tests": {
+      "pre_cycle_settings": {
+        "n": 6,
+        "enabled": 6,
+        "goals": 6
+      },
+      "post_cycle_settings": {
+        "n": 6,
+        "enabled": 6,
+        "goals": 6
+      },
+      "wrong_at_boot": {
+        "n": 195,
+        "enabled": 195,
+        "goals": 195
+      },
+      "changed_before_request": {
+        "n": 195,
+        "enabled": 195,
+        "goals": 195
+      },
+      "match_wrong": {
+        "n": 4,
+        "enabled": 4,
+        "goals": 4
+      },
+      "zero_both": {
+        "n": 4,
+        "enabled": 4,
+        "goals": 4
+      },
+      "invalid_boot_reply": {
+        "n": 80,
+        "enabled": 80,
+        "goals": 80
+      },
+      "alarm_at_first_enabled_sample": {
+        "n": 2,
+        "enabled": 2,
+        "goals": 2
+      },
+      "missing_heartbeat": {
+        "n": 4,
+        "enabled": 0,
+        "goals": 0
+      }
+    },
+    "enabled_using_earlier_profile": {
+      "primary": true,
+      "alternate": true,
+      "measured_legacy": true,
+      "arm_legacy": true,
+      "diagnostic": true,
+      "calibration": true
+    },
+    "request_to_end_of_enable_packet_us": 590610,
+    "maximum_synthetic_work_us": 15100,
+    "enabled_tick_work_us": 3240,
+    "overruns_to_first_target": 15,
+    "last_read_request_to_enable_us_across_axes": {
+      "40": [
+        310530,
+        590450
+      ],
+      "50": [
+        20520,
+        304380
+      ],
+      "51": [
+        20520,
+        304380
+      ]
+    },
+    "host_adapter_runs": 4,
+    "host_phases_each": {
+      "idle": 1,
+      "preparing": 22,
+      "rising": 2
+    },
+    "off_packet_one_tick_after_injected_alarm": true,
+    "active_unicast_reads": 0
+  },
+  "candidate8": {
+    "tests": {
+      "pre_cycle_settings": {
+        "n": 6,
+        "enabled": 0,
+        "goals": 0
+      },
+      "post_cycle_settings": {
+        "n": 6,
+        "enabled": 2,
+        "goals": 2
+      },
+      "wrong_at_boot": {
+        "n": 195,
+        "enabled": 0,
+        "goals": 0
+      },
+      "changed_before_request": {
+        "n": 195,
+        "enabled": 0,
+        "goals": 0
+      },
+      "match_wrong": {
+        "n": 4,
+        "enabled": 0,
+        "goals": 0
+      },
+      "zero_both": {
+        "n": 4,
+        "enabled": 0,
+        "goals": 0
+      },
+      "invalid_boot_reply": {
+        "n": 80,
+        "enabled": 0,
+        "goals": 0
+      },
+      "invalid_live_reply": {
+        "n": 200,
+        "enabled": 0,
+        "goals": 0
+      },
+      "before_own_read": {
+        "n": 26,
+        "enabled": 0,
+        "goals": 0
+      },
+      "after_own_read": {
+        "n": 26,
+        "enabled": 26,
+        "goals": 26
+      },
+      "alarm_at_first_enabled_sample": {
+        "n": 2,
+        "enabled": 2,
+        "goals": 2
+      },
+      "missing_heartbeat": {
+        "n": 8,
+        "enabled": 0,
+        "goals": 0
+      }
+    },
+    "enabled_using_earlier_profile": {
+      "primary": false,
+      "alternate": false,
+      "measured_legacy": false,
+      "arm_legacy": false,
+      "diagnostic": false,
+      "calibration": false
+    },
+    "request_to_end_of_enable_packet_us": 1780610,
+    "maximum_synthetic_work_us": 8940,
+    "enabled_tick_work_us": 3240,
+    "overruns_to_first_target": 0,
+    "last_read_request_to_enable_us_across_axes": {
+      "16": [
+        1490530,
+        1630530
+      ],
+      "17": [
+        1490530,
+        1630530
+      ],
+      "19": [
+        1340530,
+        1480530
+      ],
+      "28": [
+        1190530,
+        1330530
+      ],
+      "29": [
+        1190530,
+        1330530
+      ],
+      "33": [
+        1040530,
+        1180530
+      ],
+      "38": [
+        890530,
+        1030530
+      ],
+      "40": [
+        1640530,
+        1780450
+      ],
+      "44": [
+        290530,
+        430530
+      ],
+      "45": [
+        290530,
+        430530
+      ],
+      "46": [
+        440530,
+        580530
+      ],
+      "47": [
+        440530,
+        580530
+      ],
+      "48": [
+        590530,
+        730530
+      ],
+      "49": [
+        590530,
+        730530
+      ],
+      "50": [
+        10520,
+        740530
+      ],
+      "51": [
+        10520,
+        740530
+      ]
+    },
+    "host_adapter_runs": 4,
+    "host_phases_each": {
+      "idle": 1,
+      "preparing": 89,
+      "rising": 2
+    },
+    "off_packet_one_tick_after_injected_alarm": true,
+    "active_unicast_reads": 0
+  }
+}

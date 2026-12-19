@@ -1,0 +1,171 @@
+{
+  "schema": "duckfoundry.off-previews/v1",
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "physical_idle": true,
+  "timing_under_load_verified": false,
+  "position_targets_counted": 0,
+  "archive_delivery_counts": [
+    13,
+    15
+  ],
+  "boot_snapshot_count": 1,
+  "board_preview": {
+    "same_decisions": true,
+    "read_only": true,
+    "hardware_clearance": false,
+    "real_acceptance": false,
+    "windows": [
+      {
+        "nearest": [
+          78,
+          78
+        ],
+        "slots": [
+          null,
+          null
+        ],
+        "blocker": "Outside seated encoder range",
+        "elapsed_us": 2711.691
+      },
+      {
+        "nearest": [
+          78,
+          78
+        ],
+        "slots": [
+          null,
+          null
+        ],
+        "blocker": "Outside seated encoder range",
+        "elapsed_us": 3273.916
+      },
+      {
+        "nearest": [
+          78,
+          78
+        ],
+        "slots": [
+          null,
+          null
+        ],
+        "blocker": "Outside seated encoder range",
+        "elapsed_us": 5236.225
+      },
+      {
+        "nearest": [
+          78,
+          78
+        ],
+        "slots": [
+          null,
+          null
+        ],
+        "blocker": "Outside seated encoder range",
+        "elapsed_us": 3332.976
+      }
+    ],
+    "counters_delta": [
+      313,
+      0,
+      0,
+      0,
+      6
+    ]
+  },
+  "offline_static_imu_replay": {
+    "schema": "duckfoundry.idle-imu-replay/v1",
+    "observations": 77,
+    "reconstructed_counts_match": true,
+    "simulated_only": true,
+    "unauthenticated_load": true,
+    "static_repeated_in_harness": true,
+    "hardware_clearance": false,
+    "real_acceptance": false,
+    "vetoed_or_failed": 0,
+    "gyro_dps": [
+      0.17428,
+      1.130511
+    ],
+    "accelerometer_tilt_deg": [
+      0.360961,
+      1.417946
+    ],
+    "fused_tilt_deg": [
+      1.016469,
+      1.374846
+    ],
+    "acc_norm_g": [
+      0.962739,
+      0.988352
+    ],
+    "closest_ticks": [
+      78,
+      78
+    ]
+  },
+  "idle_http": {
+    "interval_seconds": 5,
+    "all_measured_mcu_gap_overrun_and_drop_deltas_zero": true,
+    "window_endpoint_baseline": {
+      "loop_missed": [
+        1,
+        2,
+        0
+      ],
+      "counter_span": [
+        500,
+        502,
+        500
+      ]
+    },
+    "window_endpoint_4hz": {
+      "loop_missed": [
+        9,
+        16,
+        10
+      ],
+      "counter_span": [
+        500,
+        500,
+        501
+      ]
+    },
+    "state_endpoint_0hz": {
+      "loop_missed": [
+        0,
+        0,
+        0
+      ],
+      "counter_span": [
+        505,
+        503,
+        503
+      ]
+    },
+    "state_endpoint_4hz": {
+      "loop_missed": [
+        0,
+        1,
+        3
+      ],
+      "counter_span": [
+        502,
+        505,
+        504
+      ]
+    },
+    "state_endpoint_10hz": {
+      "loop_missed": [
+        0,
+        0,
+        1
+      ],
+      "counter_span": [
+        503,
+        503,
+        505
+      ]
+    }
+  }
+}

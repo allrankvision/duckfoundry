@@ -1,0 +1,196 @@
+{
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "scope": "Exploratory replay. Repeated use of the same starts during selection. No independent hardware sample.",
+  "method": "The registered evaluator runs the original global check and a frozen profile from model feedback. The archived evaluator can fall back to its older local profile. Legacy results are retained.",
+  "replay_identical_to_paired_repeat_observer": true,
+  "initial_cycle": {
+    "cycles": 7,
+    "bilateral_all_19": 7,
+    "flat_all_19": 0,
+    "first_veto_left_tilt_deg": [
+      6.399651901920766,
+      6.674312949318513
+    ],
+    "below_90_in_final_19": 4
+  },
+  "repeated_cycles": {
+    "cycles": 28,
+    "bilateral_all_19": 28,
+    "flat_all_19": 0,
+    "first_veto_left_tilt_deg": [
+      6.336979544731003,
+      6.499402401512577
+    ],
+    "below_90_in_final_19": 0
+  },
+  "modified_transfer": [
+    {
+      "cap_deg": 2.0,
+      "counts": {
+        "paired_samples": 130590,
+        "releases": 31,
+        "series": 7,
+        "frozen_five": 6,
+        "all_original_checks_and_frozen": 0,
+        "legacy_m2_pass": 0,
+        "pre_rise_flat_19": 31,
+        "pre_rise_contact_19": 31,
+        "pre_rise_min_below_90": 0,
+        "transfer_rejected": 0,
+        "both_inertial_streams_and_registered_checks": 6
+      },
+      "truth_five": 6,
+      "legacy_cycle_reasons": {
+        "Outside seated encoder range": 31
+      },
+      "registered_cycle_reasons": {
+        "pass": 31
+      },
+      "vetoes": {
+        "short_series": 1
+      },
+      "entry_observer": {
+        "none": 30,
+        "release_geometry": 1
+      },
+      "pre_rise_minimum": 0.999289,
+      "passed_minima": {
+        "stand_us": 10630000,
+        "descent_us": 6000000,
+        "off_us": 3040000,
+        "min_off_tread_fraction": 0.9770396971390831
+      }
+    }
+  ],
+  "modified_transfer_with_two_tick_landing_adjustment": [
+    {
+      "cap_deg": 0.5,
+      "counts": {
+        "paired_samples": 12398,
+        "releases": 3,
+        "series": 3,
+        "frozen_five": 0,
+        "all_original_checks_and_frozen": 0,
+        "legacy_m2_pass": 0,
+        "pre_rise_flat_19": 3,
+        "pre_rise_contact_19": 3,
+        "pre_rise_min_below_90": 0,
+        "transfer_rejected": 0,
+        "both_inertial_streams_and_registered_checks": 0
+      },
+      "truth_five": 0,
+      "legacy_cycle_reasons": {
+        "Outside seated encoder range": 3
+      },
+      "registered_cycle_reasons": {
+        "Outside seated encoder range": 3
+      },
+      "vetoes": {
+        "short_series": 3
+      },
+      "entry_observer": {
+        "Outside seated encoder range": 3
+      },
+      "pre_rise_minimum": 0.999351,
+      "passed_minima": null
+    },
+    {
+      "cap_deg": 1.0,
+      "counts": {
+        "paired_samples": 16019,
+        "releases": 4,
+        "series": 4,
+        "frozen_five": 0,
+        "all_original_checks_and_frozen": 0,
+        "legacy_m2_pass": 0,
+        "pre_rise_flat_19": 4,
+        "pre_rise_contact_19": 4,
+        "pre_rise_min_below_90": 0,
+        "transfer_rejected": 0,
+        "both_inertial_streams_and_registered_checks": 0
+      },
+      "truth_five": 0,
+      "legacy_cycle_reasons": {
+        "pass": 4
+      },
+      "registered_cycle_reasons": {
+        "Outside seated encoder range": 4
+      },
+      "vetoes": {
+        "off_support": 4
+      },
+      "entry_observer": {
+        "unqualified_recovery": 4
+      },
+      "pre_rise_minimum": 0.997522,
+      "passed_minima": null
+    },
+    {
+      "cap_deg": 1.5,
+      "counts": {
+        "paired_samples": 20020,
+        "releases": 5,
+        "series": 5,
+        "frozen_five": 0,
+        "all_original_checks_and_frozen": 0,
+        "legacy_m2_pass": 0,
+        "pre_rise_flat_19": 5,
+        "pre_rise_contact_19": 5,
+        "pre_rise_min_below_90": 0,
+        "transfer_rejected": 0,
+        "both_inertial_streams_and_registered_checks": 0
+      },
+      "truth_five": 0,
+      "legacy_cycle_reasons": {
+        "Outside seated encoder range": 5
+      },
+      "registered_cycle_reasons": {
+        "Outside seated encoder range": 5
+      },
+      "vetoes": {
+        "off_support": 5
+      },
+      "entry_observer": {
+        "unqualified_recovery": 3,
+        "Outside seated encoder range": 2
+      },
+      "pre_rise_minimum": 0.999315,
+      "passed_minima": null
+    },
+    {
+      "cap_deg": 2.0,
+      "counts": {
+        "paired_samples": 148209,
+        "releases": 35,
+        "series": 7,
+        "frozen_five": 7,
+        "all_original_checks_and_frozen": 0,
+        "legacy_m2_pass": 0,
+        "pre_rise_flat_19": 35,
+        "pre_rise_contact_19": 35,
+        "pre_rise_min_below_90": 0,
+        "transfer_rejected": 0,
+        "both_inertial_streams_and_registered_checks": 7
+      },
+      "truth_five": 7,
+      "legacy_cycle_reasons": {
+        "Outside seated encoder range": 35
+      },
+      "registered_cycle_reasons": {
+        "pass": 35
+      },
+      "vetoes": {},
+      "entry_observer": {
+        "none": 35
+      },
+      "pre_rise_minimum": 0.999298,
+      "passed_minima": {
+        "stand_us": 10630000,
+        "descent_us": 6000000,
+        "off_us": 3040000,
+        "min_off_tread_fraction": 0.9273071166364806
+      }
+    }
+  ]
+}

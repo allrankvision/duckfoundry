@@ -1,0 +1,15 @@
+{
+  "offline_only": true,
+  "hardware_clearance": false,
+  "real_acceptance": false,
+  "groups": 7,
+  "frames": 164295,
+  "passive_samples": 10675,
+  "matched_handoffs": 28,
+  "matched_axis_values": 420,
+  "negative_cases": 22,
+  "window_samples": 71,
+  "median_samples": 44,
+  "command_lag_us": 50000,
+  "state_bytes": 2204
+}
