@@ -453,12 +453,25 @@ def run(path, mode, inject, *, measure=False, storage=None):
                 "": "m2_ring_load",
                 "queue": "m2_queue_probe",
                 "clock": "m2_queue_clock",
+                "export": "m2_live_export",
             }
             check(
                 probe in modules
                 and bool(separator) == bool(probe)
                 and (
-                    storage in ("plain", "packed")
+                    (storage in ("plain", "packed") and probe != "export")
+                    or (
+                        probe == "export"
+                        and storage
+                        in (
+                            "idle",
+                            "bulk",
+                            "sliced",
+                            "process",
+                            "original",
+                            "original_idle",
+                        )
+                    )
                     or (storage == "calibrate" and probe == "clock")
                 )
                 and measure
