@@ -454,12 +454,18 @@ def run(path, mode, inject, *, measure=False, storage=None):
                 "queue": "m2_queue_probe",
                 "clock": "m2_queue_clock",
                 "export": "m2_live_export",
+                "bounded": "m2_export_fault",
             }
             check(
                 probe in modules
                 and bool(separator) == bool(probe)
                 and (
-                    (storage in ("plain", "packed") and probe != "export")
+                    (storage in ("plain", "packed") and probe in ("", "queue", "clock"))
+                    or (
+                        probe == "bounded"
+                        and storage
+                        in ("normal", "idle", "blocked", "slow", "eof", "cancel")
+                    )
                     or (
                         probe == "export"
                         and storage

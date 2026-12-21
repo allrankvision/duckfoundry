@@ -78,7 +78,7 @@ footer{margin:2rem 0 0;text-align:right}
 <div class="summary-grid"><article><h3>真机已经做到</h3><p>XGO UNO Q 从合格低坐姿起立、站稳、受控坐下并卸力。逐轮复核连续最好 <strong>2/5</strong>。</p></article><article><h3>当前最大风险</h3><p>高位曾失力后倒。通信、失联退出和独立支撑证据均未通过。带力实验暂停。</p></article><article><h3>下一步</h3><p><a href="design-guide.html#discuss-7.2-19">19:45 卸力快照</a>中 15 路电压为 7.6–7.7 V。优先确认<a href="design-guide.html#discuss-3.2-1">独立停机</a>和控制线程身份。</p></article></div>
 <h2 id="当前计划 · 四线并行">当前计划 · 四线并行</h2>
 <p><strong>优先解除两个阻碍</strong>　确认主控卡死时能否独立停止输出，同时核对活动 Router 的程序来源与实际协商速率。把控制线程与独立卸力发送分开计时。合并现场准备，分开授权只读、部署和带力操作。暂停扩大摩擦扫描。</p>
-<p>12 月 21 日 · 实验版本 2b3e458 · 离线回归 642 项通过 · 真机仍运行原程序。优先验证<a href="m2/xgo-duck-review.md">陆吾 0.3.10</a> 的轻量查询。保留 100 Hz MCU、50 Hz 主机、75 ms 时效和独立停机要求。</p>
+<p>12 月 21 日 · 实验版本 ae8e23e · 离线回归 654 项通过 · 真机上次核对为原程序，当前供电未知。优先验证<a href="m2/xgo-duck-review.md">陆吾 0.3.10</a> 的轻量查询。保留 100 Hz MCU、50 Hz 主机、75 ms 时效和独立停机要求。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -90,8 +90,8 @@ footer{margin:2rem 0 0;text-align:right}
 <tbody>
 <tr>
 <td>A · Linux 调度</td>
-<td><a href="design-guide.html#discuss-2.4-56">轻量查询</a>缩短轮询。Mac 模拟中，同进程整批导出让依据超过 75 毫秒。<a href="design-guide.html#discuss-2.4-62">独立进程</a>两轮 3378 条均赶上下一拍。</td>
-<td>验证慢读与进程故障，核对板端资源和线程。<a href="design-guide.html#discuss-3.2-45">软件退出</a>已回放，独立停机仍待验证。</td>
+<td><a href="design-guide.html#discuss-2.4-56">轻量查询</a>缩短轮询。<a href="design-guide.html#discuss-2.4-63">导出卡住</a>时控制仍在继续。另有一次在导出前停顿 34.89 毫秒，触发<a href="design-guide.html#discuss-3.2-46">本地退出</a>回放。</td>
+<td>先查未导出时的长间隔，再核对板端线程、内存和 HTTP 慢读。独立停机仍待验证。</td>
 </tr>
 <tr>
 <td>B · 通信</td>

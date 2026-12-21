@@ -10,11 +10,11 @@
 
 **优先解除两个阻碍**　确认主控卡死时能否独立停止输出，同时核对活动 Router 的程序来源与实际协商速率。把控制线程与独立卸力发送分开计时。合并现场准备，分开授权只读、部署和带力操作。暂停扩大摩擦扫描。
 
-12 月 21 日 · 实验版本 2b3e458 · 离线回归 642 项通过 · 真机仍运行原程序。优先验证[陆吾 0.3.10](m2/xgo-duck-review.md) 的轻量查询。保留 100 Hz MCU、50 Hz 主机、75 ms 时效和独立停机要求。
+12 月 21 日 · 实验版本 ae8e23e · 离线回归 654 项通过 · 真机上次核对为原程序，当前供电未知。优先验证[陆吾 0.3.10](m2/xgo-duck-review.md) 的轻量查询。保留 100 Hz MCU、50 Hz 主机、75 ms 时效和独立停机要求。
 
 | 工作线 | 本轮结论 | 下一步 |
 |---|---|---|
-| A · Linux 调度 | [轻量查询](design-guide.html#discuss-2.4-56)缩短轮询。Mac 模拟中，同进程整批导出让依据超过 75 毫秒。[独立进程](design-guide.html#discuss-2.4-62)两轮 3378 条均赶上下一拍。 | 验证慢读与进程故障，核对板端资源和线程。[软件退出](design-guide.html#discuss-3.2-45)已回放，独立停机仍待验证。 |
+| A · Linux 调度 | [轻量查询](design-guide.html#discuss-2.4-56)缩短轮询。[导出卡住](design-guide.html#discuss-2.4-63)时控制仍在继续。另有一次在导出前停顿 34.89 毫秒，触发[本地退出](design-guide.html#discuss-3.2-46)回放。 | 先查未导出时的长间隔，再核对板端线程、内存和 HTTP 慢读。独立停机仍待验证。 |
 | B · 通信 | [真机历史](design-guide.html#discuss-2.4-57)中，在时钟速差不超过 5% 的假设下，13 条过期旧指令有 5 条在接替开始提交时已错过最后可用的一拍，8 条未定。 | 并行查提交前等待和提交后传输。[Router](design-guide.html#discuss-2.2-51) 上限 2 Mbps，实际速率未知。[缺帧](design-guide.html#discuss-2.2-53)单独核对，保留 200 毫秒取证，暂不改 SPI3。 |
 | C · 舵机 | [4 B 写](design-guide.html#discuss-7.1-8)每次理论省 0.30 毫秒，仍会沿用旧速度。第 157155 帧所在的卸力程序没有目标写入。 | 保留 6 B 写与 10 B 反馈。核对模式 4 和复位后的速度，[旧回包](design-guide.html#discuss-7.1-7)仍需排除。 |
 | D · 感知与动作 | [双髋短修正](design-guide.html#discuss-6.1-23)配对模拟未复现真机峰值。[目标不变](design-guide.html#discuss-4.1-18)也有超过静稳门槛的记录。 | 保留原修正和静稳判断，先核目标不变时的机身与头部运动。[承重](design-guide.html#discuss-6.1-21)和[翻身](design-guide.html#discuss-5.2-2)仍需验证。 |
