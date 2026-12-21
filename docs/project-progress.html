@@ -74,16 +74,307 @@ footer{margin:2rem 0 0;text-align:right}
 .flow .zoom:checked~figure svg{max-width:none}
 @media(max-width:720px){.flow .zoom:not(:checked)~figure{max-height:none}}
 </style></head><body><nav><div class="nav-inner"><span class="brand">鸭造 DuckFoundry</span><a href="target-architecture.html">目标架构</a><a href="project-progress.html" aria-current="page">开发进度</a><a href="design-guide.html">设计指导</a></div></nav><main><h1>鸭造项目开发进度</h1>
-<p class="meta">2026-12-19 · 本页汇总<a href="design-guide.html">设计指导</a>引用的实测与离线证据。任务分工见<a href="target-architecture.html">目标架构</a>。</p><div class="contents"><a href="#运动与供电">运动与供电</a><a href="#感知与自主行为">感知与自主行为</a><a href="#M3 短步端点测量 · 离线验证">M3 短步端点测量 · 离线验证</a></div>
-<div class="summary-grid"><article><h3>当前结果</h3><p>M2 自然低坐姿起立、站稳、回坐并卸力，连续最好 2/5。</p></article><article><h3>尚未通过</h3><p>两组 30 分钟卸力对照各缺 2 帧。诊断组有 12 拍反馈过期。</p></article><article><h3>下一步</h3><p>先核对供电，再分开验证状态查询开销、反馈时效与发送余量。</p></article></div>
-<h2 id="运动与供电">运动与供电</h2>
+<p class="meta">2026-12-21 · MicroDuck 目标、进度与验证计划 · <a href="design-guide.html">项目设计指导</a> · <a href="target-architecture.html">目标架构</a></p><div class="contents"><a href="#当前计划 · 四线并行">当前计划 · 四线并行</a><a href="#目标和可交付范围">目标和可交付范围</a><a href="#哪些结果改变了判断">哪些结果改变了判断</a><a href="#用户的通信问题怎样改变了排查">用户的通信问题怎样改变了排查</a><a href="#下一轮的顺序与停止条件">下一轮的顺序与停止条件</a><a href="#论文能改变哪项实验">论文能改变哪项实验</a><a href="#用户意见怎样进入下一轮">用户意见怎样进入下一轮</a><a href="#M3 短步端点测量 · 离线验证">M3 短步端点测量 · 离线验证</a></div>
+<div class="summary-grid"><article><h3>真机已经做到</h3><p>XGO UNO Q 从合格低坐姿起立、站稳、受控坐下并卸力。逐轮复核连续最好 <strong>2/5</strong>。</p></article><article><h3>当前最大风险</h3><p>高位曾失力后倒。通信、失联退出和独立支撑证据均未通过。带力实验暂停。</p></article><article><h3>下一步</h3><p><a href="design-guide.html#discuss-7.2-19">19:45 卸力快照</a>中 15 路电压为 7.6–7.7 V。优先确认<a href="design-guide.html#discuss-3.2-1">独立停机</a>和控制线程身份。</p></article></div>
+<h2 id="当前计划 · 四线并行">当前计划 · 四线并行</h2>
+<p><strong>优先解除两个阻碍</strong>　确认主控卡死时能否独立停止输出，同时核对活动 Router 的程序来源与实际协商速率。把控制线程与独立卸力发送分开计时。合并现场准备，分开授权只读、部署和带力操作。暂停扩大摩擦扫描。</p>
+<p>12 月 21 日 · 实验版本 4fbca13 · 离线回归 628 项通过 · 真机仍运行原程序。优先验证<a href="m2/xgo-duck-review.md">陆吾 0.3.10</a> 的轻量查询。保留 100 Hz MCU、50 Hz 主机、75 ms 时效和独立停机要求。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>工作线</th>
+<th>本轮结论</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · Linux 调度</td>
+<td><a href="design-guide.html#discuss-2.4-56">轻量查询</a>缩短本机轮询。Mac 最慢回调在<a href="design-guide.html#discuss-2.4-60">队列解锁后</a>仍等至少 6.936 毫秒。紧凑记录峰值较低，P99 较高。</td>
+<td>并发复测<a href="design-guide.html#discuss-2.4-61">锁外还原</a>，核对 Linux 线程。真机历史<a href="design-guide.html#discuss-2.1-37">最小余量</a>仅 4.936 毫秒，保留全程验收与<a href="design-guide.html#discuss-3.2-44">独立停机</a>要求。</td>
+</tr>
+<tr>
+<td>B · 通信</td>
+<td><a href="design-guide.html#discuss-2.4-57">真机历史</a>中，在时钟速差不超过 5% 的假设下，13 条过期旧指令有 5 条在接替开始提交时已错过最后可用的一拍，8 条未定。</td>
+<td>并行查提交前等待和提交后传输。<a href="design-guide.html#discuss-2.2-51">Router</a> 上限 2 Mbps，实际速率未知。<a href="design-guide.html#discuss-2.2-53">缺帧</a>单独核对，保留 200 毫秒取证，暂不改 SPI3。</td>
+</tr>
+<tr>
+<td>C · 舵机</td>
+<td><a href="design-guide.html#discuss-7.1-8">4 B 写</a>每次理论省 0.30 毫秒，仍会沿用旧速度。第 157155 帧所在的卸力程序没有目标写入。</td>
+<td>保留 6 B 写与 10 B 反馈。核对模式 4 和复位后的速度，<a href="design-guide.html#discuss-7.1-7">旧回包</a>仍需排除。</td>
+</tr>
+<tr>
+<td>D · 感知与动作</td>
+<td><a href="design-guide.html#discuss-6.1-23">双髋短修正</a>配对模拟未复现真机峰值。<a href="design-guide.html#discuss-4.1-18">目标不变</a>也有超过静稳门槛的记录。</td>
+<td>保留原修正和静稳判断，先核目标不变时的机身与头部运动。<a href="design-guide.html#discuss-6.1-21">承重</a>和<a href="design-guide.html#discuss-5.2-2">翻身</a>仍需验证。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>原件已核对，带力实验继续暂停。</strong> <a href="design-guide.html#discuss-7.2-17">上次缺少的六处</a>已补查，104 份原件和 54 处空缺均符合清单。<a href="design-guide.html#discuss-7.2-12">扩展板未上电</a>时主状态仍能更新，后续仍需逐路预检。应用实际加载版本和持续稳定性待核。p301 继续隔离，离线成绩不计入五轮验收。</p>
+<h2 id="目标和可交付范围">目标和可交付范围</h2>
+<p><strong>近期先把起坐做可靠。</strong> 同一控制器从实测姿态出发，在已验证的范围内自主调整、起立、保持和回坐。条件不成立时说明原因并拒绝。减少人工摆姿和逐次调参。仿真用于校准和回归，新姿态不应依赖现场重新仿真。</p>
+<p><strong>长期把动作扩展到可中断的移动。</strong> 用户希望说出“起立，左转一点，走一步，停稳后坐下”，并能中途叫停。长期目标还包括走到指定位置、看向主人、遇到遮挡或受阻时停止接近。上层动作语义保持一致，UNO Q 与未来 RK3566 分别验证驱动、时效与保护。用真机记录识别动力学和接触参数，留出整组未参与拟合的数据检验仿真预测，再回到实机验证候选。</p>
+<p><strong>当前里程碑是同一版本连续完成五轮可复核的起坐，并独立证明中断时能按阶段退出。</strong> 五轮只检验给定条件下的重复性，不能推算任意姿态或任意场地的成功率。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>已实现或已验证</th>
+<th>还缺什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>姿态控制 · 1.1、1.2</td>
+<td>起坐实验版由 Linux 约 50 Hz 发限时意图，MCU 按 100 Hz 处理本地反馈和保护。</td>
+<td><a href="design-guide.html#discuss-1.2-5">重复 IMU 回放</a>中，接管首拍拒绝输出，坐稳转卸力会等待。<a href="design-guide.html#discuss-1.2-6">一次重复可掩盖静稳中断</a>，<a href="design-guide.html#discuss-1.2-8">分段计时</a>已能在早期窗口冻结后归档后续拒发。离线复核通过，板上开销待测。卸力调度成功不能给带力动作续期。</td>
+</tr>
+<tr>
+<td>起坐与退出 · 3.1、6.1</td>
+<td>早期充电后 13 组中有 7 个完整轮次，分属 5 组。其中 <a href="design-guide.html#discuss-1.2-7">5 轮有连续 10 秒的新样本支持</a>。后来 yaw02 前两轮通过，第三轮只稳定 7.63 秒，受控回坐。<a href="design-guide.html#discuss-6.1-15">模型漏掉四次关键越限</a>。<a href="design-guide.html#discuss-6.1-17">偏航反馈不能提前预警</a>，<a href="design-guide.html#discuss-6.1-18">未越限对照也常有变化</a>。</td>
+<td>板载控制超时仍可能在高位直接卸力。独立双脚承重、滑移、外援与防跌带受力尚无完整证据。<a href="design-guide.html#fig-6.1">逐轮结果</a></td>
+</tr>
+<tr>
+<td>移动和恢复 · 5.1、5.2、8.1</td>
+<td><a href="m2/motion.md">动作请求原型</a>可在内存中核对会话、期限和终态。端点测量通过合成图对照。</td>
+<td>真机移重、单脚支撑、受控停步、转向和单步。仰卧翻身另立入口，不能复用低坐接管。</td>
+</tr>
+<tr>
+<td>感知与控制权 · 9.1、10.1</td>
+<td>电脑仿真中能在提问时取帧、遮挡时表达不确定、暂停后拒绝迟到的“继续”，重启后拒绝旧会话。</td>
+<td><a href="development.md">视觉问答</a>仅有两个样例。补光照、遮挡、运动和目标消失，逐类记误报、漏报和停止时延。在板上验证并发负载。</td>
+</tr>
+<tr>
+<td>换板 · 7.1</td>
+<td>XGO 机身可优先评估 RK3566 发意图、UNO Q 做本地闭环的方案。</td>
+<td>确认实物拓扑。完整 Pollen 机身另验关节方向、零位、总线、独立停机和标定。两种方案均未实机验收。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="哪些结果改变了判断">哪些结果改变了判断</h2>
+<p><strong>后倒原因未定。</strong> p301 第五轮高位看门狗触发，机体向左后方翻倒。最后一个进度区间少 20 帧，无法确定缺帧与保护的先后。大日志导出超时发生在倒地后。整组隔离，板端的 4 轮不计入通过数，不用这组拟合模型。次日卸力诊断定位到的发送缺口也不能倒推这次事故。</p>
+<p><strong>供电只能分阶段判断。</strong> 12 月 19 日两次卸力检查均为 7.2–7.3 V，低于项目逐路 7.5 V 实验门槛。再充电后两次检查为 8.0–8.2 V 和 8.0–8.1 V。之后两轮各 30 分钟卸力窗口最低 7.9、7.7 V。首次低压原因、带载压降和回坐期间的供电余量仍未知。<a href="design-guide.html#fig-7.2">供电记录</a></p>
+<p><strong>调度改善了时效，链路仍会漏发。</strong> 下表为 12 月 18–19 日四轮真机卸力诊断，每轮约 30 分钟，位置写入均为零。完整查询组指临时诊断程序，另有原程序低频查询对照。后两版同时改了多项条件，无法把变化归功于单个改动。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>观察量</th>
+<th style="text-align:right">完整查询</th>
+<th style="text-align:right">轻量查询</th>
+<th style="text-align:right">独立调度 rt01</th>
+<th style="text-align:right">独立调度 rt02</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旧指令引用的反馈过期（拍）</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>最老反馈 / 距 75 ms 上限的余量（ms）</td>
+<td style="text-align:right">90.102 / 超限</td>
+<td style="text-align:right">90.117 / 超限</td>
+<td style="text-align:right">70.064 / 4.936</td>
+<td style="text-align:right">70.018 / 4.982</td>
+</tr>
+<tr>
+<td>主状态缺帧 / 全部通知最终拒发（次，含主状态）</td>
+<td style="text-align:right">2 / 35</td>
+<td style="text-align:right">2 / 31</td>
+<td style="text-align:right">0 / 7</td>
+<td style="text-align:right">1 / 1</td>
+</tr>
+<tr>
+<td>MCU 采纳跳号（次）</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>后台推理漏调度 / 独立卸力漏槽（次）</td>
+<td style="text-align:right">35 / 未设</td>
+<td style="text-align:right">11 / 未设</td>
+<td style="text-align:right">17 / 1</td>
+<td style="text-align:right">9 / 1</td>
+</tr>
+<tr>
+<td>实际派发入口间隔不足 14 ms（对）</td>
+<td style="text-align:right">未按此项评估</td>
+<td style="text-align:right">未按此项评估</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">19</td>
+</tr>
+</tbody>
+</table></div>
+<p>rt01、rt02 的辅助最终拒发分别为 7、0 次。两轮都通过了卸力窗口的 75 ms 检查，但最窄余量连一拍 10 ms 都不到。第二轮相邻状态中有 8,230 / 179,998 对共用 IMU 时间戳，第一轮为 0 / 180,000。第二轮 IMU 检查点最大年龄 11.219 ms，低于本地 20 ms 条件。接管代码还会单独检查样本是否更新，需按阶段回放。<a href="design-guide.html#fig-1.2">采样图解</a> · <a href="m2/p0-realtime.md">四轮口径与版本</a></p>
+<h3>实现还缺哪些验证</h3>
 <ul>
-<li><strong>M2 起坐</strong>　充电后的 7 个完整轮次分属 5 组。后续曾在高位发生看门狗卸力，缺失记录的整组隔离，原因尚未确定。见<a href="m2/README.md">逐轮记录</a>和<a href="m2/reliability.md">故障处理</a>。</li>
-<li><strong>上电检查</strong>　12 月 19 日，原程序的 32 份部署文件校验一致。卸力状态两次检查均读到 7.2–7.3 V，低于本项目的实验门槛。已暂停持续采集，未执行动作。充电情况与测量偏差待核对。</li>
-<li><strong>板型迁移</strong>　现有起坐结果仅属于 XGO UNO Q 实验版。RK3566 方案需按机身和下位控制器分别验证。见<a href="m2/motion.md">动作接口</a>。</li>
+<li>卸力实验的 <code>m2_rt_host.py</code> 只在未使能且无接管请求时按最新帧派发。动作控制仍须引用真正参与计算的那一帧。<code>m2_local_supervisor.h</code> 已在采纳新包前和提交输出前检查时效。</li>
+<li>限制做出派发决定的时间，仍可能让实际调用相隔不足 14 ms。用同一版 <code>m2_rt_review.py</code> 重判，rt01 新列出短间隔阻断，rt02 与存档一致。改成从发送返回后再等 14 ms，在 rt02 固定时序回放中出现换源和锁内时间冲突，不能直接采用。<a href="design-guide.html#fig-2.4">派发复核</a></li>
+<li><code>verify_m2_series.py</code> 能复核计数、运动阶段、跟踪、卸力和清理。脚位来自几何估计，仍需独立的承重和外援记录。<a href="design-guide.html#discuss-6.1-14">五轮站稳复核</a>新增独立入口 <code>m2_stand_audit.py</code>。charge15 第二轮最后一次越限距首个保持采样 2.57 秒，下一拍重新计时后只剩 9.91 秒。</li>
 </ul>
-<h2 id="感知与自主行为">感知与自主行为</h2>
-<p>电脑仿真已验证提问时取帧、暂停后拒绝迟到语音、重启后拒绝旧会话。两个视觉样例只能检验问答链路，不能估算准确率。详见<a href="development.md">仿真开发记录</a>。</p>
+<h2 id="用户的通信问题怎样改变了排查">用户的通信问题怎样改变了排查</h2>
+<p><strong>保留重试、包长和 75 毫秒时限。</strong> 缺帧原因已定位到板端两次没有发送空间，仍缺现场时序来解释原因。扩窗或跳帧和提速或改用 C++ 需要分别验证。三条均在实施。本轮实测复核确认没有缺帧也会出现停顿。</p>
+<p><strong>收齐也可能过期。</strong> 离线回放里，一条指令从应用收到反馈算只过了 0.22 毫秒，算上主机排队已过 83.81 毫秒。<a href="design-guide.html#discuss-2.1-10">板端取用检查</a>时已有 99.25 毫秒。<a href="design-guide.html#discuss-2.1-24">缺帧后的回放</a>中，35 组均因旧依据过期停止，后来 672 次来包均未恢复许可。<a href="design-guide.html#discuss-2.1-25">同样连缺三帧</a>的 6 组回放，3 组通过、3 组过期。20 组过期中有 7 组<a href="design-guide.html#discuss-2.1-26">截止前收到却已错过取用</a>。</p>
+<p><strong>延迟出在哪一段？</strong> <a href="design-guide.html#discuss-2.1-28">双向传输复核</a>定位了回调晚和写完却未取用两类等待。<a href="design-guide.html#discuss-2.1-29">取用前处理</a>只对已到数据有效。<a href="design-guide.html#discuss-2.1-30">双线程交接</a>的 4 组迟报已能在收包时识别。没有新包时仍需<a href="design-guide.html#discuss-2.1-31">独立到期检查</a>，本机唤醒实测有延迟。还需验证实际输出和断能时刻。</p>
+<div class="items"><details class="item" style="min-width: 0px; overflow-wrap: anywhere;"><summary><strong>实机缺了哪一帧，为什么保留重试</strong></summary><p><strong>先区分两次事件。</strong> p301 高位卸力涉及 MCU 看门狗，任务由 Mac 经 USB ADB 启动，Linux 负责板内控制。最近采纳、指令引用的状态或 MCU 本地样本过期，都可能进入同一保护分支。缺少 20 帧，无法判定先后。没有 Mac Wi-Fi 断线的证据。<a href="design-guide.html#fig-3.1">控制路径</a></p><p><strong>rt02 缺失的是一帧上行状态。</strong> MCU 往 Linux 发的是状态，Linux 往 MCU 发的是意图。上行缺一帧可能改变下一条意图的输入，或丢掉判断上一条意图是否采纳的证据。下行少一次采纳会让执行端沿用更早的输入。这两种情况需要分别测。</p><ul>
+<li><strong>上行实测记录。</strong> 两轮 15 次主状态首发空间不足，重试救回 14 帧。按原始序号和采样时间回查，10 帧后来被卸力指令引用，其中 9 帧还记录了另一条指令的采纳。第 75082 帧第一次余 0 B，重试后记录 37237 的采纳，随后被 37238 引用。直接去掉重试会改变可用输入。<a href="design-guide.html#fig-2.2">重试与用途</a></li>
+<li><strong>相同读数的三个原因。</strong> 内存双端在连接已建立时，未轮询发送、确认未返回、对端应用未读均可让两次尝试的可写空间为零。前两组同样排队 4 段、对端额度 4 段，发送游标分别为 0、4。同锁原型在 7 个合成场景验证了 22 次尝试。收到否定应答后重传会重置游标。对端读完但还没收到额度更新，也能看到零额度。两次可写都为零，中间也可能恢复到 1024 B。<a href="design-guide.html#discuss-2.2-6">相同读数的反例</a></li>
+<li><strong>复核改变了回放方法。</strong> 强制退用前一帧时，指令 1495、1400 在下一次采纳前的旧依据至少 80.010、80.000 ms。Skydive 调用原版 <code>IdleClock.ready</code>，发现两次替换都落在已用时隙，均会被拒绝。10 处重试救回后被引用的状态也都不能在原时刻退用前帧。后续回放保留原时隙规则。</li>
+<li><strong>同一轮的两个时段。</strong> 第 157155 帧两次都余 0 B，最终缺失，90,000 次采纳仍全部可见。按下一拍采样和工作时长保守反推，缺口处旧依据年龄至多 43.665 ms。同轮较早的第 3411 拍没有缺帧，旧依据却已达 70.018 ms。缺帧与过期得分开记录。</li>
+<li><strong>下行假设回放。</strong> 每次仅省掉一个内部采纳点，其他时刻与来源不动。每轮 89,998 个位置中，rt01 有 3 处、rt02 有 5 处在下次采纳前旧依据已至少 75 ms。这八条指令都没有引用上面救回的 14 帧。它们是回归用例，不能当实测失效率，也不能预测上行缺帧后主机会怎样重选。<a href="design-guide.html#fig-2.1">实测和反例</a></li>
+</ul></details><details class="item" style="min-width: 0px; overflow-wrap: anywhere;"><summary><strong>扩窗、缩包、提速和跳帧的取舍</strong></summary><div class="scroll"><table>
+<thead>
+<tr>
+<th>选择</th>
+<th>评估和优先级</th>
+<th>决策依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调整 Bridge</td>
+<td><strong>保留原策略。</strong> 先在相同下行负载下核对确认、额度和辅助等待。</td>
+<td>模拟配对最多等 4 ms 至窗口全空，多收 76 条次拍主状态，却少收 108 条配对。仅看主状态会选错方案。<a href="design-guide.html#discuss-2.2-13">逐帧对照</a></td>
+</tr>
+<tr>
+<td>缩到一段</td>
+<td><strong>保留原包长。</strong> 两批各 96 轮离线测试。只改方法名，状态字段保持完整。</td>
+<td><a href="design-guide.html#discuss-2.4-11">短包</a>在第二批少漏 36 帧，但两组各 30 轮旧依据过期。短包组另有 8 条指令在取用前被覆盖。</td>
+</tr>
+<tr>
+<td>扩大发送窗口</td>
+<td><strong>看数据决定。</strong> 双方协商上限及对端通告都会限流。只增 MCU 内存可能不改变可写空间。</td>
+<td>若已发待确认占满且对端仍有余量，比较双端扩窗。对端通告为零则先查读取与窗口恢复。若未发排队增长，先查发送线程。拒收减少但旧依据更老也不算改善。</td>
+</tr>
+<tr>
+<td>提高线速或主机改用 C++</td>
+<td><strong>暂不调整。</strong> 历史 2 Mbps 是主机固定值，协商结果未知。见通信评审</td>
+<td>新一批 1、2 Mbps 分别未发 103、105 帧，首批相反。<a href="design-guide.html#discuss-2.2-21">分层暂停</a> · <a href="design-guide.html#discuss-2.2-22">配对检查</a>。Mac 上 C++ 处理正常帧更快，未计板端调度与排队。<a href="design-guide.html#discuss-2.2-10">提速</a> · <a href="design-guide.html#discuss-2.2-12">主机计时</a></td>
+</tr>
+<tr>
+<td>按有效期跳帧</td>
+<td><strong>限离线验证。</strong> 只对尚未发送且可被完整新值替代的普通快照试验。主状态混有回显和诊断信息，须先确保这些信息另有记录。</td>
+<td>在同一会话内按递增序号更新，始终保留真实来源。撤销、急停、首故障、卸力确认和验收证据单独保存。执行端先查旧依据再看新包，过期不续用。现有缺帧阻断继续生效。</td>
+</tr>
+</tbody>
+</table></div></details><details class="item" style="min-width: 0px; overflow-wrap: anywhere;"><summary><strong>计算、排队和取用分别影响什么</strong></summary><p><a href="design-guide.html#discuss-2.2-25">48 轮 CPU 对照</a>中，推理计算占用和接收回调变慢的影响不同。两批合计 3,117 次有入队记录的采纳，20 次新依据过期。<a href="design-guide.html#discuss-2.4-14">收到指令就判断</a>还会漏掉 7 次。</p><p><strong>推理慢和收包慢的影响不同。</strong> <a href="design-guide.html#discuss-2.1-9">两批 56 轮</a>本机联调中，推理暂停的 8 轮没有反馈过期。接收回调暂停的 8 轮全收齐，旧依据却过期 39 拍。<a href="design-guide.html#discuss-2.2-24">补入漏帧</a>会改变滤波输入，<a href="design-guide.html#discuss-2.4-13">观察时换源</a>也不能直接算成过期。先测主机接收和实际调度争用，保留原语言、速率、重试与时限。</p><p><strong>反馈及时也会跳号。</strong> 采样期暂停的离线对照中，35 轮共配对 1,089 条回调，其中 6 条在取用前被覆盖。另 1 轮停止时日志不合格，未导出。后续 36 轮离线联调逐条核对了停止通知与模拟取指，7 轮停止替代了未取用的普通指令。<a href="design-guide.html#discuss-2.4-10">停止顺序</a> · <a href="design-guide.html#discuss-2.2-20">失败记录</a> <a href="design-guide.html#discuss-2.4-9">取指对照</a></p><p><strong>收全也可能过期。</strong> <a href="design-guide.html#discuss-2.1-8">主机回调停顿</a>时，下一帧等了 57–96 ms。另在<a href="design-guide.html#discuss-2.2-23">路由停顿对照</a>中，两档速率都从第 3039 帧开始拒发，1 Mbps 组到第 3040 拍才过期，2 Mbps 组在第 3038 拍已过期。<a href="design-guide.html#discuss-2.1-7">时效复核</a> · <a href="design-guide.html#discuss-2.1-4">旧依据过期</a> · <a href="design-guide.html#discuss-2.4-8">收到却没采纳</a>。缺帧处置部分采纳，保留重试、时效和顺序检查，缺帧仍阻断验收。</p><p><strong>怎样按时效做判断。</strong> 在同一个 MCU 时钟上，用 75 ms 分别减去旧指令沿用时长和它引用的反馈年龄，取较小值作为这两项的剩余时间。回放时再与下一次可替换之前的实际检查间隔比较。若间隔达到或超过剩余时间，标记本次更新无法承受这段等待。这个指标只用于选出压力用例。实际执行还要满足本地传感器、任务期限和硬保护条件，不能到期后继续等待。</p></details></div>
+
+
+
+
+
+
+
+
+
+
+
+<h2 id="下一轮的顺序与停止条件">下一轮的顺序与停止条件</h2>
+<p>项目复评会话统筹控制器、仿真、证据复核和交付。控制器线负责板端和控制实现，Skydive 线提供独立判断和反例。按页首四线并行推进。原 P0 通信和 P1 安全退出仍是实机前置条件，P3 微振归入 D 线。每轮给出版本、相同条件下的前后对照和仍未排除的解释。</p>
+<p><strong>怎样减少现场操作？</strong> Codex 先用存档和离线测试排查。接机时一次说明本批范围、时限、次数和停止条件，获准后自行完成核对、清理与记录。遇到充电、接线、调整支撑或必须在场看护时，再集中说明需要人做什么、何时可以离开。只读检查不包含部署、重启或动作，异常即停。详见<a href="design-guide.html#item-7.2">实机协作约定</a>。</p>
+<p><strong>何时上真机？</strong> 现场条件决定答案时，先做能回答问题、风险可控的小实验。12 月 20 日已按授权完成<a href="design-guide.html#discuss-7.2-2">只读核查</a>和 20 秒卸力观测。临时转发已清理。<a href="design-guide.html#discuss-7.2-3">周期电压可能沿用旧值</a>，<a href="design-guide.html#discuss-7.2-4">逐路极值记录</a>已通过离线回放与<a href="design-guide.html#discuss-7.2-5">同批读回、导出复核</a>。<a href="design-guide.html#discuss-7.2-6">同拍计时</a>已修复临时诊断少算超时的问题，实际余量待测。<a href="design-guide.html#discuss-7.2-7">恢复清单</a>离线联测发现恢复确认重复发包，候选遇到恢复即终止采集。<a href="design-guide.html#discuss-7.2-8">早期 M2X1 预检</a>核对 100 份原件与 44 条空缺。本机整包替换识别 61 处差异，122 组临时目录恢复通过。现场需另核对应用依赖、Router 进程、连接和实际卸力。本轮授权已用完，后续先说明供电、支撑、操作范围和停止条件。p301 继续隔离。</p>
+<ol>
+<li><strong>P0 通信。</strong> <a href="design-guide.html#discuss-2.1-18">2,004 帧全部收齐</a>，仍出现约 360 毫秒相同指令回显。先对照仅在结束后读一次和中途再读一次，记录同一时钟的解码、取锁、编码与派发。保持原速率、包长、重试和 75 ms 时限。</li>
+<li><strong>P1 本地退出。</strong> 带力测试暂停，仍缺<a href="design-guide.html#discuss-3.2-23">独立断能</a>和外部支撑证据。<a href="design-guide.html#discuss-3.2-34">UNO Q 计时器</a>可用于提醒。<a href="design-guide.html#discuss-3.2-35">模拟端口测试</a>中，写入前可拦住过期指令，但串口卡住时控制任务无法发出卸力请求。</li>
+<li><strong>另获授权后才做卸力复测。</strong> 先复核机体、接头、电源与逐路卸力。建议同版交错对照，保持后台推理、全部辅助通道和定期轻量查询，至少复测两个独立的 30 分钟窗口。比较诊断后、配对后和其他时段。要求原复核器无阻断项（包括实际派发间隔、推理漏调度、辅助拒发、取指覆盖和主状态完整性），逐拍报告余量和晚一拍反例。任何过期、缺帧、漏槽或异常均留档。仅多测两轮无法证明最坏负载有保证。</li>
+<li><strong>分阶段评估带力条件。</strong> 先验证独立停机及向后、侧后防跌，确认带载供电余量，按阶段验证取消和失联退出。普通回坐约需 9–10 秒，不能用延长看门狗替代。硬故障优先。同步记录双脚承重、身体接触、滑移、外援及防跌带受力。无证据阶段不启用自主回坐。</li>
+<li><strong>冻结版本后从零计五轮。</strong> 同机、同标定、同一入口和地面，每轮在 12.5 秒截止前连续站稳 10 秒，受控回坐，跟踪误差不超过 4°，下降不超过 0.10 m/s。卸力前后各稳定至少 3 秒，核对 15 路卸力、14 路增益恢复和独立支撑记录。中断即拒收，关键记录缺失列证据不足。通过后先验证双脚着地、抬脚和落脚阶段的停步，再验转向、单步和位移，最后接入感知任务。<a href="m2/README.md">原始判据</a></li>
+</ol>
+<p><a href="design-guide.html#discuss-6.1-9">四轮停止</a>都在站立时超出角速度限制，剩余时间不足以重新稳定 10 秒。<a href="design-guide.html#discuss-6.1-10">关节对照</a>在原六轮覆盖 20 次新越限，<a href="design-guide.html#discuss-6.1-11">另八轮</a>却漏掉全部 7 次。停止将其用作通用预警候选，<a href="design-guide.html#discuss-6.1-12">双髋单帧修正</a>也见于成功轮。<a href="design-guide.html#discuss-6.1-13">七轮站稳超时</a>中四轮优先查绕竖轴的晃动。charge15 第二轮保留为混合方向反例。</p>
+<p><strong>再次接管看当前坐姿。</strong> <a href="design-guide.html#discuss-6.1-8">六轮卸力记录</a>中只有 yaw02 前两轮接着准备。两次上力首帧目标都与 15 路编码器位置一致。保留 11 刻度稳定性限制。</p>
+<p><strong>P3 与模型验证并行。</strong> <a href="design-guide.html#discuss-4.1-13">初步筛选</a>后，<a href="design-guide.html#discuss-4.1-14">四次起坐复核</a>发现，头和躯干一起转也能出现画面横移。实际摆角仍缺同步标定。<a href="design-guide.html#discuss-6.1-6">另两批历史回放</a>均低估了保持阶段的角速度峰值。<a href="design-guide.html#discuss-6.1-7">yaw02 对时复核</a>也发现模型高估的片段。<a href="design-guide.html#discuss-4.1-15">三次竖轴越限</a>中一次偏航反馈未变。<a href="design-guide.html#discuss-4.1-16">偏航变化减小</a>后仍有晚发越限，暂不调增益。需同步测量头部、机身和双脚接触，再用独立批次验证。</p>
+<div class="items"><details class="item" style="min-width: 0px; overflow-wrap: anywhere;"><summary><strong>P0 派发、读回和双向流量</strong></summary><p><strong>新指令到了，为什么还要停？</strong> <a href="design-guide.html#discuss-2.1-22">候选保护回放</a>中，64 轮先因旧反馈过期停止，其中两轮同拍已有新鲜指令。<a href="design-guide.html#discuss-2.1-21">原模拟记录</a>中的 20 条过期新指令都出现在各轮首次停止之后。</p><p><strong>真机记录还缺什么？</strong> <a href="design-guide.html#discuss-2.1-19">第 10787 帧</a>解码后 8.23 毫秒就记录了。按 1% 短时时钟假设，解码后取时距采样已至少 330 毫秒。<a href="design-guide.html#discuss-2.1-20">卸力指令 4968</a>若引用反馈，最新可能是 10783 帧，接收时是否过期未知。</p><p><a href="design-guide.html#discuss-2.4-28">停止时取消等待</a>已在本机验证。堵塞持续时终止包也发不出，仍需独立核对实际卸力。</p><p><a href="design-guide.html#discuss-2.4-29">重连后仍能接收反馈</a>也可能发不出终止包。本机复现旧发送报错清掉新连接标志。另八轮重连中，旧回调延后约 3 秒仍触发普通卸力包。按入队时间和连接核对后全部拦截。模拟快速重连时，写入前还要复核连接，即使包龄只有约 8 毫秒。板端版本待核。</p><p><a href="design-guide.html#discuss-2.4-30">只看回显会误判</a>。本机 24 次拒发中，20 次候选编号被新包复用。另查四批历史实测，19 个过期拍里有 17 拍的下一指令没有跳号，其中 3 拍在 Linux 开始派发前就已错过上一拍取用。<a href="design-guide.html#discuss-2.4-16">固定时序回放</a>中，改用派发前最新反馈仍有 5 拍过期。<a href="design-guide.html#discuss-2.4-31">提前发送的机会</a>有 3 处无需挪动相邻派发，另 2 处受时隙与间距限制。整批重排仍漏 10 个时隙。固定等下一帧会让其他拍迟到，暂不采用。</p><p><strong>先看实测。</strong> <a href="design-guide.html#discuss-2.4-22">末次快照后</a>出现约 203 毫秒的回调间隔，只能定位到 85 个间隔内。此前约 181 毫秒的<a href="design-guide.html#discuss-2.4-19">回调间隔</a>中，上一帧从解码后到记录前就经过约 180.6 毫秒。<a href="design-guide.html#discuss-1.2-4">重复 IMU</a>没有持续冻结。<a href="design-guide.html#discuss-2.4-21">Mac 对照</a>显示中途导出会干扰观测，<a href="design-guide.html#discuss-2.4-23">缓存回放</a>已保留首份快照起的 999 帧。<a href="design-guide.html#discuss-2.4-24">控制器联测</a>缩短了收尾，但生成整份响应仍伴随漏调度。<a href="design-guide.html#discuss-2.4-20">分段编码</a>在 Mac 上<a href="design-guide.html#discuss-2.4-25">延后执行</a>，18 个窗口未见漏调度，但<a href="design-guide.html#discuss-2.4-26">持锁对照</a>仍会漏调度。<a href="design-guide.html#discuss-2.4-27">发送移出控制锁</a>后，本机堵塞期间 54 帧反馈全部处理完，但停止仍须等发送返回。实机等待时长未知。</p><p><strong>模拟为何没再发？</strong> <a href="design-guide.html#discuss-2.2-35">三轮共漏 4 帧</a>，下一拍到期和预算耗尽各占两帧。<a href="design-guide.html#discuss-2.2-36">直接记录重试判断</a>后，65 毫秒暂停对照中两档速率各漏 15 帧，均在等待后用完预算。<a href="design-guide.html#discuss-2.2-37">无驱动候选</a>已通过离线构建，能关联最近一次累计确认与重试。<a href="design-guide.html#discuss-2.2-38">五种停顿</a>在两档模拟速率下均能造成连续五帧拒发，<a href="design-guide.html#discuss-2.2-39">两轮真机时钟复核</a>均排除全程固定比例换算，<a href="design-guide.html#discuss-2.2-40">编号回绕后的核对</a>已在模拟中通过，实机还缺同一段的两端记录。</p><p><a href="design-guide.html#discuss-2.2-44">累计统计会漏掉停读</a>。50 毫秒间隔回放未能确认超过 1 KiB 的积压，需保留逐段证据。<a href="design-guide.html#discuss-2.2-43">Router 版本待现场核对</a>。启动参数和状态页常量都不能证明实际通信速率。<a href="design-guide.html#discuss-2.2-42">确认返回时，上层读完了吗？</a> 模拟中有 1091 段先写回确认，后读完。上层暂停时最低还剩一段，原包需要两段。</p><p><strong>注册占了多少空间？</strong> <a href="design-guide.html#discuss-2.2-41">模拟中的注册请求</a>占一段时，单独腾出这段仍差 6 字节。缩包也有漏帧。模拟<a href="design-guide.html#discuss-2.1-15">前两轮</a>有过期，<a href="design-guide.html#discuss-2.1-17">第三轮</a>没有过期，仍有 6 次周期超限。</p><p><strong>第三轮模拟缺了哪一帧？</strong> 第 106662 帧被拒发时，四段待确认。<a href="design-guide.html#discuss-2.2-34">确认包</a>在本机限速器中停留了约 3.13 毫秒。仅查<a href="design-guide.html#discuss-2.4-18">提交相隔 20 毫秒的记录</a>会漏掉这次跳号。另用回放检查<a href="design-guide.html#discuss-2.2-33">记录满了保留哪些证据</a>。</p><p><strong>定位到哪一步才算有依据？</strong> <a href="design-guide.html#discuss-2.1-16">轮询、写入和读取</a>分别暂停，局部记录和全量记录逐项吻合。两边独立核对<a href="design-guide.html#discuss-2.2-32">每帧的字节边界</a>，防止把写前停顿归到写后。</p><p><strong>写得早，也可能用得晚。</strong> <a href="design-guide.html#discuss-2.2-31">提前轮询</a>把无注入时目标帧的等待缩到 1 微秒。模拟控制循环暂停时，即便提前读完两段，<a href="design-guide.html#discuss-2.4-17">恢复后取用</a>仍已过期。两轮长窗分别要查限速器出口后与<a href="design-guide.html#discuss-2.4-16">入口前</a>的停顿。</p><p><strong>两轮都没通过。</strong> <a href="design-guide.html#discuss-2.1-14">减少记录开销</a>后，内存回收变少，仍连续四拍过期。第二轮<a href="design-guide.html#discuss-2.2-30">两个缺帧处</a>的提交间隔都不到 10 ms。最长空档却在没缺帧的位置。首轮的<a href="design-guide.html#discuss-2.1-11">晚到 36 微秒</a>和<a href="design-guide.html#discuss-2.2-27">第六页被拒</a>仍保留。</p><p><strong>记录也有开销。</strong> <a href="design-guide.html#discuss-2.1-12">回收对照</a>发现 22 次长空档中有 14 次没有同时回收。重建 67.9 万条记录时，<a href="design-guide.html#discuss-2.1-13">预分配</a>缩短了回收时间，建表时间却变长。</p><p><strong>记录完整和发送成功分开看。</strong> <a href="design-guide.html#discuss-2.2-28">重放原顺序</a>可以多留 16 行主异常，代价是少留 18 行辅助明细。<a href="design-guide.html#discuss-2.2-29">12 轮短窗</a>的异常都能读回，仍有 54 组主状态最终拒发。诊断结果不能用于验收。</p><p><strong>长窗记录仍有缺口。</strong> 本机 434 行异常与重试明细只存下 96 行，未保留后续 7 组主状态异常。原始逐次记录另存，只用于离线复核。<a href="design-guide.html#discuss-2.2-26">容量对照</a>保留了更多主异常，但遗漏时仍拒收。<a href="design-guide.html#discuss-2.4-15">最后一帧</a>在停止返回后才入队，没有进入控制流程。</p><p>两轮卸力记录各有 90,000 次采纳。若等后继帧并逐条发送，10 个重试位置都要推迟下次发送，3 个还至少推迟再下一次 0.945–1.746 ms。若跳过整槽并固定后续采纳，这 10 处旧依据年龄上界最高 63.704 ms，另两处压力样本却会超期。保留重试。<a href="design-guide.html#discuss-2.4-5">等待的影响</a> · <a href="design-guide.html#discuss-2.4-6">跳槽的代价</a></p><p><strong>分批读回已通过本机对照。</strong> 6,237 次往返降到 163 次，双读和末尾复验保留。本机加入 100 Hz 上报后，读回期暂停 95 ms 的 12 轮均拒收。暂停 65 ms 的 12 轮都能读完，MCU 的旧依据却都已过期。下一步用板端时序核对。<a href="design-guide.html#discuss-2.2-19">跨页中断</a> · <a href="design-guide.html#discuss-2.1-6">指令时效</a> · <a href="design-guide.html#discuss-2.2-18">共享通道</a> · <a href="design-guide.html#discuss-2.2-17">停止与读回</a> · <a href="design-guide.html#discuss-2.2-16">分页验证</a> · <a href="design-guide.html#discuss-2.2-15">原预算</a> · <a href="design-guide.html#discuss-2.2-7">重传</a> · <a href="design-guide.html#discuss-2.2-8">完整性</a> · <a href="design-guide.html#discuss-2.2-11">归属</a></p><p><strong>双向流量会改变缺帧位置。</strong> 54 组模拟中，加入下行指令后新增 57 个缺口，恢复 42 个。两组按序采纳，旧依据仍有 4 拍过期。保留重试，逐拍核对新旧来源，不调整生产相位。<a href="design-guide.html#discuss-2.2-14">逐帧对照</a> · <a href="design-guide.html#discuss-2.1-5">新旧依据</a> · <a href="design-guide.html#discuss-2.4-7">取指前后</a></p><p><a href="design-guide.html#discuss-2.4-12">滚动记录</a>已通过长窗口合成测试，保留首次异常前后最多 40 拍。两端按同一帧号和尝试号关联，各用本机时钟计算间隔。MCU 留取排队、发送游标、轮询、确认与额度变化。Linux 记录接收、发布、解锁、内存回收、推理、决策和发送。核对实际回调、取指与采纳。按顺序单独改变发送时机、包长、窗口，逐次报告拒发原因、最坏年龄和辅助最长等待，证据不足单列。</p></details><details class="item" style="min-width: 0px; overflow-wrap: anywhere;"><summary><strong>P1 停止、重连和重新授权</strong></summary><p><a href="design-guide.html#discuss-3.2-36">15 路读回</a>只能确认软件检查通过。已能离线标出整段回包中的冲突。仍缺真机逐字节记录和独立的卸力证据。</p><p><strong>停止路径如何复核？</strong> <a href="design-guide.html#discuss-3.2-33">漏看一拍</a>时，2,270 对模拟检查点中有 1,085 对已经过期。<a href="design-guide.html#discuss-3.2-32">跨帧复核</a>能拒绝错配，<a href="design-guide.html#discuss-3.2-31">独立进程</a>仍可能迟报。<a href="design-guide.html#discuss-3.2-29">串口计数</a>不能证明目标送达。</p><p>按问题查看<a href="design-guide.html#discuss-3.2-15">恢复后补记</a>、<a href="design-guide.html#discuss-3.2-25">双进程停顿</a>、<a href="design-guide.html#discuss-3.2-26">剩余时限</a>、<a href="design-guide.html#discuss-3.2-27">停止页</a>、<a href="design-guide.html#discuss-3.2-28">提交复查</a>和<a href="design-guide.html#discuss-3.2-30">故障锁存</a>。</p><p><strong>写入前还能撤回吗？</strong> <a href="design-guide.html#discuss-2.1-22">归档姿态会话</a>在两次模拟中被新包覆盖了旧依据的超时。 <a href="design-guide.html#discuss-2.1-23">保留旧反馈</a>能拦下组包期间过期的指令。<a href="design-guide.html#discuss-3.2-22">末次检查后</a>再注入故障，10 例都先调用了模拟写入。仍需独立停机。</p><p><strong>停止是否被取用？</strong> <a href="design-guide.html#discuss-3.2-21">Bridge 本机验证</a>中 9 次停止都正常返回，仅 3 次对端收到终止包。<a href="design-guide.html#discuss-3.2-24">MCU 记录候选</a>已区分覆盖与采纳。单次离线读回拒绝旧页、迟到和启动标识变化。启动标识重复、同号请求身份与实际卸力仍待验证。</p><p><strong>停止请求已提前。</strong> 原程序任一服务关闭出错都可能跳过停止。离线候选<a href="design-guide.html#discuss-3.2-19">先发停止信号</a>，再逐项清理，并单独报告<a href="design-guide.html#discuss-3.2-20">日志写入失败</a>。传输卡住时仍不能保证退出。</p><p><strong>停止后还会发包吗？</strong> 原程序可能在终止通知后<a href="design-guide.html#discuss-3.2-17">再发一包</a>。<a href="design-guide.html#discuss-3.2-18">第二版候选</a>在离线复测中拦住了迟发。若传输层静默丢包，主机仍可能报告成功。送达、取用和实际卸力各需独立证据。</p><p><strong>停止信号拦不住已进入的调用。</strong> 两轮<a href="design-guide.html#discuss-3.2-16">主机线程对照</a>都能拦住信号后新发起的派发，已经在途的卸力包仍先提交。停止请求排队也不保证控制任务能及时取用。</p><p><a href="design-guide.html#discuss-3.2-13">计算中停止</a>在本机四轮均抢在推理返回之前。<a href="design-guide.html#discuss-3.2-14">串口等待</a>仍未看到独立保障。先核对驻留驱动、停机路径和外部反馈。正常回坐与故障退出分别评分。等时取消补偿的 12 个仿真反例中，右脚仅 1 个评分点没过接触门槛，双脚总承重却连续 111 帧不足。把准备阶段与卸力后的摩擦条件分开，96 条仿真中两种方案各有反例。另测固定低坐参考，192 组中 33 组改善、32 组退步，正常单轮通过数下降，暂不采用。另测足底方向，补回原高度的 8 组仍在起立时停止。<a href="design-guide.html#discuss-3.1-13">起立时的俯仰</a> 能提前区分这组反例。仿真踝部补偿让中间角度组正常单轮从 24/36 增至 32/36，尚未实测。<a href="design-guide.html#discuss-3.1-14">12 组站稳计时清零</a> 均因角速度超限。另试双髋微调，新角度 6 组退步，暂不采用。<a href="design-guide.html#discuss-3.1-15">五帧起立判别</a> 在首拍偏低 1° 时从 34/68 增至 42/68，持续偏差仍未解决。<a href="design-guide.html#discuss-3.1-16">回看六段站立</a>，低运动窗口内左脚最小余量为 0.196°，需要独立角度参考。<a href="design-guide.html#discuss-3.1-17">仿真把左右脚判反</a>。固定偏移在另八段中误报 1034 帧，暂不采用。<a href="design-guide.html#discuss-3.1-18">修正分轴增益、比较接触设置</a> 后仍漏报多数几何越限。<a href="design-guide.html#discuss-3.1-19">平衡修正提前启动</a> 4 帧后清除，整段指令未变。<a href="design-guide.html#discuss-3.1-4">分脚支撑</a> · <a href="design-guide.html#discuss-3.1-5">分阶段对照</a></p><p><strong>膝角与移重补偿仅用于仿真。</strong> 72 组正常单轮由 18 组通过增至 48 组，另 72 组中断后低位合格由 21 增至 48。追加试验的 4 组移重反例已通过，足底偏移 −1.5 毫米的 24 组仍未达标。</p><p>四个已知起点共 384 条回顾仿真，原补偿低位合格 72/192，等时固定 96/192。直接核对触发标志后，未触发的 96 对无变化，触发组 36 对改善、12 对退步、48 对不变。现有 53 份起点中 52 份有效，仅 46 组编码器读数，未确认有独立新整轮。<a href="design-guide.html#discuss-3.1-6">触发与退步</a></p><p><strong>停止会取消本轮排队启动。</strong> 离线候选在重连后补记退出，跨期报告作废。<a href="design-guide.html#discuss-3.2-9">入口就绪前收到的启动</a>已拒绝。另有<a href="design-guide.html#discuss-3.2-10">跨入口转交的反例</a>，已查<a href="design-guide.html#discuss-3.2-11">路由选定时机</a>，现场行为待核。无驱动版加入<a href="design-guide.html#discuss-3.2-12">舵机帧检查</a>，独立停机未验，带力暂停。<a href="design-guide.html#discuss-3.2-8">重连清理</a> · <a href="design-guide.html#discuss-3.2-6">重注册</a> · <a href="design-guide.html#discuss-3.2-7">旧请求</a> · <a href="design-guide.html#discuss-3.2-5">接收受阻</a> · <a href="design-guide.html#discuss-3.2-3">排队启动</a> · <a href="design-guide.html#discuss-3.2-4">清队边界</a> · <a href="design-guide.html#discuss-3.2-1">停止排队</a> · <a href="design-guide.html#discuss-3.2-2">末次检查</a></p><p><strong>卸力后仍需确认授权。</strong> <a href="design-guide.html#discuss-3.1-12">归档姿态程序</a>模拟中有 24 组故障后重新输出目标，保留故障的候选为零。另测旧反馈到期时同拍换包，归档版接受 40 组，先查旧反馈的候选均拒绝。<a href="design-guide.html#discuss-3.1-7">最终复查</a>拦下 6 组误确认。闭环仿真中 12 组仅 3 组通过支撑与静稳检查。高位退出和重启后授权仍待验证。 标识候选已离线编译。同进程内拒绝重复，清空历史后相同首值仍能通过。核对复位清队和重新授权。<a href="design-guide.html#discuss-3.1-11">标识复用</a> · <a href="design-guide.html#discuss-3.1-7">二次故障</a> · <a href="design-guide.html#discuss-3.1-8">停顿</a> · <a href="design-guide.html#discuss-3.1-9">重启反例</a> · <a href="design-guide.html#discuss-3.1-10">新授权</a></p></details><details class="item" style="min-width: 0px; overflow-wrap: anywhere;"><summary><strong>头晃、模型误差和跨板适配</strong></summary><p><a href="design-guide.html#discuss-6.1-4">归档复核</a>发现两份归档共用三批输入，增益和开发、留出分组完全重合。<a href="design-guide.html#discuss-4.1-9">同增益跨批对照</a>只支持同一 IMU 的高频同步关系。<a href="design-guide.html#discuss-6.1-5">进入保持前后</a>，角速度误差相对零预测发生反转。后续按阶段评价，按增益和初态留出独立整批。先核对髋部残余力矩、躯干触地及分脚载荷，再按起立、站稳、下降、释放阶段，分别注入缺状态、指令晚到、重复 IMU、授权中断与第二故障。旧任务不得恢复或加分。任何原通过场景退步都要保留并阻断候选。</p><p><strong>头在转，还是整机在晃？</strong> 现场观察已纳入测量计划。17 个历史片段里，头部只有偏航读数变化，<a href="design-guide.html#discuss-4.1-7">其余关节</a>读数未变。头相对机身的<a href="design-guide.html#discuss-4.1-6">模型转角跨度</a>最大约 0.53°。<a href="design-guide.html#discuss-4.1-8">机身慢摆最明显时</a>，偏航读数也没变。标记过小可能<a href="design-guide.html#discuss-4.1-11">漏报或误报</a>。<a href="design-guide.html#discuss-4.1-12">三标记对照</a>已完成合成复核，缺少同一时钟下的现场记录，暂不调增益。</p><p>头部偏航约 3–6 Hz，惯性通道约 27 Hz。仅凭 100 Hz 采样不能排除混叠。<a href="design-guide.html#discuss-1.2-3">同一份快照</a>可能跨拍复用。合成 27 Hz 改按主状态时刻拟合，有 168 个窗口反选 73 Hz。<a href="design-guide.html#discuss-4.1-10">对照与局限</a>已知带宽、两条正弦的合成双时钟试验，36 个留出试次都能分辨候选带。公共标记对齐仍不能排除转换延迟。参考端也会混叠。diag01 的 IMU 时间戳写在读取结束后，打主状态时间戳时软件快照的中位年龄为 5.328 ms。<a href="design-guide.html#discuss-4.1-5">打点位置</a></p><p>下一轮先确认硬件转换时刻、通带、抗混叠和群延迟，再同步观察头身相对运动和足底接触，按整轮留出验证。<a href="design-guide.html#discuss-4.1-3">采样反例</a>现有数据不足以判定 32 号舵机损坏或修改增益。<a href="design-guide.html#fig-4.1">频谱</a></p><p><strong>跨板通信预算。</strong> UART 问题涉及 Pollen 的 15 路舵机。按 <a href="https://emanual.robotis.com/docs/en/dxl/protocol2/">ROBOTIS 协议 2.0</a> 的普通同步写、同步读估算，1 Mbps、8N1 下各写读 4 B 的传输下限为 3.43 ms。回读增至 10 B 时为 4.33 ms。仍须实测换向、等待、重试和调度。这条总线与 UNO Q 的 Linux 和 MCU 之间的 Bridge 分开评估。<a href="design-guide.html#discuss-7.1-3">每拍用时</a></p></details></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h2 id="论文能改变哪项实验">论文能改变哪项实验</h2>
+<p><a href="https://allrankvision.github.io/robotics-research-digest/?topic=real-time-control">Robotics Research Digest 实时控制专题</a>提供调度与测试设计的线索。直接讨论闭环年龄与队列取舍的两篇另列为补充。论文中的任务、硬件和指标不能替 MicroDuck 决定超时或验收阈值。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>出处</th>
+<th>可移用的方法</th>
+<th>本项目的验证问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://allrankvision.github.io/robotics-research-digest/?edition=2026-12-18">12 月 18 日</a> · <a href="https://arxiv.org/abs/2612.25287">RUABench</a></td>
+<td>推理等待时让物理仿真继续走</td>
+<td>将实测等待序列注入闭环，对照理想时钟，比较首次过期、失稳和退出阶段。</td>
+</tr>
+<tr>
+<td>同期 · <a href="https://arxiv.org/abs/2612.24688">TSV</a></td>
+<td>慢规划与快速执行分开，异步核验后清除旧动作</td>
+<td>在换任务、撤销和重连边沿注入迟到结果，确认旧代次无法再次执行。</td>
+</tr>
+<tr>
+<td>同期 · <a href="https://arxiv.org/abs/2612.26425">TwinTrial</a> 与 <a href="https://arxiv.org/abs/2612.25700">WMsysID</a></td>
+<td>相同起点逐次配对，检查多步误差和参数能否辨识</td>
+<td>输出一旦分叉就改用闭环仿真。整组留出，列误放行、误拒和证据不足。多组参数同样吻合时保留范围。</td>
+</tr>
+<tr>
+<td><a href="https://allrankvision.github.io/robotics-research-digest/?edition=2026-12-19">12 月 19 日</a> · <a href="https://arxiv.org/abs/2612.28978">ForceLab</a></td>
+<td>对照瞬时受力与受力历史</td>
+<td>仅借用实验设计。用独立测力基准核对卸力前后短暂失载，避免用单点接触替代持续承重。</td>
+</tr>
+<tr>
+<td>专题外 · <a href="https://arxiv.org/abs/2106.00415">Age of Loop</a></td>
+<td>从当前动作追到真正产生该动作的输入</td>
+<td>同时记录指令沿用时长与输入年龄，防止心跳替旧动作续期。</td>
+</tr>
+<tr>
+<td>专题外 · <a href="https://arxiv.org/abs/1506.08637">峰值信息年龄与队列替换</a></td>
+<td>在新值到达前看旧值年龄，比较是否替换排队中的旧快照</td>
+<td>比较重试、替换和扩窗的峰值与过期次数。排队模型无法保证本机零缺帧。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="用户意见怎样进入下一轮">用户意见怎样进入下一轮</h2>
+<p><a href="design-guide.html#discuss">看图讨论</a>覆盖 7 项未解决和 8 项验证中的问题。选「仅存草稿」留在本机。预览并确认后，才将这一条连同图名、日期和版本交给项目。</p>
+<p>本页汇总可公开的研究结论。个人意见和新增回执保留在本机共享台账。</p>
 <h2 id="M3 短步端点测量 · 离线验证">M3 短步端点测量 · 离线验证</h2>
 <p>固定相机拍下静止起点和静止终点，分别估算地面 1 号标记和躯干 0 号标记的空间位置，把躯干标记中心的位移投影到地面。0 号标记解码后的上边从左到右须对准鸭子前方。结果以起始朝向为准，前、左为正。两帧之间是否曾跌倒、是否已使能、停稳时长与停距仍由同轮视频和遥测核对。</p>
 <div class="scroll"><table>

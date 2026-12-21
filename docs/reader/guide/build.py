@@ -12,7 +12,7 @@ import feedback
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent.parent
 FIGURES = ("figures.js", "communication_figures.js", "platform_figures.js",
-           "motion_figures.js", "sensing_figures.js")
+           "motion_figures.js", "sensing_figures.js", "discussion_figures.js")
 COLORS = {"未解决": "bad", "验证中": "open", "已解决": "ok"}
 
 
@@ -83,6 +83,49 @@ def bold(text):
     return re.sub(r"\*\*(.*?)\*\*", r"<strong>\1</strong>", escape(text))
 
 
+def feedback_view(history):
+    rows = feedback.records(DOCS.parent)
+    # Editorial summaries are separate from signed receipts. Never attach a
+    # snapshot to a changed history, an empty inbox or a different revision.
+    briefs = {}
+    source = json.loads((HERE / "briefs.json").read_text(encoding="utf-8"))
+    for row in rows:
+        key = row["note"]["id"]
+        brief = source.get(key)
+        if brief and feedback.fingerprint(row) == brief["history"]:
+            title = brief.get("title", "")
+            subjects = title.get("events", {}) if isinstance(title, dict) else {}
+            question = title.get("question") if isinstance(title, dict) else title
+            if not isinstance(question, str) or not isinstance(subjects, dict):
+                raise ValueError(f"{key} invalid brief title")
+            indices = {str(i + 1) for i in range(len(row["events"]))}
+            for index, text in subjects.items():
+                if not (
+                    index in indices
+                    and isinstance(text, str)
+                    and 0 < len(text.strip()) <= 32
+                ):
+                    raise ValueError(f"{key} invalid receipt subject {index}")
+            briefs[key] = {
+                k: brief[k] for k in ("title", "answer", "next") if k in brief
+            }
+            if "study" in brief:
+                # References address published observations only. Resolve at build
+                # time so that locally added entries cannot displace a citation.
+                ref = brief["study"]
+                match = re.fullmatch(r"(\d+\.\d+)@([a-f0-9]{7,64})", ref) if isinstance(ref, str) else None
+                if not match or not brief.get("answer"):
+                    raise ValueError(f"{key} invalid study reference")
+                number, revision = match.groups()
+                item_id = "core-" + number.replace(".", "-")
+                hits = [i for i, entry in enumerate(history.get(item_id, []))
+                        if re.match(revision + r"(?![0-9a-f])", entry["version"])]
+                if len(hits) != 1:
+                    raise ValueError(f"{key} missing or ambiguous study {ref}")
+                briefs[key]["study"] = [item_id, hits[0]]
+    return {"rows": rows, "labels": feedback.LABELS, "briefs": briefs}
+
+
 def render():
     body, footer = (DOCS / "design-guide.md").read_text(encoding="utf-8").strip().split("\n---\n")
     intro, *sections = body.split("\n## ")
@@ -124,7 +167,7 @@ def render():
         title=escape(title.removeprefix("# ")), edition=edition,
         lead=bold(lead), detail=bold(detail), topics="\n".join(topics), cards="\n".join(cards),
         guide="".join(f"<p>{bold(p)}</p>" for p in footer.strip().split("\n\n")), history=json.dumps(history, ensure_ascii=False).replace("<", r"\u003c"),
-        feedback=json.dumps({"rows": feedback.records(DOCS.parent), "labels": feedback.LABELS},
+        feedback=json.dumps(feedback_view(history),
                             ensure_ascii=False).replace("<", r"\u003c"),
         js=(HERE / "guide.js").read_text(encoding="utf-8"),
         figures=figures,

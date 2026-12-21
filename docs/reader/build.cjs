@@ -73,6 +73,29 @@ async function layout({ name, pages, content, css }) {
   main.querySelector('.meta').after(toc);
   if(name==='project-progress'){
     replaceSummary(main.querySelector('table'));
+    // Group explicitly marked evidence only. Keep decisions, unresolved
+    // risks and conditions for physical tests in the document's main flow.
+    for(const h of main.querySelectorAll('main > h3')){
+      const prefix='复核记录 · ';
+      if(!h.textContent.startsWith(prefix))continue;
+      const panel=dom('details','item');
+      panel.style.minWidth='0';
+      panel.style.overflowWrap='anywhere';
+      const title=dom('summary');
+      title.append(dom('strong','',h.textContent.slice(prefix.length)));
+      panel.append(title);
+      let next=h.nextElementSibling;
+      while(next && !next.matches('h2,h3')){
+        const body=next;
+        next=body.nextElementSibling;
+        panel.append(body);
+      }
+      const before=h.previousElementSibling;
+      const group=before?.classList.contains('items')?before:dom('div','items');
+      if(group!==before)h.before(group);
+      group.append(panel);
+      h.remove();
+    }
   }
   for(const table of main.querySelectorAll('table')){
     const scroll=dom('div','scroll');table.replaceWith(scroll);scroll.append(table);

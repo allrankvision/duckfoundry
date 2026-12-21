@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import build
 import feedback
+import shared
 
 GUIDE = "/docs/design-guide.html"
 
@@ -113,6 +114,8 @@ class Guide(BaseHTTPRequestHandler):
 
 
 def server(port=8765):
+    if shared.shared_root(feedback.ROOT) != feedback.ROOT:
+        raise ValueError("请在共用设计指导工作树启动服务")
     return ThreadingHTTPServer(("127.0.0.1", port), Guide)
 
 

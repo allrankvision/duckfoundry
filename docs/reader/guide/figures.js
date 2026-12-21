@@ -96,11 +96,15 @@ function initFigures(){
       b.onclick=()=>{
         current=i;
         for(const sibling of choices.children)sibling.setAttribute("aria-pressed",String(sibling===b));
+        discuss.href="#discuss-"+number+"-"+(current+1);
         lastWidth=0;render();
       };
       choices.append(b);
     });
-    panel.append(origin,choices,svg,caption);
+    const discuss=node("a","围绕这张图讨论 →");
+    discuss.hidden=row.dataset.state==="已解决";
+    discuss.href="#discuss-"+number+"-1";
+    panel.append(origin,choices,svg,caption,discuss);
     fig.append(toggle,panel);
     row.querySelector("dl").after(fig);
     function open(show){
@@ -122,8 +126,9 @@ function initFigures(){
   };
   for(const button of filters)button.addEventListener("click",update);
   function locate(){
-    if(location.hash==="#figures-open"){
-      document.querySelector('[data-filter="未解决"]').click();
+    if(["#figures-open","#figures-checking"].includes(location.hash)){
+      const state=location.hash==="#figures-open"?"未解决":"验证中";
+      filters.find(b=>b.dataset.filter===state).click();
       for(const e of visible())e.open(true);
       document.querySelector(".filters").scrollIntoView();
     }else{

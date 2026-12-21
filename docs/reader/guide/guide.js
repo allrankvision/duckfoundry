@@ -1,8 +1,11 @@
 "use strict";
 const $=id=>document.getElementById(id);
+// The loopback server lists document paths without fragments. Select the
+// legacy export view in the browser so it stays open instead of redirecting.
+$("m2-backup").hash="backup";
 // M2 exports and local drafts retain their stable item and comment identities.
 const legacyKey="microduck-m2.guide.draft-01", storageKey="duckfoundry.design-guide.v1";
-const types=["猜测","反例","建议","疑问"];
+const types=["猜测","反例","建议","疑问","随想","现场观察"];
 const states=["未解决","验证中","已解决"], colors=["bad","open","ok"];
 const cards=Array.from(document.querySelectorAll("article"));
 const categories=new Set(cards.map(c=>c.dataset.no));
@@ -50,13 +53,18 @@ function allocate(entries,registry){
   }
   return {issued:assigned,items:entries.map(n=>({...n,number:assigned.get(n.id)}))};
 }
+function figureRef(n){
+  if(typeof n.figure!=="string" || n.figure.length>120)return null;
+  const match=/^(未解决|验证中) (\d+\.\d+) · ([^·\x00-\x1f\x7f]{1,48}) · (\d{4}-\d\d-\d\d) · 讨论稿 (\d{1,8})$/.exec(n.figure);
+  return match && builtins.get(n.itemId)===match[2] && validDay(match[4])?match:null;
+}
 function decode(raw,local=false){
   let data=JSON.parse(raw);
   // A single handoff is usable as a portable draft, never as proof of receipt.
   if(!local && data?.format==="duckfoundry.feedback.v1"){
     const {format,id,...n}=data;
     if(!/^F-[0-9a-f]{16}$/.test(id) || typeof id!=="string" ||
-        Object.keys(n).some(k=>!["no","itemId","kind","author","at","idea","check","parentId"].includes(k)))
+        Object.keys(n).some(k=>!["no","itemId","kind","author","at","idea","check","parentId","figure"].includes(k)))
       throw Error("invalid handoff");
     data={guide:storageKey,notes:[{...n,feedbackId:id}]};
   }
@@ -78,7 +86,7 @@ function decode(raw,local=false){
       result:n.result,author:n.author,at:n.at,number:n.number};
   });
   const comments=data.notes.map(n=>{
-    if(!valid(n) || !types.includes(n.kind) || !str(n.idea,1200) || !n.idea.trim() || !str(n.check,500) ||
+    if(!valid(n) || (n.figure!==undefined && !figureRef(n)) || !types.includes(n.kind) || !str(n.idea,1200) || !n.idea.trim() || !str(n.check,500) ||
        (n.parentId!==undefined && (typeof n.parentId!=="string" || !/^F-[0-9a-f]{16}$/.test(n.parentId))) ||
        (n.itemId!=null && ids.get(n.itemId)!==n.no &&
          !((n.parentId || n.feedbackId) && validId(n.itemId) && !n.itemId.startsWith("core-") && !ids.has(n.itemId))) ||
@@ -86,7 +94,7 @@ function decode(raw,local=false){
        (n.commentId!==undefined && !validId(n.commentId)) ||
        (n.movedAt!==undefined && !validTime(n.movedAt)))throw Error();
     return {no:n.no,author:n.author,kind:n.kind,idea:n.idea,check:n.check,at:n.at,
-      itemId:n.itemId??null,movedAt:n.movedAt,commentId:n.commentId,feedbackId:n.feedbackId,parentId:n.parentId};
+      figure:n.figure,itemId:n.itemId??null,movedAt:n.movedAt,commentId:n.commentId,feedbackId:n.feedbackId,parentId:n.parentId};
   });
   const registry=new Map(),reserved=new Set(builtins.values());
   if(local && data.issued!==undefined){
@@ -106,7 +114,7 @@ function pack(comments=notes,entries=items,registry=null,logs=experiments){
     experiments:logs.map(n=>({...n,number:numbers.get(n.itemId)})),
     issued:registry?Array.from(registry):undefined},null,2);
 }
-const noteKey=n=>JSON.stringify([n.no,n.at,n.author,n.kind,n.idea,n.check,n.commentId,n.parentId]);
+const noteKey=n=>JSON.stringify([n.no,n.at,n.author,n.kind,n.idea,n.check,n.commentId,n.parentId,n.figure]);
 function mergeData(incoming){
   const entries=new Map(items.map(n=>[n.id,n]));
   let updates=0;
@@ -282,6 +290,7 @@ const shared=new Map(ledger.rows.map(r=>[r.note.id,r]));
 const ticketId=n=>n.feedbackId||(/^[0-9a-f]{32}$/.test(n.commentId)?"F-"+n.commentId.slice(0,16):null);
 const freshTicket=()=>"F-"+newId().slice(0,16);
 const receiptStage=r=>r.events.length?r.events[r.events.length-1].action:"";
+const referenceOnly=r=>receiptStage(r)==="reply" && r.events.every(e=>e.action==="read" || e.action==="reply");
 function statusLabel(r,n){
   if(!r)return storageLabel(n);
   const stage=receiptStage(r);
@@ -289,12 +298,192 @@ function statusLabel(r,n){
 }
 const inboxEnabled=document.documentElement.dataset.inbox==="local" && location.hostname==="127.0.0.1";
 if(inboxEnabled){
-  $("inbox-mode").textContent="项目台账 · 写意见时选「预览并交接」。页面打开时自动更新回执。";
+  $("inbox-mode").textContent="已连接本机台账，回执自动更新。";
   $("draft-help").textContent="「仅存草稿」留在当前浏览器。「预览并交接」可将这一条提交到项目台账。";
   $("handoff-help").textContent="提交后，这一条及署名会写入项目台账，可随项目版本分享。只有 Codex 读完并登记才会显示已读。";
   $("handoff-copy").classList.remove("primary");
 }
-const eventLabels={read:"阅读回执",reply:"答复",verify:"验证计划",close:"关闭说明",reopen:"重新跟进"};
+const eventLabels={read:"阅读回执",reply:"答复",verify:"验证计划",decide:"采纳决定",claim:"接手",
+  implement:"实施进展",result:"验证结果",close:"关闭说明",reopen:"重新跟进"};
+// Derive the current round from project events only. A new implementation
+// needs its own result. Earlier evidence remains in the complete timeline.
+function currentWork(record){
+  let decision,claim,implementation,result,previous=record.receivedAt;
+  for(const e of record.events){
+    if(e.at<previous || !validEvent(e,record.revision))throw Error("invalid event");
+    previous=e.at;
+    if(e.action==="reopen" || e.action==="decide"){
+      decision=e.action==="decide"?e:null;
+      claim=implementation=result=null;
+    }else if(["claim","implement","result"].includes(e.action)){
+      if(!["采纳","部分采纳"].includes(decision?.decision) ||
+         e.by!==(e.action==="result"?decision.reviewer:decision.owner) ||
+         (e.action==="claim"?claim:!claim) || (e.action==="result" && !implementation))
+        throw Error("invalid work history");
+      if(e.action==="claim")claim=e;
+      else if(e.action==="implement"){implementation=e;result=null}
+      else result=e;
+    }
+  }
+  const choice=decision?.decision||(referenceOnly(record)?"供参考":"未决策");
+  const accepted=choice==="采纳" || choice==="部分采纳";
+  const progress=implementation?.progress || (claim?"已接手":accepted?"待接手":"暂无实施记录");
+  const verdict=result?result.scope+" · "+result.outcome:implementation?"待验证":"暂无结果";
+  return {choice,decision,claim,progress,implementation,result,verdict};
+}
+const receiptAnchor=(record,e)=>record.note.id+"-event-"+(record.events.indexOf(e)+1);
+// A receipt refresh replaces changed objects. This keeps edited summaries
+// specific to the exact history checked by the builder, including on reopen.
+// A title can name just the question or also distinguish similar events.
+const briefs=new WeakMap(ledger.rows.map(r=>{
+  const brief=ledger.briefs?.[r.note.id],title=brief?.title;
+  return [r,title && typeof title==="object"?
+    {...brief,title:title.question,subjects:title.events}:brief];
+}));
+function progressLabel(record,work){
+  const stage=receiptStage(record);
+  if(!work.decision)return work.choice==="供参考"?work.choice:statusLabel(record);
+  const parts=[work.choice];
+  if(work.choice==="采纳" || work.choice==="部分采纳"){
+    parts.push(work.progress);
+    if(work.implementation)parts.push(work.verdict);
+  }
+  if(stage==="close")parts.push("已关闭");
+  return parts.join(" · ");
+}
+function receiptLink(label,record,event){
+  const a=node("a",label);
+  a.href="#"+receiptAnchor(record,event);
+  return a;
+}
+function workSummary(work,record){
+  const summary=node("div","","work-summary");
+  const brief=briefs.get(record);
+  const latest=record.events.at(-1);
+  function line(label,text,event){
+    const p=node("p","");
+    const body=node("span","");
+    const chars=Array.from(text);
+    if(event && chars.length>92){
+      const stop=chars.slice(0,92).join("").replace(/([。！？])[^。！？]*$/,"$1");
+      body.append(stop+"… ",receiptLink("全文",record,event));
+    }else body.textContent=text;
+    p.append(node("strong",label),body);
+    summary.append(p);
+  }
+  if(brief?.answer){
+    line("当前判断",brief.answer);
+    if(brief.next)line("下一步",brief.next);
+    if(brief.study){
+      const [item,index]=brief.study,entry=examples[item][index];
+      const panel=node("details","","brief-study");
+      panel.append(node("summary","实验依据 · "+item.slice(5).replace("-",".")+" · "+entry.date));
+      for(const [key,label] of [["conditions","问题"],["version","条件"],["observation","观察"],["analysis","判断"],["evidence","来源"]]){
+        if(!entry[key])continue;
+        const p=node("p","");
+        p.append(node("strong",label),node("span",entry[key]));
+        panel.append(p);
+      }
+      summary.append(panel);
+    }
+  }else if(latest){
+    // Use the latest actual message when no reviewed digest is available.
+    // A later implementation must never inherit a previous verdict or plan.
+    if(latest.action==="verify"){
+      const lastReply=record.events.slice(0,-1).reverse().find(e=>!["read","verify"].includes(e.action));
+      if(lastReply?.action==="reply")line("答复",lastReply.text,lastReply);
+      line("验证计划",latest.text,latest);
+    }else{
+      line(eventLabels[latest.action],latest.text,latest);
+      if(latest.action==="implement")line("下一步","等待 "+work.decision.reviewer+" 复核本次实施。");
+      if(latest.action==="decide" && ["采纳","部分采纳"].includes(work.choice))
+        line("下一步","等待 "+work.decision.owner+" 接手。");
+    }
+  }
+  return summary;
+}
+function historyPanel(record,work,localActions){
+  const id=record.note.id;
+  const when=at=>new Date(at).toLocaleString("zh-CN",{timeZone:zone,hour12:false});
+  const panel=node("details","","work-history");
+  panel.id=id+"-history";
+  panel.append(node("summary","记录与证据 · "+record.events.length));
+  const info=node("div","","history-info");
+  const anchor=node("a",id,"ticket");anchor.href="#"+id;anchor.title="定位这条反馈";
+  info.append(anchor,node("span","收录于 "+when(record.receivedAt)+"（北京时间）"));
+  const source=node("a","原文与回执 ↗");
+  source.setAttribute("href","feedback/"+id+".json");source.target="_blank";source.rel="noopener";
+  info.append(source);
+  panel.append(info);
+  if(record.note.figure)panel.append(node("p","引用图解　"+record.note.figure,"test"));
+  if(record.note.check)panel.append(node("p","验证思路　"+record.note.check,"test"));
+  if(work.decision){
+    const roles=node("div","","work-roles");
+    roles.append(node("span","负责　"+work.decision.owner+(work.claim?" · 已接手":"")),
+      node("span","复核　"+work.decision.reviewer));
+    for(const [label,event] of [["采纳依据",work.decision],["实施证据",work.implementation],["验证证据",work.result]]){
+      if(event)roles.append(receiptLink(label,record,event));
+    }
+    panel.append(roles);
+  }
+  if(localActions.childElementCount)panel.append(localActions);
+  // Preserve ordinal links and chronological order across review rounds.
+  const earlier=record.events.length>5?node("details","","earlier-receipts"):null;
+  const cutoff=earlier?record.events.length-3:0;
+  if(earlier){
+    earlier.id=id+"-earlier";
+    earlier.append(node("summary","更早的记录 · "+cutoff));
+    panel.append(earlier);
+  }
+  for(const [index,e] of record.events.entries()){
+    const response=node("details","","receipt");
+    response.id=id+"-event-"+(index+1);
+    response.dataset.action=e.action;
+    // Group only this ticket's event bodies. The history and older group
+    // stay independently navigable, including after a receipt refresh.
+    response.setAttribute("name",id+"-receipts");
+    response.addEventListener("toggle",()=>{
+      if(!response.open || !response.isConnected)return;
+      const title=response.querySelector("summary");
+      if(title===document.activeElement && title.getBoundingClientRect().top<0)
+        title.scrollIntoView({block:"nearest"});
+    });
+    const value=e.action==="decide"?e.decision:e.action==="implement"?e.progress:
+      e.action==="result"?e.scope+" · "+e.outcome:"";
+    const heading=node("summary","");
+    const subject=briefs.get(record)?.subjects?.[index+1];
+    const label=eventLabels[e.action]+(value?"　"+value:"");
+    const title=node("strong",subject||label);
+    const meta=node("span",e.by+" · "+when(e.at));
+    if(subject){
+      heading.className="titled";
+      // Keep the action visible while scanning. Preserve authors and exact
+      // times with the expanded original, separate from the editorial title.
+      heading.append(title,node("span",label));
+      response.append(heading,meta);
+    }else{
+      heading.append(title,meta);
+      response.append(heading);
+    }
+    if(e.action==="decide")response.append(node("p","责任会话　"+e.owner+"　复核会话　"+e.reviewer,"test"));
+    response.append(node("p",e.text));
+    if(e.evidence)response.append(node("p","证据　"+e.evidence,"receipt-evidence"));
+    (index<cutoff?earlier:panel).append(response);
+  }
+  return panel;
+}
+function validEvent(e,revision){
+  const text=v=>typeof v==="string" && v.trim();
+  if(!Object.hasOwn(eventLabels,e.action) || e.revision!==revision ||
+     !text(e.by) || !text(e.text) || !Number.isFinite(Date.parse(e.at)))return false;
+  if(e.action==="decide")return ["采纳","部分采纳","暂缓","不采纳"].includes(e.decision) &&
+    text(e.owner) && text(e.reviewer) && e.owner.startsWith("Codex/") &&
+    e.reviewer.startsWith("Codex/") && e.owner!==e.reviewer;
+  if(e.action==="implement")return ["实施中","已实施"].includes(e.progress) && text(e.evidence);
+  if(e.action==="result")return ["通过","未通过","部分通过","证据不足"].includes(e.outcome) &&
+    ["离线","回放","仿真","实测","文档"].includes(e.scope) && text(e.evidence);
+  return true;
+}
 let feedbackLinks=[];
 // The revision identifies the submitted text. Only an extension of the same
 // event history can supersede it, even if a delayed response arrives last.
@@ -306,9 +495,8 @@ function mergeReceipts(rows,complete){
   if(!Array.isArray(rows))throw Error("invalid inbox");
   for(const row of rows){
     const id=row.note.id,old=shared.get(id);
-    if(!/^F-[0-9a-f]{16}$/.test(id) || !categories.has(row.note.no) || seen.has(id) ||
-       !row.revision || !row.receivedAt || !Array.isArray(row.events) ||
-       !row.events.every(e=>Object.hasOwn(eventLabels,e.action) && e.revision===row.revision))
+    if((row.note.figure!==undefined && !figureRef(row.note)) || !/^F-[0-9a-f]{16}$/.test(id) || !categories.has(row.note.no) || seen.has(id) ||
+       !row.revision || !row.receivedAt || !Array.isArray(row.events))
       throw Error("invalid receipt");
     seen.add(id);
     if(old){
@@ -316,6 +504,7 @@ function mergeReceipts(rows,complete){
          !old.events.every((event,i)=>same(event,row.events[i])))throw Error("receipt history changed");
       if(old.events.length===row.events.length)continue;
     }
+    currentWork(row); // Reject malformed updates before replacing anything on screen.
     next.set(id,row);
   }
   if(complete && next.size!==seen.size)throw Error("missing receipts");
@@ -364,10 +553,10 @@ function startReceiptUpdates(){
 }
 function packet(n){
   return {format:"duckfoundry.feedback.v1",id:ticketId(n),no:n.no,itemId:n.itemId,
-    author:n.author,kind:n.kind,at:n.at,idea:n.idea,check:n.check,...(n.parentId?{parentId:n.parentId}:{})};
+    author:n.author,kind:n.kind,at:n.at,idea:n.idea,check:n.check,...(n.figure?{figure:n.figure}:{}),...(n.parentId?{parentId:n.parentId}:{})};
 }
 function matches(n,r){
-  return n.parentId===r.note.parentId && Object.entries(packet(n)).every(([k,v])=>r.note[k]===v);
+  return n.figure===r.note.figure && n.parentId===r.note.parentId && Object.entries(packet(n)).every(([k,v])=>r.note[k]===v);
 }
 async function handoff(n,id){
   if(!id){
@@ -406,10 +595,11 @@ $("handoff-submit").onclick=async()=>{
       return;
     }
     if(!record?.receivedAt || !Array.isArray(record.events) ||
-       !Object.entries(note).every(([k,v])=>record.note[k]===v) || note.parentId!==record.note.parentId ||
+       !Object.entries(note).every(([k,v])=>record.note[k]===v) || note.parentId!==record.note.parentId || note.figure!==record.note.figure ||
        !Object.hasOwn(ledger.labels,receiptStage(record)))throw Error("unconfirmed receipt");
     mergeReceipts([record],false);
     $("follow-search").value="";
+    $("follow-decision").value="";
     $("feedback-index").open=true;
     drawFeedback();
     if($("handoff-preview").value===body){
@@ -442,31 +632,87 @@ $("handoff-download").onclick=()=>{
 };
 function drawIndex(){
   const term=$("follow-search").value.trim().toLowerCase();
-  const local=feedbackLinks.filter(x=>!x.record).length;
-  const count=(...stages)=>ledger.rows.filter(r=>stages.includes(receiptStage(r))).length;
-  $("follow-count").textContent="个人草稿 "+local+" · 待阅 "+count("")+" · 待答 "+count("read")+
-    " · 跟进中 "+count("reply","verify","reopen")+" · 已关闭 "+count("close");
+  const choice=$("follow-decision").value;
+  const groups=["待阅","待答","跟进中","供参考","已关闭","个人草稿"];
+  const buckets=new Map(groups.map(label=>[label,[]]));
+  for(const entry of feedbackLinks){
+    const {record,work}=entry;
+    const stage=record && receiptStage(record);
+    const label=!record?"个人草稿":stage===""?"待阅":stage==="read"?"待答":
+      stage==="close"?"已关闭":work.choice==="供参考"?"供参考":"跟进中";
+    buckets.get(label).push(entry);
+  }
+  const counts=groups.map(label=>[label,buckets.get(label).length]);
+  $("follow-count").textContent=counts.filter(([,n])=>n).map(([label,n])=>label+" "+n).join(" · ")||"暂无记录";
   const list=$("follow-list");
+  const opened=list.querySelector(".quick[open]")?.id;
+  const focus=document.activeElement.closest(".quick");
+  const focusPart=document.activeElement.matches(".quick-ask")?".quick-ask":
+    document.activeElement.matches(".quick-source")?".quick-source":"summary";
   list.replaceChildren();
   const latest=x=>x.record?.events.at(-1)?.at||x.record?.receivedAt||x.n.at;
-  for(const {n,id,ref,record,anchor} of feedbackLinks.slice().sort((a,b)=>latest(b).localeCompare(latest(a)))){
-    const state=statusLabel(record,n);
-    if(term && ![id,ref,state,n.author,n.idea,n.check,...(record?.events||[]).map(e=>e.text)]
-        .join(" ").toLowerCase().includes(term))continue;
-    const li=node("li",""),link=node("a","");
-    link.href="#"+anchor;
-    link.append(node("span",id||"本机意见","ticket"),node("span",ref+" · "+state),
-      node("span",n.idea.slice(0,54)+(n.idea.length>54?"…":"")));
-    li.append(link);list.append(li);
+  const ordered=groups.flatMap(label=>buckets.get(label).sort((a,b)=>latest(b).localeCompare(latest(a))));
+  const selected=buckets.get(choice);
+  for(const {n,id,ref,record,anchor,work} of selected||ordered){
+    if(choice && !selected && work?.choice!==choice)continue;
+    const state=work?progressLabel(record,work):statusLabel(record,n);
+    let target=anchor,hit="";
+    const brief=briefs.get(record);
+    if(term && ![id,ref,state,statusLabel(record,n),work?.choice,n.author,n.idea,n.check,n.figure,brief?.title,brief?.answer,brief?.next]
+        .join(" ").toLowerCase().includes(term)){
+      const match=record?.events.findLast((e,i)=>[brief?.subjects?.[i+1],eventLabels[e.action],e.by,e.text,e.decision,e.owner,e.reviewer,e.progress,e.scope,e.outcome,e.evidence]
+        .join(" ").toLowerCase().includes(term));
+      if(!match)continue;
+      target=receiptAnchor(record,match);
+      const index=record.events.indexOf(match)+1;
+      const subject=brief?.subjects?.[index];
+      hit="第 "+index+" 条 · "+eventLabels[match.action]+(subject?"　"+subject:"");
+    }
+    // A direct evidence match must still go straight to its original event.
+    // Drafts and unanswered submissions have no answer to preview.
+    const preview=target===anchor && record && record.events.some(e=>e.action==="reply");
+    const li=node("li",""),link=node(preview?"summary":"a","","follow-row");
+    if(!preview)link.href="#"+target;
+    // Keep the full decision searchable and visible on the feedback card.
+    const closed=record && receiptStage(record)==="close";
+    const label=closed?"已关闭":work?.implementation?work.progress+" · "+work.verdict:
+      record && receiptStage(record)==="verify"?ledger.labels.verify:state;
+    link.title=[id,ref,n.idea,state].filter(Boolean).join(" · ");
+    if(closed || work?.choice==="供参考")li.className="settled";
+    const idea=node("span",brief?.title||n.idea,"follow-idea");
+    const name=hit?node("span","","follow-match"):idea;
+    if(hit)name.append(idea,node("span",hit,"follow-hit"));
+    link.append(node("span",ref.replace("条目 ",""),"follow-ref"),name,node("span",label,"work-index"));
+    if(preview){
+      const panel=node("details","","quick");
+      panel.id="quick-"+id;
+      panel.setAttribute("name","follow-answers");
+      panel.open=panel.id===opened;
+      const answer=workSummary(work,record);
+      const actions=node("div","","quick-actions");
+      const source=node("a","原文与记录","quick-source");
+      source.href="#"+anchor;
+      const ask=node("button","继续追问","quick-ask");
+      ask.type="button";
+      ask.onclick=()=>$(anchor).querySelector(".follow-up").click();
+      // Use the exact same current round as the card, including after sync.
+      if(work.implementation && !closed){
+        const decision=node("span",work.choice==="采纳"?"已采纳":work.choice,"quick-choice");
+        link.querySelector(".work-index").prepend(decision);
+      }
+      actions.append(source,ask);
+      panel.append(link,answer,actions);
+      li.append(panel);
+    }else li.append(link);
+    list.append(li);
   }
+  if(focus)$(focus.id)?.querySelector(focusPart)?.focus({preventScroll:true});
   $("follow-empty").hidden=!!list.childElementCount;
-  $("follow-empty").textContent=term?"没有匹配的反馈。":"本页暂无草稿或项目回执。打开任一条目即可写意见。";
+  $("follow-empty").textContent=term||choice?"没有匹配的反馈。":"在图解或条目下写下想法，交接后可在这里看答复。";
 }
 $("follow-search").oninput=drawIndex;
-$("follow-list").onclick=event=>{
-  const link=event.target.closest("a");
-  if(link)showDestination(link.hash);
-};
+$("follow-decision").onchange=drawIndex;
+$("follow-list").onclick=revisitFeedback;
 function projectNotes(c){
   const no=c.dataset.no;
   const planned=[],used=new Set(feedbackLinks.map(x=>x.id));
@@ -487,14 +733,9 @@ function renderNote(c,{n,id,record,local},row){
   const item=node("div","","note"),by=byline(n),buttons=node("div","","action");
   item.id=id||"draft-"+feedbackLinks.length;
   const ref=row?"条目 "+row.dataset.number:"大类 "+n.no;
-  feedbackLinks.push({n,id,ref,record,anchor:item.id});
+  const work=record?currentWork(record):null;
+  feedbackLinks.push({n,id,ref,record,work,anchor:item.id});
   const stage=record?receiptStage(record):"";
-  const tone=record?(stage==="close" || stage==="reply"?" ok":" wait"):"";
-  by.append(node("span",statusLabel(record,n),"note-status"+tone));
-  if(id){
-    const anchor=node("a",id,"ticket");anchor.href="#"+id;anchor.title="定位这条反馈";
-    by.append(anchor);
-  }
   if(local){
     const send=node("button",record?"查看交接":"交给 Codex","handoff");
     send.onclick=()=>handoff(n,id);
@@ -516,29 +757,60 @@ function renderNote(c,{n,id,record,local},row){
       if(confirm("从本机移除这条意见？已导出的副本和已收录的项目记录将保留。"))
         save(notes.filter(x=>x!==n),items,"已移除本机意见");
     };
-    if(!n.parentId)buttons.append(move);
+    if(!n.parentId && !n.figure)buttons.append(move);
     buttons.append(remove);
   }
   if(record){
-    const ask=node("button","继续追问","follow-up");
-    ask.onclick=()=>showFeedback(c,row,record.note);
-    buttons.append(ask);
+    item.classList.add("shared-note");
+    const state=progressLabel(record,work);
+    const tone=work.result?.outcome==="未通过"?" bad":
+      stage==="close" || work.choice==="供参考" || work.result?.outcome==="通过"?" ok":" wait";
+    const back=node("a","↑ 跟进列表","follow-back");
+    back.href="#feedback-index";
+    back.onclick=event=>{
+      if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      event.preventDefault();
+      $("feedback-index").open=true;
+      if(location.hash!==back.hash)location.hash=back.hash;
+      const target=$("quick-"+id)?.querySelector("summary") ||
+        Array.from($("follow-list").querySelectorAll("a.follow-row")).find(link=>
+          $(link.hash.slice(1))?.closest(".note")===item);
+      $("feedback-index").scrollIntoView({block:"start"});
+      (target||$("follow-search")).focus({preventScroll:true});
+      target?.scrollIntoView({block:"nearest"});
+    };
+    by.append(back,node("span",state,"note-status"+tone));
+  }else{
+    by.append(node("span",statusLabel(null,n),"note-status"));
+    if(id){
+      const anchor=node("a",id,"ticket");anchor.href="#"+id;anchor.title="定位这条反馈";
+      by.append(anchor);
+    }
+    by.append(buttons);
   }
-  by.append(buttons);
-  item.append(by,node("p",n.idea));
-  if(n.check)item.append(node("p","验证思路　"+n.check,"test"));
+  item.append(by);
+  if(n.figure)item.append(node("p",n.figure,"figure-ref"));
+  const question=node("p",n.idea,"note-idea");
+  item.append(question);
+  if(Array.from(n.idea).length>130){
+    const expand=node("button","","idea-toggle");
+    const toggle=open=>{
+      question.classList.toggle("clamped",!open);
+      expand.setAttribute("aria-expanded",String(open));
+      expand.textContent=open?"收起原文":"展开原文";
+    };
+    expand.onclick=()=>toggle(question.classList.contains("clamped"));
+    toggle(false);
+    item.append(expand);
+  }
+  if(n.check && !record)item.append(node("p","验证思路　"+n.check,"test"));
   if(n.itemId && !row)item.append(node("p","原意见关联个人条目，本机未导入该条目。","test"));
   if(record){
-    const when=at=>new Date(at).toLocaleString("zh-CN",{timeZone:zone,hour12:false});
-    item.append(node("p","项目收录　"+when(record.receivedAt)+"（北京时间）","test"));
-    for(const e of record.events){
-      const response=node("div","","receipt");
-      response.append(node("div",e.by+" · "+eventLabels[e.action]+" · "+when(e.at),"by"),node("p",e.text));
-      item.append(response);
-    }
-    const source=node("a","核对原文与回执 ↗");
-    source.setAttribute("href","feedback/"+id+".json");source.target="_blank";source.rel="noopener";
-    item.append(source);
+    const actions=node("div","","note-actions");
+    const ask=node("button","继续追问","follow-up");
+    ask.onclick=()=>showFeedback(c,row,record.note);
+    actions.append(historyPanel(record,work,buttons),ask);
+    item.append(workSummary(work,record),actions);
   }
   return item;
 }
@@ -761,6 +1033,10 @@ function draw(focusId=null){
   applyFilter();
 }
 function drawFeedback(){
+  const opened=Array.from(document.querySelectorAll(".note details[open]"),el=>el.id);
+  const tucked=new Set(Array.from(document.querySelectorAll(".earlier-receipts:not([open]) .receipt[open]"),el=>el.id));
+  const expanded=Array.from(document.querySelectorAll('.idea-toggle[aria-expanded="true"]'),el=>el.closest(".note").id);
+  const focused=document.activeElement.matches(".note summary")?document.activeElement.parentElement.id:null;
   feedbackLinks=[];
   for(const c of cards){
     const area=c.querySelector(".notes");
@@ -786,12 +1062,23 @@ function drawFeedback(){
       row.querySelector(".thread").replaceChildren(...related.map(n=>renderNote(c,n,row)));
     }
   }
+  for(const id of opened){
+    const section=$(id);
+    if(!section)continue;
+    section.open=true;
+    // A refreshed receipt may have moved under the earlier records.
+    const earlier=section.closest(".earlier-receipts");
+    if(earlier && !tucked.has(id))earlier.open=true;
+  }
+  for(const id of expanded)$(id)?.querySelector(".idea-toggle")?.click();
+  if(focused)$(focused)?.querySelector("summary")?.focus({preventScroll:true});
   connectFollowups();
   drawIndex();
+  document.dispatchEvent(new Event("guide-receipts"));
 }
 function copyText(){
   const blocks=["鸭造 DuckFoundry · 项目设计指导"];
-  const comment=n=>(n.parentId?"追问 "+n.parentId+"　":"")+n.author+"（"+n.kind+"）　"+n.idea+(n.check?"\n验证思路　"+n.check:"");
+  const comment=n=>(n.parentId?"追问 "+n.parentId+"　":"")+(n.figure?n.figure+"　":"")+n.author+"（"+n.kind+"）　"+n.idea+(n.check?"\n验证思路　"+n.check:"");
   for(const c of cards){
     const no=c.dataset.no;
     const localNotes=notes.filter(n=>n.no===no);
@@ -942,14 +1229,34 @@ startReceiptUpdates();
 function showDestination(hash){
   const destination=document.getElementById(hash.slice(1));
   if(!destination)return;
+  if(destination.matches(".quick")){
+    $("feedback-index").open=destination.open=true;
+    destination.scrollIntoView({block:"center"});
+    return;
+  }
   const card=destination.closest("article");
   if(!card)return;
   const row=destination.closest("details.item");
   if(card.hidden || row?.hidden){active="";applyFilter()}
   if(row)row.open=true;
+  const history=destination.closest(".work-history");
+  if(history)history.open=true;
+  const earlier=destination.closest(".earlier-receipts");
+  if(earlier)earlier.open=true;
+  if(destination.matches(".receipt"))destination.open=true;
   destination.scrollIntoView({block:"start"});
 }
-window.addEventListener("hashchange",()=>showDestination(location.hash));
+// Use one navigation per link. Opening on click AND hashchange can reopen
+// an old event after a reader has already moved to another receipt by keyboard.
+window.addEventListener("hashchange",event=>{
+  if(event.newURL===location.href)showDestination(location.hash);
+});
+function revisitFeedback(event){
+  const link=event.target.closest('a[href^="#"]');
+  if(link && link.hash===location.hash && !event.ctrlKey && !event.metaKey &&
+    !event.shiftKey && !event.altKey)showDestination(link.hash);
+}
+document.querySelector(".grid").addEventListener("click",revisitFeedback);
 $("topics").addEventListener("click",event=>{
   const link=event.target.closest("a");
   if(link)showDestination(link.hash);

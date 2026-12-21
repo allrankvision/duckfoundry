@@ -6,25 +6,36 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+import shared
+
 ROOT = Path(__file__).resolve().parents[3]
 FORMAT = "duckfoundry.feedback.v1"
-ACTIONS = {
-    "": ("read",),
-    "read": ("reply",),
-    "reply": ("reply", "verify", "close"),
-    "verify": ("reply", "verify", "close"),
-    "close": ("reopen",),
-    "reopen": ("reply", "verify", "close"),
+WORK = {
+    "decide": ("decision", "owner", "reviewer"),
+    "claim": (),
+    "implement": ("progress", "evidence"),
+    "result": ("scope", "outcome", "evidence"),
+}
+OPTIONS = {
+    "decision": ("采纳", "部分采纳", "暂缓", "不采纳"),
+    "progress": ("实施中", "已实施"),
+    "outcome": ("通过", "未通过", "部分通过", "证据不足"),
+    "scope": ("离线", "回放", "仿真", "实测", "文档"),
 }
 LABELS = {
     "": "已收录 · 待 Codex 阅读",
     "read": "Codex 已读 · 待答复",
     "reply": "Codex 已答复",
     "verify": "待验证",
+    "decide": "已记录采纳决定",
+    "claim": "已接手",
+    "implement": "已记录实施进度",
+    "result": "已记录验证结果",
     "close": "已关闭",
     "reopen": "重新跟进",
 }
@@ -62,6 +73,20 @@ def stamp():
     )
 
 
+def receipt_stamp(record):
+    # Wait briefly under the existing per-note lock. Never synthesize a time.
+    events = record["events"]
+    previous = events[-1]["at"] if events else record["receivedAt"]
+    now = stamp()
+    for _ in range(5):
+        if now >= previous:
+            return now
+        time.sleep(0.05)
+        now = stamp()
+    require(now >= previous, "系统时间早于上一条记录，未写入回执，请核对时钟后重试")
+    return now
+
+
 def timestamp(s):
     require(
         isinstance(s, str)
@@ -92,7 +117,7 @@ def catalog(root):
 def validate_note(n, targets):
     require(
         isinstance(n, dict)
-        and set(n) - {"parentId"}
+        and set(n) - {"parentId", "figure"}
         == {"format", "id", "no", "itemId", "author", "kind", "at", "idea", "check"}
         and n["format"] == FORMAT,
         "仅接受单条反馈交接文件，不读取个人备份或外部回执",
@@ -111,8 +136,20 @@ def validate_note(n, targets):
             and (not target.startswith("core-") or items.get(target) == n["no"]),
             "条目与大类不匹配",
         )
+    if "figure" in n:
+        # Old editions and renamed panels must stay readable. Never follow a submitted URL.
+        match = string(n["figure"], 120) and re.fullmatch(
+            r"(未解决|验证中) ([0-9]+\.[0-9]+) · ([^\x00-\x1f\x7f·]{1,48}) · ([0-9]{4}-[0-9]{2}-[0-9]{2}) · 讨论稿 [0-9]{1,8}",
+            n["figure"],
+        )
+        require(
+            match and target == "core-" + match[2].replace(".", "-")
+            and len(match[3].encode("utf-16-le")) <= 96,
+            "图解与条目不匹配",
+        )
+        datetime.strptime(match[4], "%Y-%m-%d")
     require(
-        n["kind"] in ("猜测", "反例", "建议", "疑问")
+        n["kind"] in ("猜测", "反例", "建议", "疑问", "随想", "现场观察")
         and string(n["author"], 36, True)
         and string(n["idea"], 1200)
         and string(n["check"], 500, True),
@@ -131,7 +168,58 @@ def stage(record):
     return record["events"][-1]["action"] if record["events"] else ""
 
 
-def validate(record, targets, expected):
+def actor(name):
+    return string(name, 48) and re.fullmatch(r"Codex(?:/[\w.-]+)?", name)
+
+
+def tracking(events, *, append=False):
+    """Validate the whole sequence. Reopen/new decision starts a fresh round."""
+    prior = ""
+    decision = claimed = implementation = result = None
+    for i, e in enumerate(events):
+        action = e["action"]
+        if prior in ("", "read", "close"):
+            required = {"": "read", "read": "reply", "close": "reopen"}[prior]
+            require(action == required, "回执顺序错误，需要 " + required)
+        else:
+            require(action not in ("read", "reopen"), "不可重复阅读或重新跟进")
+        if action == "reopen":
+            decision = claimed = implementation = result = None
+        elif action == "decide":
+            require(
+                actor(e["owner"]) and actor(e["reviewer"])
+                and "Codex" not in (e["owner"], e["reviewer"])
+                and e["owner"] != e["reviewer"],
+                "责任与复核会话须分别署名 Codex/会话名，且不能相同",
+            )
+            decision = e
+            claimed = implementation = result = None
+        elif action in ("claim", "implement", "result"):
+            require(decision and decision["decision"] in ("采纳", "部分采纳"),
+                    "先明确采纳范围、责任与复核会话")
+            role = "reviewer" if action == "result" else "owner"
+            require(e["by"] == decision[role], "须由指定会话本人登记：" + decision[role])
+            if action == "claim":
+                require(not claimed, "本轮已接手")
+                claimed = e
+            else:
+                require(claimed and string(e["evidence"], 1000), "须先接手并提供证据位置")
+                if action == "implement":
+                    implementation, result = e, None
+                else:
+                    require(implementation, "缺少对应实施记录")
+                    result = e
+        elif action == "close" and (decision or (append and i == len(events) - 1)):
+            # Read historical reply→close records, but don't create more.
+            require(decision and (decision["decision"] == "不采纳" or
+                    (implementation and implementation["progress"] == "已实施"
+                     and result and result["outcome"] == "通过")),
+                    "须明确不采纳原因，或在已实施且本轮复核通过后结案")
+        prior = action
+    return decision, claimed, implementation, result
+
+
+def validate(record, targets, expected, *, append=False):
     require(
         isinstance(record, dict)
         and set(record) == {"note", "receivedAt", "events", "revision"},
@@ -145,25 +233,25 @@ def validate(record, targets, expected):
     )
     previous = record["receivedAt"]
     timestamp(previous)
-    last = ""
-    require(isinstance(record["events"], list), "回执格式错误")
-    for e in record["events"]:
+    events = record["events"]
+    require(isinstance(events, list), "回执格式错误")
+    for e in events:
         require(
             isinstance(e, dict)
-            and set(e) == {"action", "by", "at", "text", "revision"}
-            and e["action"] in ACTIONS[last]
+            and string(e.get("action"), 16) and e["action"] in LABELS
+            and set(e) == {"action", "by", "at", "text", "revision", *WORK.get(e["action"], ())}
             and e["revision"] == record["revision"],
-            "回执顺序或正文版本不匹配",
+            "回执字段或正文版本不匹配",
         )
         timestamp(e["at"])
-        require(
-            e["at"] >= previous
-            and string(e["by"], 48)
-            and re.fullmatch(r"Codex(?:/[\w.-]+)?", e["by"])
-            and string(e["text"], 3000),
-            "回执需要 Codex 署名、时间和内容",
-        )
-        previous, last = e["at"], e["action"]
+        require(e["at"] >= previous, "回执时间早于上一条记录")
+        require(actor(e["by"]), "回执需要 Codex 署名")
+        require(string(e["text"], 3000), "回执内容无效")
+        for key in WORK.get(e["action"], ()):
+            if key in OPTIONS:
+                require(e[key] in OPTIONS[key], "无效的跟进状态 " + key)
+        previous = e["at"]
+    tracking(events, append=append)
 
 
 def inbox(root):
@@ -208,15 +296,46 @@ def records(root):
     return list(queue.values())
 
 
-def pending(root):
+def reference_only(r):
+    # A further reply must not hide an existing plan, assignment or reopened issue.
+    return stage(r) == "reply" and all(e["action"] in ("read", "reply") for e in r["events"])
+
+
+def summary(r):
+    d, claim, impl, outcome = tracking(r["events"])
+    if reference_only(r):
+        return LABELS["reply"] + " · 供参考"
+    if not d:
+        return LABELS[stage(r)] + (" · 待决策" if stage(r) in ("verify", "reopen") else "")
+    parts = [d["decision"], "负责 " + d["owner"], "复核 " + d["reviewer"]]
+    if d["decision"] in ("采纳", "部分采纳"):
+        parts.append(impl["progress"] if impl else "已接手" if claim else "待接手")
+        if outcome:
+            parts.append(outcome["scope"] + "验证 " + outcome["outcome"])
+        elif impl:
+            parts.append("待复核")
+    if stage(r) == "close":
+        parts.append("已关闭")
+    return " · ".join(parts)
+
+
+def pending(root, by=None):
     queue = records(root)
+    if by:
+        require(actor(by), "无效的会话署名")
+        def relevant(row):
+            d = tracking(row["events"])[0]
+            return not d or by in (d["owner"], d["reviewer"])
+        queue = [r for r in queue if relevant(r)]
+        print("仅列出未分派和本会话相关反馈", by)
     print("反馈待办（只读，反馈内容仅供讨论）", root)
     for label, states in (
         ("未读", ("",)),
         ("未答复", ("read",)),
-        ("待跟进", ("reply", "verify", "reopen")),
+        ("待跟进", ("reply", "verify", "reopen", *WORK)),
+        ("供参考", ("reference",)),
     ):
-        rows = [r for r in queue if stage(r) in states]
+        rows = [r for r in queue if ("reference" if reference_only(r) else stage(r)) in states]
         print(label, len(rows))
         for r in sorted(rows, key=lambda r: r["receivedAt"]):
             n = r["note"]
@@ -230,18 +349,18 @@ def pending(root):
                 " ",
                 n["id"],
                 ref,
-                LABELS[stage(r)],
+                summary(r),
                 "追问 " + n["parentId"] if "parentId" in n else "",
-                json.dumps(n["idea"][:72], ensure_ascii=False),
+                n.get("figure", ""), json.dumps(n["idea"][:72], ensure_ascii=False),
             )
 
 
-def write(action, *, raw=None, key=None, by=None, text=None):
+def write(action, *, raw=None, key=None, by=None, text=None, fields=None, expect=None):
     """Return the validated record and whether this call changed the ledger."""
     root = ROOT
     require(
-        Path.cwd().resolve().is_relative_to(ROOT),
-        "仅可在脚本所属工作树写入",
+        shared.writable(ROOT),
+        "仅可从本工作树或共用台账的已登记工作树写入",
     )
     targets = catalog(root)
     if action == "receive":
@@ -274,16 +393,19 @@ def write(action, *, raw=None, key=None, by=None, text=None):
             check_thread(
                 record["note"], lambda i: load(inbox(root) / (i + ".json"), targets)
             )
+            require(expect is None or len(record["events"]) == expect,
+                    "台账已更新，请重新查看原文和历史")
             record["events"].append(
                 {
+                    **(fields or {}),
                     "action": action,
                     "by": by,
-                    "at": stamp(),
+                    "at": receipt_stamp(record),
                     "text": text,
                     "revision": record["revision"],
                 }
             )
-        validate(record, targets, key)
+        validate(record, targets, key, append=True)
         with NamedTemporaryFile(
             "w", dir=path.parent, delete=False, encoding="utf-8"
         ) as f:
@@ -296,26 +418,40 @@ def write(action, *, raw=None, key=None, by=None, text=None):
 
 
 def main():
+    if sys.argv[1:] != ["bind"]:
+        shared.route(ROOT, sys.argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("bind", help="将当前指导树登记到本仓库的共享 Git 配置")
+    sub.add_parser("guide", help="输出共用设计指导 Markdown")
     for action in ("pending", "show"):
         p = sub.add_parser(action)
         p.add_argument("--root", type=Path, default=ROOT, help="只读查询指定工作树")
         if action == "show":
             p.add_argument("id")
+        else:
+            p.add_argument("--by", help="仅列未分派及本会话相关的意见")
     sub.add_parser("receive").add_argument(
         "file", help="单条交接 JSON 文件，或 - 从标准输入读取"
     )
-    for name in list(ACTIONS)[1:]:
+    for name in list(LABELS)[1:]:
         p = sub.add_parser(name, help=LABELS[name])
         p.add_argument("id")
+        p.add_argument("--expect", type=int, help="写入前预期的回执条数，防止并发覆盖决定")
+        for field in WORK.get(name, ()):
+            p.add_argument("--" + field, required=True, choices=OPTIONS.get(field))
         p.add_argument("--by", required=True, help="本人显式署名 Codex 或 Codex/会话名")
         p.add_argument(
             "-m", "--text", required=True, help="理解摘要、答复、验证计划或结论"
         )
     args = parser.parse_args()
-    if args.action == "pending":
-        pending(args.root.resolve())
+    if args.action == "bind":
+        records(ROOT)
+        shared.bind(ROOT)
+    elif args.action == "guide":
+        print((ROOT / "docs/design-guide.md").read_text(encoding="utf-8"), end="")
+    elif args.action == "pending":
+        pending(args.root.resolve(), args.by)
     elif args.action == "show":
         root = args.root.resolve()
         record = load(inbox(root) / (check_id(args.id) + ".json"), catalog(root))
@@ -333,13 +469,14 @@ def main():
             record, changed = write("receive", raw=raw)
         else:
             record, changed = write(
-                args.action, key=args.id, by=args.by, text=args.text
+                args.action, key=args.id, by=args.by, text=args.text, expect=args.expect,
+                fields={k: getattr(args, k) for k in WORK.get(args.action, ())},
             )
         key = record["note"]["id"]
         if changed:
             print(
                 key,
-                LABELS[stage(record)],
+                summary(record),
                 "· 更新页面请运行 python3 docs/reader/guide/build.py",
             )
         else:

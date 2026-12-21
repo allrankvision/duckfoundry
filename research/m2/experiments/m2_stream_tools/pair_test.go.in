@@ -1,0 +1,52 @@
+package seriallink
+
+import "testing"
+
+func TestM2Pair(t *testing.T) {
+	s := newSession(Config{})
+	l := &Link{session: s}
+	const run = "example"
+	absent := func(reason string) {
+		t.Helper()
+		if _, p := l.M2Snapshot(run); p != nil {
+			t.Fatal(reason)
+		}
+	}
+	absent("connecting")
+	s.state = stateEstablished
+	s.baudTarget = 1000000
+	s.peerKnown = true
+	s.peerActive = true
+	s.baudPhase = baudFast
+	s.baudRate = 1000000
+	absent("unproven")
+	s.baudProven = true
+	s.nonce = 42
+	s.peer.nonce = 0
+	s.stats.RxDataFrames = 99
+	if _, p := l.M2Snapshot(""); p != nil {
+		t.Fatal("disabled")
+	}
+	v, p := l.M2Snapshot(run)
+	if v.RxDataFrames != 99 || p == nil || *p != (M2Pair{0, 42, 1000000, run}) {
+		t.Fatal("wrong snapshot")
+	}
+	s.nonce++
+	if p.Router != 42 {
+		t.Fatal("snapshot changed")
+	}
+	s.baudRate = 115200
+	absent("base speed")
+	s.baudRate = 1000000
+	s.baudPhase = baudBase
+	absent("fallback")
+	s.baudPhase = baudFast
+	s.peerActive = false
+	absent("inactive")
+	s.peerActive = true
+	s.peerKnown = false
+	absent("unknown")
+	s.peerKnown = true
+	s.Close()
+	absent("closed")
+}

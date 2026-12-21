@@ -1,0 +1,222 @@
+package seriallink
+
+import (
+	"encoding/binary"
+	"os"
+	"testing"
+	"time"
+)
+
+func TestM2Timing(t *testing.T) {
+	if newSession(Config{}).m2 != nil {
+		t.Fatal("default enabled")
+	}
+	s := newSession(Config{M2Timing: true})
+	l := &Link{session: s}
+	s.peerKnown = true
+	s.peerActive = true
+	s.state = stateEstablished
+	s.baudPhase = baudFast
+	s.baudRate = 1000000
+	s.baudTarget = s.baudRate
+	s.baudProven = true
+	emit := func(n uint64) {
+		s.stats.RxDataFrames = n
+		s.m2.accept(n, 256)
+		if n%2 == 0 {
+			s.m2.prepare(n)
+			s.m2.sent(frame{ack: uint8(n), wnd: 4}, s.m2.now(), s.m2.now(), true)
+		}
+	}
+	for n := uint64(1); n <= 1025; n++ {
+		emit(n)
+	}
+	_, _, a := l.M2TimedSnapshot("local")
+	get := func(i int) uint64 { return binary.LittleEndian.Uint64(a[i:]) }
+	if len(a) != 64*1024 || get(16) != 1025 || get(24) != 1024 || get(64) != 2 || get(88) != 2 {
+		t.Fatal("pending or wrapped tail")
+	}
+	emit(1026)
+	_, _, b := l.M2TimedSnapshot("local")
+	if len(b) != 64*1025 || get(64) != 2 || binary.LittleEndian.Uint64(b[64:]) != 3 {
+		t.Fatal("snapshot changed")
+	}
+	s.m2.prepare(1027)
+	s.m2.sent(frame{ack: 3}, 1, 2, false)
+	if _, _, bad := l.M2TimedSnapshot("local"); bad != nil {
+		t.Fatal("short write")
+	}
+}
+func TestM2InFlight(t *testing.T) {
+	x := &m2Tape{epoch: time.Now()}
+	x.accept(1, 2)
+	x.prepare(1)
+	begin := x.now()
+	x.accept(2, 3)
+	x.sent(frame{ack: 1}, begin, x.now(), true)
+	if x.completed != 1 || x.rows[1].through != 0 {
+		t.Fatal("ACK extended during write")
+	}
+	x.prepare(2)
+	x.sent(frame{ack: 1}, begin, x.now(), true)
+	if !x.invalid {
+		t.Fatal("incorrect ACK accepted")
+	}
+}
+
+func TestM2History(t *testing.T) {
+	if newSession(Config{M2Timing: true}).m2.history != nil || newSession(Config{M2History: true}).m2 != nil {
+		t.Fatal("history needs both options")
+	}
+	s := newSession(Config{M2Timing: true, M2History: true})
+	l := &Link{session: s}
+	s.peerKnown = true
+	s.peerActive = true
+	s.state = stateEstablished
+	s.baudPhase = baudFast
+	s.baudRate = 1000000
+	s.baudTarget = s.baudRate
+	s.baudProven = true
+	// Synthetic ordinal stress, including a full turn and a pending tail.
+	emit := func(n uint64) {
+		s.stats.RxDataFrames = n
+		s.m2.accept(n, 256)
+		s.m2.prepare(n)
+		s.m2.sent(frame{ack: uint8(n), wnd: 7}, s.m2.now(), s.m2.now(), true)
+	}
+	get := func(indices ...uint64) []byte {
+		_, _, data := l.M2HistorySnapshot("instance", indices)
+		return data
+	}
+	for n := uint64(1); n <= m2HistoryCapacity; n++ {
+		emit(n)
+	}
+	_, _, tail := l.M2TimedSnapshot("instance")
+	if binary.LittleEndian.Uint64(tail[64:]) != m2HistoryCapacity-1023 {
+		t.Fatal("short tail")
+	}
+	saved := get(1, 257, 314310, m2HistoryCapacity)
+	if len(saved) != 320 || string(saved[:4]) != "M2A2" || binary.LittleEndian.Uint64(saved[192:]) != 314310 {
+		t.Fatal("history incomplete")
+	}
+	if string(get(m2HistoryCapacity)[64:]) != string(tail[len(tail)-64:]) {
+		t.Fatal("lossy reconstruction")
+	}
+	emit(m2HistoryCapacity + 1)
+	if get(1) != nil || get(0) != nil || get(3, 2) != nil || get(2, 2) != nil || get(m2HistoryCapacity+2) != nil {
+		t.Fatal("stale or invalid lookup")
+	}
+	if binary.LittleEndian.Uint64(saved[64:]) != 1 || len(get(2, m2HistoryCapacity+1)) != 192 {
+		t.Fatal("ring boundary")
+	}
+	indices := make([]uint64, m2MaxRequest+1)
+	for i := range indices {
+		indices[i] = uint64(2 + i)
+	}
+	if get(indices...) != nil || len(get(indices[:m2MaxRequest]...)) != 64*(m2MaxRequest+1) {
+		t.Fatal("request bound")
+	}
+	s.m2.history[1] = m2Compact{}
+	if get(2, 3) != nil {
+		t.Fatal("missing evidence")
+	}
+	s.Close()
+	if get(3) != nil {
+		t.Fatal("closed")
+	}
+}
+
+func TestM2Compact(t *testing.T) {
+	r := m2Row{number: 200000, accepted: 1 << 44, through: 200003, size: 256, credit: 8}
+	r.created = r.accepted + (1 << 32) - 1
+	r.start = r.created + 1
+	r.end = r.start + 100
+	if r.compact().expand() != r {
+		t.Fatal("precision")
+	}
+	r.end = r.start + 1<<32
+	if r.compact().number != 0 {
+		t.Fatal("wrapped interval")
+	}
+}
+
+// M2_REPLAY supplies fixed-width, synthetic accept events from an offline
+// archive. Only the timestamps and segment sizes are injected. The candidate
+// still commits, wraps, looks up and serializes each requested row.
+func TestM2ArchiveRetention(t *testing.T) {
+	path := os.Getenv("M2_REPLAY")
+	if path == "" {
+		t.Skip("requires offline archive replay")
+	}
+	input, err := os.ReadFile(path)
+	if err != nil || len(input)%12 != 0 || len(input) == 0 {
+		t.Fatal("bad replay", err)
+	}
+	s := newSession(Config{M2Timing: true, M2History: true})
+	defer s.Close()
+	link := &Link{session: s}
+	s.peerKnown, s.peerActive, s.baudProven = true, true, true
+	s.state, s.baudPhase = stateEstablished, baudFast
+	s.baudRate, s.baudTarget = 1000000, 1000000
+	s.peer.nonce, s.nonce = 7, 8
+	var n, at uint64
+	var ids []uint64
+	emit := func(size int) {
+		n++
+		s.stats.RxDataFrames = n
+		s.m2.accept(n, size)
+		s.m2.rows[(n-1)%m2Capacity].accepted = at
+		s.m2.prepare(n)
+		s.m2.created = at + 1
+		s.m2.sent(frame{ack: uint8(n), wnd: 4}, at+2, at+3, true)
+	}
+	get := func(need []uint64) []byte {
+		_, _, data := link.M2HistorySnapshot("ABCDEFGHIJKLMNOPQRSTUVWXYZ", need)
+		return data
+	}
+	for len(input) > 0 {
+		row := input[:12]
+		input = input[12:]
+		tick := binary.LittleEndian.Uint64(row)
+		size := binary.LittleEndian.Uint16(row[8:])
+		selectRow := binary.LittleEndian.Uint16(row[10:])
+		if tick <= at+3 || size == 0 || size > 256 || selectRow > 1 {
+			t.Fatal("invalid event")
+		}
+		at = tick
+		emit(int(size))
+		if selectRow == 1 {
+			ids = append(ids, n)
+		}
+	}
+	if len(ids) < 2 || n-ids[0] >= m2HistoryCapacity {
+		t.Fatal("invalid request")
+	}
+	save := func(suffix string, need []uint64) {
+		data := get(need)
+		if len(data) != 64*(1+len(need)) {
+			t.Fatal("missing history", suffix)
+		}
+		f, err := os.OpenFile(path+suffix, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0600)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, err = f.Write(data)
+		if f.Close() != nil || err != nil {
+			t.Fatal("write", err)
+		}
+	}
+	save(".end", ids)
+	for n < ids[0]+m2HistoryCapacity-1 {
+		at += 1000000
+		emit(1)
+	}
+	save(".edge", ids)
+	at += 1000000
+	emit(1)
+	if get(ids) != nil {
+		t.Fatal("overwritten request returned partial rows")
+	}
+	save(".next", ids[1:])
+	t.Log("selected", ids, "first replaced at", n)
+}

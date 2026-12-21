@@ -1,0 +1,161 @@
+package seriallink
+
+// Monotonic times from this session only. One sender. The session mutex
+// already protects accept, dequeue, FrameSent and snapshots. No payloads.
+const m2Capacity = 1024
+
+type m2Row struct {
+	number, size, accepted, through, created, start, end, credit uint64
+}
+
+// Only enabled for long captures. Commit a compact row after a full write.
+// Absolute ordinal prevents a wrapped slot from masquerading as old evidence.
+const m2HistoryCapacity = 1 << 19
+const m2MaxRequest = 96 * 5
+
+type m2Compact struct {
+	number, accepted         uint64
+	prepare, issue, duration uint32
+	size                     uint16
+	advance, credit          uint8
+}
+
+func (r m2Row) compact() m2Compact {
+	const limit = 1 << 32
+	a, b, c := r.created-r.accepted, r.start-r.created, r.end-r.start
+	if a >= limit || b >= limit || c >= limit || r.through-r.number > 127 || r.size > 65535 || r.credit > 127 {
+		return m2Compact{}
+	}
+	return m2Compact{r.number, r.accepted, uint32(a), uint32(b), uint32(c), uint16(r.size), uint8(r.through - r.number), uint8(r.credit)}
+}
+func (c m2Compact) expand() m2Row {
+	created := c.accepted + uint64(c.prepare)
+	start := created + uint64(c.issue)
+	return m2Row{c.number, uint64(c.size), c.accepted, c.number + uint64(c.advance), created, start, start + uint64(c.duration), uint64(c.credit)}
+}
+
+type m2Tape struct {
+	history                     []m2Compact
+	epoch                       time.Time
+	rows                        [m2Capacity]m2Row
+	completed, pending, created uint64
+	invalid                     bool
+}
+
+func (t *m2Tape) now() uint64 { return uint64(time.Since(t.epoch)) }
+func (t *m2Tape) accept(n uint64, size int) {
+	t.rows[(n-1)%m2Capacity] = m2Row{number: n, size: uint64(size), accepted: t.now()}
+}
+func (t *m2Tape) prepare(n uint64) {
+	if n > t.completed {
+		t.pending = n
+		t.created = t.now()
+	}
+}
+func (t *m2Tape) sent(f frame, start, end uint64, full bool) {
+	n := t.pending
+	if n == 0 {
+		return
+	}
+	t.pending = 0
+	if !full || f.ack != uint8(n) || n <= t.completed || n-t.completed > MaxWindowLimit {
+		t.invalid = true
+		return
+	}
+	for i := t.completed + 1; i <= n; i++ {
+		row := &t.rows[(i-1)%m2Capacity]
+		if row.number != i {
+			t.invalid = true
+			return
+		}
+		row.through = n
+		row.created = t.created
+		row.start = start
+		row.end = end
+		row.credit = uint64(f.wnd)
+		if t.history != nil {
+			t.history[(i-1)%m2HistoryCapacity] = row.compact()
+		}
+	}
+	t.completed = n
+}
+
+// Copy to caller-owned memory. Encode after releasing the session lock.
+func (t *m2Tape) copyRows(count uint64, dst []m2Row) []m2Row {
+	if t == nil || t.invalid || count < t.completed || count-t.completed >= m2Capacity {
+		return nil
+	}
+	first := uint64(1)
+	if count > m2Capacity {
+		first = count - m2Capacity + 1
+	}
+	for i := first; i <= t.completed; i++ {
+		dst = append(dst, t.rows[(i-1)%m2Capacity])
+	}
+	return dst
+}
+func (l *Link) M2TimedSnapshot(run string) (Stats, *M2Pair, []byte) {
+	buf := make([]m2Row, 0, m2Capacity)
+	s := l.session
+	s.mu.Lock()
+	stats, pair := s.m2PairLocked(run)
+	rows := s.m2.copyRows(stats.RxDataFrames, buf)
+	s.mu.Unlock()
+	if pair == nil || len(rows) == 0 {
+		return stats, pair, nil
+	}
+	return stats, pair, m2Encode("M2A1", pair, stats.RxDataFrames, rows[len(rows)-1].number, rows)
+}
+
+// A single sparse request covers at most 96 attempts with the preceding
+// cumulative acknowledgement and up to four outstanding segments each.
+func (l *Link) M2HistorySnapshot(run string, ids []uint64) (Stats, *M2Pair, []byte) {
+	if len(ids) > m2MaxRequest {
+		return Stats{}, nil, nil
+	}
+	rows := make([]m2Row, len(ids))
+	s := l.session
+	s.mu.Lock()
+	stats, pair := s.m2PairLocked(run)
+	tape := s.m2
+	if pair == nil || tape == nil || tape.invalid || tape.history == nil {
+		s.mu.Unlock()
+		return stats, pair, nil
+	}
+	last := tape.completed
+	for i, n := range ids {
+		if n == 0 || n > last || (i > 0 && ids[i-1] >= n) || last-n >= m2HistoryCapacity {
+			s.mu.Unlock()
+			return stats, pair, nil
+		}
+		c := tape.history[(n-1)%m2HistoryCapacity]
+		if c.number != n {
+			s.mu.Unlock()
+			return stats, pair, nil
+		}
+		rows[i] = c.expand()
+	}
+	s.mu.Unlock()
+	return stats, pair, m2Encode("M2A2", pair, stats.RxDataFrames, last, rows)
+}
+
+func m2Encode(magic string, pair *M2Pair, count, last uint64, rows []m2Row) []byte {
+	run := pair.Run
+	raw := make([]byte, 64, 64+64*len(rows))
+	copy(raw, magic)
+	binary.LittleEndian.PutUint32(raw[4:], pair.MCU)
+	binary.LittleEndian.PutUint32(raw[8:], pair.Router)
+	binary.LittleEndian.PutUint32(raw[12:], uint32(pair.Rate))
+	binary.LittleEndian.PutUint64(raw[16:], count)
+	binary.LittleEndian.PutUint64(raw[24:], last)
+	if len(run) > 32 {
+		return nil
+	}
+	copy(raw[32:64], run)
+	for _, r := range rows {
+		for _, v := range [...]uint64{r.number, r.size, r.accepted, r.through, r.created, r.start, r.end, r.credit} {
+			raw = binary.LittleEndian.AppendUint64(raw, v)
+		}
+	}
+	return raw
+}
